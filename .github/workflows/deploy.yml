@@ -1,0 +1,51 @@
+name: Deploy boundui.com
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build, verify, and deploy to KnownHost
+    if: github.repository == 'agambon/bound-ui'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Release build and verification
+        run: npm run release
+        env:
+          PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
+          PUBLIC_NEWSLETTER_ENDPOINT: ${{ vars.PUBLIC_NEWSLETTER_ENDPOINT }}
+          PUBLIC_NEWSLETTER_LIST: ${{ vars.PUBLIC_NEWSLETTER_LIST }}
+          PUBLIC_NEWSLETTER_ENGAGE: ${{ vars.PUBLIC_NEWSLETTER_ENGAGE }}
+          PUBLIC_CLOUDFLARE_INSIGHTS: ${{ vars.PUBLIC_CLOUDFLARE_INSIGHTS }}
+
+      - name: Sync files to KnownHost
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASS }}
+          protocol: ftps
+          local-dir: apps/web/dist/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/.github/**
