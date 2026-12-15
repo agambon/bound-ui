@@ -274,6 +274,7 @@ describe('buildHtaccessContent canonical redirects', () => {
     'RewriteCond %{HTTPS} !=on',
     'RewriteCond %{HTTP:X-Forwarded-Proto} !https',
     String.raw`RewriteCond %{REQUEST_URI} !^/\.well-known/`,
+    String.raw`RewriteCond %{THE_REQUEST} !\s+/\.well-known/`,
   ];
   const INDEX_RULE = String.raw`RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?]`;
 
@@ -291,6 +292,7 @@ describe('buildHtaccessContent canonical redirects', () => {
       'RewriteRule ^ https://boundui.com%{REQUEST_URI} [R=301,L]',
       String.raw`RewriteCond %{HTTP_HOST} ^www\.boundui\.com$ [NC]`,
       String.raw`RewriteCond %{REQUEST_URI} !^/\.well-known/`,
+      String.raw`RewriteCond %{THE_REQUEST} !\s+/\.well-known/`,
       'RewriteRule ^ https://boundui.com%{REQUEST_URI} [R=301,L]',
       INDEX_RULE,
       String.raw`RewriteRule ^(.*/)?index\.html$ https://boundui.com/$1 [R=301,L]`,

@@ -160,12 +160,14 @@ function rewriteBlock(origin) {
     '  RewriteCond %{HTTPS} !=on',
     '  RewriteCond %{HTTP:X-Forwarded-Proto} !https',
     String.raw`  RewriteCond %{REQUEST_URI} !^/\.well-known/`,
+    String.raw`  RewriteCond %{THE_REQUEST} !\s+/\.well-known/`,
     `  RewriteRule ^ ${target}%{REQUEST_URI} [R=301,L]`,
     ...(apex
       ? [
           '',
           String.raw`  RewriteCond %{HTTP_HOST} ^www\.${escapedHost}$ [NC]`,
           String.raw`  RewriteCond %{REQUEST_URI} !^/\.well-known/`,
+          String.raw`  RewriteCond %{THE_REQUEST} !\s+/\.well-known/`,
           `  RewriteRule ^ ${target}%{REQUEST_URI} [R=301,L]`,
         ]
       : []),
