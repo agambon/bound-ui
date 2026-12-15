@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bound": {
+      "command": "node",
+      "args": ["packages/mcp/dist/bin.js"]
+    }
+  }
+}

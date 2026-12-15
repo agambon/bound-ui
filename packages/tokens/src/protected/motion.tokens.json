@@ -1,0 +1,347 @@
+{
+  "duration": {
+    "fast": {
+      "$type": "duration",
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      },
+      "$description": "Hover, press, color transitions, tooltips, and fast overlay exits. Collapses to 0ms in reduced and none motion modes. Do not use for spring entrances or flush drawers; use --bound-duration-spring or --bound-duration-slow.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.modes": {
+          "reduced": {
+            "value": 0,
+            "unit": "ms"
+          },
+          "none": {
+            "value": 0,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "base": {
+      "$type": "duration",
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "Standard transitions, backdrops, accordion and collapsible height disclosures, progress fill, and variable-width Tabs and ToggleGroup indicators. Collapses to 0ms in reduced and none motion modes. Do not pair with spring curves; use --bound-duration-spring or --bound-duration-spring-snappy.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.modes": {
+          "reduced": {
+            "value": 0,
+            "unit": "ms"
+          },
+          "none": {
+            "value": 0,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "slow": {
+      "$type": "duration",
+      "$value": {
+        "value": 320,
+        "unit": "ms"
+      },
+      "$description": "Flush edge drawer entrance and long travel non-spring panels. Collapses to 0ms in reduced and none motion modes. Do not use for micro-controls or hover states; use --bound-duration-fast or --bound-duration-base.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.modes": {
+          "reduced": {
+            "value": 0,
+            "unit": "ms"
+          },
+          "none": {
+            "value": 0,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "spring-snappy": {
+      "$type": "duration",
+      "$value": {
+        "value": 280,
+        "unit": "ms"
+      },
+      "$description": "Controls spring settling duration locked to ease.spring-snappy (1% settling threshold). Collapses to 0ms in reduced and none motion modes. Do not use on variable-width track indicators (Tabs, ToggleGroup) or flush drawers; use --bound-duration-base or --bound-duration-slow.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.springDurationOf": "ease.spring-snappy",
+        "bound.modes": {
+          "reduced": {
+            "value": 0,
+            "unit": "ms"
+          },
+          "none": {
+            "value": 0,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "spring": {
+      "$type": "duration",
+      "$value": {
+        "value": 330,
+        "unit": "ms"
+      },
+      "$description": "Overlays spring settling duration locked to ease.spring (1% settling threshold). Collapses to 0ms in reduced and none motion modes. Do not use on exits, flush drawers, or track indicators; use --bound-duration-fast, --bound-duration-base, or --bound-duration-slow.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.springDurationOf": "ease.spring",
+        "bound.modes": {
+          "reduced": {
+            "value": 0,
+            "unit": "ms"
+          },
+          "none": {
+            "value": 0,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "stagger": {
+      "$type": "duration",
+      "$value": {
+        "value": 40,
+        "unit": "ms"
+      },
+      "$description": "Per-item cascade delay for sequenced lists and cards. Collapses to 0ms in reduced and none motion modes.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.modes": {
+          "reduced": {
+            "value": 0,
+            "unit": "ms"
+          },
+          "none": {
+            "value": 0,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "crossfade": {
+      "$type": "duration",
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      },
+      "$description": "Non-spatial opacity dissolve on overlays. Softens to 100ms in reduced mode and collapses to 0ms in none mode.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.modes": {
+          "reduced": {
+            "value": 100,
+            "unit": "ms"
+          },
+          "none": {
+            "value": 0,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "spinner": {
+      "$type": "duration",
+      "$value": {
+        "value": 700,
+        "unit": "ms"
+      },
+      "$description": "Continuous loading spinner rotation cycle. Slows to 2000ms in reduced mode and halts at 0ms in none mode.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.modes": {
+          "reduced": {
+            "value": 2000,
+            "unit": "ms"
+          },
+          "none": {
+            "value": 0,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "ambient": {
+      "$type": "duration",
+      "$value": {
+        "value": 1400,
+        "unit": "ms"
+      },
+      "$description": "Continuous ambient cycle for skeleton pulse and indeterminate progress tracks. Collapses to 0ms in reduced and none motion modes.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.modes": {
+          "reduced": {
+            "value": 0,
+            "unit": "ms"
+          },
+          "none": {
+            "value": 0,
+            "unit": "ms"
+          }
+        }
+      }
+    }
+  },
+  "ease": {
+    "standard": {
+      "$type": "cubicBezier",
+      "$value": [0.2, 0, 0, 1],
+      "$description": "Standard non-overshooting deceleration easing for drawers, disclosures, progress fills, and variable-width Tabs and ToggleGroup track indicators. Do not use for overlay exits; use --bound-ease-exit.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.modes": {
+          "reduced": [0.2, 0, 0, 1],
+          "none": [0.2, 0, 0, 1]
+        }
+      }
+    },
+    "enter": {
+      "$type": "cubicBezier",
+      "$value": [0, 0, 0.2, 1],
+      "$description": "Decelerating non-spring entrance and opacity fade easing.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.modes": {
+          "reduced": [0, 0, 0.2, 1],
+          "none": [0, 0, 0.2, 1]
+        }
+      }
+    },
+    "exit": {
+      "$type": "cubicBezier",
+      "$value": [0.23, 1, 0.32, 1],
+      "$description": "Fast ease-out exit curve for overlays so dismissals respond on frame one without overshooting. Do not use for modal entrances; use --bound-ease-spring or --bound-ease-enter.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.modes": {
+          "reduced": [0.23, 1, 0.32, 1],
+          "none": [0.23, 1, 0.32, 1]
+        }
+      }
+    },
+    "in-out": {
+      "$type": "cubicBezier",
+      "$value": [0.42, 0, 0.58, 1],
+      "$description": "Symmetric easing for continuous skeleton opacity breathing.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.modes": {
+          "reduced": [0.42, 0, 0.58, 1],
+          "none": [0.42, 0, 0.58, 1]
+        }
+      }
+    },
+    "spring-snappy": {
+      "$type": "cubicBezier",
+      "$value": [0.2, 0, 0, 1],
+      "$description": "Controls spring easing (k=520, c=30, m=1) compiled to CSS linear() for fixed small-travel micro-controls (Switch, Popover, disclosure chevrons). Do not use on flush drawers or variable-width track indicators (Tabs, ToggleGroup); use --bound-ease-standard.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.spring": {
+          "stiffness": 520,
+          "damping": 30,
+          "mass": 1
+        },
+        "bound.modes": {
+          "reduced": [0, 0, 0.2, 1],
+          "none": [0, 0, 0.2, 1]
+        }
+      }
+    },
+    "spring": {
+      "$type": "cubicBezier",
+      "$value": [0.22, 1, 0.36, 1],
+      "$description": "Overlays spring easing (k=380, c=26, m=1) compiled to CSS linear() for Dialog, AlertDialog, CommandPalette, and Toast entrances. Do not use on exits, flush drawers, or track indicators; use --bound-ease-exit or --bound-ease-standard.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.spring": {
+          "stiffness": 380,
+          "damping": 26,
+          "mass": 1
+        },
+        "bound.modes": {
+          "reduced": [0, 0, 0.2, 1],
+          "none": [0, 0, 0.2, 1]
+        }
+      }
+    }
+  },
+  "motion": {
+    "distance-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Subtle spatial nudge for tooltips and anchored popovers. Collapses to 0px in reduced and none motion modes.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.modes": {
+          "reduced": {
+            "value": 0,
+            "unit": "px"
+          },
+          "none": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "distance-md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Spatial travel distance for dialogs, toasts, and staggered entrances. Collapses to 0px in reduced and none motion modes.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.modes": {
+          "reduced": {
+            "value": 0,
+            "unit": "px"
+          },
+          "none": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "scale-enter": {
+      "$type": "number",
+      "$value": 0.97,
+      "$description": "Initial entry scale for anchored popups and menus, and subtle button active press depth. Collapses to 1 in reduced and none motion modes.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.modes": {
+          "reduced": 1,
+          "none": 1
+        }
+      }
+    },
+    "enabled": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Inherited numeric flag (1 in full mode, 0 in reduced and none modes) for nearest-scope ambient loops and scoped JS reads.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.modes": {
+          "reduced": 0,
+          "none": 0
+        }
+      }
+    }
+  }
+}

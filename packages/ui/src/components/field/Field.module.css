@@ -1,0 +1,28 @@
+@layer bound.components {
+  .required {
+    margin-inline-start: var(--bound-space-1);
+    color: var(--bound-status-danger-fg);
+  }
+
+  .description {
+    margin: 0;
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-normal);
+    color: var(--bound-text-secondary);
+  }
+
+  .error {
+    margin: 0;
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-medium);
+    line-height: var(--bound-leading-normal);
+    color: var(--bound-status-danger-fg);
+  }
+
+  @media (forced-colors: active) {
+    .error {
+      color: CanvasText;
+      text-decoration: underline;
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "type": {
+    "h1": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{text.3xl}",
+        "$description": "Default font size for level 1 headings (32px).",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    },
+    "h2": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{text.2xl}",
+        "$description": "Default font size for level 2 headings (24px).",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    },
+    "h3": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{text.xl}",
+        "$description": "Default font size for level 3 headings (20px).",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    },
+    "h4": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{text.lg}",
+        "$description": "Default font size for level 4 headings (18px).",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    },
+    "h5": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{text.base}",
+        "$description": "Default font size for level 5 headings (16px).",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    },
+    "h6": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{text.sm}",
+        "$description": "Default font size for level 6 headings (14px).",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    }
+  }
+}

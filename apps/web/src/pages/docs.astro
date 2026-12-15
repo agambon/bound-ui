@@ -1,0 +1,97 @@
+---
+import { LINT_RULE_IDS } from '@bound/contracts/literals';
+import WorkbenchLayout from '../layouts/WorkbenchLayout.astro';
+import StaticRoute from '../islands/StaticRoute';
+import DocsAiAndAccessibility from '../components/docs/DocsAiAndAccessibility.astro';
+import DocsLinting from '../components/docs/DocsLinting.astro';
+import DocsMotion from '../components/docs/DocsMotion.astro';
+import DocsQuickstartAndIntegration from '../components/docs/DocsQuickstartAndIntegration.astro';
+import DocsTokensAndComponents from '../components/docs/DocsTokensAndComponents.astro';
+import { loadDocsSnippets } from '../lib/docs-snippets';
+import {
+  breadcrumbJsonLd,
+  buildShellData,
+  gitModifiedDate,
+  SITE_CONFIG,
+  techArticleJsonLd,
+} from '../lib/site';
+import styles from '../styles/Docs.module.css';
+
+const shell = buildShellData('docs');
+const snippets = await loadDocsSnippets();
+const description =
+  'Fork and brand Bound UI, wire CSS layers, pre-paint theming, RTL, and governed motion springs, configure ESLint and Stylelint rules, and set up local MCP.';
+const dateModified = gitModifiedDate([
+  'apps/web/src/pages/docs.astro',
+  'apps/web/src/components/docs',
+  'apps/web/src/lib/docs-snippets.ts',
+]);
+
+const SECTIONS = [
+  { id: 'rebranding', label: '5-minute fork and brand setup' },
+  { id: 'integration', label: 'App integration' },
+  { id: 'tokens', label: 'Tokens, typography, spacing, and breakpoints' },
+  { id: 'motion', label: 'Motion governance and springs' },
+  { id: 'components', label: 'Components and Base UI architecture' },
+  { id: 'governance-boundaries', label: 'Governance boundaries and extending @bound/ui' },
+  { id: 'linting', label: 'Automatic code checks (ESLint and Stylelint)' },
+  { id: 'rollout', label: 'Team rollout, trust tiers, and suppression guards' },
+  { id: 'mcp', label: 'AI coding tools (MCP and AGENTS.md)' },
+  { id: 'accessibility', label: 'Accessibility verification' },
+] as const;
+---
+
+<WorkbenchLayout
+  title="Documentation: Tokens, Motion, Lint & MCP"
+  description={description}
+  path="/docs/"
+  markdownAlternate="/docs.md"
+  ogType="article"
+  dateModified={dateModified}
+  ogImage="/og-docs.png"
+  ogImageAlt="Bound UI Documentation card showing CSS layer, lint rule, and enforcement gate counts beside the four enforcement gates"
+  jsonLd={[
+    techArticleJsonLd(
+      `${SITE_CONFIG.displayName} Docs`,
+      description,
+      '/docs/',
+      dateModified,
+      '/og-docs.png',
+    ),
+    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Docs', path: '/docs/' }]),
+  ]}
+>
+  <StaticRoute client:idle shell={shell}>
+    <div class={styles.page}>
+      <header class={styles.header}>
+        <h1 class={styles.title}>Docs</h1>
+        <p class={styles.lead}>
+          Fork and rebrand Bound UI, wire CSS layers, base styles, theming, RTL, and governed motion
+          into your app, enforce {LINT_RULE_IDS.length} lint rules across ESLint and Stylelint, and
+          connect AI tools over local MCP.
+        </p>
+      </header>
+      <nav class={styles.toc} aria-label="On this page">
+        <p class={styles.tocHeading}>On this page</p>
+        <ol class={styles.tocList}>
+          {SECTIONS.map((section) => (
+            <li>
+              <a class={styles.tocLink} href={`#${section.id}`}>
+                {section.label}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <article class={styles.article}>
+        <DocsQuickstartAndIntegration snippets={snippets} />
+        <DocsTokensAndComponents snippets={snippets}>
+          <DocsMotion snippets={snippets} />
+        </DocsTokensAndComponents>
+        <DocsLinting snippets={snippets} />
+        <DocsAiAndAccessibility snippets={snippets} />
+      </article>
+    </div>
+  </StaticRoute>
+</WorkbenchLayout>

@@ -1,0 +1,200 @@
+@layer bound.app {
+  .page {
+    display: grid;
+    gap: var(--bound-space-6);
+    align-content: start;
+    max-inline-size: var(--bound-measure-page);
+    margin-inline: auto;
+    padding: var(--bound-space-6) var(--bound-space-6) var(--bound-space-12);
+  }
+
+  .pageHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--bound-space-4) var(--bound-space-6);
+    padding: var(--bound-space-8) 0 var(--bound-space-4);
+  }
+
+  .pageIntro {
+    display: grid;
+    flex: 1 1 22rem;
+    gap: var(--bound-space-2);
+  }
+
+  .pageTitle {
+    font-size: var(--bound-type-h1-size);
+    font-weight: var(--bound-weight-bold);
+  }
+
+  .pageLead {
+    max-inline-size: 68ch;
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-lg);
+    line-height: var(--bound-leading-relaxed);
+  }
+
+  .pageActions {
+    display: flex;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    align-items: flex-start;
+    gap: var(--bound-space-2);
+  }
+
+  /* Foundations tab */
+  .foundationsStack {
+    display: grid;
+    gap: var(--bound-space-8);
+    min-inline-size: 0;
+  }
+
+  /* All tokens tab */
+  .explorerSection {
+    display: grid;
+    gap: var(--bound-space-4);
+    min-inline-size: 0;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-2);
+  }
+
+  .search {
+    flex: 1 1 13rem;
+    min-inline-size: 10rem;
+    max-inline-size: 20rem;
+  }
+
+  .desktopFilters {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-2);
+  }
+
+  .filterSelect {
+    min-inline-size: 10.5rem;
+  }
+
+  .gradeSelect {
+    min-inline-size: 8.5rem;
+  }
+
+  .densityToggle {
+    margin-inline-start: auto;
+  }
+
+  .filtersToggle {
+    display: none;
+  }
+
+  .explorerSplit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 25rem;
+    align-items: start;
+    gap: var(--bound-space-5);
+    min-inline-size: 0;
+  }
+
+  .ledgerColumn {
+    display: grid;
+    gap: var(--bound-space-3);
+    min-inline-size: 0;
+  }
+
+  .inspector {
+    position: sticky;
+    top: calc(3.5rem + var(--bound-space-4));
+    max-block-size: calc(100dvh - 5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--bound-space-5);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .ledgerFoot {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+
+  /* Compact layout filter drawer */
+  .drawerFacets {
+    display: grid;
+    gap: var(--bound-space-5);
+  }
+
+  .drawerFacet {
+    display: grid;
+    gap: var(--bound-space-2);
+    justify-items: start;
+  }
+
+  .facetLabel {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  .drawerActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bound-space-2);
+  }
+
+  /* Matches COMPACT_LAYOUT_QUERY in lib/shell.ts: the studio pane and facets become drawers. */
+  @media (width < 75rem) {
+    .explorerSplit {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .inspector,
+    .desktopFilters {
+      display: none;
+    }
+
+    .search {
+      max-inline-size: none;
+    }
+
+    .filtersToggle {
+      display: block;
+    }
+  }
+
+  @media (width < 64rem) {
+    .page {
+      gap: var(--bound-space-4);
+      padding: var(--bound-space-4) var(--bound-space-3) var(--bound-space-10);
+    }
+
+    .pageHead {
+      flex-direction: column;
+      gap: var(--bound-space-3);
+      padding: var(--bound-space-4) 0 var(--bound-space-2);
+    }
+
+    .pageIntro {
+      flex: 0 1 auto;
+    }
+
+    .pageTitle {
+      font-size: var(--bound-text-2xl);
+    }
+
+    .pageLead {
+      font-size: var(--bound-text-sm);
+    }
+
+    .foundationsStack {
+      gap: var(--bound-space-6);
+    }
+  }
+}

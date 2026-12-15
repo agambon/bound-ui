@@ -1,0 +1,42 @@
+{
+  "inline": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.2}",
+      "$description": "Tight spacing between inline controls, icons, and badges (8px). Density-invariant; do not use between stacked form fields (use --bound-stack-gap).",
+      "$extensions": {
+        "bound.tier": "scoped"
+      }
+    }
+  },
+  "stack": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.4}",
+      "$description": "Default vertical rhythm between paragraphs, fields, and list items (16px). Density-invariant; do not use between major page sections (use --bound-section-gap).",
+      "$extensions": {
+        "bound.tier": "scoped"
+      }
+    }
+  },
+  "group": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.6}",
+      "$description": "Spacing between related cards or control groups (24px). Density-invariant; do not use for tight inline icon and label pairs (use --bound-inline-gap).",
+      "$extensions": {
+        "bound.tier": "scoped"
+      }
+    }
+  },
+  "section": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Spacing between major page sections (48px). Density-invariant; do not use inside compact cards or field stacks (use --bound-stack-gap).",
+      "$extensions": {
+        "bound.tier": "scoped"
+      }
+    }
+  }
+}

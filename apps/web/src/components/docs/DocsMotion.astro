@@ -1,0 +1,299 @@
+---
+import {
+  DEFAULT_MOTION_BOUNDS,
+  FULL_AMBIENT_MIN_MS,
+  FULL_SPINNER_MIN_MS,
+} from '@bound/tokens/motion';
+import { Alert, Table } from '@bound/ui';
+import type { DocsSnippets } from '../../lib/docs-snippets';
+import { findToken, MANIFEST, MOTION_PROOF_COUNT } from '../../lib/tokens';
+import styles from '../../styles/Docs.module.css';
+
+interface Props {
+  snippets: Pick<DocsSnippets, 'motionTokens' | 'motionJs'>;
+}
+
+const { snippets } = Astro.props;
+const MOTION_TOKEN_COUNT = MANIFEST.tokens.filter((token) => token.category === 'motion').length;
+
+function tokenLightValue(name: string): string {
+  const value = findToken(name)?.values.light;
+  if (!value) throw new Error(`${name} is missing from the token manifest.`);
+  return value.trim();
+}
+
+function springMeta(name: string) {
+  const spring = findToken(name)?.motion?.spring;
+  if (!spring) throw new Error(`${name} is missing spring metadata in the token manifest.`);
+  return spring;
+}
+
+function motionReducedValue(name: string): string {
+  const value = findToken(name)?.motion?.reducedValue;
+  if (!value) throw new Error(`${name} is missing reduced motion metadata in the token manifest.`);
+  return value.trim();
+}
+
+const surfaceSpring = springMeta('--bound-ease-spring');
+const snappySpring = springMeta('--bound-ease-spring-snappy');
+const durationFast = tokenLightValue('--bound-duration-fast');
+const durationBase = tokenLightValue('--bound-duration-base');
+const durationSlow = tokenLightValue('--bound-duration-slow');
+const durationSpinner = tokenLightValue('--bound-duration-spinner');
+const durationSpinnerReduced = motionReducedValue('--bound-duration-spinner');
+const durationAmbient = tokenLightValue('--bound-duration-ambient');
+const durationCrossfadeReduced = motionReducedValue('--bound-duration-crossfade');
+const distanceSm = tokenLightValue('--bound-motion-distance-sm');
+const distanceMd = tokenLightValue('--bound-motion-distance-md');
+const scaleEnter = tokenLightValue('--bound-motion-scale-enter');
+
+const minZeta = DEFAULT_MOTION_BOUNDS.minDampingRatio;
+const maxOvershootPct = (
+  Math.exp((-Math.PI * minZeta) / Math.sqrt(1 - minZeta * minZeta)) * 100
+).toFixed(2);
+---
+
+<section id="motion" class={styles.section} aria-labelledby="motion-heading">
+  <h2 id="motion-heading">Motion governance and springs</h2>
+  <p>
+    Motion is governed with the same build-time rigor as color contrast. All {MOTION_TOKEN_COUNT}{' '}
+    protected motion tokens live in <code>packages/tokens/src/protected/motion.tokens.json</code>{' '}
+    and compile to native CSS timing functions and custom properties with{' '}
+    <strong>zero runtime animation JavaScript</strong> in <code>@bound/ui</code>, keeping the
+    combined wrapper JS and CSS bundle within its 25,600 B gzip budget.
+  </p>
+
+  <h3>Tiered directional choreography</h3>
+  <p>
+    Components move according to their physical role instead of sharing one generic curve. Floating
+    controls and short fixed-travel toggles can settle with a light spring; flush-edge panels,
+    height disclosures, and variable-width track indicators stay critically damped so overshoot
+    never crosses a container boundary; buttons give subtle press feedback via{' '}
+    <code>--bound-motion-scale-enter</code>; and
+    every dismissible overlay exits faster on a crisp <code>ease-out</code>{' '}
+    <code>--bound-ease-exit</code> curve so dismissals respond on frame one.
+  </p>
+  <Table caption="Governed motion tiers across @bound/ui components">
+    <thead>
+      <tr>
+        <th scope="col">Tier</th>
+        <th scope="col">Tokens</th>
+        <th scope="col">Components and physical rule</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Micro-controls</th>
+        <td>
+          <code>--bound-duration-spring-snappy</code> ({snappySpring.settlingMs}ms)
+          <br />
+          <code>--bound-ease-spring-snappy</code>
+        </td>
+        <td>
+          <code>Switch</code> thumb, <code>Accordion</code> and <code>Collapsible</code> chevrons,
+          and <code>Popover</code> scale entrance (short fixed travel or open-air entrance). Snappy
+          spring (<code>{`k=${snappySpring.stiffness}, c=${snappySpring.damping}, m=${snappySpring.mass}`}</code>
+          , <code>{`zeta=${snappySpring.dampingRatio.toFixed(3)}`}</code>,{' '}
+          {snappySpring.overshootPercent.toFixed(2)}% overshoot,{' '}
+          <code>{`t90=${snappySpring.t90Ms}ms`}</code>).
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Fast menus and tooltips</th>
+        <td>
+          <code>--bound-duration-fast</code> ({durationFast})
+          <br />
+          <code>--bound-ease-enter</code> / <code>--bound-ease-exit</code>
+        </td>
+        <td>
+          High-frequency dropdowns (<code>Menu</code>, <code>Select</code>, <code>Combobox</code>,
+          scaling from <code>--bound-motion-scale-enter</code> {scaleEnter}) and{' '}
+          <code>Tooltip</code> (<code>--bound-motion-distance-sm</code> {distanceSm}) open and close
+          without spring bounce so keyboard and pointer selection stays immediate.
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Floating surfaces</th>
+        <td>
+          <code>--bound-duration-spring</code> ({surfaceSpring.settlingMs}ms)
+          <br />
+          <code>--bound-ease-spring</code>
+        </td>
+        <td>
+          <code>Dialog</code>, <code>AlertDialog</code>, <code>CommandPalette</code>, and{' '}
+          <code>Toast</code> rise from <code>--bound-motion-distance-md</code> ({distanceMd}) on the
+          surface spring (
+          <code>{`k=${surfaceSpring.stiffness}, c=${surfaceSpring.damping}, m=${surfaceSpring.mass}`}</code>
+          , <code>{`zeta=${surfaceSpring.dampingRatio.toFixed(3)}`}</code>,{' '}
+          {surfaceSpring.overshootPercent.toFixed(2)}% overshoot,{' '}
+          <code>{`t90=${surfaceSpring.t90Ms}ms`}</code>), exiting at {durationFast} on{' '}
+          <code>--bound-ease-exit</code>.
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Flush sheets, disclosures, and track indicators</th>
+        <td>
+          <code>--bound-duration-slow</code> ({durationSlow}) / <code>--bound-duration-base</code> (
+          {durationBase})
+          <br />
+          <code>--bound-ease-standard</code>
+        </td>
+        <td>
+          <code>Drawer</code> slides flush against the viewport edge ({durationSlow} enter,{' '}
+          {durationBase} exit on <code>--bound-ease-exit</code>) so overshoot never exposes a gap;{' '}
+          <code>Tabs</code> underline, <code>ToggleGroup</code> active pill, <code>Accordion</code>,{' '}
+          <code>Collapsible</code> height, and <code>Progress</code> fill decelerate monotonically
+          (0% overshoot) so variable-width travel never crosses a container border or jitters
+          surrounding layout.
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Ambient loaders</th>
+        <td>
+          <code>--bound-duration-spinner</code> ({durationSpinner})
+          <br />
+          <code>--bound-duration-ambient</code> ({durationAmbient})
+        </td>
+        <td>
+          <code>Spinner</code> and <code>Button</code> spinners use linear rotation (slowing to{' '}
+          {durationSpinnerReduced} in <code>reduced</code>); <code>Skeleton</code> (
+          <code>--bound-ease-in-out</code>) and indeterminate <code>Progress</code> (
+          <code>--bound-ease-standard</code>) halt cleanly in <code>reduced</code> and{' '}
+          <code>none</code> via <code>--bound-motion-enabled</code>.
+        </td>
+      </tr>
+    </tbody>
+  </Table>
+
+  <h3>Analytical CSS linear() springs and {MOTION_PROOF_COUNT} build proofs</h3>
+  <p>
+    Spring tokens stay valid W3C DTCG <code>cubicBezier</code> entries carrying{' '}
+    <code>$extensions[&quot;bound.spring&quot;]</code> (<code>stiffness</code>,{' '}
+    <code>damping</code>, <code>mass</code>). At build time, <code>@bound/tokens</code> solves the
+    closed-form 1D damped harmonic oscillator analytically, measures exact 1% perceptual settling
+    time (rounded to the nearest 10ms), simplifies the curve with Ramer-Douglas-Peucker into a{' '}
+    {surfaceSpring.stopCount}-stop CSS <code>linear()</code> function inside{' '}
+    <code>@supports (animation-timing-function: linear(0, 1))</code>, and retains the monotonic{' '}
+    <code>cubic-bezier()</code> value as fallback. Paired durations declare{' '}
+    <code>bound.springDurationOf</code>: if a fork changes spring physics without updating the
+    paired duration to match the solved settling time, the build stops and prints the exact expected
+    millisecond value instead of silently rewriting source files.
+  </p>
+  <Fragment set:html={snippets.motionTokens} />
+  <p>
+    Before CSS is emitted, <code>motion-proof.ts</code> verifies {MOTION_PROOF_COUNT} Bound UI house
+    ergonomic invariants and halts the build if any proof fails:
+  </p>
+  <ol class={styles.orderedList}>
+    <li>
+      <strong>Duration monotonicity:</strong> <code>0 &lt;= fast &lt;= base &lt;= slow</code> and{' '}
+      <code>fast &lt;= spring-snappy &lt;= spring</code>. Non-strict ordering lets a zero-motion
+      brand fork set <code>fast</code>, <code>base</code>, and <code>slow</code> to{' '}
+      <code>0ms</code>, or set <code>data-motion=&quot;none&quot;</code> on a root{' '}
+      <code>ThemeProvider</code> to disable all transitions including springs.
+    </li>
+    <li>
+      <strong>Pairwise-distinct autofix durations:</strong> Non-zero values in the 3-token lint
+      autofix allowlist (<code>fast</code>, <code>base</code>, <code>slow</code>) must be distinct
+      so automatic duration fixes stay deterministic.
+    </li>
+    <li>
+      <strong>Settling ceiling and loader floors:</strong> Every interactive duration stays at or
+      below <code>{DEFAULT_MOTION_BOUNDS.maxSettlingMs}ms</code> so UI transitions never feel
+      sluggish, while continuous loaders keep calm cycle floors (spinner{' '}
+      <code>&gt;= {FULL_SPINNER_MIN_MS}ms</code>, ambient{' '}
+      <code>&gt;= {FULL_AMBIENT_MIN_MS}ms</code>).
+    </li>
+    <li>
+      <strong>Spring damping floor:</strong> Every spring keeps damping ratio{' '}
+      <code>zeta &gt;= {minZeta.toFixed(2)}</code>, mathematically capping step-response overshoot
+      at <code>{maxOvershootPct}%</code>.
+    </li>
+    <li>
+      <strong>Stagger cascade budget:</strong> <code>--bound-duration-stagger</code> stays at or
+      below <code>{DEFAULT_MOTION_BOUNDS.maxStaggerMs}ms</code> and a 5-item spring cascade
+      completes within <code>{DEFAULT_MOTION_BOUNDS.maxCascadeMs}ms</code> (capping longer lists via{' '}
+      <code>min(calc(var(--bound-duration-stagger) * var(--i, 0)), var(--bound-duration-base))</code>
+      ).
+    </li>
+    <li>
+      <strong>Bounded spatial displacement:</strong> Travel distances use <code>px</code> so
+      displacement stays invariant under user root font scaling (
+      <code>distance-sm &lt;= {DEFAULT_MOTION_BOUNDS.maxDistanceSmPx}px</code>,{' '}
+      <code>distance-md &lt;= {DEFAULT_MOTION_BOUNDS.maxDistanceMdPx}px</code>,{' '}
+      <code>{DEFAULT_MOTION_BOUNDS.minScaleEnter.toFixed(2)} &lt;= scale-enter &lt;= 1.0</code>).
+    </li>
+    <li>
+      <strong>Valid cubic-beziers:</strong> Every non-spring easing (<code>standard</code>,{' '}
+      <code>enter</code>, <code>exit</code>, <code>in-out</code>) and spring fallback keeps all four
+      coordinates in <code>[0, 1]</code>, proving non-spring curves never overshoot.
+    </li>
+    <li>
+      <strong>Complete reduced and none mode collapse:</strong> Every motion token defines explicit{' '}
+      <code>bound.modes.reduced</code> and <code>bound.modes.none</code> values with collapsed
+      spatial travel, zeroed interactive durations, calm spinner pacing, and monotonic fallbacks.
+    </li>
+  </ol>
+
+  <h3>Motion modes: full, reduced, and none</h3>
+  <p>
+    <code>tokens.css</code> declares full-mode values once on <code>:root</code> as private{' '}
+    <code>--_bound-full-*</code> source variables (so <code>linear()</code> strings appear only once
+    in the stylesheet) and maps public <code>--bound-*</code> tokens to them on{' '}
+    <code>:root, [data-motion=&quot;full&quot;]</code>. That cascade ensures OS{' '}
+    <code>prefers-reduced-motion: reduce</code> applies automatically while allowing a nested{' '}
+    <code>&lt;ThemeProvider motion=&quot;full&quot;&gt;</code> subtree (and its sibling portal host)
+    to opt back in cleanly.
+  </p>
+  <ul class={styles.list}>
+    <li>
+      <strong><code>reduced</code> (accessibility preference):</strong> Active automatically under
+      OS <code>prefers-reduced-motion: reduce</code> or when saved in <code>bound-motion</code>.
+      Spatial durations, stagger, and distances collapse to <code>0ms</code> / <code>0px</code> /{' '}
+      <code>scale: 1</code>, and ambient loops stop (<code>--bound-duration-ambient: 0ms</code>,{' '}
+      <code>--bound-motion-enabled: 0</code>, turning indeterminate <code>Progress</code> into a
+      calm full-width muted bar via nearest-scope <code>calc()</code>). Overlays keep a non-spatial{' '}
+      <code>{durationCrossfadeReduced}</code> opacity crossfade (
+      <code>--bound-duration-crossfade</code>), and <code>Spinner</code> slows to{' '}
+      <code>{durationSpinnerReduced}</code> so active busy states stay legible.
+    </li>
+    <li>
+      <strong><code>none</code> (developer opt-out):</strong> Set via{' '}
+      <code>&lt;ThemeProvider motion=&quot;none&quot;&gt;</code> (or a wrapper below{' '}
+      <code>&lt;html&gt;</code>) whenever visitor motion toggles or <code>THEME_INIT_SCRIPT</code>{' '}
+      are active; <code>&lt;html data-motion=&quot;none&quot;&gt;</code> fits static or snapshot
+      harnesses without a motion preference toggle. Forces strict <code>0ms</code> everywhere,
+      including <code>--bound-duration-crossfade</code> and <code>--bound-duration-spinner</code>.
+    </li>
+  </ul>
+
+  <h3>Tuning in /motion/ and JS or WAAPI interop</h3>
+  <p>
+    Use the interactive <a href="/motion/">Motion workbench</a> to switch system presets or tune
+    overlays, switches, panels, and loaders live on real portaled{' '}
+    <code>@bound/ui</code> components, verify guardrails (with one-click automatic fixes), toggle
+    Show tokens overlays, and download a complete {MOTION_TOKEN_COUNT}-token drop-in{' '}
+    <code>motion.tokens.json</code> or copy CSS and JS/WAAPI configs. For custom JavaScript
+    animations, <code>@bound/tokens/motion</code> (and the pure solver subpath{' '}
+    <code>@bound/tokens/motion-solver</code>) exports <code>BOUND_MOTION_SPRINGS</code>,{' '}
+    <code>BOUND_MOTION_DURATIONS</code>, <code>BOUND_MOTION_EASINGS</code>,{' '}
+    <code>solveSpring</code>, <code>evaluateMotionGuardrails</code>, <code>remediateSpring</code>,{' '}
+    <code>resolveMotionForElement</code>, and <code>selectMotionTransition</code>. Calling{' '}
+    <code>resolveMotionForElement(el)</code> reads inherited <code>--bound-motion-enabled</code> on
+    the target element before falling back to <code>prefers-reduced-motion: reduce</code>, so WAAPI
+    and <code>motion/react</code> animations honor scoped <code>ThemeProvider</code> motion settings
+    at any nesting depth. <code>selectMotionTransition</code> checks{' '}
+    <code>CSS.supports(&apos;animation-timing-function&apos;, &apos;linear(0, 1)&apos;)</code>{' '}
+    behind an SSR-safe guard and falls back automatically to <code>fallbackCss</code> on engines
+    without <code>linear()</code>.
+  </p>
+  <Fragment set:html={snippets.motionJs} />
+  <Alert title="CSS linear() interruption trade-off" tone="info">
+    Native CSS <code>linear()</code> transitions run on the browser compositor with zero runtime JS,
+    but unlike a JavaScript physics loop they do not carry mid-flight velocity across rapid
+    mid-transition reversals; the browser restarts cleanly from the current rendered value. Compare
+    that behavior live with Mid-motion reversal on <a href="/motion/">/motion/</a>, and use{' '}
+    <code>selectMotionTransition(BOUND_MOTION_SPRINGS.spring, el).motionReact</code> whenever a
+    gesture-driven drag interaction needs continuous velocity handoff.
+  </Alert>
+</section>

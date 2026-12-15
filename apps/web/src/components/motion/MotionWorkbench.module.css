@@ -1,0 +1,409 @@
+@layer bound.app {
+  .page {
+    display: grid;
+    gap: var(--bound-space-6);
+    max-inline-size: var(--bound-measure-page);
+    margin-inline: auto;
+    padding: 0 var(--bound-space-6) var(--bound-space-12);
+  }
+
+  .pageHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--bound-space-4);
+    padding: var(--bound-space-8) 0 var(--bound-space-4);
+  }
+
+  .pageIntro {
+    display: grid;
+    gap: var(--bound-space-2);
+    max-inline-size: 68ch;
+  }
+
+  .title {
+    font-size: var(--bound-type-h1-size);
+    font-weight: var(--bound-weight-bold);
+  }
+
+  .lead {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-lg);
+    line-height: var(--bound-leading-relaxed);
+  }
+
+  .headActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--bound-space-2);
+  }
+
+  /* Two-column desktop workbench; stacks cleanly below 75rem (1200px). */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(22rem, 27rem) minmax(0, 1fr);
+    gap: var(--bound-space-6);
+    align-items: start;
+  }
+
+  .labColumn {
+    position: sticky;
+    top: calc(3.5rem + var(--bound-space-4));
+    display: grid;
+    gap: var(--bound-space-4);
+    min-inline-size: 0;
+  }
+
+  .benchColumn {
+    display: grid;
+    gap: var(--bound-space-4);
+    min-inline-size: 0;
+  }
+
+  .panelBody {
+    display: grid;
+    gap: var(--bound-space-4);
+    min-inline-size: 0;
+  }
+
+  .labColumn .panelBody {
+    gap: var(--bound-space-3);
+  }
+
+  .panelHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+  }
+
+  .panelTitle {
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-base);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .presetDesc {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-normal);
+  }
+
+  .targetField {
+    display: grid;
+    gap: var(--bound-space-1);
+    justify-items: stretch;
+  }
+
+  .targetField > [role='group'] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+    inline-size: 100%;
+  }
+
+  .fieldLabel {
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  .sliders {
+    display: grid;
+    gap: var(--bound-space-2);
+  }
+
+  .resetRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+    padding-block-start: var(--bound-space-2);
+    border-block-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .resetNote {
+    color: var(--bound-text-muted);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Compact inline spring preview inside the sticky tuning panel */
+  .miniCurveBox {
+    display: grid;
+    gap: var(--bound-space-2);
+    padding: var(--bound-space-2) var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .miniSvg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: 4.5rem;
+  }
+
+  .miniGrid {
+    stroke: var(--bound-border-subtle);
+    stroke-width: 1;
+  }
+
+  .miniTarget {
+    stroke: var(--bound-border-default);
+    stroke-width: 1.25;
+    stroke-dasharray: 4 4;
+  }
+
+  .miniBezier {
+    fill: none;
+    stroke: var(--bound-text-muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 3;
+    opacity: var(--bound-opacity-muted);
+  }
+
+  .miniOvershoot {
+    fill: var(--bound-action-primary-bg);
+    opacity: 0.18;
+  }
+
+  .miniOvershootDanger {
+    fill: var(--bound-status-danger-fg);
+    opacity: 0.24;
+  }
+
+  .miniSpring {
+    fill: none;
+    stroke: var(--bound-action-primary-bg);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .miniSpringDanger {
+    fill: none;
+    stroke: var(--bound-status-danger-fg);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .miniMetrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--bound-space-2);
+    padding-block-start: var(--bound-space-2);
+    border-block-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .miniMetric {
+    display: grid;
+    gap: var(--bound-space-1);
+  }
+
+  .miniMetric dt {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+  }
+
+  .miniMetric dd {
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .guardrailCompact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+    padding: var(--bound-space-2) var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-subtle);
+    font-size: var(--bound-text-xs);
+  }
+
+  .guardrailCompactText {
+    color: var(--bound-text-secondary);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  /* Lower 2-column deep lab deck for full race tracks and guardrail proofs */
+  .deepDeck {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--bound-space-6);
+    align-items: start;
+  }
+
+  .guardrailList {
+    display: grid;
+    gap: var(--bound-space-2);
+    list-style: none;
+  }
+
+  .guardrailRow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--bound-space-3);
+    padding: var(--bound-space-2) var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .guardrailInfo {
+    display: grid;
+    gap: var(--bound-space-1);
+    min-inline-size: 0;
+  }
+
+  .guardrailName {
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  .guardrailDetail {
+    color: var(--bound-text-secondary);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .remediateBlock {
+    display: grid;
+    gap: var(--bound-space-3);
+  }
+
+  .remediateAction {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bound-space-2);
+  }
+
+  .toolbar {
+    display: grid;
+    gap: var(--bound-space-2);
+    padding: var(--bound-space-3) var(--bound-space-4);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-lg);
+    background-color: var(--bound-surface-canvas);
+  }
+
+  .toolbarRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-3);
+  }
+
+  .toolbarGroup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-4);
+  }
+
+  .toolbarItem {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-2);
+  }
+
+  .presetSelectWrap {
+    min-inline-size: 14rem;
+  }
+
+  .toolbarLabel {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  .toolbarSummary {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-normal);
+  }
+
+  @media (width >= 75rem) {
+    .labColumn {
+      max-block-size: calc(100dvh - 5.5rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+  }
+
+  @media (width < 75rem) {
+    .layout,
+    .deepDeck {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .labColumn {
+      position: static;
+    }
+  }
+
+  @media (width < 48rem) {
+    .page {
+      gap: var(--bound-space-4);
+      padding: 0 var(--bound-space-3) var(--bound-space-8);
+    }
+
+    .pageHead {
+      padding: var(--bound-space-4) 0 var(--bound-space-2);
+    }
+
+    .title {
+      font-size: var(--bound-text-2xl);
+    }
+
+    .lead {
+      font-size: var(--bound-text-base);
+    }
+
+    .toolbar {
+      padding: var(--bound-space-3);
+    }
+  }
+
+  @media (width < 40rem) {
+    .toolbarLabel {
+      min-inline-size: 4.5rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .guardrailRow,
+    .guardrailCompact,
+    .miniCurveBox,
+    .toolbar {
+      border: 1px solid CanvasText;
+    }
+
+    .miniSpring,
+    .miniSpringDanger {
+      stroke: Highlight;
+    }
+
+    .miniGrid,
+    .miniTarget {
+      stroke: CanvasText;
+    }
+  }
+}

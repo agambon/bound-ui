@@ -1,0 +1,170 @@
+---
+import { Badge, Table } from '@bound/ui';
+import type { ComponentContract } from '../../lib/contracts';
+import styles from '../../styles/ComponentPage.module.css';
+
+interface Props {
+  contract: ComponentContract;
+  usageHtml: string;
+  contractHtml: string;
+  consumedTokens: readonly string[];
+}
+
+const { contract, usageHtml, contractHtml, consumedTokens } = Astro.props;
+---
+
+<div class={styles.reference}>
+  <section class={styles.section} aria-labelledby="when-heading">
+    <h2 id="when-heading" class={styles.sectionTitle}>When to use it</h2>
+    <div class={styles.whenGrid}>
+      <div class={styles.whenCard}>
+        <h3 class={styles.whenTitle}>Use it</h3>
+        <p>{contract.whenToUse}</p>
+      </div>
+      <div class={styles.whenCard}>
+        <h3 class={styles.whenTitle}>Use something else</h3>
+        <p>{contract.whenNotToUse}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class={styles.section} aria-labelledby="usage-heading">
+    <h2 id="usage-heading" class={styles.sectionTitle}>Code example</h2>
+    <Fragment set:html={usageHtml} />
+  </section>
+
+  <section class={styles.section} aria-labelledby="props-heading">
+    <h2 id="props-heading" class={styles.sectionTitle}>Props</h2>
+    <Table caption={`${contract.displayName} props`}>
+      <thead>
+        <tr>
+          <th scope="col">Prop</th>
+          <th scope="col">Type</th>
+          <th scope="col">Default</th>
+          <th scope="col">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          contract.props.map((prop) => (
+            <tr>
+              <td class={styles.propName}>
+                <code>{prop.name}</code>
+                {prop.required ? <Badge tone="info">Required</Badge> : null}
+              </td>
+              <td class={styles.propType}>
+                <code>{prop.type}</code>
+              </td>
+              <td class={styles.propDefault}>
+                {prop.defaultValue ? <code>{prop.defaultValue}</code> : <span class={styles.none}>None</span>}
+              </td>
+              <td>{prop.description}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </Table>
+  </section>
+
+  <div class={styles.twoUp}>
+    <section class={styles.section} aria-labelledby="keyboard-heading">
+      <h2 id="keyboard-heading" class={styles.sectionTitle}>Keyboard shortcuts</h2>
+      {
+        contract.keyboardMap.length > 0 ? (
+          <Table caption="Keys handled while focused">
+            <thead>
+              <tr>
+                <th scope="col">Key</th>
+                <th scope="col">Effect</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                contract.keyboardMap.map((binding) => (
+                  <tr>
+                    <td class={styles.key}>
+                      <kbd>{binding.key}</kbd>
+                    </td>
+                    <td>{binding.effect}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </Table>
+        ) : (
+          <p class={styles.sectionText}>
+            No custom keyboard shortcuts. {contract.displayName} does not take focus on its own.
+          </p>
+        )
+      }
+    </section>
+
+    <section class={styles.section} aria-labelledby="guards-heading">
+      <h2 id="guards-heading" class={styles.sectionTitle}>Built-in TypeScript checks</h2>
+      <ul class={styles.guards}>
+        {contract.compileTimeGuards.map((guard) => <li>{guard}</li>)}
+      </ul>
+    </section>
+  </div>
+
+  <section class={styles.section} aria-labelledby="guidance-heading">
+    <h2 id="guidance-heading" class={styles.sectionTitle}>Dos and don'ts</h2>
+    <Table caption="Recommended and discouraged usage">
+      <thead>
+        <tr>
+          <th scope="col">Do</th>
+          <th scope="col">Avoid</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          contract.guidance.map((pair) => (
+            <tr>
+              <td>{pair.doText}</td>
+              <td>{pair.dontText}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </Table>
+  </section>
+
+  <section class={styles.section} aria-labelledby="tokens-heading">
+    <h2 id="tokens-heading" class={styles.sectionTitle}>Tokens used</h2>
+    {
+      consumedTokens.length > 0 ? (
+        <>
+          <p class={styles.sectionText}>
+            {consumedTokens.length} design tokens used by {contract.displayName}. Click any token to inspect
+            its values and readability.
+          </p>
+          <ul class={styles.tokenList}>
+            {consumedTokens.map((token) => (
+              <li>
+                <a class={styles.tokenLink} href={`/tokens/?token=${encodeURIComponent(token)}`}>
+                  {token}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p class={styles.sectionText}>
+          {contract.displayName} styles itself through its children and uses no tokens of its own.
+        </p>
+      )
+    }
+  </section>
+
+  <section class={styles.section} aria-labelledby="contract-heading">
+    <h2 id="contract-heading" class={styles.sectionTitle}>Machine-readable spec</h2>
+    <p class={styles.sectionText}>
+      The exact rules AI coding tools fetch through the local MCP server (<code>get_component_contract</code>), also available as plain-text <a href={`/contracts/${contract.id}.md`}>Markdown</a>.
+    </p>
+    {/* eslint-disable-next-line bound/no-raw-html-controls -- Static zero-JS Astro disclosure for raw contract JSON. */}
+    <details class={styles.contractDetails}>
+      <summary class={styles.contractSummary}>Show raw JSON</summary>
+      <Fragment set:html={contractHtml} />
+    </details>
+  </section>
+</div>

@@ -1,0 +1,58 @@
+@layer bound.components {
+  .fieldset {
+    box-sizing: border-box;
+    display: grid;
+    gap: var(--bound-panel-gap);
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--bound-surface-pad);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-lg);
+    font-family: var(--bound-font-sans);
+  }
+
+  .header {
+    display: grid;
+    gap: var(--bound-space-1);
+  }
+
+  .legend {
+    font-size: var(--bound-text-base);
+    font-weight: var(--bound-weight-semibold);
+    line-height: var(--bound-leading-tight);
+    color: var(--bound-text-primary);
+  }
+
+  .description {
+    margin: 0;
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-normal);
+    color: var(--bound-text-secondary);
+  }
+
+  .content {
+    display: grid;
+    gap: var(--bound-panel-gap);
+    min-width: 0;
+  }
+
+  .legend[data-disabled],
+  .fieldset[data-disabled] .description {
+    color: var(--bound-disabled-fg);
+  }
+
+  @media (forced-colors: active) {
+    .fieldset {
+      border: 1px solid CanvasText;
+    }
+
+    .fieldset[data-disabled] {
+      border-color: GrayText;
+    }
+
+    .legend[data-disabled],
+    .fieldset[data-disabled] .description {
+      color: GrayText;
+    }
+  }
+}

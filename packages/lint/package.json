@@ -1,0 +1,51 @@
+{
+  "name": "@bound/lint",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./eslint": {
+      "types": "./dist/eslint/index.d.ts",
+      "default": "./dist/eslint/index.js"
+    },
+    "./stylelint": {
+      "types": "./dist/stylelint/index.d.ts",
+      "default": "./dist/stylelint/index.js"
+    },
+    "./baseline": {
+      "types": "./dist/baseline/index.d.ts",
+      "default": "./dist/baseline/index.js"
+    },
+    "./config": {
+      "types": "./dist/config/index.d.ts",
+      "default": "./dist/config/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json",
+    "typecheck": "tsc --noEmit && tsc --project tsconfig.core.json --noEmit"
+  },
+  "peerDependencies": {
+    "eslint": ">=9.0.0",
+    "stylelint": ">=16.0.0"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    },
+    "stylelint": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@babel/parser": "8.1.7",
+    "@bound/contracts": "*",
+    "@bound/tokens": "*",
+    "postcss": "8.5.35",
+    "postcss-value-parser": "4.2.0"
+  }
+}

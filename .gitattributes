@@ -1,0 +1,7 @@
+# Enforce LF line endings so CSP inline-script hashes and lint baselines match across Windows and Linux.
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.jpg binary
+*.woff2 binary
+*.ico binary

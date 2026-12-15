@@ -1,0 +1,41 @@
+---
+import WorkbenchLayout from '../layouts/WorkbenchLayout.astro';
+import StaticRoute from '../islands/StaticRoute';
+import { iconSvg } from '../lib/icons';
+import { NAV_ROUTES, OVERVIEW_ROUTE } from '../lib/shell';
+import { buildShellData, SITE_CONFIG } from '../lib/site';
+import styles from '../styles/Prose.module.css';
+
+const shell = buildShellData('not-found');
+const destinations = [OVERVIEW_ROUTE, ...NAV_ROUTES];
+---
+
+<WorkbenchLayout
+  title="Page not found"
+  description={`This address does not match a page in the ${SITE_CONFIG.displayName} workbench or documentation.`}
+  path="/404.html"
+  noindex
+>
+  <StaticRoute client:idle shell={shell}>
+    <article class={styles.page}>
+      <header class={styles.header}>
+        <h1>Page not found</h1>
+        <p class={styles.lead}>
+          No page exists at this address. Choose a workbench tool or documentation section below.
+        </p>
+      </header>
+      <ul class={styles.destinations}>
+        {
+          destinations.map((destination) => (
+            <li>
+              <a class={styles.destination} href={destination.href}>
+                <Fragment set:html={iconSvg(destination.icon)} />
+                {destination.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </article>
+  </StaticRoute>
+</WorkbenchLayout>

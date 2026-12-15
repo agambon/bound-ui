@@ -1,0 +1,20 @@
+{
+  "captures": [
+    {
+      "palette": "light",
+      "src": "/a11y-evidence/forced-colors-light.webp",
+      "width": 960,
+      "height": 540,
+      "browser": "Chromium 160.0.8195.19 (emulated)",
+      "capturedAt": "2026-12-14"
+    },
+    {
+      "palette": "dark",
+      "src": "/a11y-evidence/forced-colors-dark.webp",
+      "width": 960,
+      "height": 540,
+      "browser": "Chromium 160.0.8195.19 (emulated)",
+      "capturedAt": "2026-12-14"
+    }
+  ]
+}

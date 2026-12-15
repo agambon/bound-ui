@@ -1,0 +1,122 @@
+@layer bound.app {
+  .playground {
+    display: grid;
+    gap: var(--bound-space-4);
+    padding: var(--bound-space-5);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-lg);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .playgroundHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-3);
+  }
+
+  .playgroundTitle {
+    font-size: var(--bound-text-lg);
+    font-weight: var(--bound-weight-bold);
+  }
+
+  .environment,
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-3);
+  }
+
+  .controlGroup {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-2);
+  }
+
+  .controlLabel {
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+    line-height: var(--bound-leading-tight);
+  }
+
+  /* The scoped ThemeProvider paints the canvas; this frame gives the specimen room. */
+  .stage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--bound-space-3);
+    min-height: 12rem;
+    padding: var(--bound-space-8) var(--bound-space-6);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+  }
+
+  .fill {
+    width: 100%;
+    max-width: 36rem;
+  }
+
+  .formColumn {
+    display: grid;
+    gap: var(--bound-space-3);
+    justify-items: start;
+    width: 100%;
+    max-width: 24rem;
+  }
+
+  /* Field, Select, and Combobox stacks fill the column; buttons and toggle groups keep their size. */
+  .formColumn > div:not([role='group']) {
+    width: 100%;
+  }
+
+  .readout {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+
+  .note {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+
+  .numeric {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .facts {
+    display: grid;
+    gap: var(--bound-space-2);
+    font-size: var(--bound-text-sm);
+  }
+
+  .facts > div {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: var(--bound-space-3);
+  }
+
+  .facts dt {
+    color: var(--bound-text-secondary);
+  }
+
+  .term {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+    cursor: help;
+  }
+
+  @media (width < 64rem) {
+    .playground {
+      padding: var(--bound-space-4);
+    }
+
+    .stage {
+      padding: var(--bound-space-6) var(--bound-space-4);
+    }
+  }
+}

@@ -1,0 +1,215 @@
+@layer bound.app {
+  .skip {
+    position: absolute;
+    top: var(--bound-space-2);
+    inset-inline-start: var(--bound-space-2);
+    z-index: var(--bound-z-toast);
+    padding: var(--bound-space-2) var(--bound-space-3);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-canvas);
+    color: var(--bound-text-link);
+    font-weight: var(--bound-weight-semibold);
+    box-shadow: var(--bound-shadow-md);
+    translate: 0 -300%;
+  }
+
+  .skip:focus-visible {
+    translate: none;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: var(--bound-z-sticky);
+    border-bottom: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-3);
+    min-height: 3.5rem;
+    padding: var(--bound-space-2) var(--bound-space-4);
+  }
+
+  .start {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--bound-space-4);
+    min-width: 0;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bound-space-2);
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-base);
+    font-weight: var(--bound-weight-bold);
+    letter-spacing: var(--bound-tracking-tight);
+    line-height: var(--bound-leading-tight);
+    text-decoration: none;
+  }
+
+  .brand:hover {
+    color: var(--bound-text-primary);
+  }
+
+  .mark {
+    display: block;
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--bound-action-primary-bg);
+  }
+
+  .navList {
+    display: flex;
+    gap: var(--bound-space-1);
+    padding: var(--bound-space-1);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-inset);
+  }
+
+  .navLink {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bound-space-1);
+    min-height: 2rem;
+    padding: 0 var(--bound-space-2);
+    border: var(--bound-border-width-thin) solid transparent;
+    border-radius: var(--bound-radius-sm);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .navLink:hover {
+    color: var(--bound-text-primary);
+  }
+
+  .navLink[aria-current='page'] {
+    border-color: var(--bound-border-subtle);
+    background-color: var(--bound-surface-canvas);
+    color: var(--bound-text-primary);
+    font-weight: var(--bound-weight-semibold);
+    box-shadow: var(--bound-shadow-sm);
+  }
+
+  .end {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--bound-space-2);
+    margin-inline-start: auto;
+  }
+
+  .desktopControls {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-2);
+  }
+
+  .kbd {
+    margin-inline-start: var(--bound-space-1);
+  }
+
+  .mobileControls {
+    display: none;
+    align-items: center;
+    gap: var(--bound-space-2);
+  }
+
+  .main {
+    display: block;
+    min-height: calc(100dvh - 3.5rem);
+    outline: 0;
+  }
+
+  .drawerNav {
+    display: grid;
+    gap: var(--bound-space-1);
+  }
+
+  .drawerLink {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-3);
+    min-height: 3rem;
+    padding: 0 var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid transparent;
+    border-radius: var(--bound-radius-md);
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-base);
+    font-weight: var(--bound-weight-medium);
+    text-decoration: none;
+  }
+
+  .drawerLink[aria-current='page'] {
+    border-color: var(--bound-selected-border);
+    background-color: var(--bound-selected-bg);
+    color: var(--bound-selected-fg);
+  }
+
+  .drawerPrefs {
+    display: grid;
+    gap: var(--bound-space-5);
+    margin-block-start: var(--bound-space-6);
+    padding-block-start: var(--bound-space-5);
+    border-top: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .pref {
+    display: grid;
+    gap: var(--bound-space-2);
+    justify-items: start;
+  }
+
+  .prefLabel {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  /* With five navigation tabs and no density switch, the desktop bar fits down to 64rem (1024px). */
+  @media (width < 64rem) {
+    .bar {
+      gap: var(--bound-space-2);
+      padding-inline: var(--bound-space-3);
+    }
+
+    .start {
+      flex-shrink: 1;
+    }
+
+    .nav,
+    .desktopControls {
+      display: none;
+    }
+
+    .mobileControls {
+      display: flex;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .brand {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .mark {
+      color: CanvasText;
+    }
+
+    .navLink[aria-current='page'],
+    .drawerLink[aria-current='page'] {
+      border: 2px solid Highlight;
+    }
+  }
+}

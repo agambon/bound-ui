@@ -1,0 +1,432 @@
+@layer bound.app {
+  .viz {
+    display: grid;
+    gap: var(--bound-space-4);
+    min-inline-size: 0;
+  }
+
+  .plotFrame {
+    padding: var(--bound-space-2);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .gridLine {
+    stroke: var(--bound-border-subtle);
+    stroke-width: 1;
+  }
+
+  .targetLine {
+    stroke: var(--bound-border-default);
+    stroke-width: 1.25;
+    stroke-dasharray: 4 4;
+  }
+
+  .axisLabel {
+    fill: var(--bound-text-muted);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+  }
+
+  .ceilingLine {
+    stroke: var(--bound-status-danger-fg);
+    stroke-width: 1.25;
+    stroke-dasharray: 3 3;
+    opacity: 0.6;
+  }
+
+  .ceilingLabel {
+    fill: var(--bound-status-danger-fg);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+  }
+
+  .settleGuide {
+    stroke: var(--bound-border-default);
+    stroke-width: 1;
+    stroke-dasharray: 2 3;
+  }
+
+  .settleMarker {
+    fill: var(--bound-surface-canvas);
+    stroke: var(--bound-action-primary-bg);
+    stroke-width: 2;
+  }
+
+  .settleMarkerDanger {
+    fill: var(--bound-surface-canvas);
+    stroke: var(--bound-status-danger-fg);
+    stroke-width: 2;
+  }
+
+  .bezierTrace {
+    fill: none;
+    stroke: var(--bound-text-muted);
+    stroke-width: 1.75;
+    stroke-dasharray: 3 3;
+    opacity: var(--bound-opacity-muted);
+  }
+
+  .overshootCompliant {
+    fill: var(--bound-action-primary-bg);
+    opacity: 0.18;
+  }
+
+  .overshootDanger {
+    fill: var(--bound-status-danger-fg);
+    opacity: 0.24;
+  }
+
+  .springPath {
+    fill: none;
+    stroke: var(--bound-action-primary-bg);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .springPathDanger {
+    fill: none;
+    stroke: var(--bound-status-danger-fg);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .playhead {
+    fill: var(--bound-action-primary-bg);
+    stroke: var(--bound-surface-canvas);
+    stroke-width: 2;
+  }
+
+  .playheadDanger {
+    fill: var(--bound-status-danger-fg);
+    stroke: var(--bound-surface-canvas);
+    stroke-width: 2;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bound-space-3);
+    margin-block-start: var(--bound-space-2);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+  }
+
+  .legendItem {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bound-space-1);
+  }
+
+  .swatchSpring,
+  .swatchBezier,
+  .swatchOvershoot,
+  .swatchOvershootDanger {
+    display: inline-block;
+    inline-size: 0.875rem;
+    block-size: 0.1875rem;
+    border-radius: var(--bound-radius-full);
+  }
+
+  .swatchSpring {
+    background-color: var(--bound-action-primary-bg);
+  }
+
+  .swatchBezier {
+    border-block-start: 2px dashed var(--bound-text-muted);
+    block-size: 0;
+  }
+
+  .swatchOvershoot {
+    block-size: 0.5rem;
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-action-primary-bg);
+    opacity: 0.35;
+  }
+
+  .swatchOvershootDanger {
+    block-size: 0.5rem;
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-status-danger-fg);
+    opacity: 0.45;
+  }
+
+  /* Side-by-side race and mid-motion reversal tracks sharing private --_bound-full-* source vars. */
+  .tracksScope {
+    display: block;
+    min-inline-size: 0;
+  }
+
+  .tracksStack {
+    display: grid;
+    gap: var(--bound-space-3);
+    min-inline-size: 0;
+  }
+
+  .raceBox,
+  .reversalBox {
+    display: grid;
+    gap: var(--bound-space-3);
+    padding: var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .reversalHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+  }
+
+  .reversalTitle {
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .reversalNote {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-normal);
+  }
+
+  /* Mid-motion reversal track: symmetric 22%/78% stops keep compliant overshoot inside bounds. */
+  .interruptTrack {
+    position: relative;
+    overflow: hidden;
+    block-size: 1.75rem;
+    padding-block: var(--bound-space-1);
+    padding-inline: 0;
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-full);
+    background-color: var(--bound-surface-inset);
+  }
+
+  .interruptMarkerStart,
+  .interruptMarkerEnd {
+    position: absolute;
+    inset-block: var(--bound-space-1);
+    inline-size: var(--bound-border-width-thin);
+    background-color: var(--bound-border-default);
+  }
+
+  .interruptMarkerStart {
+    inset-inline-start: 22%;
+  }
+
+  .interruptMarkerEnd {
+    inset-inline-start: 78%;
+  }
+
+  .interruptCarrier {
+    inline-size: 100%;
+    block-size: 100%;
+    transform: translateX(calc((22% - 0.5625rem) * var(--_bound-dir-sign, 1)));
+    transition: transform var(--bound-duration-spring) var(--bound-ease-spring);
+  }
+
+  .interruptCarrier[data-target='spring-snappy'] {
+    transition: transform var(--bound-duration-spring-snappy) var(--bound-ease-spring-snappy);
+  }
+
+  .interruptCarrier[data-flipped='true'] {
+    transform: translateX(calc((78% - 0.5625rem) * var(--_bound-dir-sign, 1)));
+  }
+
+  .interruptPuck {
+    display: block;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    border-radius: var(--bound-radius-full);
+    background-color: var(--bound-action-primary-bg);
+  }
+
+  .raceControls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+  }
+
+  .raceLanes {
+    display: grid;
+    gap: var(--bound-space-2);
+  }
+
+  .lane {
+    display: grid;
+    gap: var(--bound-space-1);
+  }
+
+  .laneLabel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+  }
+
+  .laneToken {
+    font-family: var(--bound-font-mono);
+    color: var(--bound-text-muted);
+    white-space: nowrap;
+  }
+
+  .track {
+    position: relative;
+    overflow: hidden;
+    block-size: 1.75rem;
+    padding: var(--bound-space-1);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-full);
+    background-color: var(--bound-surface-inset);
+  }
+
+  .finishMark {
+    position: absolute;
+    inset-block: var(--bound-space-1);
+    inset-inline-start: 72%;
+    inline-size: var(--bound-border-width-thin);
+    background-color: var(--bound-border-default);
+  }
+
+  .carrierSpring,
+  .carrierStandard {
+    inline-size: 100%;
+    block-size: 100%;
+    transform: translateX(0);
+  }
+
+  .carrierSpring {
+    transition: transform var(--bound-duration-spring) var(--bound-ease-spring);
+  }
+
+  .carrierSpring[data-target='spring-snappy'] {
+    transition: transform var(--bound-duration-spring-snappy) var(--bound-ease-spring-snappy);
+  }
+
+  .carrierStandard {
+    transition: transform var(--bound-duration-base) var(--bound-ease-standard);
+  }
+
+  .carrierSpring[data-reset='true'],
+  .carrierStandard[data-reset='true'] {
+    transition-duration: 0ms;
+  }
+
+  .carrierSpring[data-at-end='true'],
+  .carrierStandard[data-at-end='true'] {
+    transform: translateX(calc((72% - 1.125rem) * var(--_bound-dir-sign, 1)));
+  }
+
+  .puckSpring,
+  .puckStandard {
+    display: block;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    border-radius: var(--bound-radius-full);
+  }
+
+  .puckSpring {
+    background-color: var(--bound-action-primary-bg);
+  }
+
+  .puckStandard {
+    background-color: var(--bound-text-secondary);
+  }
+
+  .telemetry {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--bound-space-2);
+  }
+
+  .metric {
+    display: grid;
+    gap: var(--bound-space-1);
+    padding: var(--bound-space-2) var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .metricWide {
+    grid-column: 1 / -1;
+  }
+
+  .metric dt {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+  }
+
+  .metric dd {
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (forced-colors: active) {
+    .gridLine,
+    .targetLine {
+      stroke: CanvasText;
+    }
+
+    .bezierTrace {
+      stroke: GrayText;
+      opacity: 1;
+    }
+
+    .springPath,
+    .springPathDanger {
+      stroke: Highlight;
+    }
+
+    .overshootCompliant,
+    .overshootDanger {
+      fill: Highlight;
+      opacity: 0.3;
+    }
+
+    .playhead,
+    .playheadDanger {
+      fill: Highlight;
+      stroke: Canvas;
+    }
+
+    .track,
+    .interruptTrack,
+    .reversalBox,
+    .metric {
+      border: 1px solid CanvasText;
+    }
+
+    .puckSpring,
+    .interruptPuck {
+      background-color: Highlight;
+    }
+
+    .puckStandard,
+    .finishMark,
+    .interruptMarkerStart,
+    .interruptMarkerEnd {
+      background-color: CanvasText;
+    }
+  }
+}

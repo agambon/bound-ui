@@ -1,0 +1,473 @@
+@layer bound.app {
+  .page {
+    background-color: var(--bound-surface-canvas);
+  }
+
+  .band {
+    padding-block: var(--bound-space-16);
+    border-top: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  /* One content column shared by every band, matching OverviewHero's page measure. */
+  .bandInner {
+    display: grid;
+    gap: var(--bound-space-8);
+    max-width: var(--bound-measure-page);
+    margin-inline: auto;
+    padding-inline: var(--bound-space-6);
+  }
+
+  .bandHead {
+    display: grid;
+    gap: var(--bound-space-3);
+  }
+
+  .bandTitle {
+    font-size: var(--bound-text-3xl);
+    font-weight: var(--bound-weight-bold);
+  }
+
+  .bandLead {
+    max-width: 62ch;
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-lg);
+    line-height: var(--bound-leading-relaxed);
+  }
+
+  /* 2-over-3 desktop grid: Tokens + Motion span 3 columns each; Checker + Components + Docs span 2. */
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--bound-space-6);
+  }
+
+  .tools > .tool:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  .tools > .tool:nth-child(n + 3) {
+    grid-column: span 2;
+  }
+
+  .paths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--bound-space-6);
+  }
+
+  .tool,
+  .path {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-space-3);
+    min-width: 0;
+    padding: var(--bound-space-6);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-lg);
+    background-color: var(--bound-surface-canvas);
+  }
+
+  .path {
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .cardTitle {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-2);
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-lg);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .cardIcon {
+    flex-shrink: 0;
+    width: var(--bound-icon-md);
+    height: var(--bound-icon-md);
+    color: var(--bound-text-secondary);
+  }
+
+  .stageStep {
+    color: var(--bound-text-muted);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Live miniature specimens inside the five "Inspect the system live" cards. */
+  .preview,
+  .previewDiff,
+  .previewInteractive,
+  .previewTerminal {
+    display: grid;
+    gap: var(--bound-space-2);
+    margin-block-start: auto;
+    padding: var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .tool .cardLink {
+    margin-block-start: 0;
+  }
+
+  .swatchStrip {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: var(--bound-space-1);
+  }
+
+  .swatchChip {
+    display: block;
+    height: 1.5rem;
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-sm);
+    forced-color-adjust: none;
+  }
+
+  .swatch_n50 {
+    background-color: var(--bound-neutral-50);
+  }
+
+  .swatch_n150 {
+    background-color: var(--bound-neutral-150);
+  }
+
+  .swatch_n300 {
+    background-color: var(--bound-neutral-300);
+  }
+
+  .swatch_n500 {
+    background-color: var(--bound-neutral-500);
+  }
+
+  .swatch_n700 {
+    background-color: var(--bound-neutral-700);
+  }
+
+  .swatch_n900 {
+    background-color: var(--bound-neutral-900);
+  }
+
+  .swatch_accent {
+    background-color: var(--bound-action-primary-bg);
+  }
+
+  .swatch_success {
+    background-color: var(--bound-status-success-fg);
+  }
+
+  .swatch_warning {
+    background-color: var(--bound-status-warning-fg);
+  }
+
+  .swatch_danger {
+    background-color: var(--bound-status-danger-fg);
+  }
+
+  .previewMeta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+    color: var(--bound-text-secondary);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .motionSpark {
+    display: block;
+    inline-size: 100%;
+    block-size: 2.75rem;
+  }
+
+  .motionAxis {
+    stroke: var(--bound-border-subtle);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .motionTarget {
+    stroke: var(--bound-border-default);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .motionCurve {
+    fill: none;
+    stroke: var(--bound-action-primary-bg);
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .previewDiff {
+    gap: var(--bound-space-1);
+    padding: var(--bound-space-2);
+    background-color: var(--bound-surface-inset);
+    font-size: var(--bound-text-xs);
+  }
+
+  .diffRemove,
+  .diffAdd {
+    display: flex;
+    align-items: baseline;
+    gap: var(--bound-space-2);
+    padding: var(--bound-space-1) var(--bound-space-2);
+    border-radius: var(--bound-radius-sm);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .diffRemove {
+    background-color: var(--bound-diff-remove-bg);
+    color: var(--bound-diff-remove-fg);
+  }
+
+  .diffAdd {
+    background-color: var(--bound-diff-add-bg);
+    color: var(--bound-diff-add-fg);
+  }
+
+  .diffRemove code,
+  .diffAdd code {
+    padding: 0;
+    background-color: transparent;
+  }
+
+  .diffMark {
+    font-family: var(--bound-font-mono);
+    font-weight: var(--bound-weight-bold);
+  }
+
+  .previewInteractive {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-3);
+  }
+
+  .previewTerminal {
+    gap: var(--bound-space-1);
+    background-color: var(--bound-surface-inset);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+  }
+
+  .termLine {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bound-space-2);
+  }
+
+  .termPrompt {
+    color: var(--bound-syntax-punct);
+  }
+
+  .termTool {
+    color: var(--bound-syntax-fn);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .termArg {
+    color: var(--bound-text-primary);
+  }
+
+  .termStatus {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bound-space-2);
+    color: var(--bound-status-success-fg);
+  }
+
+  .termDot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--bound-radius-full);
+    background-color: var(--bound-status-success-fg);
+  }
+
+  .cardBody {
+    max-width: 62ch;
+    color: var(--bound-text-secondary);
+    line-height: var(--bound-leading-relaxed);
+  }
+
+  /* The link sits on the card's last line, so links in a row line up whatever the body length.
+     Inline content keeps the arrow beside the last word when the label wraps on a phone. */
+  .cardLink {
+    display: inline;
+    align-self: flex-start;
+    margin-block-start: auto;
+    padding-block: var(--bound-space-1);
+    color: var(--bound-text-link);
+    font-weight: var(--bound-weight-semibold);
+    text-decoration: none;
+  }
+
+  .cardLink:hover {
+    color: var(--bound-text-link-hover);
+    text-decoration: underline;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .nowrap > svg {
+    display: inline-block;
+    margin-inline-start: var(--bound-space-1);
+    vertical-align: -0.15em;
+  }
+
+  /* The four enforcement stages: a hairline-ruled row of steps, read left to right. */
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--bound-space-8) var(--bound-space-6);
+  }
+
+  .stage {
+    display: grid;
+    gap: var(--bound-space-2);
+    align-content: start;
+    min-width: 0;
+    padding-block-start: var(--bound-space-5);
+    border-top: var(--bound-border-width-thin) solid var(--bound-border-default);
+  }
+
+  .stageTitle {
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-lg);
+    font-weight: var(--bound-weight-semibold);
+    line-height: var(--bound-leading-tight);
+  }
+
+  .stagePkg {
+    margin-block-end: var(--bound-space-1);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+
+  .footLinks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-2) var(--bound-space-8);
+    padding-block-start: var(--bound-space-4);
+    border-top: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .footLinks .cardLink {
+    font-weight: var(--bound-weight-medium);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tool:has(.cardLink:hover),
+    .path:has(.cardLink:hover) {
+      border-color: var(--bound-border-default);
+    }
+  }
+
+  @media (width < 64rem) {
+    .stages {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tools {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tools > .tool:nth-child(-n + 2),
+    .tools > .tool:nth-child(n + 3) {
+      grid-column: auto;
+    }
+
+    .tools > .tool:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (width < 48rem) {
+    .band {
+      padding-block: var(--bound-space-12);
+    }
+
+    .bandInner {
+      gap: var(--bound-space-6);
+      padding-inline: var(--bound-space-4);
+    }
+
+    .bandTitle {
+      font-size: var(--bound-text-2xl);
+    }
+
+    .bandLead {
+      font-size: var(--bound-text-base);
+    }
+
+    .tools,
+    .paths {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--bound-space-4);
+    }
+
+    .tools > .tool:last-child {
+      grid-column: auto;
+    }
+
+    .tool,
+    .path {
+      padding: var(--bound-space-5);
+    }
+  }
+
+  @media (width < 40rem) {
+    .stages {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--bound-space-6);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tool,
+    .path,
+    .preview,
+    .previewDiff,
+    .previewInteractive,
+    .previewTerminal,
+    .swatchChip {
+      border: 1px solid CanvasText;
+    }
+
+    .cardIcon,
+    .termStatus {
+      color: CanvasText;
+    }
+
+    .termDot {
+      background-color: CanvasText;
+    }
+
+    .motionAxis,
+    .motionTarget {
+      stroke: CanvasText;
+    }
+
+    .motionCurve {
+      stroke: Highlight;
+    }
+
+    .band,
+    .stage,
+    .footLinks {
+      border-top: 1px solid CanvasText;
+    }
+  }
+}

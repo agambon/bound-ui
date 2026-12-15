@@ -1,0 +1,34 @@
+@layer bound.components {
+  /* Sign multiplier read by directional motion and icon mirroring; avoids :dir(rtl) downleveling. */
+  :global([dir='rtl']) {
+    --_bound-dir-sign: -1;
+  }
+
+  :global([dir='ltr']) {
+    --_bound-dir-sign: 1;
+  }
+
+  /* Unscoped roots only carry attributes; the app shell owns page surfaces. */
+  .root {
+    display: contents;
+  }
+
+  /* Scoped specimens paint their own surface so a nested theme reads as a complete preview. */
+  .scope {
+    min-width: 0;
+    background-color: var(--bound-surface-canvas);
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-sans);
+  }
+
+  /* Boxless host: portaled popups position against the viewport but inherit the provider tokens. */
+  .portalHost {
+    display: contents;
+  }
+
+  @media (forced-colors: active) {
+    .scope {
+      border: 1px solid transparent;
+    }
+  }
+}

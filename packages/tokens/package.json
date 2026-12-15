@@ -1,0 +1,45 @@
+{
+  "name": "@bound/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./brand-accent": {
+      "types": "./dist/brand-accent.d.ts",
+      "default": "./dist/brand-accent.js"
+    },
+    "./motion-solver": {
+      "types": "./dist/motion-solver.d.ts",
+      "default": "./dist/motion-solver.js"
+    },
+    "./motion": {
+      "types": "./dist/motion.d.ts",
+      "default": "./dist/motion.js"
+    },
+    "./motion-proof": {
+      "types": "./dist/motion-proof.d.ts",
+      "default": "./dist/motion-proof.js"
+    },
+    "./motion-source": "./dist/motion.source.json",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.unlayered.css": "./dist/tokens.unlayered.css",
+    "./manifest": "./dist/tokens.manifest.json",
+    "./dtcg": "./dist/tokens.dtcg.json",
+    "./token-usage": "./dist/token-usage.json"
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json && tsx scripts/build-tokens.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "colorjs.io": "0.7.1",
+    "style-dictionary": "5.8.0"
+  }
+}

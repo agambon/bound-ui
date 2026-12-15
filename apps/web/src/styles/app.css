@@ -1,0 +1,193 @@
+/* Workbench-specific overrides on top of @bound/ui/base.css inside @layer bound.base. */
+@layer bound.base {
+  html {
+    background-color: var(--bound-surface-subtle);
+    font-synthesis-weight: none;
+    /* Keeps focused elements from scrolling under the sticky 3.5rem top bar. */
+    scroll-padding-top: calc(3.5rem + var(--bound-space-3));
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+}
+
+@layer bound.app {
+  /* Build-time Shiki output maps its CSS variables onto the registered syntax tokens. */
+  .shiki {
+    --bound-shiki-foreground: var(--bound-syntax-punct);
+    --bound-shiki-background: var(--bound-surface-inset);
+    --bound-shiki-token-constant: var(--bound-syntax-number);
+    --bound-shiki-token-string: var(--bound-syntax-string);
+    --bound-shiki-token-string-expression: var(--bound-syntax-string);
+    --bound-shiki-token-comment: var(--bound-syntax-comment);
+    --bound-shiki-token-keyword: var(--bound-syntax-keyword);
+    --bound-shiki-token-parameter: var(--bound-text-primary);
+    --bound-shiki-token-function: var(--bound-syntax-fn);
+    --bound-shiki-token-punctuation: var(--bound-syntax-punct);
+    --bound-shiki-token-link: var(--bound-syntax-fn);
+
+    overflow-x: auto;
+    padding: var(--bound-space-4);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-relaxed);
+    tab-size: 2;
+  }
+
+  @media (forced-colors: active) {
+    .shiki {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  /* Pure-CSS theme switcher for static SSR blocks that ship all four theme readouts up front. */
+  [data-theme-only='dark'],
+  [data-theme-only='light-contrast'],
+  [data-theme-only='dark-contrast'] {
+    display: none;
+  }
+
+  [data-theme-only='light'] {
+    display: contents;
+  }
+
+  :root[data-theme='dark']:not([data-contrast='high']) [data-theme-only] {
+    display: none;
+  }
+
+  :root[data-theme='dark']:not([data-contrast='high']) [data-theme-only='dark'] {
+    display: contents;
+  }
+
+  :root[data-contrast='high']:not([data-theme='dark']) [data-theme-only],
+  :root[data-theme='light'][data-contrast='high'] [data-theme-only] {
+    display: none;
+  }
+
+  :root[data-contrast='high']:not([data-theme='dark']) [data-theme-only='light-contrast'],
+  :root[data-theme='light'][data-contrast='high'] [data-theme-only='light-contrast'] {
+    display: contents;
+  }
+
+  :root[data-theme='dark'][data-contrast='high'] [data-theme-only] {
+    display: none;
+  }
+
+  :root[data-theme='dark'][data-contrast='high'] [data-theme-only='dark-contrast'] {
+    display: contents;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]):not([data-contrast='high']) [data-theme-only] {
+      display: none;
+    }
+
+    :root:not([data-theme]):not([data-contrast='high']) [data-theme-only='dark'] {
+      display: contents;
+    }
+
+    :root:not([data-theme])[data-contrast='high'] [data-theme-only] {
+      display: none;
+    }
+
+    :root:not([data-theme])[data-contrast='high'] [data-theme-only='dark-contrast'] {
+      display: contents;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    :root:not([data-theme='dark']):not([data-contrast]) [data-theme-only],
+    :root[data-theme='light']:not([data-contrast]) [data-theme-only] {
+      display: none;
+    }
+
+    :root:not([data-theme='dark']):not([data-contrast]) [data-theme-only='light-contrast'],
+    :root[data-theme='light']:not([data-contrast]) [data-theme-only='light-contrast'] {
+      display: contents;
+    }
+
+    :root[data-theme='dark']:not([data-contrast]) [data-theme-only] {
+      display: none;
+    }
+
+    :root[data-theme='dark']:not([data-contrast]) [data-theme-only='dark-contrast'] {
+      display: contents;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+    :root:not([data-theme]):not([data-contrast]) [data-theme-only] {
+      display: none;
+    }
+
+    :root:not([data-theme]):not([data-contrast]) [data-theme-only='dark-contrast'] {
+      display: contents;
+    }
+  }
+
+  /* Pure-CSS density switcher for static SSR specs that ship both density values up front. */
+  [data-density-only='compact'] {
+    display: none;
+  }
+
+  [data-density-only='comfortable'] {
+    display: contents;
+  }
+
+  :root[data-density='compact'] [data-density-only='comfortable'] {
+    display: none;
+  }
+
+  :root[data-density='compact'] [data-density-only='compact'] {
+    display: contents;
+  }
+
+  /* Static HTML pre-renders light values; keep theme-variable readouts invisible before hydration
+     in Dark or High contrast mode so light numbers never flash, while holding exact box geometry.
+     Gated on [data-js] plus a timed reveal fallback so no-JS visitors or failed hydration never
+     stay blank. */
+  @keyframes bound-reveal-fallback {
+    to {
+      visibility: visible;
+    }
+  }
+
+  :root[data-js][data-theme='dark']:not([data-shell-ready]) [data-theme-value],
+  :root[data-js][data-contrast='high']:not([data-shell-ready]) [data-theme-value] {
+    visibility: hidden;
+    /* motion: hydration fallback timer; reduced-motion: non-spatial visibility reveal */
+    animation: bound-reveal-fallback 0s linear 2.5s forwards;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root[data-js]:not([data-theme]):not([data-shell-ready]) [data-theme-value] {
+      visibility: hidden;
+      /* motion: hydration fallback timer; reduced-motion: non-spatial visibility reveal */
+      animation: bound-reveal-fallback 0s linear 2.5s forwards;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    :root[data-js]:not([data-contrast]):not([data-shell-ready]) [data-theme-value] {
+      visibility: hidden;
+      /* motion: hydration fallback timer; reduced-motion: non-spatial visibility reveal */
+      animation: bound-reveal-fallback 0s linear 2.5s forwards;
+    }
+  }
+}
+
+@layer utilities {
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "@bound/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "default": "./dist/theme.js"
+    },
+    "./theme-script": {
+      "types": "./dist/theme-script.d.ts",
+      "default": "./dist/theme-script.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./styles.unlayered.css": "./dist/styles.unlayered.css",
+    "./base.css": "./dist/base.css",
+    "./base.unlayered.css": "./dist/base.unlayered.css"
+  },
+  "scripts": {
+    "build": "vite build && tsc --project tsconfig.build.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.9.0",
+    "@bound/contracts": "*",
+    "@bound/tokens": "*"
+  }
+}

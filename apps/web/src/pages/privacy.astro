@@ -1,0 +1,145 @@
+---
+import WorkbenchLayout from '../layouts/WorkbenchLayout.astro';
+import StaticRoute from '../islands/StaticRoute';
+import { GA4_ID } from '../lib/ga4';
+import {
+  CLOUDFLARE_INSIGHTS,
+  NEWSLETTER,
+  breadcrumbJsonLd,
+  buildShellData,
+  SITE_CONFIG,
+} from '../lib/site';
+import styles from '../styles/Prose.module.css';
+
+const shell = buildShellData('privacy');
+// Same source as WorkbenchLayout, so this page describes exactly what the build loads.
+const analyticsEnabled = GA4_ID !== '';
+const cloudflareEnabled = CLOUDFLARE_INSIGHTS;
+const newsletterHost = NEWSLETTER ? new URL(NEWSLETTER.endpoint).host : '';
+const engageEnabled = Boolean(NEWSLETTER?.engage);
+const description = analyticsEnabled
+  ? cloudflareEnabled
+    ? `How ${SITE_CONFIG.displayName} measures visits with Google Analytics 4 and Cloudflare Web Analytics, and what stays in your browser.`
+    : `How ${SITE_CONFIG.displayName} measures visits with Google Analytics 4 and what stays in your browser.`
+  : cloudflareEnabled
+    ? `How ${SITE_CONFIG.displayName} measures visits with Cloudflare Web Analytics and what stays in your browser.`
+    : `What ${SITE_CONFIG.displayName} stores in your browser and how this static documentation site handles privacy.`;
+---
+
+<WorkbenchLayout
+  title="Privacy"
+  description={description}
+  path="/privacy/"
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Privacy', path: '/privacy/' }])]}
+>
+  <StaticRoute client:idle shell={shell}>
+    <article class={styles.page}>
+      <header class={styles.header}>
+        <h1>Privacy</h1>
+        <p class={styles.lead}>
+          {
+            newsletterHost
+              ? `${SITE_CONFIG.displayName} is a static documentation site with no user accounts or file uploads. Here is what the site measures, what stays in your browser, and how the optional release-notes form works.`
+              : `${SITE_CONFIG.displayName} is a static documentation site with no accounts, forms, or server uploads. Here is what the site measures and what stays in your browser.`
+          }
+        </p>
+      </header>
+      <div class={styles.prose}>
+        <h2>Visit measurement</h2>
+        <p>
+          {
+            analyticsEnabled
+              ? cloudflareEnabled
+                ? 'This site uses Google Analytics 4 and Cloudflare Web Analytics to count page views and see which pages get used. Neither runs ads or shares data with ad networks.'
+                : 'This site uses Google Analytics 4 to count page views and see which pages get used. It does not run ads or share data with ad networks.'
+              : cloudflareEnabled
+                ? 'This site uses Cloudflare Web Analytics to count page views and see which pages get used, with no advertising tracking.'
+                : 'Visit measurement is turned off in this build.'
+          }
+        </p>
+        {
+          analyticsEnabled || cloudflareEnabled ? (
+            <>
+              <ul>
+                {
+                  analyticsEnabled ? (
+                    <li>
+                      <strong>Google Analytics 4</strong> records pages viewed, approximate region,
+                      device and browser type, referral source, and anonymous custom workbench
+                      events (token, brand accent, and motion exports, guardrail remediation,
+                      shareable motion link copies, Code Checker run and auto-fix counts
+                      {newsletterHost ? ', and optional release-notes signups' : ''}). Zero pasted
+                      code or personal input is ever sent in those events. It sets first-party
+                      cookies (names starting with <code>_ga</code>) to distinguish repeat visits.
+                      Google states that GA4 does not log or store IP addresses.
+                    </li>
+                  ) : null
+                }
+                {
+                  cloudflareEnabled ? (
+                    <li>
+                      <strong>Cloudflare Web Analytics</strong> counts page loads and performance
+                      timings without cookies or cross-site identifiers.
+                    </li>
+                  ) : null
+                }
+              </ul>
+              <p>
+                You can block {analyticsEnabled && cloudflareEnabled ? 'both' : 'it'} with a content
+                blocker or browser tracking protection. Every page works the same either way.
+              </p>
+            </>
+          ) : null
+        }
+
+        <h2>Stored in your browser</h2>
+        <p>
+          Your color scheme, contrast, motion, and density choices stay on your device in{' '}
+          <code>localStorage</code> under <code>bound-theme</code>, <code>bound-contrast</code>,{' '}
+          <code>bound-motion</code>, and <code>bound-density</code> so your next visit opens the
+          same way. Clearing site data resets all four.
+        </p>
+
+        <h2>Code you paste into the checker</h2>
+        <p>
+          The Code Checker runs locally inside a browser Web Worker. Code you paste or edit stays in
+          memory and is never sent to a server or stored
+          {
+            analyticsEnabled
+              ? '; when visit measurement is enabled, only anonymous run and auto-fix counts are recorded'
+              : ''
+          }
+          .
+        </p>
+
+        {
+          newsletterHost ? (
+            <>
+              <h2>Release notes signup</h2>
+              <p>
+                The footer includes an optional form to follow occasional release notes from{' '}
+                {SITE_CONFIG.author}. Nothing is sent unless you submit your email address.
+                Submitted addresses are sent to a self-hosted subscription service at{' '}
+                <code>{newsletterHost}</code> solely to deliver those notes, are never sold or
+                shared with third parties, and every email includes a one-click unsubscribe link.
+                {
+                  engageEnabled
+                    ? ' Links inside those emails may carry a temporary verification code (?et=) that is stripped from the address bar on load and confirms active readers without cookies or browser storage.'
+                    : null
+                }
+              </p>
+            </>
+          ) : null
+        }
+
+        <h2>Hosting</h2>
+        <p>
+          The hosting provider may keep standard server access logs (IP address, requested URL,
+          browser user agent, and timestamp) for security and troubleshooting.
+        </p>
+
+        <p class={styles.meta}>Maintained by {SITE_CONFIG.author}. Last updated December 2026.</p>
+      </div>
+    </article>
+  </StaticRoute>
+</WorkbenchLayout>

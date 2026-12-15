@@ -1,0 +1,2 @@
+/* First CSS import on every route so cascade layer precedence is deterministic across code-split chunks. */
+@layer reset, bound.tokens, bound.base, bound.components, bound.app, utilities;

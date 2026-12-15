@@ -1,0 +1,51 @@
+/*
+ * Starter CSS entry point for applications adopting Bound UI.
+ * Declares the unified 6-layer cascade before importing the token, base, and component layers.
+ */
+@layer reset, bound.tokens, bound.base, bound.components, bound.app, utilities;
+
+@import '@bound/tokens/tokens.css';
+@import '@bound/ui/base.css';
+@import '@bound/ui/styles.css';
+
+@layer bound.app {
+  .app-shell {
+    max-inline-size: var(--bound-measure-page);
+    margin-inline: auto;
+    padding-inline: var(--bound-group-gap);
+    padding-block: var(--bound-group-gap);
+    display: grid;
+    gap: var(--bound-group-gap);
+  }
+
+  .app-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--bound-group-gap);
+    align-items: start;
+  }
+
+  .app-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-stack-gap);
+  }
+
+  .app-panel {
+    background-color: var(--bound-surface-subtle);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-lg);
+    padding-inline: var(--bound-group-gap);
+    padding-block: var(--bound-stack-gap);
+  }
+
+  @media (width < 64rem) {
+    .app-shell {
+      padding-inline: var(--bound-stack-gap);
+    }
+
+    .app-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

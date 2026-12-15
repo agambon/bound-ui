@@ -1,0 +1,140 @@
+---
+import {
+  ESLINT_ONLY_RULE_IDS,
+  FIXABLE_STYLELINT_RULE_IDS,
+  LINT_RULE_IDS,
+  STYLELINT_RULE_IDS,
+} from '@bound/contracts/literals';
+import WorkbenchLayout from '../layouts/WorkbenchLayout.astro';
+import CheckerRoute from '../islands/CheckerRoute';
+import { CHECKER_PRESETS } from '../data/checker-presets';
+import { buildShellData, webApplicationGraph } from '../lib/site';
+import { buildInitialCheckerResult } from '../workers/lint-preview';
+
+const shell = buildShellData('checker');
+const description = `Paste React or CSS code to run all ${LINT_RULE_IDS.length} rules in your browser: colors, spacing, motion, raw controls, layout, RTL, and breakpoints.`;
+const defaultPreset = CHECKER_PRESETS.find((preset) => preset.syntax === 'tsx') ?? CHECKER_PRESETS[0]!;
+const initialResult = buildInitialCheckerResult(defaultPreset);
+const eslintOnlySet = new Set<string>(ESLINT_ONLY_RULE_IDS);
+const fixableCssSet = new Set<string>(FIXABLE_STYLELINT_RULE_IDS);
+---
+
+<WorkbenchLayout
+  title="Code Checker"
+  description={description}
+  path="/checker/"
+  ogImage="/og-checker.png"
+  ogImageAlt="Bound UI Code Checker card showing lint rule and autofix counts beside color, spacing, and motion token autofix diffs"
+  jsonLd={webApplicationGraph({
+    name: 'Code Checker',
+    path: '/checker/',
+    description,
+    breadcrumbName: 'Code Checker',
+    imagePath: '/og-checker.png',
+  })}
+>
+  <CheckerRoute client:load shell={shell} initialResult={initialResult}>
+    <section class="checker-rules" aria-labelledby="checker-rules-heading">
+      <div class="checker-rules-head">
+        <h2 id="checker-rules-heading">All {LINT_RULE_IDS.length} rules checked locally</h2>
+        <p class="checker-rules-lead">
+          The checker runs the same <code>@bound/lint</code> engine used by ESLint (all{' '}
+          {LINT_RULE_IDS.length} rules) and Stylelint ({STYLELINT_RULE_IDS.length} CSS rules,{' '}
+          {FIXABLE_STYLELINT_RULE_IDS.length} auto-fixable).{' '}
+          <a href="/docs/#linting">Read the full rule reference</a>.
+        </p>
+      </div>
+      <ul class="checker-rules-grid">
+        {
+          LINT_RULE_IDS.map((ruleId) => {
+            const scope = eslintOnlySet.has(ruleId)
+              ? 'TSX / JSX'
+              : fixableCssSet.has(ruleId)
+                ? 'CSS + TSX (auto-fixable)'
+                : 'CSS + TSX';
+            return (
+              <li class="checker-rule-item">
+                <code>{ruleId}</code>
+                <span>{scope}</span>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+  </CheckerRoute>
+</WorkbenchLayout>
+
+<style>
+  .checker-rules {
+    max-width: var(--bound-measure-page);
+    margin: 0 auto;
+    padding: 0 var(--bound-space-6) var(--bound-space-10);
+    display: grid;
+    gap: var(--bound-space-4);
+  }
+
+  .checker-rules-head {
+    display: grid;
+    gap: var(--bound-space-2);
+    padding-top: var(--bound-space-6);
+    border-top: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .checker-rules-head h2 {
+    margin: 0;
+    font-size: var(--bound-type-h3-size);
+    line-height: var(--bound-leading-tight);
+  }
+
+  .checker-rules-lead {
+    margin: 0;
+    max-width: var(--bound-measure-prose);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-relaxed);
+  }
+
+  .checker-rules-lead a {
+    color: var(--bound-text-link);
+  }
+
+  .checker-rules-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+    gap: var(--bound-space-2);
+  }
+
+  .checker-rule-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--bound-space-1) var(--bound-space-3);
+    padding: var(--bound-space-2) var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-surface-subtle);
+    font-size: var(--bound-text-xs);
+  }
+
+  .checker-rule-item code {
+    font-family: var(--bound-font-mono);
+    color: var(--bound-text-primary);
+    white-space: nowrap;
+  }
+
+  .checker-rule-item span {
+    color: var(--bound-text-secondary);
+    white-space: nowrap;
+  }
+
+  @media (width < 48rem) {
+    .checker-rules {
+      padding: 0 var(--bound-space-4) var(--bound-space-8);
+    }
+  }
+</style>

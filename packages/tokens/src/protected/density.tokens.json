@@ -1,0 +1,150 @@
+{
+  "control": {
+    "height": {
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "rem"
+        },
+        "$description": "Small control height. Comfortable 32px, compact 28px.",
+        "$extensions": {
+          "bound.tier": "protected",
+          "bound.modes": {
+            "compact": {
+              "value": 1.75,
+              "unit": "rem"
+            }
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.5,
+          "unit": "rem"
+        },
+        "$description": "Default control height. Comfortable 40px, compact 32px.",
+        "$extensions": {
+          "bound.tier": "protected",
+          "bound.modes": {
+            "compact": {
+              "value": 2,
+              "unit": "rem"
+            }
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3,
+          "unit": "rem"
+        },
+        "$description": "Large control height. Comfortable 48px, compact 40px.",
+        "$extensions": {
+          "bound.tier": "protected",
+          "bound.modes": {
+            "compact": {
+              "value": 2.5,
+              "unit": "rem"
+            }
+          }
+        }
+      }
+    }
+  },
+  "cell": {
+    "pad": {
+      "x": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        },
+        "$description": "Horizontal table cell and list row padding. Comfortable 12px, compact 8px.",
+        "$extensions": {
+          "bound.tier": "protected",
+          "bound.modes": {
+            "compact": {
+              "value": 0.5,
+              "unit": "rem"
+            }
+          }
+        }
+      },
+      "y": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.625,
+          "unit": "rem"
+        },
+        "$description": "Vertical table cell and list row padding. Comfortable 10px, compact 6px.",
+        "$extensions": {
+          "bound.tier": "protected",
+          "bound.modes": {
+            "compact": {
+              "value": 0.375,
+              "unit": "rem"
+            }
+          }
+        }
+      }
+    }
+  },
+  "surface": {
+    "pad": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$description": "Standard container padding for cards, fieldsets, alerts, popovers, toasts, and panels. Comfortable 16px, compact 12px.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.modes": {
+          "compact": {
+            "value": 0.75,
+            "unit": "rem"
+          }
+        }
+      }
+    }
+  },
+  "panel": {
+    "pad": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      },
+      "$description": "Spacious overlay and large card padding for dialogs, drawers, and large cards. Comfortable 24px, compact 16px.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.modes": {
+          "compact": {
+            "value": 1,
+            "unit": "rem"
+          }
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$description": "Internal vertical gap used inside @bound/ui dialogs, drawers, and fieldsets (comfortable 16px, compact 12px). For app layout stacks inside those containers, prefer density-invariant --bound-stack-gap unless you want the stack to tighten in compact density.",
+      "$extensions": {
+        "bound.tier": "protected",
+        "bound.modes": {
+          "compact": {
+            "value": 0.75,
+            "unit": "rem"
+          }
+        }
+      }
+    }
+  }
+}

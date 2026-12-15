@@ -1,0 +1,20 @@
+@layer bound.components {
+  /* Keeps labels in the accessibility tree while removing them from layout. */
+  .srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (forced-colors: active) {
+    .srOnly {
+      border: 0;
+    }
+  }
+}

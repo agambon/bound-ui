@@ -1,0 +1,6 @@
+# Protected design tokens, governance config, and enforcement gates require design-systems review.
+/packages/tokens/src/protected/ @agambon
+/packages/tokens/scripts/ @agambon
+/bound-guard.config.json @agambon
+/scripts/check-protected-tokens.mjs @agambon
+/.github/ @agambon

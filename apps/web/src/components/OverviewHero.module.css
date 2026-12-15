@@ -1,0 +1,403 @@
+@layer bound.app {
+  .hero {
+    padding-block: var(--bound-space-16);
+  }
+
+  /* Matches OverviewPage's page measure so the hero and bands keep the same left edge. */
+  .heroInner {
+    display: grid;
+    grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+    gap: var(--bound-space-12);
+    align-items: center;
+    max-width: var(--bound-measure-page);
+    margin-inline: auto;
+    padding-inline: var(--bound-space-6);
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--bound-space-6);
+    justify-items: start;
+    min-width: 0;
+  }
+
+  .title {
+    max-width: 16ch;
+    font-size: clamp(
+      var(--bound-text-3xl),
+      calc(var(--bound-text-base) + 2.4vw),
+      calc(var(--bound-text-3xl) * 1.5)
+    );
+    font-weight: var(--bound-weight-bold);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .lead {
+    max-width: 60ch;
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-lg);
+    line-height: var(--bound-leading-relaxed);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bound-space-3);
+  }
+
+  /* Calibrated 4-column inventory strip under the hero actions. */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, auto));
+    gap: var(--bound-space-6);
+    padding-block-start: var(--bound-space-4);
+    border-top: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .metric {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--bound-space-1);
+  }
+
+  .metric + .metric {
+    padding-inline-start: var(--bound-space-6);
+    border-inline-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .metricValue {
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-lg);
+    font-weight: var(--bound-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--bound-leading-tight);
+  }
+
+  .metricLabel {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+  }
+
+  /* Quiet studio tray behind the hero comparison card; outer radius = inner radius + padding. */
+  .studioFrame {
+    min-width: 0;
+    padding: var(--bound-space-3);
+    border-radius: calc(var(--bound-radius-lg) + var(--bound-space-3));
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .studio {
+    display: grid;
+    min-width: 0;
+    border: var(--bound-border-width-thin) solid var(--bound-border-default);
+    border-radius: var(--bound-radius-lg);
+    background-color: var(--bound-surface-canvas);
+    container-type: inline-size;
+  }
+
+  .panel {
+    display: grid;
+    gap: var(--bound-space-3);
+    min-width: 0;
+    padding: var(--bound-space-5) var(--bound-space-6);
+  }
+
+  .panel + .panel {
+    border-top: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .panelHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+  }
+
+  .panelTitle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bound-space-2);
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-base);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .panelIconDanger,
+  .panelIconSuccess {
+    flex-shrink: 0;
+    width: var(--bound-icon-md);
+    height: var(--bound-icon-md);
+  }
+
+  .panelIconDanger {
+    color: var(--bound-status-danger-fg);
+  }
+
+  .panelIconSuccess {
+    color: var(--bound-status-success-fg);
+  }
+
+  .specsIcon {
+    flex-shrink: 0;
+    width: var(--bound-icon-sm);
+    height: var(--bound-icon-sm);
+  }
+
+  .snippet {
+    padding: var(--bound-space-3) var(--bound-space-4);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-inset);
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-relaxed);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* Syntax highlighting tokens from the registered OKLCH syntax palette. */
+  .synPunct {
+    color: var(--bound-syntax-punct);
+  }
+
+  .synKeyword {
+    color: var(--bound-syntax-keyword);
+  }
+
+  .synFn {
+    color: var(--bound-syntax-fn);
+  }
+
+  .synAttr {
+    color: var(--bound-syntax-number);
+  }
+
+  .synString {
+    color: var(--bound-syntax-string);
+  }
+
+  /* A narrow studio (tablet split, phones) keeps the longest snippet line on one row. */
+  @container (max-width: 28rem) {
+    .snippet {
+      font-size: var(--bound-text-xs);
+    }
+  }
+
+  .flag {
+    background-color: transparent;
+    color: var(--bound-status-danger-fg);
+    text-decoration: underline wavy var(--bound-status-danger-fg);
+    text-decoration-thickness: var(--bound-border-width-thin);
+    text-underline-offset: 0.2em;
+  }
+
+  .issues {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bound-space-2);
+  }
+
+  .demo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-3) var(--bound-space-4);
+  }
+
+  .specTarget,
+  .specTargetActive {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .specTargetActive {
+    outline: var(--bound-border-width-thin) dashed var(--bound-text-link);
+    outline-offset: var(--bound-space-1);
+    border-radius: var(--bound-radius-sm);
+  }
+
+  .specMeasure {
+    position: absolute;
+    bottom: calc(100% + var(--bound-space-1));
+    inset-inline-end: calc(var(--bound-space-1) * -1);
+    padding: 0 var(--bound-space-1);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-action-primary-bg);
+    color: var(--bound-action-primary-fg);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--bound-leading-tight);
+  }
+
+  .specSheet {
+    display: grid;
+    gap: var(--bound-space-1);
+    padding: var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-subtle);
+    font-size: var(--bound-text-xs);
+  }
+
+  .specRow {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--bound-space-2);
+  }
+
+  .specRow dt {
+    color: var(--bound-text-secondary);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  .specRow dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-2);
+    min-width: 0;
+  }
+
+  .specFill {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-2);
+  }
+
+  .specSwatch {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: var(--bound-border-width-thin) solid var(--bound-border-default);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-action-primary-bg);
+    forced-color-adjust: none;
+  }
+
+  .specHex {
+    color: var(--bound-text-secondary);
+    font-family: var(--bound-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .telemetry {
+    display: flex;
+    flex: 1 1 12rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-1) var(--bound-space-2);
+    min-width: 0;
+  }
+
+  .ratio {
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-lg);
+    font-weight: var(--bound-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .telemetryNote {
+    flex-basis: 100%;
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+
+  .caption {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+
+  @media (width < 64rem) {
+    .heroInner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--bound-space-10);
+    }
+  }
+
+  @media (width < 48rem) {
+    .heroInner {
+      padding-inline: var(--bound-space-4);
+    }
+
+    .hero {
+      padding-block: var(--bound-space-10) var(--bound-space-12);
+    }
+
+    .lead {
+      font-size: var(--bound-text-base);
+    }
+
+    .panel {
+      padding: var(--bound-space-4);
+    }
+
+    .studioFrame {
+      padding: var(--bound-space-2);
+      border-radius: calc(var(--bound-radius-lg) + var(--bound-space-2));
+    }
+
+    .metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      width: 100%;
+    }
+
+    .metric + .metric {
+      padding-inline-start: var(--bound-space-4);
+    }
+
+    .metric:nth-child(odd) {
+      padding-inline-start: 0;
+      padding-inline-end: var(--bound-space-4);
+      border-inline-start: none;
+    }
+
+    .metric:nth-child(-n + 2) {
+      padding-block-end: var(--bound-space-4);
+    }
+
+    .metric:nth-child(n + 3) {
+      padding-block-start: var(--bound-space-4);
+      border-top: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    }
+
+    .actions {
+      display: grid;
+      width: 100%;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .studio,
+    .studioFrame,
+    .snippet,
+    .specSheet,
+    .specSwatch {
+      border: 1px solid CanvasText;
+    }
+
+    .specsIcon,
+    .panelIconDanger,
+    .panelIconSuccess {
+      color: CanvasText;
+    }
+
+    .panel + .panel {
+      border-top: 1px solid CanvasText;
+    }
+
+    .flag {
+      color: CanvasText;
+      text-decoration-color: CanvasText;
+    }
+  }
+}

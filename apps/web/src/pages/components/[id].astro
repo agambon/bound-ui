@@ -1,0 +1,117 @@
+---
+import WorkbenchLayout from '../../layouts/WorkbenchLayout.astro';
+import ComponentRoute from '../../islands/ComponentRoute';
+import ComponentRail from '../../components/static/ComponentRail.astro';
+import ContractReference from '../../components/static/ContractReference.astro';
+import { CONTRACTS, contractById } from '../../lib/contracts';
+import { iconSvg } from '../../lib/icons';
+import { highlight } from '../../lib/shiki';
+import {
+  breadcrumbJsonLd,
+  buildShellData,
+  componentMetaDescription,
+  gitModifiedDate,
+  nativeElement,
+  techArticleJsonLd,
+} from '../../lib/site';
+import { supportsDensity, supportsMotion, tokensConsumedBy } from '../../lib/tokens';
+import styles from '../../styles/ComponentPage.module.css';
+
+export function getStaticPaths() {
+  return CONTRACTS.map((contract) => ({ params: { id: contract.id } }));
+}
+
+const contract = contractById(Astro.params.id);
+const path = `/components/${contract.id}/`;
+const markdownPath = `/contracts/${contract.id}.md`;
+const description = componentMetaDescription(contract);
+const native = nativeElement(contract);
+const [usageHtml, contractHtml] = await Promise.all([
+  highlight(contract.usageExample, 'tsx'),
+  highlight(JSON.stringify(contract, null, 2), 'json'),
+]);
+const showDensity = supportsDensity(contract.displayName);
+const showMotion = supportsMotion(contract.displayName);
+const dateModified = gitModifiedDate([
+  `packages/contracts/src/data/components/${contract.id}.ts`,
+  `packages/ui/src/components/${contract.id}`,
+  'apps/web/src/pages/components/[id].astro',
+]);
+const shell = buildShellData('components');
+---
+
+<WorkbenchLayout
+  title={`${contract.displayName} component`}
+  description={description}
+  path={path}
+  markdownAlternate={markdownPath}
+  ogType="article"
+  dateModified={dateModified}
+  ogImage="/og-components.png"
+  ogImageAlt="Bound UI Components card showing Base UI and native HTML component counts beside contract-locked primitives and RTL, high contrast, density, and motion badges"
+  jsonLd={[
+    techArticleJsonLd(
+      `${contract.displayName} component`,
+      description,
+      path,
+      dateModified,
+      '/og-components.png',
+    ),
+    breadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: 'Components', path: '/components/' },
+      { name: contract.displayName, path },
+    ]),
+  ]}
+>
+  <ComponentRoute
+    client:load
+    shell={shell}
+    componentId={contract.id}
+    supportsDensity={showDensity}
+    supportsMotion={showMotion}
+  >
+    <ComponentRail slot="rail" current={contract.id} />
+    <header slot="header" class={styles.header}>
+      <h1 class={styles.title}>{contract.displayName}</h1>
+      <p class={styles.lead}>{contract.summary}</p>
+      <ul class={styles.meta}>
+        <li>
+          <code>{`import { ${contract.displayName} } from '${contract.importPath}';`}</code>
+        </li>
+        <li class={styles.metaItem}>
+          {
+            native ? (
+              <>
+                Built with native HTML <code>{`<${native.element}>`}</code>
+                {native.detail ? ` ${native.detail}` : ''}
+              </>
+            ) : (
+              <>
+                Built on <code>{contract.baseUiPrimitive}</code>
+              </>
+            )
+          }
+        </li>
+        <li>
+          <a class={styles.metaLink} href={markdownPath}>
+            <Fragment set:html={iconSvg('file-text')} />
+            Plain-text spec (.md)
+          </a>
+        </li>
+        <li>
+          <a class={styles.metaLink} href="/components/">
+            <Fragment set:html={iconSvg('components')} />
+            All components
+          </a>
+        </li>
+      </ul>
+    </header>
+    <ContractReference
+      contract={contract}
+      usageHtml={usageHtml}
+      contractHtml={contractHtml}
+      consumedTokens={tokensConsumedBy(contract.displayName)}
+    />
+  </ComponentRoute>
+</WorkbenchLayout>

@@ -1,0 +1,94 @@
+@layer bound.components {
+  .root {
+    display: grid;
+    gap: var(--bound-space-2);
+    min-width: 0;
+    font-family: var(--bound-font-sans);
+  }
+
+  .header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+  }
+
+  .label {
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+    line-height: var(--bound-leading-tight);
+    color: var(--bound-text-primary);
+  }
+
+  .value {
+    margin-inline-start: auto;
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--bound-leading-tight);
+  }
+
+  .track {
+    position: relative;
+    width: 100%;
+    height: var(--bound-space-2);
+    overflow: hidden;
+    border-radius: var(--bound-radius-full);
+    background-color: var(--bound-comp-progress-track-bg);
+    box-shadow: inset 0 0 0 var(--bound-border-width-thin) var(--bound-border-default);
+  }
+
+  .indicator {
+    height: 100%;
+    border-radius: var(--bound-radius-full);
+    /* layout-animation: Base UI sets inline width on Progress.Indicator */
+    transition: width var(--bound-duration-base) var(--bound-ease-standard);
+  }
+
+  .default {
+    background-color: var(--bound-comp-progress-fill-bg);
+  }
+
+  .success {
+    background-color: var(--bound-status-success-fg);
+  }
+
+  .warning {
+    background-color: var(--bound-status-warning-fg);
+  }
+
+  .danger {
+    background-color: var(--bound-status-danger-fg);
+  }
+
+  .indicator[data-indeterminate] {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: calc(40% + (1 - var(--bound-motion-enabled)) * 60%);
+    opacity: calc(1 - (1 - var(--bound-motion-enabled)) * (1 - var(--bound-opacity-muted)));
+    transition: none;
+    animation: indeterminate-slide var(--bound-duration-ambient) var(--bound-ease-standard) infinite;
+  }
+
+  @keyframes indeterminate-slide {
+    0% {
+      transform: translateX(calc(-100% * var(--_bound-dir-sign, 1) * var(--bound-motion-enabled)));
+    }
+
+    100% {
+      transform: translateX(calc(250% * var(--_bound-dir-sign, 1) * var(--bound-motion-enabled)));
+    }
+  }
+
+  @media (forced-colors: active) {
+    .track {
+      border: 1px solid CanvasText;
+      box-shadow: none;
+    }
+
+    .indicator {
+      background-color: Highlight;
+    }
+  }
+}

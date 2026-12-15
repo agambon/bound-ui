@@ -1,0 +1,77 @@
+@layer bound.components {
+  /* The group carries the control chrome; the inner input stays borderless. */
+  .group {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-1);
+    padding-inline-end: var(--bound-space-1);
+  }
+
+  .group:focus-within {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    outline: 0;
+  }
+
+  .input::placeholder {
+    color: var(--bound-text-muted);
+    opacity: 1;
+  }
+
+  .trigger {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--bound-control-height-sm);
+    height: var(--bound-control-height-sm);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--bound-radius-sm);
+    background-color: transparent;
+    color: var(--bound-text-secondary);
+    cursor: pointer;
+  }
+
+  .trigger:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .trigger:hover {
+      background-color: var(--bound-action-ghost-hover);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .trigger {
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .group:focus-within,
+    .trigger:focus-visible {
+      outline: 2px solid Highlight;
+    }
+
+    .trigger {
+      border: 1px solid transparent;
+    }
+  }
+}

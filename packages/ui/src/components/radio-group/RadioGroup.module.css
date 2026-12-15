@@ -1,0 +1,126 @@
+@layer bound.components {
+  .group {
+    display: flex;
+    gap: var(--bound-space-2);
+  }
+
+  .vertical {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--bound-space-4);
+  }
+
+  .option {
+    align-items: center;
+  }
+
+  .optionWithDescription {
+    align-items: flex-start;
+    padding-block: var(--bound-space-1);
+  }
+
+  .control {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--bound-icon-md);
+    height: var(--bound-icon-md);
+    border: var(--bound-border-width-thin) solid var(--bound-border-strong);
+    border-radius: var(--bound-radius-full);
+    background-color: var(--bound-comp-input-bg);
+    color: var(--bound-action-primary-fg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .option:hover:not(:has([data-disabled])) .control:not([data-checked]) {
+      border-color: var(--bound-action-primary-bg);
+    }
+  }
+
+  .control[data-checked] {
+    border-color: var(--bound-action-primary-bg);
+    background-color: var(--bound-action-primary-bg);
+  }
+
+  .control:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .control[data-disabled] {
+    border-color: var(--bound-border-subtle);
+    background-color: var(--bound-disabled-bg);
+    color: var(--bound-disabled-fg);
+  }
+
+  .indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .indicator > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .text {
+    display: grid;
+    gap: var(--bound-space-1);
+  }
+
+  .optionLabel {
+    line-height: var(--bound-leading-tight);
+  }
+
+  .description {
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-normal);
+    color: var(--bound-text-secondary);
+  }
+
+  .option:has([data-disabled]) .description {
+    color: var(--bound-disabled-fg);
+  }
+
+  @media (pointer: coarse) {
+    .option {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .control {
+      border: 1px solid CanvasText;
+    }
+
+    .control[data-checked] {
+      border-color: Highlight;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+
+    .control:focus-visible {
+      outline: 2px solid Highlight;
+    }
+
+    .control[data-disabled] {
+      border-color: GrayText;
+      color: GrayText;
+    }
+
+    .option:has([data-disabled]) .description {
+      color: GrayText;
+    }
+  }
+}

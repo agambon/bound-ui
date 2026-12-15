@@ -1,0 +1,153 @@
+@layer bound.components {
+  .root {
+    display: grid;
+    gap: var(--bound-space-2);
+    min-width: 0;
+    font-family: var(--bound-font-sans);
+  }
+
+  .header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+  }
+
+  .label {
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+    line-height: var(--bound-leading-tight);
+    color: var(--bound-text-primary);
+  }
+
+  .value {
+    margin-inline-start: auto;
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--bound-leading-tight);
+  }
+
+  .control {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: var(--bound-icon-lg);
+    padding-inline: calc(var(--bound-icon-md) / 2);
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .control[data-disabled] {
+    cursor: not-allowed;
+  }
+
+  .track {
+    position: relative;
+    width: 100%;
+    height: calc(var(--bound-space-1) + var(--bound-border-width-strong));
+    border-radius: var(--bound-radius-full);
+    background-color: var(--bound-comp-slider-track-bg);
+    box-shadow: inset 0 0 0 var(--bound-border-width-thin) var(--bound-border-default);
+  }
+
+  .indicator {
+    border-radius: var(--bound-radius-full);
+    background-color: var(--bound-comp-slider-range-bg);
+  }
+
+  .indicator[data-disabled] {
+    background-color: var(--bound-disabled-fg);
+  }
+
+  .thumb {
+    box-sizing: border-box;
+    width: var(--bound-icon-md);
+    height: var(--bound-icon-md);
+    border: var(--bound-border-width-strong) solid var(--bound-comp-slider-range-bg);
+    border-radius: var(--bound-radius-full);
+    background-color: var(--bound-surface-elevated);
+    box-shadow: var(--bound-shadow-sm);
+    cursor: grab;
+    transition: border-color var(--bound-duration-fast) var(--bound-ease-standard);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .thumb:hover:not([data-disabled]) {
+      border-color: var(--bound-action-primary-hover);
+    }
+  }
+
+  .thumb[data-dragging] {
+    border-color: var(--bound-action-primary-active);
+    cursor: grabbing;
+  }
+
+  /* Base UI places keyboard focus on the nested range input inside the thumb wrapper. */
+  .thumb:focus-visible,
+  .thumb:has(:focus-visible) {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .thumb[data-disabled] {
+    border-color: var(--bound-border-subtle);
+    background-color: var(--bound-disabled-bg);
+    box-shadow: var(--bound-shadow-none);
+    cursor: not-allowed;
+  }
+
+  .root[data-disabled] .value {
+    color: var(--bound-disabled-fg);
+  }
+
+  @media (pointer: coarse) {
+    .control {
+      min-height: 2.75rem;
+    }
+
+    .thumb::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      /* physical: centered coarse touch target around the circular thumb */
+      left: 50%;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      translate: -50% -50%;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .track {
+      border: 1px solid CanvasText;
+      box-shadow: none;
+    }
+
+    .indicator {
+      background-color: Highlight;
+    }
+
+    .thumb {
+      border: 2px solid Highlight;
+      background-color: Canvas;
+      box-shadow: none;
+    }
+
+    .thumb:focus-visible,
+    .thumb:has(:focus-visible) {
+      outline: 2px solid Highlight;
+    }
+
+    .indicator[data-disabled] {
+      background-color: GrayText;
+    }
+
+    .thumb[data-disabled] {
+      border-color: GrayText;
+      background-color: Canvas;
+    }
+  }
+}

@@ -1,0 +1,463 @@
+@layer bound.app {
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--bound-space-2);
+  }
+
+  .stack {
+    display: grid;
+    gap: var(--bound-space-2);
+    width: 100%;
+    max-width: 13.5rem;
+  }
+
+  .fill {
+    width: 100%;
+    max-width: 15.5rem;
+  }
+
+  .badgeRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--bound-space-2);
+  }
+
+  .linkRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--bound-space-4);
+    font-size: var(--bound-text-sm);
+  }
+
+  .avatarRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--bound-space-3);
+  }
+
+  .fieldsetFrame {
+    width: 100%;
+    max-width: 15rem;
+    border-radius: var(--bound-radius-lg);
+    background-color: var(--bound-surface-canvas);
+  }
+
+  .accordionFrame {
+    width: 100%;
+    max-width: 15rem;
+    padding: var(--bound-space-1) var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-canvas);
+  }
+
+  .paginationFrame {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .separatorFrame {
+    display: grid;
+    gap: var(--bound-space-2);
+    width: 100%;
+    max-width: 13.5rem;
+    padding: var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-canvas);
+  }
+
+  .separatorLabel {
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-medium);
+    line-height: var(--bound-leading-tight);
+  }
+
+  .skeletonFrame {
+    display: grid;
+    gap: var(--bound-space-3);
+    width: 100%;
+    max-width: 14.5rem;
+    padding: var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-canvas);
+  }
+
+  .skeletonRow {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--bound-space-3);
+  }
+
+  /* Toast miniature matches Toast.module.css surface, accent bar, and elevation tokens. */
+  .toast {
+    display: grid;
+    gap: var(--bound-space-1);
+    width: 100%;
+    max-width: 14.5rem;
+    padding: var(--bound-space-2) var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-default);
+    border-inline-start-width: var(--bound-border-width-strong);
+    border-inline-start-color: var(--bound-status-success-border);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-comp-toast-bg);
+    color: var(--bound-text-primary);
+    box-shadow: var(--bound-shadow-popover);
+  }
+
+  .toastTitle {
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-semibold);
+    line-height: var(--bound-leading-tight);
+  }
+
+  .toastCode {
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    color: var(--bound-text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Dialog and AlertDialog open-state miniatures framed inside a recessed backdrop. */
+  .dialogBackdrop {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    padding: var(--bound-space-2);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-inset);
+  }
+
+  .dialogFrame {
+    display: grid;
+    gap: var(--bound-space-2);
+    width: 100%;
+    max-width: 13.5rem;
+    padding: var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-comp-dialog-bg);
+    box-shadow: var(--bound-shadow-popover);
+  }
+
+  .overlayTitle {
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-semibold);
+    line-height: var(--bound-leading-tight);
+  }
+
+  .overlayBody {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-normal);
+  }
+
+  .dialogFooter {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--bound-space-2);
+    padding-top: var(--bound-space-1);
+  }
+
+  /* Drawer miniature showing a dimmed canvas on the left and a docked side panel on the right. */
+  .drawerViewport {
+    display: grid;
+    grid-template-columns: 32% 68%;
+    width: 100%;
+    max-width: 14.5rem;
+    overflow: hidden;
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-canvas);
+  }
+
+  .drawerBackdrop {
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: var(--bound-space-2);
+    padding: var(--bound-space-2);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .drawerGhostLong,
+  .drawerGhostShort {
+    display: block;
+    height: var(--bound-space-1);
+    border-radius: var(--bound-radius-full);
+    background-color: var(--bound-border-default);
+  }
+
+  .drawerGhostLong {
+    width: 85%;
+  }
+
+  .drawerGhostShort {
+    width: 55%;
+  }
+
+  .drawerScrim {
+    position: absolute;
+    inset: 0;
+    background-color: var(--bound-surface-scrim);
+  }
+
+  .drawerPanel {
+    display: grid;
+    gap: var(--bound-space-2);
+    padding: var(--bound-space-3);
+    border-inline-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    background-color: var(--bound-comp-drawer-bg);
+    box-shadow: var(--bound-shadow-md);
+  }
+
+  .drawerRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+    font-size: var(--bound-text-xs);
+  }
+
+  .drawerKey {
+    color: var(--bound-text-secondary);
+  }
+
+  .drawerVal {
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    color: var(--bound-text-primary);
+  }
+
+  /* CommandPalette miniature with search bar and highlighted command row. */
+  .paletteFrame {
+    display: grid;
+    width: 100%;
+    max-width: 14.5rem;
+    overflow: hidden;
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-comp-dialog-bg);
+    box-shadow: var(--bound-shadow-popover);
+  }
+
+  .paletteSearch {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-2);
+    padding: var(--bound-space-2) var(--bound-space-3);
+    border-bottom: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    color: var(--bound-text-muted);
+    font-size: var(--bound-text-xs);
+  }
+
+  .palettePlaceholder {
+    color: var(--bound-text-muted);
+  }
+
+  .paletteList {
+    display: grid;
+    gap: var(--bound-space-1);
+    padding: var(--bound-space-1);
+  }
+
+  .paletteItem,
+  .paletteItemActive {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+    padding: var(--bound-space-1) var(--bound-space-2);
+    border-radius: var(--bound-radius-sm);
+    font-size: var(--bound-text-xs);
+  }
+
+  .paletteItem {
+    color: var(--bound-text-secondary);
+  }
+
+  .paletteItemActive {
+    background-color: var(--bound-selected-bg);
+    color: var(--bound-selected-fg);
+  }
+
+  .paletteCode {
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    color: inherit;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Menu miniature matching Menu.module.css highlight, shortcut, and danger tokens. */
+  .menuFrame {
+    display: grid;
+    gap: var(--bound-space-1);
+    width: 100%;
+    max-width: 12.5rem;
+    padding: var(--bound-space-1);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-comp-menu-bg);
+    box-shadow: var(--bound-shadow-popover);
+  }
+
+  .menuItem,
+  .menuItemActive,
+  .menuItemDanger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+    padding: var(--bound-space-1) var(--bound-space-2);
+    border-radius: var(--bound-radius-sm);
+    font-size: var(--bound-text-xs);
+  }
+
+  .menuItem {
+    color: var(--bound-text-primary);
+  }
+
+  .menuItemActive {
+    background-color: var(--bound-selected-bg);
+    color: var(--bound-selected-fg);
+  }
+
+  .menuItemDanger {
+    color: var(--bound-status-danger-fg);
+  }
+
+  .menuDivider {
+    height: var(--bound-border-width-thin);
+    margin: var(--bound-space-1) 0;
+    background-color: var(--bound-border-subtle);
+  }
+
+  .shortcut {
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    opacity: 0.85;
+  }
+
+  /* Popover miniature showing a trigger button paired with an anchored elevated panel. */
+  .popoverWrap {
+    display: grid;
+    justify-items: center;
+    gap: var(--bound-space-2);
+    width: 100%;
+  }
+
+  .popoverFrame {
+    display: grid;
+    gap: var(--bound-space-1);
+    width: 100%;
+    max-width: 12.5rem;
+    padding: var(--bound-space-2) var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-comp-popover-bg);
+    box-shadow: var(--bound-shadow-popover);
+  }
+
+  .popoverMeta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+  }
+
+  .popoverRatio {
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-bold);
+    font-variant-numeric: tabular-nums;
+    color: var(--bound-text-primary);
+  }
+
+  .popoverSub {
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    color: var(--bound-text-secondary);
+  }
+
+  /* Real Tabs framed in a clean surface panel so the active bottom bar reads clearly. */
+  .tabsFrame {
+    width: 100%;
+    max-width: 15rem;
+    padding: var(--bound-space-1) var(--bound-space-3) 0;
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-canvas);
+  }
+
+  .tabCopy {
+    font-size: var(--bound-text-xs);
+    color: var(--bound-text-secondary);
+  }
+
+  /* Tooltip miniature combining real tooltip color tokens with a focused IconButton. */
+  .tooltipWrap {
+    display: grid;
+    justify-items: center;
+    gap: var(--bound-space-2);
+  }
+
+  .tooltipBubble {
+    padding: var(--bound-space-1) var(--bound-space-2);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-comp-tooltip-bg);
+    color: var(--bound-comp-tooltip-fg);
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-normal);
+    white-space: nowrap;
+  }
+
+  .tooltipAnchor {
+    display: inline-flex;
+    border-radius: var(--bound-radius-md);
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  /* Table showcase inside the 2-column Data Display card. */
+  .tableFrame {
+    width: 100%;
+    background-color: var(--bound-surface-canvas);
+    border-radius: var(--bound-radius-md);
+  }
+
+  .tableCode {
+    font-size: var(--bound-text-xs);
+    white-space: nowrap;
+  }
+
+  .tableContrast {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-2);
+    white-space: nowrap;
+  }
+
+  @media (width < 40rem) {
+    .tableOptional {
+      display: none;
+    }
+  }
+}

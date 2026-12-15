@@ -1,0 +1,125 @@
+@layer bound.components {
+  .root {
+    min-width: 0;
+  }
+
+  /* The group carries the control chrome; the inner input stays borderless. */
+  .group {
+    display: flex;
+    align-items: stretch;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .group:focus-within {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .group[data-readonly]:not([data-disabled]) {
+    background-color: var(--bound-surface-inset);
+  }
+
+  .input {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0 var(--bound-space-3);
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    outline: 0;
+  }
+
+  .input:disabled {
+    cursor: not-allowed;
+  }
+
+  .stepper {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--bound-control-height-md);
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: var(--bound-text-secondary);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .decrement {
+    border-inline-end: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .increment {
+    border-inline-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .stepper > svg {
+    width: var(--bound-icon-sm);
+    height: var(--bound-icon-sm);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .stepper:hover:not(:disabled, [data-disabled], [data-readonly]) {
+      background-color: var(--bound-action-ghost-hover);
+      color: var(--bound-text-primary);
+    }
+  }
+
+  .stepper:active:not(:disabled, [data-disabled], [data-readonly]) {
+    background-color: var(--bound-action-secondary-hover);
+  }
+
+  .stepper:disabled,
+  .stepper[data-disabled],
+  .stepper[data-readonly] {
+    color: var(--bound-disabled-fg);
+    cursor: not-allowed;
+  }
+
+  @media (pointer: coarse) {
+    .stepper {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+
+    .input {
+      min-height: 2.75rem;
+      font-size: var(--bound-text-base);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .group:focus-within {
+      outline: 2px solid Highlight;
+    }
+
+    .decrement {
+      border-inline-end-color: CanvasText;
+    }
+
+    .increment {
+      border-inline-start-color: CanvasText;
+    }
+
+    .stepper {
+      color: ButtonText;
+    }
+
+    .stepper:disabled,
+    .stepper[data-disabled],
+    .stepper[data-readonly] {
+      color: GrayText;
+    }
+  }
+}

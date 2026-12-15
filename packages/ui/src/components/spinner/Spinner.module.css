@@ -1,0 +1,62 @@
+@layer bound.components {
+  .spinner {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bound-space-2);
+    font-family: var(--bound-font-sans);
+    font-weight: var(--bound-weight-medium);
+    line-height: var(--bound-leading-tight);
+    color: var(--bound-text-secondary);
+  }
+
+  .sm {
+    font-size: var(--bound-text-xs);
+  }
+
+  .md {
+    font-size: var(--bound-text-sm);
+  }
+
+  .lg {
+    font-size: var(--bound-text-base);
+  }
+
+  .ring {
+    box-sizing: border-box;
+    display: inline-block;
+    flex-shrink: 0;
+    border: var(--bound-border-width-strong) solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: var(--bound-radius-full);
+    animation: spin var(--bound-duration-spinner) linear infinite;
+  }
+
+  .sm .ring {
+    width: var(--bound-icon-sm);
+    height: var(--bound-icon-sm);
+  }
+
+  .md .ring {
+    width: var(--bound-icon-md);
+    height: var(--bound-icon-md);
+  }
+
+  .lg .ring {
+    width: var(--bound-icon-lg);
+    height: var(--bound-icon-lg);
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ring {
+      border-color: CanvasText;
+      border-inline-end-color: transparent;
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "./packages/contracts/dist/bound-guard.schema.json",
+  "schemaVersion": 1,
+  "tokenPrefix": "--bound-",
+  "tokensManifest": "packages/tokens/dist/tokens.manifest.json",
+  "contractsManifest": "packages/contracts/dist/contracts.json",
+  "protectedTokenGlobs": ["packages/tokens/src/protected/**"],
+  "governedAppGlobs": ["apps/web/src/**/*.{ts,tsx,astro}"],
+  "componentMap": {}
+}

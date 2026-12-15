@@ -1,0 +1,121 @@
+@layer bound.app {
+  .ledger {
+    min-width: 0;
+  }
+
+  .ledger th,
+  .ledger .col_token {
+    padding-inline: var(--bound-space-1);
+  }
+
+  /* Row headers keep body text weight; the token button inside sets its own. */
+  .ledger tbody th {
+    font-weight: inherit;
+  }
+
+  .row[data-selected] > * {
+    background-color: var(--bound-selected-bg);
+  }
+
+  .mono {
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-sm);
+    font-variant-ligatures: none;
+  }
+
+  .col_value {
+    min-width: 8rem;
+  }
+
+  /* Font stacks and layered shadows wrap so the contrast column stays in view. */
+  .valuePrimary,
+  .valueSecondary {
+    display: block;
+    max-width: 12.5rem;
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    overflow-wrap: anywhere;
+  }
+
+  .valueSecondary {
+    color: var(--bound-text-muted);
+  }
+
+  .score {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bound-space-2);
+    white-space: nowrap;
+  }
+
+  .scoreValues {
+    display: grid;
+    line-height: var(--bound-leading-tight);
+  }
+
+  .ratio {
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .lc {
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    color: var(--bound-text-secondary);
+  }
+
+  .muted {
+    color: var(--bound-text-muted);
+    font-size: var(--bound-text-sm);
+  }
+
+  .empty {
+    display: grid;
+    gap: var(--bound-space-3);
+    justify-items: start;
+    padding: var(--bound-space-4) var(--bound-space-2);
+  }
+
+  @media (width < 64rem) {
+    .ledger > div {
+      max-block-size: 50dvh;
+      overscroll-behavior: auto;
+    }
+
+    .col_token .mono,
+    .ratio {
+      font-size: var(--bound-text-xs);
+    }
+
+    .ledger td {
+      padding-inline: var(--bound-space-1);
+    }
+
+    .score {
+      gap: var(--bound-space-1);
+    }
+
+    .col_tier,
+    .col_value,
+    .lc {
+      display: none;
+    }
+  }
+
+  /* Keep long token names from pushing the contrast badge past the viewport on narrow screens. */
+  @media (width < 40rem) {
+    .col_token .mono {
+      max-width: clamp(12.5rem, calc(100vw - 12rem), 24rem);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .row[data-selected] > th {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

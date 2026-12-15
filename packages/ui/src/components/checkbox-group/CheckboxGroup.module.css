@@ -1,0 +1,67 @@
+@layer bound.components {
+  .group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--bound-space-2);
+  }
+
+  .selectAll {
+    align-items: center;
+    padding-bottom: var(--bound-space-2);
+    border-bottom: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--bound-space-2);
+  }
+
+  .option {
+    align-items: center;
+  }
+
+  .optionWithDescription {
+    align-items: flex-start;
+    padding-block: var(--bound-space-1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.selectAll, .option):hover:not(:has([data-disabled]))
+      .hoverBox:not([data-checked], [data-indeterminate]) {
+      border-color: var(--bound-action-primary-bg);
+    }
+  }
+
+  .text {
+    display: grid;
+    gap: var(--bound-space-1);
+  }
+
+  .optionLabel {
+    line-height: var(--bound-leading-tight);
+  }
+
+  .description {
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-normal);
+    color: var(--bound-text-secondary);
+  }
+
+  .option:has([data-disabled]) .description {
+    color: var(--bound-disabled-fg);
+  }
+
+  @media (forced-colors: active) {
+    .selectAll {
+      border-bottom-color: CanvasText;
+    }
+
+    .option:has([data-disabled]) .description {
+      color: GrayText;
+    }
+  }
+}

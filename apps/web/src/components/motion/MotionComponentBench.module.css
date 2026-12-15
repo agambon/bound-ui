@@ -1,0 +1,334 @@
+@layer bound.app {
+  /*
+   * IMPORTANT: .stageScope and [data-xray] MUST NEVER declare transform, filter, contain,
+   * container-type, or will-change so position: fixed overlays portaled into ThemeProvider's
+   * sibling portalHost always anchor to the true viewport.
+   */
+  .stageScope {
+    display: block;
+    min-inline-size: 0;
+  }
+
+  .cards {
+    display: grid;
+    gap: var(--bound-space-5);
+    min-inline-size: 0;
+  }
+
+  .tierCard {
+    min-inline-size: 0;
+  }
+
+  .tierCard[data-active-tier='true'] > :first-child {
+    border-color: var(--bound-selected-border);
+  }
+
+  .cardBody {
+    display: grid;
+    gap: var(--bound-space-4);
+    min-inline-size: 0;
+  }
+
+  .cardHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+    min-block-size: var(--bound-control-height-sm);
+  }
+
+  .cardTitle {
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-base);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .cardSubtitle {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+
+  .previewWell {
+    display: grid;
+    gap: var(--bound-space-3);
+    min-inline-size: 0;
+    padding: var(--bound-space-4);
+    border: var(--bound-border-width-thin) dashed var(--bound-border-default);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .previewLabel {
+    color: var(--bound-text-muted);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-medium);
+    letter-spacing: var(--bound-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .controlRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-3);
+  }
+
+  .subPanel {
+    display: grid;
+    gap: var(--bound-space-3);
+    padding: var(--bound-space-4);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-subtle);
+    min-inline-size: 0;
+  }
+
+  .subHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+  }
+
+  .subTitle {
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .note {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-relaxed);
+  }
+
+  .tabPanelText {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+
+  /* Overlay triggers and in-stage governed toast preview (never mounts a second ToastProvider). */
+  .overlayRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-3);
+  }
+
+  .dialogCopy,
+  .popoverCopy,
+  .drawerCopy {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-normal);
+  }
+
+  .toastSlot {
+    min-block-size: 4.5rem;
+    display: grid;
+    align-items: center;
+  }
+
+  .stageToast {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--bound-space-3);
+    padding: var(--bound-cell-pad-y) var(--bound-surface-pad);
+    border: var(--bound-border-width-thin) solid var(--bound-border-default);
+    border-inline-start: var(--bound-border-width-strong) solid var(--bound-status-success-border);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-comp-toast-bg);
+    color: var(--bound-text-primary);
+    box-shadow: var(--bound-shadow-popover);
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity var(--bound-duration-crossfade) var(--bound-ease-enter),
+      transform var(--bound-duration-spring) var(--bound-ease-spring);
+  }
+
+  .stageToast[data-state='entering'] {
+    opacity: 0;
+    transform: translateY(var(--bound-motion-distance-md));
+    transition-duration: 0ms;
+  }
+
+  .stageToast[data-state='exiting'] {
+    opacity: 0;
+    transform: translateY(var(--bound-motion-distance-md));
+    transition-duration: var(--bound-duration-crossfade), var(--bound-duration-fast);
+    transition-timing-function: var(--bound-ease-exit);
+  }
+
+  .stageToastContent {
+    display: grid;
+    gap: var(--bound-space-1);
+    min-inline-size: 0;
+  }
+
+  .stageToastTitle {
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .stageToastDesc {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+  }
+
+  .toastPlaceholder {
+    color: var(--bound-text-muted);
+    font-size: var(--bound-text-xs);
+  }
+
+  /* Stagger cascade: bounded delay capped at --bound-duration-base. */
+  .cascadeList {
+    display: grid;
+    gap: var(--bound-space-2);
+    list-style: none;
+  }
+
+  .cascadeRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+    padding: var(--bound-space-2) var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-canvas);
+    opacity: 1;
+    translate: 0 0;
+    transition-property: opacity, translate;
+    transition-duration: var(--bound-duration-crossfade), var(--bound-duration-spring);
+    transition-timing-function: var(--bound-ease-enter), var(--bound-ease-spring);
+    transition-delay: min(
+      calc(var(--bound-duration-stagger) * var(--i, 0)),
+      var(--bound-duration-base)
+    );
+  }
+
+  .cascadeRow[data-cascading='reset'] {
+    opacity: 0;
+    translate: 0 var(--bound-motion-distance-md);
+    transition-duration: 0ms;
+    transition-delay: 0ms;
+  }
+
+  .cascadeMeta {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-2);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  .cascadeStep {
+    color: var(--bound-text-muted);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Loaders and ambient preview row */
+  .loaderRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-5);
+  }
+
+  .skeletonCard {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-3);
+    padding: var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .skeletonLines {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
+  /* Governance X-Ray strip */
+  .xrayPanel {
+    display: grid;
+    gap: var(--bound-space-2);
+    padding: var(--bound-space-3);
+    border: var(--bound-border-width-thin) dashed var(--bound-selected-border);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-selected-bg);
+    color: var(--bound-selected-fg);
+  }
+
+  .xrayHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .xraySummary {
+    font-size: var(--bound-text-xs);
+  }
+
+  .xrayTokens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bound-space-1);
+    list-style: none;
+  }
+
+  .xrayChip {
+    padding: 0 var(--bound-space-2);
+    border: var(--bound-border-width-thin) solid var(--bound-selected-border);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-surface-canvas);
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-normal);
+  }
+
+  @media (pointer: coarse) {
+    .cardHead {
+      min-block-size: 2.75rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tierCard[data-active-tier='true'] > :first-child {
+      border: 2px solid Highlight;
+    }
+
+    .stageToast,
+    .cascadeRow,
+    .subPanel,
+    .skeletonCard {
+      border: 1px solid CanvasText;
+    }
+
+    .xrayPanel {
+      border: 2px solid Highlight;
+      background-color: Canvas;
+      color: CanvasText;
+    }
+
+    .xrayChip {
+      border: 1px solid CanvasText;
+      background-color: Canvas;
+      color: CanvasText;
+    }
+  }
+}

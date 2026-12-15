@@ -1,0 +1,203 @@
+@layer bound.app {
+  .footer {
+    border-top: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    background-color: var(--bound-surface-canvas);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+
+  .signupBand {
+    border-bottom: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .signupInner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 27rem);
+    align-items: center;
+    gap: var(--bound-space-6);
+    max-width: 78rem;
+    margin-inline: auto;
+    padding: var(--bound-space-6);
+  }
+
+  .signupCopy {
+    display: grid;
+    gap: var(--bound-space-1);
+    min-width: 0;
+  }
+
+  .signupTitle {
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-display);
+    font-size: var(--bound-text-base);
+    font-weight: var(--bound-weight-semibold);
+    line-height: var(--bound-leading-tight);
+  }
+
+  .signupDesc {
+    max-width: 54ch;
+    color: var(--bound-text-secondary);
+    line-height: var(--bound-leading-normal);
+  }
+
+  .signupControl {
+    min-width: 0;
+  }
+
+  .signupForm {
+    position: relative;
+  }
+
+  .signupRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--bound-space-2);
+  }
+
+  .emailField {
+    min-width: 0;
+  }
+
+  .honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+    pointer-events: none;
+  }
+
+  .signupDone {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--bound-space-2) var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-status-success-border);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-status-success-bg);
+    color: var(--bound-status-success-fg);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  .mainInner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--bound-space-8);
+    max-width: 78rem;
+    margin-inline: auto;
+    padding: var(--bound-space-8) var(--bound-space-6);
+  }
+
+  .brandCol {
+    display: grid;
+    gap: var(--bound-space-3);
+    min-width: 0;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bound-space-2);
+    width: fit-content;
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-display);
+    font-size: var(--bound-text-base);
+    font-weight: var(--bound-weight-bold);
+    letter-spacing: var(--bound-tracking-tight);
+    text-decoration: none;
+  }
+
+  .mark {
+    flex-shrink: 0;
+    color: var(--bound-action-primary-bg);
+  }
+
+  .tagline {
+    max-width: 44ch;
+    color: var(--bound-text-secondary);
+    line-height: var(--bound-leading-relaxed);
+  }
+
+  .attribution {
+    color: var(--bound-text-secondary);
+    line-height: var(--bound-leading-normal);
+  }
+
+  .navCol {
+    display: grid;
+    gap: var(--bound-space-2);
+    min-width: 0;
+  }
+
+  .colHeading {
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .linkList {
+    display: grid;
+    gap: var(--bound-space-1);
+  }
+
+  .footerLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    color: var(--bound-text-secondary);
+    text-decoration: none;
+  }
+
+  .footerLink[aria-current='page'] {
+    color: var(--bound-text-primary);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .footerLink:hover {
+      color: var(--bound-text-link);
+      text-decoration: underline;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .brand {
+      min-height: 2.75rem;
+    }
+
+    .footerLink {
+      min-inline-size: 2.75rem;
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (width < 48rem) {
+    .signupInner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--bound-space-4);
+      padding: var(--bound-space-5) var(--bound-space-4);
+    }
+
+    .mainInner {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--bound-space-6);
+      padding: var(--bound-space-6) var(--bound-space-4);
+    }
+
+    .brandCol {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (width < 40rem) {
+    .signupRow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

@@ -1,0 +1,65 @@
+@layer bound.components {
+  .box {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--bound-icon-md);
+    height: var(--bound-icon-md);
+    border: var(--bound-border-width-thin) solid var(--bound-border-strong);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-comp-input-bg);
+    color: var(--bound-action-primary-fg);
+  }
+
+  .box[data-checked],
+  .box[data-indeterminate] {
+    border-color: var(--bound-action-primary-bg);
+    background-color: var(--bound-action-primary-bg);
+  }
+
+  .box:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .box[data-disabled] {
+    border-color: var(--bound-border-subtle);
+    background-color: var(--bound-disabled-bg);
+    color: var(--bound-disabled-fg);
+  }
+
+  .indicator {
+    display: flex;
+    width: 100%;
+    height: 100%;
+  }
+
+  .indicator > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (forced-colors: active) {
+    .box {
+      border: 1px solid CanvasText;
+    }
+
+    .box[data-checked],
+    .box[data-indeterminate] {
+      border-color: Highlight;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+
+    .box[data-disabled] {
+      border-color: GrayText;
+      color: GrayText;
+    }
+
+    .box:focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+}

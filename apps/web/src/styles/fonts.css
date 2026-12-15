@@ -1,0 +1,25 @@
+/* Self-hosted variable fonts; both files are preloaded in the document head. */
+@font-face {
+  font-family: 'Overused Grotesk';
+  src: url('/fonts/overused-grotesk-var.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-var.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Loaded on demand only when the Editorial example brand renders on /demo/. */
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-var.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}

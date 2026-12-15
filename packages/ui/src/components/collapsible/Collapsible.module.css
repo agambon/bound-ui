@@ -1,0 +1,134 @@
+@layer bound.components {
+  .root {
+    min-width: 0;
+    border: var(--bound-border-width-thin) solid var(--bound-border-default);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-canvas);
+    font-family: var(--bound-font-sans);
+  }
+
+  .trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-3);
+    width: 100%;
+    min-height: var(--bound-control-height-md);
+    margin: 0;
+    padding: var(--bound-cell-pad-y) var(--bound-cell-pad-x);
+    border: 0;
+    border-radius: var(--bound-radius-md);
+    background-color: transparent;
+    color: var(--bound-text-primary);
+    font-family: inherit;
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+    line-height: var(--bound-leading-tight);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .trigger[data-panel-open] {
+    border-bottom: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .trigger:hover:not(:disabled, [data-disabled]) {
+      background-color: var(--bound-action-ghost-hover);
+    }
+  }
+
+  .trigger:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .trigger:disabled,
+  .trigger[data-disabled] {
+    background-color: var(--bound-disabled-bg);
+    color: var(--bound-disabled-fg);
+    cursor: not-allowed;
+  }
+
+  .label {
+    min-width: 0;
+  }
+
+  .chevron {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--bound-icon-sm);
+    height: var(--bound-icon-sm);
+    color: var(--bound-text-secondary);
+    transition: transform var(--bound-duration-spring-snappy) var(--bound-ease-spring-snappy);
+  }
+
+  .chevron > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .trigger[data-panel-open] .chevron {
+    transform: rotate(180deg);
+  }
+
+  .trigger:disabled .chevron,
+  .trigger[data-disabled] .chevron {
+    color: var(--bound-disabled-fg);
+  }
+
+  .panel {
+    height: var(--collapsible-panel-height);
+    overflow: hidden;
+    /* layout-animation: Base UI animates inline panel height */
+    transition: height var(--bound-duration-base) var(--bound-ease-standard);
+  }
+
+  .panel[data-starting-style],
+  .panel[data-ending-style] {
+    height: 0;
+  }
+
+  .panel[hidden]:not([data-starting-style], [data-ending-style]) {
+    display: none;
+  }
+
+  .panelInner {
+    padding: var(--bound-cell-pad-y) var(--bound-surface-pad);
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-normal);
+  }
+
+  @media (pointer: coarse) {
+    .trigger {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .root {
+      border: 1px solid CanvasText;
+    }
+
+    .trigger[data-panel-open] {
+      border-bottom: 1px solid CanvasText;
+    }
+
+    .trigger:focus-visible {
+      outline: 2px solid Highlight;
+    }
+
+    .trigger:disabled,
+    .trigger[data-disabled],
+    .trigger:disabled .chevron,
+    .trigger[data-disabled] .chevron {
+      color: GrayText;
+    }
+  }
+}

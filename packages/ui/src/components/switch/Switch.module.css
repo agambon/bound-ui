@@ -1,0 +1,78 @@
+@layer bound.components {
+  .track {
+    box-sizing: border-box;
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    width: calc(var(--bound-icon-md) * 2);
+    height: calc(var(--bound-icon-md) + var(--bound-space-1));
+    padding: var(--bound-border-width-strong);
+    border: var(--bound-border-width-thin) solid var(--bound-border-strong);
+    border-radius: var(--bound-radius-full);
+    background-color: var(--bound-surface-inset);
+    transition:
+      background-color var(--bound-duration-fast) var(--bound-ease-standard),
+      border-color var(--bound-duration-fast) var(--bound-ease-standard);
+  }
+
+  .track[data-checked] {
+    border-color: var(--bound-action-primary-bg);
+    background-color: var(--bound-action-primary-bg);
+  }
+
+  .track:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .track[data-disabled] {
+    border-color: var(--bound-border-subtle);
+    background-color: var(--bound-disabled-bg);
+  }
+
+  .thumb {
+    width: var(--bound-icon-sm);
+    height: var(--bound-icon-sm);
+    border-radius: var(--bound-radius-full);
+    background-color: var(--bound-text-secondary);
+    transition:
+      translate var(--bound-duration-spring-snappy) var(--bound-ease-spring-snappy),
+      background-color var(--bound-duration-fast) var(--bound-ease-standard);
+  }
+
+  .thumb[data-checked] {
+    /* Travel equals the track's inner width minus the thumb width; negated under [dir='rtl']. */
+    translate: calc(
+      (
+          var(--bound-icon-md) * 2 - var(--bound-icon-sm) - var(--bound-border-width-strong) * 2 -
+            var(--bound-border-width-thin) * 2
+        ) *
+        var(--_bound-dir-sign, 1)
+    );
+    background-color: var(--bound-action-primary-fg);
+  }
+
+  @media (forced-colors: active) {
+    .track {
+      border: 1px solid CanvasText;
+    }
+
+    .track[data-checked] {
+      border-color: Highlight;
+      background-color: Highlight;
+    }
+
+    .thumb {
+      background-color: CanvasText;
+    }
+
+    .thumb[data-checked] {
+      background-color: HighlightText;
+    }
+
+    .track:focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+}

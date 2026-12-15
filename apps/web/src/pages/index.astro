@@ -1,0 +1,158 @@
+---
+import WorkbenchLayout from '../layouts/WorkbenchLayout.astro';
+import OverviewRoute from '../islands/OverviewRoute';
+import type {
+  ButtonSpecs,
+  CheckerPreview,
+  OverviewFacts,
+  PrimaryProof,
+} from '../components/OverviewPage';
+import { LINT_RULE_IDS, type ThemeMode } from '@bound/contracts/literals';
+import dtcgJson from '@bound/tokens/dtcg';
+import { BOUND_MOTION_SPRINGS, solveSpring } from '@bound/tokens/motion';
+import { buildShellData, softwareJsonLd, SITE_CONFIG } from '../lib/site';
+import { buildOverviewIconMap } from '../lib/icons';
+import { CONTRACTS } from '../lib/contracts';
+import {
+  MANIFEST,
+  MOTION_PROOF_COUNT,
+  PASSING_PAIRS,
+  TOKENS,
+  findToken,
+  formatRatio,
+  gradeFor,
+  primaryPair,
+  resolveTokenValue,
+} from '../lib/tokens';
+import { CHECKER_PRESETS } from '../data/checker-presets';
+import { buildCheckerPreview } from '../workers/lint-preview';
+
+const shell = buildShellData('overview');
+const overviewIcons = buildOverviewIconMap();
+
+const systemSpring = BOUND_MOTION_SPRINGS.spring.full;
+const solvedPreview = solveSpring({
+  stiffness: systemSpring.stiffness,
+  damping: systemSpring.damping,
+  mass: systemSpring.mass,
+});
+
+// Precompute the homepage miniature spring SVG path at build time to keep the home bundle lean.
+function buildMiniSpringCurve(): { readonly path: string; readonly targetY: number } {
+  const steps = 48;
+  const settlingSec = Math.max(solvedPreview.settlingMs, 10) / 1000;
+  const yMax = Math.max(1.18, 1 + solvedPreview.overshootPercent / 100 + 0.06);
+  const toX = (normT: number) => 6 + normT * 188;
+  const toY = (val: number) => 46 - (Math.max(0, val) / yMax) * 38;
+  const parts: string[] = [];
+  for (let i = 0; i <= steps; i += 1) {
+    const t = i / steps;
+    const v = i === steps ? 1 : solvedPreview.sample(t * settlingSec);
+    parts.push(`${i === 0 ? 'M' : 'L'} ${toX(t).toFixed(1)} ${toY(v).toFixed(1)}`);
+  }
+  return { path: parts.join(' '), targetY: Number(toY(1).toFixed(1)) };
+}
+
+const miniSpringCurve = buildMiniSpringCurve();
+
+// Counts and specs are read from the built manifests here, so the island receives only a few values.
+const facts: OverviewFacts = {
+  tokenCount: TOKENS.length,
+  pairCount: MANIFEST.contrastPairs.length,
+  passingPairs: PASSING_PAIRS,
+  motionProofCount: MOTION_PROOF_COUNT,
+  springSettlingMs: systemSpring.settlingMs,
+  springDampingRatio: systemSpring.dampingRatio,
+  springOvershootPercent: systemSpring.overshootPercent,
+  springCurvePath: miniSpringCurve.path,
+  springTargetY: miniSpringCurve.targetY,
+  componentCount: CONTRACTS.length,
+  lintRuleCount: LINT_RULE_IDS.length,
+};
+
+function resolveDimension(tokenName: string): { readonly css: string; readonly px: number } {
+  const token = findToken(tokenName);
+  if (!token) throw new Error(`${tokenName} is missing from the token manifest.`);
+  const { resolved } = resolveTokenValue(token, 'light');
+  const match = /^([\d.]+)(rem|px)$/.exec(resolved);
+  if (!match) throw new Error(`${tokenName} resolved to non-length "${resolved}".`);
+  const amount = Number(match[1]);
+  const px = match[2] === 'rem' ? Math.round(amount * 16) : Math.round(amount);
+  return { css: resolved, px };
+}
+
+function readCompactHeightMd(): { readonly css: string; readonly px: number } {
+  const md = (
+    dtcgJson as {
+      control?: {
+        height?: {
+          md?: {
+            $extensions?: { 'bound.modes'?: { compact?: { value: number; unit: string } } };
+          };
+        };
+      };
+    }
+  ).control?.height?.md?.$extensions?.['bound.modes']?.compact;
+  if (!md) throw new Error('control.height.md compact value is missing from tokens.dtcg.json.');
+  const px = md.unit === 'rem' ? Math.round(md.value * 16) : Math.round(md.value);
+  return { css: `${md.value}${md.unit}`, px };
+}
+
+const heightComfortable = resolveDimension('--bound-control-height-md');
+const heightCompact = readCompactHeightMd();
+const radius = resolveDimension('--bound-comp-button-radius');
+
+const buttonSpecs: ButtonSpecs = {
+  height: {
+    comfortable: { rem: heightComfortable.css, px: `${heightComfortable.px}px` },
+    compact: { rem: heightCompact.css, px: `${heightCompact.px}px` },
+  },
+  radius: { rem: radius.css, px: `${radius.px}px` },
+};
+
+// Run the real lint core at build time so the checker preview always matches /checker/.
+const previewPreset =
+  CHECKER_PRESETS.find((preset) => preset.id === 'responsive-drawer-css') ?? CHECKER_PRESETS[0];
+if (!previewPreset) throw new Error('CHECKER_PRESETS must include at least one preset.');
+const checkerPreview: CheckerPreview = buildCheckerPreview(previewPreset);
+
+const PROOF_TOKEN = '--bound-action-primary-bg';
+const primaryToken = TOKENS.find((token) => token.name === PROOF_TOKEN);
+if (!primaryToken) throw new Error(`${PROOF_TOKEN} is missing from the token manifest.`);
+const primaryValues = primaryToken.values;
+const primaryHex = primaryToken.hexPreview;
+function proofFor(theme: ThemeMode) {
+  const pair = primaryPair(PROOF_TOKEN, theme);
+  if (!pair) throw new Error(`${PROOF_TOKEN} has no ${theme} contrast pair in the token manifest.`);
+  return {
+    ratio: formatRatio(pair.wcagRatio),
+    grade: gradeFor(pair),
+    value: primaryValues[theme],
+    hex: primaryHex?.[theme] ?? '',
+  };
+}
+const proof: PrimaryProof = {
+  light: proofFor('light'),
+  dark: proofFor('dark'),
+  'light-contrast': proofFor('light-contrast'),
+  'dark-contrast': proofFor('dark-contrast'),
+};
+---
+
+<WorkbenchLayout
+  title={`${SITE_CONFIG.displayName} | Self-Enforcing React 19 & Base UI Design System`}
+  description={`A self-enforcing React design system with ${TOKENS.length} tokens, motion governance, ${CONTRACTS.length} components, a code checker, and local AI tooling.`}
+  path="/"
+  alternateText={{ href: '/llms.txt', title: `${SITE_CONFIG.displayName} machine-readable index` }}
+  jsonLd={[softwareJsonLd()]}
+>
+  <OverviewRoute
+    client:load
+    shell={shell}
+    facts={facts}
+    proof={proof}
+    specs={buttonSpecs}
+    checkerPreview={checkerPreview}
+    icons={overviewIcons}
+  />
+</WorkbenchLayout>

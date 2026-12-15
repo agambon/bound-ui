@@ -1,0 +1,42 @@
+@layer bound.components {
+  /* Shared status palettes for Badge, Alert, and Toast so one tone reads identically everywhere. */
+  .neutral {
+    border-color: var(--bound-border-default);
+    background-color: var(--bound-surface-subtle);
+    color: var(--bound-text-secondary);
+  }
+
+  .info {
+    border-color: var(--bound-status-info-border);
+    background-color: var(--bound-status-info-bg);
+    color: var(--bound-status-info-fg);
+  }
+
+  .success {
+    border-color: var(--bound-status-success-border);
+    background-color: var(--bound-status-success-bg);
+    color: var(--bound-status-success-fg);
+  }
+
+  .warning {
+    border-color: var(--bound-status-warning-border);
+    background-color: var(--bound-status-warning-bg);
+    color: var(--bound-status-warning-fg);
+  }
+
+  .danger {
+    border-color: var(--bound-status-danger-border);
+    background-color: var(--bound-status-danger-bg);
+    color: var(--bound-status-danger-fg);
+  }
+
+  @media (forced-colors: active) {
+    .neutral,
+    .info,
+    .success,
+    .warning,
+    .danger {
+      border-color: CanvasText;
+    }
+  }
+}

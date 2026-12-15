@@ -1,0 +1,35 @@
+---
+import { COMPONENT_GROUPS } from '../../lib/component-groups';
+import { CONTRACTS } from '../../lib/contracts';
+import styles from '../../styles/ComponentPage.module.css';
+
+interface Props {
+  current?: string;
+}
+
+const { current } = Astro.props;
+const nameOf = (id: string) => CONTRACTS.find((contract) => contract.id === id)?.displayName ?? id;
+---
+
+<nav class={styles.rail} aria-label="Components">
+  {
+    COMPONENT_GROUPS.map((group) => (
+      <div class={styles.railGroup}>
+        <p class={styles.railHeading}>{group.name}</p>
+        <ul class={styles.railList}>
+          {group.ids.map((id) => (
+            <li>
+              <a
+                class={styles.railLink}
+                href={`/components/${id}/`}
+                aria-current={id === current ? 'page' : undefined}
+              >
+                {nameOf(id)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</nav>

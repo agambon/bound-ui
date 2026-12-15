@@ -1,0 +1,35 @@
+@layer bound.components {
+  /* Disabled danger items keep the shared disabled color instead of the danger color. */
+  .danger:not([data-disabled]) {
+    color: var(--bound-status-danger-fg);
+  }
+
+  .danger[data-highlighted]:not([data-disabled]) {
+    background-color: var(--bound-status-danger-bg);
+  }
+
+  .shortcut {
+    margin-inline-start: auto;
+    padding-inline-start: var(--bound-space-4);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    color: var(--bound-text-muted);
+  }
+
+  /* Highlighted rows use the measured selected or danger pair; muted text on them is not proven. */
+  [data-highlighted] > .shortcut {
+    color: inherit;
+  }
+
+  .separator {
+    height: var(--bound-border-width-thin);
+    margin: var(--bound-space-1) 0;
+    background-color: var(--bound-border-subtle);
+  }
+
+  @media (forced-colors: active) {
+    .separator {
+      background-color: CanvasText;
+    }
+  }
+}

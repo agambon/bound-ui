@@ -1,0 +1,112 @@
+@layer bound.components {
+  .viewport {
+    position: fixed;
+    inset-inline-end: var(--bound-space-4);
+    bottom: var(--bound-space-4);
+    z-index: var(--bound-z-toast);
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--bound-space-2);
+    width: min(24rem, calc(100vw - var(--bound-space-8)));
+    max-block-size: calc(100dvh - var(--bound-space-8));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    outline: 0;
+  }
+
+  .toast {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--bound-space-3);
+    padding-block: var(--bound-cell-pad-y);
+    padding-inline: var(--bound-surface-pad) var(--bound-cell-pad-x);
+    border: var(--bound-border-width-thin) solid var(--bound-border-default);
+    border-inline-start-width: var(--bound-border-width-strong);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-comp-toast-bg);
+    color: var(--bound-text-primary);
+    box-shadow: var(--bound-shadow-popover);
+    font-family: var(--bound-font-sans);
+    /* Base UI 1.9 sets inline style.transform during active drag and reads computed transform. */
+    transform: translate(var(--toast-swipe-movement-x, 0px), var(--toast-swipe-movement-y, 0px));
+    transition:
+      opacity var(--bound-duration-crossfade) var(--bound-ease-enter),
+      transform var(--bound-duration-spring) var(--bound-ease-spring);
+  }
+
+  .toast[data-starting-style],
+  .toast[data-ending-style] {
+    opacity: 0;
+    transform: translateY(var(--bound-motion-distance-md));
+  }
+
+  .toast[data-ending-style] {
+    transition-duration: var(--bound-duration-crossfade), var(--bound-duration-fast);
+    transition-timing-function: var(--bound-ease-exit);
+  }
+
+  .toast[data-swiping] {
+    transition-duration: 0ms;
+  }
+
+  .toast[data-limited] {
+    display: none;
+  }
+
+  .toast[data-ending-style][data-swipe-direction='right'] {
+    transform: translateX(calc(var(--toast-swipe-movement-x, 0px) + 150%));
+  }
+
+  .toast[data-ending-style][data-swipe-direction='left'] {
+    transform: translateX(calc(var(--toast-swipe-movement-x, 0px) - 150%));
+  }
+
+  .toast[data-ending-style][data-swipe-direction='down'] {
+    transform: translateY(calc(var(--toast-swipe-movement-y, 0px) + 150%));
+  }
+
+  .toast[data-type='info'] {
+    border-inline-start-color: var(--bound-status-info-border);
+  }
+
+  .toast[data-type='success'] {
+    border-inline-start-color: var(--bound-status-success-border);
+  }
+
+  .toast[data-type='warning'] {
+    border-inline-start-color: var(--bound-status-warning-border);
+  }
+
+  .toast[data-type='danger'] {
+    border-inline-start-color: var(--bound-status-danger-border);
+  }
+
+  .content {
+    display: grid;
+    flex: 1;
+    gap: var(--bound-space-1);
+    min-width: 0;
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-semibold);
+    line-height: var(--bound-leading-tight);
+  }
+
+  .description {
+    margin: 0;
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-normal);
+    color: var(--bound-text-secondary);
+  }
+
+  @media (forced-colors: active) {
+    .toast {
+      border: 1px solid CanvasText;
+      border-inline-start-width: 4px;
+    }
+  }
+}

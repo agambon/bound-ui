@@ -1,0 +1,730 @@
+{
+  "neutral": {
+    "50": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.987, 0.003, 250],
+        "alpha": 1
+      },
+      "$description": "Neutral ramp step 50 at cool slate hue 250. Lightest neutral, near white tint.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "100": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.974, 0.004, 250],
+        "alpha": 1
+      },
+      "$description": "Neutral ramp step 100 at cool slate hue 250. Cool zinc studio tint for subtle panels.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "150": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.948, 0.006, 250],
+        "alpha": 1
+      },
+      "$description": "Neutral ramp step 150 at cool slate hue 250. Inset wells and quiet control fills.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "200": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.92, 0.008, 250],
+        "alpha": 1
+      },
+      "$description": "Neutral ramp step 200 at cool slate hue 250. Hover fill for quiet controls.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "300": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.87, 0.01, 250],
+        "alpha": 1
+      },
+      "$description": "Neutral ramp step 300 at cool slate hue 250. Light dividers.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "400": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.71, 0.012, 250],
+        "alpha": 1
+      },
+      "$description": "Neutral ramp step 400 at cool slate hue 250. Placeholder and decorative strokes.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "500": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.56, 0.012, 250],
+        "alpha": 1
+      },
+      "$description": "Neutral ramp step 500 at cool slate hue 250. Mid neutral for icons.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "600": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.46, 0.012, 250],
+        "alpha": 1
+      },
+      "$description": "Neutral ramp step 600 at cool slate hue 250. Strong strokes on light surfaces.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "700": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.37, 0.012, 250],
+        "alpha": 1
+      },
+      "$description": "Neutral ramp step 700 at cool slate hue 250. Secondary ink.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "800": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.28, 0.012, 250],
+        "alpha": 1
+      },
+      "$description": "Neutral ramp step 800 at cool slate hue 250. Dark elevated surfaces.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "900": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.2, 0.012, 250],
+        "alpha": 1
+      },
+      "$description": "Neutral ramp step 900 at cool slate hue 250. Deep graphite ink.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "950": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.15, 0.009, 250],
+        "alpha": 1
+      },
+      "$description": "Neutral ramp step 950 at cool slate hue 250. Darkest neutral; never pure black.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "font": {
+    "display": {
+      "$type": "fontFamily",
+      "$value": ["Overused Grotesk", "system-ui", "-apple-system", "sans-serif"],
+      "$description": "Display and heading typeface stack.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "sans": {
+      "$type": "fontFamily",
+      "$value": ["Overused Grotesk", "system-ui", "-apple-system", "sans-serif"],
+      "$description": "Interface and body typeface stack.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      "$description": "Code, token names, OKLCH coordinates, and contrast scores.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "text": {
+    "xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      },
+      "$description": "Font size. Captions, badges, and dense table metadata (12px).",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.875,
+        "unit": "rem"
+      },
+      "$description": "Font size. Secondary interface text and compact controls (14px).",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "base": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$description": "Font size. Body text and default control labels (16px).",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.125,
+        "unit": "rem"
+      },
+      "$description": "Font size. Lead paragraphs and section labels (18px).",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      },
+      "$description": "Font size. Subsection headings (20px).",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      },
+      "$description": "Font size. Page headings (24px).",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "3xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      },
+      "$description": "Font size. Page titles and primary display headings (32px).",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "4xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2.5,
+        "unit": "rem"
+      },
+      "$description": "Font size. Hero display headings (40px).",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "leading": {
+    "tight": {
+      "$type": "number",
+      "$value": 1.2,
+      "$description": "Line height for headings and single line labels.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "normal": {
+      "$type": "number",
+      "$value": 1.5,
+      "$description": "Line height for body text and controls.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "relaxed": {
+      "$type": "number",
+      "$value": 1.65,
+      "$description": "Line height for long form reading.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "weight": {
+    "regular": {
+      "$type": "fontWeight",
+      "$value": 400,
+      "$description": "Body text weight.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "medium": {
+      "$type": "fontWeight",
+      "$value": 500,
+      "$description": "Control labels and emphasized inline text.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "semibold": {
+      "$type": "fontWeight",
+      "$value": 600,
+      "$description": "Headings and table headers.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "bold": {
+      "$type": "fontWeight",
+      "$value": 700,
+      "$description": "Rare strong emphasis.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "tracking": {
+    "tight": {
+      "$type": "dimension",
+      "$value": {
+        "value": -0.02,
+        "unit": "rem"
+      },
+      "$description": "Letter spacing for headings at xl and above.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "normal": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "Default letter spacing.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "wide": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.04,
+        "unit": "rem"
+      },
+      "$description": "Letter spacing for uppercase labels.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "measure": {
+    "narrow": {
+      "$type": "dimension",
+      "$value": {
+        "value": 45,
+        "unit": "ch"
+      },
+      "$description": "Reading measure for compact cards and sidebars.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "prose": {
+      "$type": "dimension",
+      "$value": {
+        "value": 66,
+        "unit": "ch"
+      },
+      "$description": "Reading measure for body paragraphs and documentation.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "wide": {
+      "$type": "dimension",
+      "$value": {
+        "value": 76,
+        "unit": "ch"
+      },
+      "$description": "Reading measure for wide technical prose and lead blocks.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "page": {
+      "$type": "dimension",
+      "$value": {
+        "value": 76,
+        "unit": "rem"
+      },
+      "$description": "Maximum page container measure (1216px). Distinct from viewport breakpoints.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "space": {
+    "0": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "Spacing step 0 (0px) on the 4px rhythm.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      },
+      "$description": "Spacing step 1 (4px) on the 4px rhythm.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      },
+      "$description": "Spacing step 2 (8px) on the 4px rhythm.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      },
+      "$description": "Spacing step 3 (12px) on the 4px rhythm.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$description": "Spacing step 4 (16px) on the 4px rhythm.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      },
+      "$description": "Spacing step 5 (20px) on the 4px rhythm.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      },
+      "$description": "Spacing step 6 (24px) on the 4px rhythm.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      },
+      "$description": "Spacing step 8 (32px) on the 4px rhythm.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2.5,
+        "unit": "rem"
+      },
+      "$description": "Spacing step 10 (40px) on the 4px rhythm.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3,
+        "unit": "rem"
+      },
+      "$description": "Spacing step 12 (48px) on the 4px rhythm.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "rem"
+      },
+      "$description": "Spacing step 16 (64px) on the 4px rhythm.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "border": {
+    "width": {
+      "thin": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        },
+        "$description": "Default border width for controls, cards, and dividers.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      },
+      "strong": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Emphasis border width for selected and invalid states.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      }
+    }
+  },
+  "radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "Square corners for tables and full bleed regions.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.125,
+        "unit": "rem"
+      },
+      "$description": "Badges and small indicators (2px).",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      },
+      "$description": "Buttons, inputs, and other controls (4px).",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      },
+      "$description": "Dialogs, popovers, menus, and cards (8px).",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$description": "Pills, switches, and circular controls.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "z": {
+    "base": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Default stacking level.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "sticky": {
+      "$type": "number",
+      "$value": 100,
+      "$description": "Sticky headers and toolbars.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "overlay": {
+      "$type": "number",
+      "$value": 1000,
+      "$description": "Modal scrims, dialogs, and drawers.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "popover": {
+      "$type": "number",
+      "$value": 1100,
+      "$description": "Menus, popovers, selects, and tooltips above dialogs.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "toast": {
+      "$type": "number",
+      "$value": 1200,
+      "$description": "Toast viewport above every other layer.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "opacity": {
+    "disabled": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "Applied to disabled icons and media. Disabled text uses the disabled color tokens instead.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "muted": {
+      "$type": "number",
+      "$value": 0.72,
+      "$description": "Decorative imagery and icons that sit behind content.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "icon": {
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$description": "Icons inside compact controls and badges (16px).",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      },
+      "$description": "Default icon size inside controls (20px).",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      },
+      "$description": "Standalone icons and empty states (24px).",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "focus": {
+    "ring-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Keyboard focus outline width.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "ring-offset": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Gap between a control and its focus outline.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+@layer bound.components {
+  .root {
+    min-width: 0;
+    font-family: var(--bound-font-sans);
+  }
+
+  .list {
+    position: relative;
+    display: flex;
+    gap: var(--bound-space-1);
+    overflow-x: auto;
+    border-bottom: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .indicator {
+    position: absolute;
+    bottom: 0;
+    /* physical: Base UI reports physical --active-tab-left offsets */
+    left: 0;
+    height: var(--bound-border-width-strong);
+    width: var(--active-tab-width);
+    background-color: var(--bound-selected-border);
+    transform: translateX(var(--active-tab-left));
+    /* layout-animation: track-bound underline stays critically damped so wide jumps never overshoot the tab list */
+    transition:
+      transform var(--bound-duration-base) var(--bound-ease-standard),
+      width var(--bound-duration-base) var(--bound-ease-standard);
+    pointer-events: none;
+  }
+
+  .tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: var(--bound-control-height-md);
+    margin: 0;
+    padding: 0 var(--bound-cell-pad-x);
+    border: 0;
+    border-bottom: var(--bound-border-width-strong) solid transparent;
+    background-color: transparent;
+    color: var(--bound-text-secondary);
+    font-family: inherit;
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tab:hover:not([data-disabled]) {
+      color: var(--bound-text-primary);
+    }
+  }
+
+  .tab[data-active] {
+    border-bottom-color: var(--bound-selected-border);
+    color: var(--bound-text-primary);
+  }
+
+  :where(.list:has(.indicator:not([hidden]))) .tab[data-active] {
+    border-bottom-color: transparent;
+  }
+
+  .tab:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: calc(var(--bound-focus-ring-width) * -1);
+  }
+
+  .tab[data-disabled] {
+    color: var(--bound-disabled-fg);
+    cursor: not-allowed;
+  }
+
+  .panel {
+    padding-block: var(--bound-surface-pad);
+    color: var(--bound-text-primary);
+  }
+
+  .panel[hidden] {
+    display: none;
+  }
+
+  .panel:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  @media (pointer: coarse) {
+    .tab {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .indicator {
+      display: none;
+    }
+
+    .tab {
+      border: 1px solid transparent;
+    }
+
+    .tab[data-active] {
+      border: 2px solid Highlight;
+    }
+
+    .tab:focus-visible,
+    .panel:focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+}

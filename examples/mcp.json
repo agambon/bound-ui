@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bound": {
+      "command": "node",
+      "args": ["/path/to/bound-ui/packages/mcp/dist/bin.js", "--root", "/path/to/bound-ui"]
+    }
+  }
+}

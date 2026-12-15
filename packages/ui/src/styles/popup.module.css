@@ -1,0 +1,147 @@
+@layer bound.components {
+  /*
+   * Anchored popup chrome shared by Select, Combobox, Menu, Popover, and CommandPalette lists.
+   * :where() gives .surface and .item zero specificity, so component modules that extend them
+   * (Popover .popover, Menu .danger) win regardless of bundle order.
+   */
+  .positioner {
+    z-index: var(--bound-z-popover);
+    outline: 0;
+  }
+
+  :where(.surface) {
+    box-sizing: border-box;
+    min-width: max(var(--anchor-width, 0px), 10rem);
+    max-height: var(--available-height, 24rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--bound-space-1);
+    border: var(--bound-border-width-thin) solid var(--bound-border-default);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-comp-menu-bg);
+    color: var(--bound-text-primary);
+    box-shadow: var(--bound-shadow-popover);
+    font-family: var(--bound-font-sans);
+    font-size: var(--bound-text-sm);
+    outline: 0;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--bound-duration-crossfade) var(--bound-ease-enter),
+      scale var(--bound-duration-fast) var(--bound-ease-enter);
+  }
+
+  :where(.surface)[data-starting-style],
+  :where(.surface)[data-ending-style] {
+    opacity: 0;
+    scale: var(--bound-motion-scale-enter);
+  }
+
+  :where(.surface)[data-ending-style] {
+    transition-duration: var(--bound-duration-crossfade), var(--bound-duration-fast);
+    transition-timing-function: var(--bound-ease-exit);
+  }
+
+  .list {
+    outline: 0;
+  }
+
+  :where(.item) {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-2);
+    min-height: var(--bound-control-height-sm);
+    padding: 0 var(--bound-space-2);
+    border: var(--bound-border-width-thin) solid transparent;
+    border-radius: var(--bound-radius-sm);
+    line-height: var(--bound-leading-tight);
+    cursor: pointer;
+    user-select: none;
+    outline: 0;
+  }
+
+  :where(.item)[data-highlighted] {
+    background-color: var(--bound-selected-bg);
+    color: var(--bound-selected-fg);
+  }
+
+  :where(.item)[data-disabled] {
+    color: var(--bound-disabled-fg);
+    cursor: not-allowed;
+  }
+
+  .itemText {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Reserves the check column so selected and unselected labels stay aligned. */
+  .slot {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: var(--bound-icon-sm);
+  }
+
+  .indicator {
+    display: inline-flex;
+    width: var(--bound-icon-sm);
+    height: var(--bound-icon-sm);
+  }
+
+  .indicator > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .groupLabel {
+    padding: var(--bound-space-2) var(--bound-space-2) var(--bound-space-1);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-semibold);
+    letter-spacing: var(--bound-tracking-wide);
+    color: var(--bound-text-muted);
+  }
+
+  .empty {
+    padding: var(--bound-space-3) var(--bound-space-2);
+    color: var(--bound-text-secondary);
+  }
+
+  .empty:empty {
+    display: none;
+  }
+
+  .hint {
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    color: var(--bound-text-muted);
+  }
+
+  /* Highlighted rows use the measured selected pair; muted text on the highlight is not proven. */
+  [data-highlighted] .hint {
+    color: inherit;
+  }
+
+  @media (pointer: coarse) {
+    :where(.item) {
+      min-block-size: 2.75rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where(.surface) {
+      border: 1px solid CanvasText;
+    }
+
+    :where(.item) {
+      border: 1px solid transparent;
+    }
+
+    :where(.item)[data-highlighted] {
+      border: 2px solid Highlight;
+    }
+
+    :where(.item)[data-disabled] {
+      color: GrayText;
+    }
+  }
+}

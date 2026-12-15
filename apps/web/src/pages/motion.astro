@@ -1,0 +1,26 @@
+---
+import WorkbenchLayout from '../layouts/WorkbenchLayout.astro';
+import MotionRoute from '../islands/MotionRoute';
+import { buildShellData, webApplicationGraph } from '../lib/site';
+
+const shell = buildShellData('motion');
+const description =
+  'Tune damped spring physics compiled into native CSS linear() tokens, verify settling and damping guardrails, and test live components at 0.25x speed.';
+---
+
+<WorkbenchLayout
+  title="Motion Choreography"
+  description={description}
+  path="/motion/"
+  ogImage="/og-motion.png"
+  ogImageAlt="Bound UI Motion Choreography card showing compiled CSS linear() spring curves, settling times, build proofs, and full, reduced, and none motion modes"
+  jsonLd={webApplicationGraph({
+    name: 'Motion Choreography',
+    path: '/motion/',
+    description,
+    breadcrumbName: 'Motion',
+    imagePath: '/og-motion.png',
+  })}
+>
+  <MotionRoute client:load shell={shell} />
+</WorkbenchLayout>

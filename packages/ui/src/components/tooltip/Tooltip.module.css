@@ -1,0 +1,54 @@
+@layer bound.components {
+  /* Inline wrapper so the tooltip anchors to any child without nesting interactive elements. */
+  .anchor {
+    display: inline-flex;
+    border-radius: var(--bound-radius-sm);
+  }
+
+  /* Visible only when the wrapper itself is the Tab stop for non-interactive content. */
+  .anchor:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .positioner {
+    z-index: var(--bound-z-popover);
+  }
+
+  .tooltip {
+    max-width: var(--bound-comp-tooltip-max-width);
+    padding: var(--bound-space-1) var(--bound-space-2);
+    border: var(--bound-border-width-thin) solid transparent;
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-comp-tooltip-bg);
+    color: var(--bound-comp-tooltip-fg);
+    font-family: var(--bound-font-sans);
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-normal);
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--bound-duration-crossfade) var(--bound-ease-enter),
+      translate var(--bound-duration-fast) var(--bound-ease-enter);
+  }
+
+  .tooltip[data-starting-style],
+  .tooltip[data-ending-style] {
+    opacity: 0;
+    translate: 0 var(--bound-motion-distance-sm);
+  }
+
+  .tooltip[data-ending-style] {
+    transition-duration: var(--bound-duration-crossfade), var(--bound-duration-fast);
+    transition-timing-function: var(--bound-ease-exit);
+  }
+
+  @media (forced-colors: active) {
+    .tooltip {
+      border: 1px solid CanvasText;
+    }
+
+    .anchor:focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+}

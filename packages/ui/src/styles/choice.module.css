@@ -1,0 +1,31 @@
+@layer bound.components {
+  /* Enclosing label row shared by Checkbox and Switch so the whole row is the hit target. */
+  .choice {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bound-space-2);
+    min-height: var(--bound-control-height-sm);
+    font-family: var(--bound-font-sans);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-tight);
+    color: var(--bound-text-primary);
+    cursor: pointer;
+  }
+
+  .choice:has([data-disabled]) {
+    color: var(--bound-disabled-fg);
+    cursor: not-allowed;
+  }
+
+  @media (pointer: coarse) {
+    .choice {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .choice:has([data-disabled]) {
+      color: GrayText;
+    }
+  }
+}

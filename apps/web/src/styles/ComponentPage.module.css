@@ -1,0 +1,289 @@
+@layer bound.app {
+  .page {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    align-items: start;
+    background-color: var(--bound-surface-canvas);
+  }
+
+  .rail {
+    position: sticky;
+    top: calc(3.5rem + 1px);
+    display: grid;
+    align-content: start;
+    gap: var(--bound-space-3);
+    max-height: calc(100dvh - 4.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding-block: var(--bound-space-4) var(--bound-space-6);
+    padding-inline: var(--bound-space-4) var(--bound-space-3);
+    border-inline-end: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .railGroup {
+    display: grid;
+    gap: var(--bound-space-0);
+  }
+
+  .railHeading {
+    padding-inline: var(--bound-space-2);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .railList {
+    display: grid;
+  }
+
+  .railLink {
+    display: block;
+    padding: var(--bound-space-1) var(--bound-space-2);
+    border: var(--bound-border-width-thin) solid transparent;
+    border-radius: var(--bound-radius-md);
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-tight);
+    text-decoration: none;
+  }
+
+  .railLink:hover {
+    background-color: var(--bound-action-ghost-hover);
+    color: var(--bound-text-primary);
+  }
+
+  .railLink[aria-current='page'] {
+    border-color: var(--bound-selected-border);
+    background-color: var(--bound-selected-bg);
+    color: var(--bound-selected-fg);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .content {
+    display: grid;
+    gap: var(--bound-space-8);
+    min-width: 0;
+    max-width: 72rem;
+    min-height: calc(100dvh - 3.5rem);
+    padding: var(--bound-space-8) var(--bound-space-8) var(--bound-space-16);
+  }
+
+  .header {
+    display: grid;
+    gap: var(--bound-space-3);
+  }
+
+  .title {
+    font-size: var(--bound-type-h1-size);
+    font-weight: var(--bound-weight-bold);
+  }
+
+  .lead {
+    max-width: 68ch;
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-lg);
+    line-height: var(--bound-leading-relaxed);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-2) var(--bound-space-5);
+    font-size: var(--bound-text-sm);
+  }
+
+  .metaItem {
+    color: var(--bound-text-secondary);
+  }
+
+  .metaLink {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bound-space-1);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .reference {
+    display: grid;
+    gap: var(--bound-space-10);
+  }
+
+  .section {
+    display: grid;
+    gap: var(--bound-space-3);
+    align-content: start;
+    min-width: 0;
+  }
+
+  .sectionTitle {
+    font-size: var(--bound-text-xl);
+    font-weight: var(--bound-weight-bold);
+  }
+
+  .sectionText {
+    max-width: 68ch;
+    color: var(--bound-text-secondary);
+  }
+
+  .whenGrid,
+  .twoUp {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--bound-space-5);
+  }
+
+  .whenCard {
+    display: grid;
+    gap: var(--bound-space-2);
+    align-content: start;
+    padding: var(--bound-space-4) var(--bound-space-5);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .whenTitle {
+    font-family: var(--bound-font-sans);
+    font-size: var(--bound-text-base);
+    font-weight: var(--bound-weight-semibold);
+    letter-spacing: var(--bound-tracking-normal);
+  }
+
+  .propName {
+    white-space: nowrap;
+  }
+
+  .propName > code {
+    margin-inline-end: var(--bound-space-2);
+  }
+
+  .propType code {
+    overflow-wrap: anywhere;
+  }
+
+  .propDefault {
+    white-space: nowrap;
+  }
+
+  .none {
+    color: var(--bound-text-muted);
+  }
+
+  .key {
+    white-space: nowrap;
+  }
+
+  .guards {
+    display: grid;
+    gap: var(--bound-space-2);
+    padding-inline-start: var(--bound-space-5);
+    line-height: var(--bound-leading-relaxed);
+    list-style: disc;
+  }
+
+  .tokenList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bound-space-2);
+  }
+
+  .tokenLink {
+    display: inline-block;
+    padding: var(--bound-space-1) var(--bound-space-2);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-surface-subtle);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    text-decoration: none;
+  }
+
+  .tokenLink:hover {
+    text-decoration: underline;
+  }
+
+  .contractDetails {
+    display: grid;
+    gap: var(--bound-space-3);
+  }
+
+  .contractSummary {
+    width: fit-content;
+    min-height: var(--bound-control-height-md);
+    padding: var(--bound-space-2) var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-default);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-action-secondary-bg);
+    color: var(--bound-action-secondary-fg);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+    cursor: pointer;
+  }
+
+  .contractSummary:hover {
+    background-color: var(--bound-action-secondary-hover);
+  }
+
+  .contractDetails[open] > .contractSummary {
+    margin-block-end: var(--bound-space-3);
+  }
+
+  @media (width < 75rem) {
+    .content {
+      padding: var(--bound-space-6) var(--bound-space-5) var(--bound-space-12);
+    }
+  }
+
+  @media (width < 64rem) {
+    .page {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rail {
+      display: none;
+    }
+
+    .content {
+      gap: var(--bound-space-6);
+      padding: var(--bound-space-5) var(--bound-space-3) var(--bound-space-12);
+    }
+
+    .title {
+      font-size: var(--bound-text-2xl);
+    }
+
+    .lead {
+      font-size: var(--bound-text-base);
+    }
+
+    .whenGrid,
+    .twoUp {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .tokenLink {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding-inline: var(--bound-space-3);
+    }
+
+    .contractSummary {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .railLink[aria-current='page'] {
+      border: 2px solid Highlight;
+    }
+
+    .contractSummary {
+      border: 1px solid ButtonText;
+    }
+  }
+}

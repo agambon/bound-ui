@@ -1,0 +1,661 @@
+@layer bound.app {
+  .studio {
+    display: grid;
+    gap: var(--bound-space-5);
+    min-width: 0;
+    container-type: inline-size;
+  }
+
+  .studioHead {
+    display: grid;
+    gap: var(--bound-space-2);
+    padding-block-end: var(--bound-space-4);
+    border-bottom: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .studioTitleRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-2);
+  }
+
+  .studioTitle {
+    min-width: 0;
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-base);
+    font-weight: var(--bound-weight-semibold);
+    letter-spacing: var(--bound-tracking-normal);
+    overflow-wrap: anywhere;
+  }
+
+  .studioDescription {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+
+  .studioBlock {
+    display: grid;
+    gap: var(--bound-space-3);
+    min-width: 0;
+  }
+
+  .blockTitle {
+    font-family: var(--bound-font-sans);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-semibold);
+    letter-spacing: var(--bound-tracking-normal);
+  }
+
+  .subTitle {
+    color: var(--bound-text-secondary);
+    font-family: var(--bound-font-sans);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+    letter-spacing: var(--bound-tracking-normal);
+  }
+
+  .blockText {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+
+  .blockText code {
+    white-space: nowrap;
+  }
+
+  .proofGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--bound-space-2);
+  }
+
+  @container (max-width: 18rem) {
+    .proofGrid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /*
+   * Each card spans five shared rows (sample, theme, numbers, badge, optional pair) through
+   * subgrid, so a theme name or score that wraps in one card keeps the rows aligned in the others.
+   */
+  .proof {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    overflow: hidden;
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-canvas);
+  }
+
+  .proofSample,
+  .proofEmpty {
+    display: grid;
+    place-items: center;
+    min-height: 4.5rem;
+  }
+
+  .proofSample {
+    background-color: var(--swatch-bg);
+    color: var(--swatch-fg);
+    font-family: var(--bound-font-display);
+    font-size: var(--bound-text-3xl);
+    font-weight: var(--bound-weight-semibold);
+    line-height: var(--bound-leading-tight);
+    forced-color-adjust: none;
+  }
+
+  .proofEmpty {
+    background-color: var(--bound-surface-inset);
+  }
+
+  .proofRing {
+    width: 2.5rem;
+    height: 1.75rem;
+    border: 3px solid var(--swatch-fg);
+    border-radius: var(--bound-radius-md);
+  }
+
+  .proofCaption {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: var(--bound-space-1);
+    align-items: start;
+    justify-items: start;
+    padding: var(--bound-space-2) var(--bound-space-3) var(--bound-space-3);
+    font-size: var(--bound-text-xs);
+  }
+
+  .proofTheme {
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .proofNumbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bound-space-2);
+    font-family: var(--bound-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .proofPair {
+    color: var(--bound-text-muted);
+    font-family: var(--bound-font-mono);
+    overflow-wrap: anywhere;
+  }
+
+  .facts {
+    display: grid;
+    gap: var(--bound-space-2);
+  }
+
+  .fact {
+    display: grid;
+    grid-template-columns: minmax(7rem, 9rem) minmax(0, 1fr);
+    gap: var(--bound-space-3);
+    font-size: var(--bound-text-sm);
+  }
+
+  .fact dt {
+    color: var(--bound-text-secondary);
+  }
+
+  .fact dd {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .mono {
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-sm);
+    font-variant-ligatures: none;
+  }
+
+  .muted {
+    color: var(--bound-text-muted);
+    font-size: var(--bound-text-sm);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bound-space-1);
+  }
+
+  .chip,
+  .chipLink {
+    display: inline-block;
+    padding: 0 var(--bound-space-2);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-surface-inset);
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-normal);
+  }
+
+  .chip {
+    color: var(--bound-text-secondary);
+  }
+
+  .snippet {
+    display: grid;
+    gap: var(--bound-space-1);
+  }
+
+  .snippetHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  .code {
+    padding: var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-inset);
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-relaxed);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .previewCard {
+    display: grid;
+    overflow: hidden;
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-canvas);
+  }
+
+  .previewSurface {
+    padding: var(--bound-space-4);
+    min-inline-size: 0;
+    overflow: hidden;
+  }
+
+  .previewCaption {
+    padding: var(--bound-space-2) var(--bound-space-3);
+    border-block-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    background-color: var(--bound-surface-subtle);
+    color: var(--bound-text-secondary);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  .previewTypeSize,
+  .previewHeadingSize {
+    font-size: var(--specimen-value);
+    line-height: var(--bound-leading-tight);
+    overflow-wrap: break-word;
+  }
+
+  .previewHeadingSize {
+    font-family: var(--bound-font-display);
+    font-weight: var(--bound-weight-bold);
+    letter-spacing: var(--bound-tracking-tight);
+  }
+
+  .previewStack {
+    display: grid;
+    gap: var(--bound-space-2);
+    font-family: var(--specimen-value, inherit);
+  }
+
+  .previewFontDisplay {
+    font-size: var(--bound-text-lg);
+    font-weight: var(--bound-weight-semibold);
+    line-height: var(--bound-leading-tight);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .previewFontBody {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+
+  .previewWeight {
+    font-size: var(--bound-text-xl);
+    line-height: var(--bound-leading-tight);
+  }
+
+  .previewWeight[data-weight='weight-regular'] {
+    font-weight: var(--bound-weight-regular);
+  }
+
+  .previewWeight[data-weight='weight-medium'] {
+    font-weight: var(--bound-weight-medium);
+  }
+
+  .previewWeight[data-weight='weight-semibold'] {
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .previewWeight[data-weight='weight-bold'] {
+    font-weight: var(--bound-weight-bold);
+  }
+
+  .previewLeading {
+    padding: var(--bound-space-2) var(--bound-space-3);
+    border-inline-start: var(--bound-border-width-strong) solid var(--bound-border-default);
+    background-color: var(--bound-surface-subtle);
+    font-size: var(--bound-text-sm);
+    line-height: var(--specimen-value);
+  }
+
+  .previewTracking {
+    font-size: var(--bound-text-lg);
+    font-weight: var(--bound-weight-semibold);
+    letter-spacing: var(--specimen-value);
+    line-height: var(--bound-leading-tight);
+  }
+
+  .previewTrackingCaps {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-medium);
+    letter-spacing: var(--specimen-value);
+  }
+
+  .previewRuler {
+    display: grid;
+    gap: var(--bound-space-2);
+  }
+
+  .previewTrack {
+    display: flex;
+    align-items: center;
+    block-size: var(--bound-space-6);
+    padding: var(--bound-space-1);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-surface-inset);
+  }
+
+  .previewBar {
+    display: block;
+    inline-size: min(var(--specimen-value), 100%);
+    block-size: 100%;
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-action-primary-bg);
+  }
+
+  .previewZeroTick {
+    display: block;
+    inline-size: var(--bound-border-width-strong);
+    block-size: 100%;
+    background-color: var(--bound-action-primary-bg);
+  }
+
+  .previewRatioBar {
+    display: block;
+    inline-size: var(--specimen-ratio);
+    block-size: 100%;
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-action-primary-bg);
+  }
+
+  .previewHint {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+  }
+
+  .previewCenter {
+    display: grid;
+    place-items: center;
+    padding-block: var(--bound-space-2);
+  }
+
+  .previewRadiusBox {
+    display: block;
+    inline-size: 6rem;
+    block-size: 3.5rem;
+    border: var(--bound-border-width-strong) solid var(--bound-action-primary-bg);
+    border-radius: var(--specimen-value);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .previewShadowStage {
+    display: grid;
+    place-items: center;
+    padding: var(--bound-space-5) var(--bound-space-3);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .previewShadowCard {
+    padding: var(--bound-space-3) var(--bound-space-5);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-elevated);
+    box-shadow: var(--specimen-value);
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  .previewBorderBox {
+    padding: var(--bound-space-2) var(--bound-space-4);
+    border: var(--specimen-value) solid var(--bound-text-primary);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-subtle);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  .previewFocusChip {
+    padding: var(--bound-space-2) var(--bound-space-4);
+    border: var(--bound-border-width-thin) solid var(--bound-border-default);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-subtle);
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  .previewIconRow {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-3);
+  }
+
+  .previewIconBox {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--specimen-value);
+    block-size: var(--specimen-value);
+    color: var(--bound-text-primary);
+  }
+
+  .previewIconBox > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .previewOpacityRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bound-space-3);
+  }
+
+  .previewOpacityChip {
+    padding: var(--bound-space-2) var(--bound-space-4);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-action-primary-bg);
+    color: var(--bound-action-primary-fg);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-semibold);
+    opacity: var(--specimen-value, 1);
+  }
+
+  .previewHeightBar {
+    display: flex;
+    align-items: center;
+    padding-inline: var(--bound-space-3);
+    min-block-size: var(--specimen-value);
+    border: var(--bound-border-width-thin) solid var(--bound-border-default);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-subtle);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  .previewZStack {
+    display: grid;
+    gap: var(--bound-space-1);
+    list-style: none;
+  }
+
+  .previewZLayer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--bound-space-1) var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-surface-subtle);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .previewZLayer[data-active='true'] {
+    border-color: var(--bound-selected-border);
+    background-color: var(--bound-selected-bg);
+    color: var(--bound-text-primary);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .previewEaseRow {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-4);
+  }
+
+  .previewEaseSvg {
+    inline-size: 4rem;
+    block-size: 4rem;
+    flex-shrink: 0;
+  }
+
+  .easeGrid {
+    fill: var(--bound-surface-subtle);
+    stroke: var(--bound-border-subtle);
+    stroke-width: 2;
+  }
+
+  .easeDiag,
+  .easeTarget {
+    stroke: var(--bound-border-default);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+  }
+
+  .easeCurve {
+    fill: none;
+    stroke: var(--bound-action-primary-bg);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .previewMotionRow {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-3);
+  }
+
+  .previewDistanceTrack {
+    position: relative;
+    display: flex;
+    align-items: center;
+    inline-size: 4.5rem;
+    block-size: 2rem;
+    padding-inline: var(--bound-space-2);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-surface-inset);
+  }
+
+  .previewDistanceOrigin,
+  .previewDistanceShift {
+    position: absolute;
+    inset-inline-start: var(--bound-space-3);
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border-radius: var(--bound-radius-full);
+  }
+
+  .previewDistanceOrigin {
+    border: var(--bound-border-width-thin) dashed var(--bound-border-strong);
+  }
+
+  .previewDistanceShift {
+    background-color: var(--bound-action-primary-bg);
+    translate: calc(var(--specimen-value) * var(--_bound-dir-sign, 1)) 0;
+  }
+
+  .previewScaleFrame {
+    display: grid;
+    place-items: center;
+    inline-size: 3.5rem;
+    block-size: 2.5rem;
+    border: var(--bound-border-width-thin) dashed var(--bound-border-strong);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .previewScaleInner {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-action-primary-bg);
+    opacity: var(--bound-opacity-muted);
+    scale: var(--specimen-value);
+  }
+
+  .previewFlagRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bound-space-2);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .previewFlagActive,
+  .previewFlagMuted {
+    padding: var(--bound-space-1) var(--bound-space-2);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-sm);
+  }
+
+  .previewFlagActive {
+    border-color: var(--bound-selected-border);
+    background-color: var(--bound-selected-bg);
+    color: var(--bound-selected-fg);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .previewFlagMuted {
+    background-color: var(--bound-surface-inset);
+    color: var(--bound-text-secondary);
+  }
+
+  .workbenchLink {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: var(--bound-space-1);
+    color: var(--bound-text-link);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-semibold);
+    text-decoration: none;
+  }
+
+  .workbenchLink:hover {
+    color: var(--bound-text-link-hover);
+    text-decoration: underline;
+  }
+
+  @media (pointer: coarse) {
+    .chipLink {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding-inline: var(--bound-space-3);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .proofSample,
+    .previewShadowCard {
+      border: 1px solid CanvasText;
+    }
+
+    .previewBar,
+    .previewRatioBar,
+    .previewZeroTick,
+    .previewDistanceShift,
+    .previewScaleInner {
+      background-color: Highlight;
+    }
+
+    .easeCurve {
+      stroke: Highlight;
+    }
+
+    .previewZLayer[data-active='true'] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

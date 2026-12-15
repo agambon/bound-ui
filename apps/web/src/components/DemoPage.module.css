@@ -1,0 +1,52 @@
+@layer bound.app {
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bound-space-6);
+    max-inline-size: var(--bound-measure-page);
+    margin-inline: auto;
+    padding: 0 var(--bound-space-6) var(--bound-space-16);
+  }
+
+  .pageHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--bound-space-4) var(--bound-space-6);
+    padding: var(--bound-space-8) 0 var(--bound-space-2);
+  }
+
+  .headIntro {
+    display: grid;
+    gap: var(--bound-space-2);
+    max-inline-size: var(--bound-measure-wide);
+  }
+
+  .title {
+    margin: var(--bound-space-0);
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-display);
+    font-size: var(--bound-type-h1-size);
+    font-weight: var(--bound-weight-bold);
+    line-height: var(--bound-leading-tight);
+    letter-spacing: var(--bound-tracking-tight);
+  }
+
+  .lead {
+    margin: var(--bound-space-0);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-base);
+    line-height: var(--bound-leading-relaxed);
+  }
+
+  @media (width < 48rem) {
+    .page {
+      padding: 0 var(--bound-space-4) var(--bound-space-12);
+    }
+
+    .pageHead {
+      padding: var(--bound-space-6) 0 var(--bound-space-2);
+    }
+  }
+}

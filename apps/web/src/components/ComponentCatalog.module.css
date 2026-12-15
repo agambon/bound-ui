@@ -1,0 +1,369 @@
+@layer bound.app {
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bound-space-6);
+    max-inline-size: var(--bound-measure-page);
+    margin-inline: auto;
+    padding: 0 var(--bound-space-6) var(--bound-space-16);
+  }
+
+  .catalogStack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bound-space-8);
+    min-inline-size: 0;
+  }
+
+  .pageHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--bound-space-4) var(--bound-space-6);
+    padding: var(--bound-space-8) 0 var(--bound-space-4);
+  }
+
+  .headIntro {
+    display: grid;
+    gap: var(--bound-space-2);
+    max-inline-size: var(--bound-measure-prose);
+  }
+
+  .headActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--bound-space-2);
+  }
+
+  .title {
+    font-size: var(--bound-type-h1-size);
+    font-weight: var(--bound-weight-bold);
+    letter-spacing: -0.02em;
+    line-height: var(--bound-leading-tight);
+  }
+
+  .lead {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-lg);
+    line-height: var(--bound-leading-relaxed);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-3);
+    min-width: 0;
+    padding-bottom: var(--bound-space-5);
+    border-bottom: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .search {
+    flex: 1 1 16rem;
+    max-width: 22rem;
+    min-width: 0;
+  }
+
+  .groupFilter {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .count {
+    margin-inline-start: auto;
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .empty {
+    display: grid;
+    justify-items: start;
+    gap: var(--bound-space-3);
+    padding: var(--bound-space-8) 0;
+    color: var(--bound-text-secondary);
+  }
+
+  .group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bound-space-4);
+    min-width: 0;
+  }
+
+  .groupHead {
+    display: flex;
+    align-items: baseline;
+    gap: var(--bound-space-2);
+  }
+
+  .groupTitle {
+    font-size: var(--bound-text-xl);
+    font-weight: var(--bound-weight-bold);
+  }
+
+  .groupCount {
+    color: var(--bound-text-muted);
+    font-size: var(--bound-text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--bound-space-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .card {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-width: 0;
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-lg);
+    background-color: var(--bound-surface-canvas);
+    transition: border-color var(--bound-duration-fast) var(--bound-ease-standard);
+  }
+
+  .cardWide {
+    grid-column: 1 / -1;
+  }
+
+  .stage,
+  .stageWide {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 11rem;
+    padding: var(--bound-space-4);
+    overflow: hidden;
+    border-start-start-radius: calc(var(--bound-radius-lg) - var(--bound-border-width-thin));
+    border-start-end-radius: calc(var(--bound-radius-lg) - var(--bound-border-width-thin));
+    border-bottom: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    background-color: var(--bound-surface-subtle);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .stageWide {
+    min-height: 11.5rem;
+    padding: var(--bound-space-5);
+  }
+
+  .body {
+    display: grid;
+    align-content: start;
+    gap: var(--bound-space-1);
+    padding: var(--bound-space-4);
+  }
+
+  .cardHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+  }
+
+  .name {
+    font-size: var(--bound-text-base);
+    font-weight: var(--bound-weight-semibold);
+    line-height: var(--bound-leading-tight);
+  }
+
+  .cardLink {
+    color: var(--bound-text-primary);
+    text-decoration: none;
+  }
+
+  .cardLink::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: var(--bound-radius-lg);
+  }
+
+  .arrow {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--bound-text-muted);
+    transition:
+      transform var(--bound-duration-fast) var(--bound-ease-standard),
+      color var(--bound-duration-fast) var(--bound-ease-standard);
+  }
+
+  .summary {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-normal);
+  }
+
+  .excluded {
+    min-width: 0;
+    padding-top: var(--bound-space-4);
+    border-top: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .excludedIntro {
+    max-width: var(--bound-measure-prose);
+    margin-bottom: var(--bound-space-4);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-relaxed);
+  }
+
+  .excludedList {
+    display: grid;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .excludedItem {
+    display: grid;
+    grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+    gap: var(--bound-space-1) var(--bound-space-5);
+    align-items: baseline;
+    padding-block: var(--bound-space-3);
+    border-top: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .excludedItem:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .excludedItem:last-child {
+    padding-bottom: 0;
+  }
+
+  .excludedEntry {
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+
+  .excludedDetail {
+    display: grid;
+    gap: var(--bound-space-1);
+    min-width: 0;
+  }
+
+  .excludedReason {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-normal);
+  }
+
+  .excludedInstead {
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-normal);
+  }
+
+  .excludedLabel {
+    color: var(--bound-text-secondary);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover {
+      border-color: var(--bound-border-strong);
+    }
+
+    .card:hover .cardLink {
+      color: var(--bound-text-link);
+    }
+
+    .card:hover .arrow {
+      color: var(--bound-text-link);
+      transform: translateX(var(--bound-space-1));
+    }
+  }
+
+  .card:has(.cardLink:focus-visible) {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  @supports selector(:has(*)) {
+    .cardLink:focus-visible {
+      outline: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .arrow {
+      transition: none;
+    }
+
+    .card:hover .arrow {
+      transform: none;
+    }
+  }
+
+  @media (width < 64rem) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (width < 40rem) {
+    .page {
+      gap: var(--bound-space-4);
+      padding: 0 var(--bound-space-3) var(--bound-space-12);
+    }
+
+    .pageHead {
+      padding: var(--bound-space-5) 0 var(--bound-space-2);
+    }
+
+    .catalogStack {
+      gap: var(--bound-space-6);
+    }
+
+    .title {
+      font-size: var(--bound-text-2xl);
+    }
+
+    .lead {
+      font-size: var(--bound-text-base);
+    }
+
+    .toolbar {
+      padding-bottom: var(--bound-space-4);
+    }
+
+    .search {
+      flex-basis: 100%;
+      max-width: none;
+    }
+
+    .count {
+      margin-inline-start: 0;
+    }
+
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stage,
+    .stageWide {
+      min-height: 9rem;
+      padding: var(--bound-space-4) var(--bound-space-3);
+    }
+
+    .excludedItem {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

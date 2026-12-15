@@ -1,0 +1,369 @@
+---
+import contractsManifest from '@bound/contracts/contracts.json';
+import { BREAKPOINT_REM_VALUES, BREAKPOINTS, LINT_RULE_IDS } from '@bound/contracts/literals';
+import { Table } from '@bound/ui';
+import {
+  BASE_UI_COMPONENT_COUNT,
+  BASE_UI_ENTRY_COUNT,
+  CONTRACTS,
+  EXCLUDED_PRIMITIVES,
+  NATIVE_COMPONENT_COUNT,
+} from '../../lib/contracts';
+import type { DocsSnippets } from '../../lib/docs-snippets';
+import {
+  findToken,
+  MANIFEST,
+  MOTION_PROOF_COUNT,
+  PROTECTED_COUNT,
+  resolveTokenValue,
+  SCOPED_COUNT,
+  TOKENS,
+} from '../../lib/tokens';
+import styles from '../../styles/Docs.module.css';
+
+interface Props {
+  snippets: Pick<DocsSnippets, 'dtcg' | 'composition' | 'formTableRecipes'>;
+}
+
+const { snippets } = Astro.props;
+const BASE_UI_VERSION = contractsManifest.baseUiVersion;
+const LINT_RULE_COUNT = LINT_RULE_IDS.length;
+const MOTION_TOKEN_COUNT = MANIFEST.tokens.filter((token) => token.category === 'motion').length;
+const nativeNames = CONTRACTS.filter((contract) => contract.backing.kind === 'native').map(
+  (contract) => contract.displayName,
+);
+
+const SCOPED_COMPONENT_COUNT = TOKENS.filter(
+  (token) => token.tier === 'scoped' && token.category === 'component',
+).length;
+const SCOPED_SPACING_COUNT = TOKENS.filter(
+  (token) => token.tier === 'scoped' && token.category === 'spacing',
+).length;
+const SCOPED_TYPOGRAPHY_COUNT = TOKENS.filter(
+  (token) => token.tier === 'scoped' && token.category === 'typography',
+).length;
+
+function tokenLightValue(name: string): string {
+  const value = findToken(name)?.values.light;
+  if (!value) throw new Error(`${name} is missing from the token manifest.`);
+  return value.trim();
+}
+
+function spacingRoleMeta(name: string): { readonly ref: string; readonly px: number } {
+  const token = findToken(name);
+  if (!token) throw new Error(`${name} is missing from the token manifest.`);
+  const { raw, resolved } = resolveTokenValue(token, 'light');
+  const alias = /^var\(--bound-([a-z]+)-([a-z0-9]+)\)$/.exec(raw);
+  const match = /^([\d.]+)(rem|px)$/.exec(resolved);
+  if (!match) throw new Error(`${name} resolved to non-length "${resolved}".`);
+  const amount = Number(match[1]);
+  const px = match[2] === 'rem' ? Math.round(amount * 16) : Math.round(amount);
+  const ref = alias ? `{${alias[1]}.${alias[2]}}` : resolved;
+  return { ref, px };
+}
+
+function aliasRef(name: string): string {
+  const raw = tokenLightValue(name);
+  const alias = /^var\(--bound-([a-z]+)-([a-z0-9]+)\)$/.exec(raw);
+  return alias ? `{${alias[1]}.${alias[2]}}` : raw;
+}
+
+const inlineGap = spacingRoleMeta('--bound-inline-gap');
+const stackGap = spacingRoleMeta('--bound-stack-gap');
+const groupGap = spacingRoleMeta('--bound-group-gap');
+const sectionGap = spacingRoleMeta('--bound-section-gap');
+const headingH1Ref = aliasRef('--bound-type-h1-size');
+const headingH6Ref = aliasRef('--bound-type-h6-size');
+const measurePage = tokenLightValue('--bound-measure-page');
+const measureNarrow = tokenLightValue('--bound-measure-narrow');
+const measureProse = tokenLightValue('--bound-measure-prose');
+const measureWide = tokenLightValue('--bound-measure-wide');
+
+function bpPx(rem: number): number {
+  return Math.round(rem * 16);
+}
+---
+
+<section id="tokens" class={styles.section} aria-labelledby="tokens-heading">
+  <h2 id="tokens-heading">Tokens, typography, spacing, and breakpoints</h2>
+  <p>
+    All {TOKENS.length} design tokens are authored in portable W3C DTCG JSON using OKLCH colors so
+    perceived lightness stays consistent across hues. Light mode is the default, while Dark, Light
+    High Contrast, Dark High Contrast, and Compact density values live on the same token entry under{' '}
+    <code>bound.modes</code> so all four themes share one token inventory.
+  </p>
+  <Fragment set:html={snippets.dtcg} />
+  <p>Style Dictionary v5 builds every token artifact from those source files in one run:</p>
+  <ul class={styles.list}>
+    <li>
+      <code>tokens.css</code> inside <code>@layer bound.tokens</code> (with the unified 6-layer
+      order prepended), switched through <code>data-theme</code> (<code>light</code> or{' '}
+      <code>dark</code>), <code>data-contrast</code> (<code>standard</code> or <code>high</code>),{' '}
+      <code>data-density</code>, and <code>data-motion</code> (<code>full</code>,{' '}
+      <code>reduced</code>, or <code>none</code>, with automatic{' '}
+      <code>prefers-color-scheme: dark</code>, <code>prefers-contrast: more</code>, and{' '}
+      <code>prefers-reduced-motion: reduce</code> support), plus an unlayered copy
+    </li>
+    <li>
+      <code>tokens.dtcg.json</code>, the export behind Download tokens (JSON) on the{' '}
+      <a href="/tokens/">Tokens page</a>, ready for any DTCG-aware tool or Style Dictionary pipeline
+    </li>
+    <li>
+      <code>tokens.manifest.json</code> with resolved values for each theme, sRGB hex previews,
+      gamut checks, {MANIFEST.contrastPairs.length} WCAG 2.1 and APCA contrast proofs measured with{' '}
+      <code>colorjs.io</code> (including alpha compositing), and {MOTION_PROOF_COUNT} build-time
+      motion proofs; any failing contrast pair, out-of-gamut color, or motion proof stops the build
+    </li>
+  </ul>
+
+  <h3>Locked vs. customizable token tiers</h3>
+  <p>
+    The {TOKENS.length} tokens split into {PROTECTED_COUNT} locked tokens (the{' '}
+    <code>protected</code> tier, including {MOTION_TOKEN_COUNT} motion tokens in{' '}
+    <code>motion.tokens.json</code>) and {SCOPED_COUNT} customizable tokens (the <code>scoped</code>{' '}
+    tier: {SCOPED_COMPONENT_COUNT} component aliases under <code>--bound-comp-*</code>,{' '}
+    {SCOPED_SPACING_COUNT} semantic spacing roles, and {SCOPED_TYPOGRAPHY_COUNT} heading size
+    roles). Locked tokens govern the neutral color ramp, semantic color roles, typography scale,
+    spacing steps, reading and page measures, motion, and density; they live only in{' '}
+    <code>packages/tokens/src/protected/</code> and require design-system review to change (set{' '}
+    <code>ALLOW_PROTECTED_TOKEN_EDIT=1</code>, or{' '}
+    <code>$env:ALLOW_PROTECTED_TOKEN_EDIT = &apos;1&apos;</code> in PowerShell, locally, or apply
+    the <code>approved-token-change</code> PR label in CI). To apply a brand palette exported from
+    the <a href="/tokens/">Tokens page</a> Brand Accent Playground directly into the four protected
+    semantic theme files, run <code>node scripts/apply-brand-accent.mjs brand-accent.json</code> and
+    rebuild with <code>npm run build</code>. Because scoped tokens re-emit on{' '}
+    <code>[data-theme]</code>, <code>[data-contrast]</code>, <code>[data-density]</code>, and{' '}
+    <code>[data-motion]</code> scopes in <code>tokens.css</code>, app-wide overrides belong in the
+    token JSON files under <code>packages/tokens/src/scoped/</code> rather than <code>:root</code>{' '}
+    app CSS. Lint rules enforce both sides: redefining a locked token fails, and referencing an
+    unknown token fails.
+  </p>
+
+  <h3>Spacing roles, heading sizes, and measures</h3>
+  <p>
+    Beyond raw spacing steps and type sizes (<code>xs</code> to <code>4xl</code>), the manifest
+    ships role-level layout tokens so screens keep consistent rhythm:
+  </p>
+  <ul class={styles.list}>
+    <li>
+      <strong>Semantic spacing roles (scoped, density-invariant):</strong>{' '}
+      <code>--bound-inline-gap</code> (<code>{inlineGap.ref}</code>, {inlineGap.px}px),{' '}
+      <code>--bound-stack-gap</code> (<code>{stackGap.ref}</code>, {stackGap.px}px),{' '}
+      <code>--bound-group-gap</code> (<code>{groupGap.ref}</code>, {groupGap.px}px), and{' '}
+      <code>--bound-section-gap</code> (<code>{sectionGap.ref}</code>, {sectionGap.px}px). These
+      stay steady across comfortable and compact density so layout rhythm does not collapse when
+      controls tighten.
+    </li>
+    <li>
+      <strong>Heading typography roles (scoped):</strong> <code>--bound-type-h1-size</code> (
+      <code>{headingH1Ref}</code>) through <code>--bound-type-h6-size</code> (
+      <code>{headingH6Ref}</code>), wired directly into <code>@bound/ui/base.css</code>.
+    </li>
+    <li>
+      <strong>Page and reading measures (protected):</strong> <code>--bound-measure-page</code> (
+      <code>{measurePage}</code>, kept separate from viewport breakpoints) alongside{' '}
+      <code>--bound-measure-narrow</code> (<code>{measureNarrow}</code>),{' '}
+      <code>--bound-measure-prose</code> (<code>{measureProse}</code>), and{' '}
+      <code>--bound-measure-wide</code> (<code>{measureWide}</code>).
+    </li>
+  </ul>
+
+  <h3>Canonical breakpoints</h3>
+  <p>
+    Viewport breakpoints are exported as <code>BREAKPOINTS</code> from{' '}
+    <code>@bound/contracts/literals</code> and enforced by{' '}
+    <code>bound/no-arbitrary-breakpoint</code>: <code>sm: {BREAKPOINTS.sm}</code> (
+    {bpPx(BREAKPOINT_REM_VALUES.sm)}px), <code>md: {BREAKPOINTS.md}</code> (
+    {bpPx(BREAKPOINT_REM_VALUES.md)}px), <code>lg: {BREAKPOINTS.lg}</code> (
+    {bpPx(BREAKPOINT_REM_VALUES.lg)}px), and <code>xl: {BREAKPOINTS.xl}</code> (
+    {bpPx(BREAKPOINT_REM_VALUES.xl)}px). Prefer CSS Level 4 range syntax such as{' '}
+    <code>@media (width &lt; {BREAKPOINTS.lg})</code>; <code>@container</code> queries remain exempt
+    for component-local layouts. AI tools can query the scale directly through MCP{' '}
+    <code>search_tokens({`{ query: "breakpoint" }`})</code>.
+  </p>
+</section>
+
+<slot />
+
+<section id="components" class={styles.section} aria-labelledby="components-heading">
+  <h2 id="components-heading">Components and Base UI architecture</h2>
+  <p>
+    {BASE_UI_COMPONENT_COUNT} interactive <code>@bound/ui</code> components wrap{' '}
+    {BASE_UI_ENTRY_COUNT} Base UI {BASE_UI_VERSION} primitives so Base UI owns keyboard focus,
+    Escape and outside-click dismissal, list typeahead, ARIA wiring, and overlay stacking while{' '}
+    <code>@bound/ui</code> enforces typed props and token styles. Every component omits{' '}
+    <code>className</code> and <code>style</code> props, and icon-only buttons, dialogs, drawers,
+    and form controls require labels at compile time. For router navigation (
+    <code>linkComponent</code>) and RTL direction setup, see{' '}
+    <a href="#integration">App integration</a>.
+  </p>
+  <p>
+    <code>@bound/ui</code> declares <code>@base-ui/react</code> ({BASE_UI_VERSION}) as an internal
+    dependency. Governed apps import only from <code>@bound/ui</code>; ESLint blocks direct{' '}
+    <code>@base-ui/react</code> imports. The other {NATIVE_COMPONENT_COUNT} components (
+    {nativeNames.map((name, index) => (
+      <>
+        {index > 0 ? (index === nativeNames.length - 1 ? ', and ' : ', ') : ''}
+        <code>{name}</code>
+      </>
+    ))}
+    ) render semantic HTML directly without Base UI. Another {EXCLUDED_PRIMITIVES.length} Base UI
+    primitives (such as <code>autocomplete</code>, <code>context-menu</code>, and{' '}
+    <code>menubar</code>) are intentionally excluded in <code>EXCLUDED_PRIMITIVES</code>, listed on
+    the <a href="/components/">Components page</a> and returned by MCP <code>list_components</code>.
+  </p>
+  <Fragment set:html={snippets.composition} />
+
+  <h3>Built-in touch and pointer ergonomics</h3>
+  <p>
+    Every <code>@bound/ui</code> component adapts to touch and desktop pointers automatically through
+    CSS media queries, without per-screen overrides:
+  </p>
+  <ul class={styles.list}>
+    <li>
+      <strong>44px coarse touch targets:</strong> Standalone interactive controls (including{' '}
+      <code>Link variant=&quot;subtle&quot;</code>) expand to at least <code>2.75rem</code> (44px)
+      under <code>@media (pointer: coarse)</code>.
+    </li>
+    <li>
+      <strong>Inline prose link exception:</strong> <code>Link variant=&quot;inline&quot;</code>{' '}
+      stays inline inside paragraphs so wrapped text keeps even line spacing, matching the WCAG
+      2.5.8 inline target exception.
+    </li>
+    <li>
+      <strong>16px mobile inputs:</strong> Text inputs step up to{' '}
+      <code>var(--bound-text-base)</code> (<code>1rem</code> / 16px) under{' '}
+      <code>@media (pointer: coarse)</code> so iOS Safari does not auto-zoom the viewport on focus.
+    </li>
+    <li>
+      <strong>Fine-pointer hover gating:</strong> Hover styles are wrapped in{' '}
+      <code>@media (hover: hover) and (pointer: fine)</code> so tapping a control on a touch screen
+      never leaves a stuck hover state behind.
+    </li>
+  </ul>
+
+  <h3 id="why-not-base-ui">What Bound UI adds on top of Base UI</h3>
+  <p>
+    Base UI supplies unstyled behavioral primitives. Bound UI builds verified tokens, locked
+    single-tag component APIs, automated lint rules, and local AI tooling on top.
+  </p>
+  <Table caption="Base UI alone compared with Bound UI">
+    <thead>
+      <tr>
+        <th scope="col">Area</th>
+        <th scope="col">Base UI alone</th>
+        <th scope="col">Bound UI</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Accessible behavior (focus traps, Escape, ARIA, portals, RTL)</th>
+        <td>Included in Base UI</td>
+        <td>
+          Inherited from Base UI, plus themed and direction-aware portal hosts, logical{' '}
+          <code>Drawer</code> sides (defaulting to <code>side=&quot;end&quot;</code>), nested Escape
+          isolation, 44px coarse touch targets, and 16px mobile inputs
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Visual design, base styles, themes, density, High Contrast</th>
+        <td>Unstyled</td>
+        <td>
+          Complete OKLCH visual system, {TOKENS.length} tokens, standalone{' '}
+          <code>@bound/ui/base.css</code> and <code>.bound-prose</code>, 4 themes across independent
+          color scheme and contrast axes (Light, Dark, Light High Contrast, and Dark High Contrast),
+          2 densities, fine-pointer hover gating, Windows High Contrast fallbacks
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Contrast verification</th>
+        <td>None</td>
+        <td>
+          Build fails automatically if any of the {MANIFEST.contrastPairs.length} contrast pairs
+          drops below WCAG 2.1 or APCA floors
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Motion governance and springs</th>
+        <td>None</td>
+        <td>
+          {MOTION_TOKEN_COUNT} protected motion tokens, analytical CSS <code>linear()</code> springs
+          with zero runtime animation JS, {MOTION_PROOF_COUNT} build-time motion proofs, tiered
+          component choreography, <code>data-motion=&quot;full&quot; | &quot;reduced&quot; | &quot;none&quot;</code>,{' '}
+          <code>@bound/tokens/motion</code> JS/WAAPI interop, and the <a href="/motion/">/motion/</a>{' '}
+          workbench
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Component APIs</th>
+        <td>Multi-part unstyled primitives with open className and style props</td>
+        <td>
+          {CONTRACTS.length} finished components ({BASE_UI_COMPONENT_COUNT} wrapping{' '}
+          {BASE_UI_ENTRY_COUNT} Base UI primitives, {NATIVE_COMPONENT_COUNT} native HTML), each one
+          tag with locked TypeScript props (no className or style) and {EXCLUDED_PRIMITIVES.length}{' '}
+          documented exclusions
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Editor and CI drift checks</th>
+        <td>None</td>
+        <td>
+          {LINT_RULE_COUNT} lint rules across ESLint 10 and Stylelint 18 (with safe token autofix
+          for near-exact matches in <code>eslint --fix</code> and <code>stylelint --fix</code>,
+          per-rule overrides, and <code>clsx</code>/<code>cn</code>/<code>cva</code> inspection),
+          direct <code>@base-ui/react</code> import blocking, legacy baseline ratchet, and browser
+          Code Checker
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Migration and AI tooling</th>
+        <td>None</td>
+        <td>
+          Example AST migration codemod, plain-text Markdown specs, AGENTS.md starter, and local MCP
+          server
+        </td>
+      </tr>
+    </tbody>
+  </Table>
+</section>
+
+<section
+  id="governance-boundaries"
+  class={styles.section}
+  aria-labelledby="governance-boundaries-heading"
+>
+  <h2 id="governance-boundaries-heading">Governance boundaries and extending @bound/ui</h2>
+  <p>
+    Omitting <code>className</code> and <code>style</code> from primitives keeps brand chrome and
+    accessibility states locked without blocking bespoke product layouts:
+  </p>
+  <ul class={styles.list}>
+    <li>
+      <strong>Laying out locked components:</strong> parent containers in{' '}
+      <code>@layer bound.app</code> own flex and grid arrangement, alignment, widths, and spacing
+      through <code>--bound-inline-gap</code> and <code>--bound-stack-gap</code>, while{' '}
+      <code>@bound/ui</code> primitives own visual chrome, focus rings, contrast, and motion.
+    </li>
+    <li>
+      <strong>Custom surfaces vs. adding a new primitive:</strong> build one-off product screens
+      (marketing sections, data visualizations, bespoke panels) in <code>@layer bound.app</code>{' '}
+      with <code>--bound-*</code> tokens so <code>@bound/lint</code> still checks colors, spacing,
+      motion, and RTL. When a UI pattern repeats across screens, add a locked primitive in four
+      steps: create the component and CSS Module under <code>packages/ui/src/components/</code>, add
+      its contract in <code>packages/contracts/src/data/components/</code>, export it from{' '}
+      <code>packages/ui/src/index.ts</code>, and run <code>npm run build</code> to regenerate
+      contracts, Markdown mirrors, <code>llms.txt</code>, and <code>@bound/mcp</code>.
+    </li>
+    <li>
+      <strong>Forms, sortable tables, and dates:</strong> <code>Field</code> and form controls pass
+      through <code>name</code>, <code>required</code>, <code>error</code>, and controlled{' '}
+      <code>value</code> / <code>onValueChange</code> props for React Hook Form, TanStack Form, or
+      native form actions. <code>Table</code> stays an intentionally thin semantic shell built to
+      wrap <code>@tanstack/react-table</code>. Date pickers and calendars are outside v0.1; native{' '}
+      <code>&lt;input type=&quot;date&quot;&gt;</code> remains allowed by{' '}
+      <code>bound/no-raw-html-controls</code>, or you can wrap a calendar library such as{' '}
+      <code>react-day-picker</code> inside your fork&apos;s <code>@bound/ui</code> package.
+    </li>
+  </ul>
+  <Fragment set:html={snippets.formTableRecipes} />
+</section>

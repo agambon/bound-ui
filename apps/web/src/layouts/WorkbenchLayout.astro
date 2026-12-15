@@ -1,0 +1,145 @@
+---
+import '../styles/layers.css';
+import '@bound/tokens/tokens.css';
+import '@bound/ui/base.css';
+import '@bound/ui/styles.css';
+import '../styles/reset.css';
+import '../styles/fonts.css';
+import '../styles/app.css';
+import { THEME_INIT_SCRIPT } from '@bound/ui/theme-script';
+import EmailEngage from '../components/static/EmailEngage.astro';
+import { GA4_ID } from '../lib/ga4';
+import { NEWSLETTER, SITE_CONFIG, absoluteUrl, websiteJsonLd } from '../lib/site';
+import { findToken } from '../lib/tokens';
+
+interface Props {
+  /** Page name without the brand suffix; the home page passes the full title. */
+  title: string;
+  description: string;
+  path: string;
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+  markdownAlternate?: string;
+  alternateText?: { readonly href: string; readonly title: string };
+  ogType?: 'website' | 'article';
+  dateModified?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+}
+
+const {
+  title,
+  description,
+  path,
+  jsonLd = [],
+  noindex = false,
+  markdownAlternate,
+  alternateText,
+  ogType = 'website',
+  dateModified,
+  ogImage: ogImagePath = '/og-image.png',
+  ogImageAlt: customOgImageAlt,
+} = Astro.props;
+
+const fullTitle =
+  path === '/' || title.endsWith(`| ${SITE_CONFIG.displayName}`)
+    ? title
+    : `${title} | ${SITE_CONFIG.displayName}`;
+const analyticsEnabled = GA4_ID !== '';
+const engageEndpoint = NEWSLETTER?.engage ? `${new URL(NEWSLETTER.endpoint).origin}/engage` : '';
+const canonical = absoluteUrl(path);
+const ogImage = absoluteUrl(ogImagePath);
+const ogImageAlt =
+  customOgImageAlt ??
+  `${SITE_CONFIG.displayName} card with token, contrast pair, component, and lint rule counts beside five light theme color swatches`;
+// Browser chrome color per theme, matching the sticky top bar (--bound-surface-subtle) from the
+// token manifest at build time. @bound/ui/theme-script and @bound/ui/theme copy the painted
+// theme's value from these data attributes into content.
+const chrome = findToken('--bound-surface-subtle')?.hexPreview;
+if (!chrome) throw new Error('--bound-surface-subtle has no hexPreview in the token manifest.');
+// Escaping "<" keeps any string inside the JSON from closing the script element early.
+const hasWebSite = jsonLd.some((node) => node['@type'] === 'WebSite');
+const structuredData = noindex
+  ? ''
+  : JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': hasWebSite ? jsonLd : [websiteJsonLd(), ...jsonLd],
+    }).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      content={chrome.light}
+      data-light={chrome.light}
+      data-dark={chrome.dark}
+      data-light-contrast={chrome['light-contrast']}
+      data-dark-contrast={chrome['dark-contrast']}
+    />
+    <script is:inline set:html={THEME_INIT_SCRIPT} />
+    {!noindex && engageEndpoint ? <EmailEngage endpoint={engageEndpoint} /> : null}
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE_CONFIG.author} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {markdownAlternate ? <link rel="alternate" type="text/markdown" href={markdownAlternate} /> : null}
+    {
+      alternateText ? (
+        <link rel="alternate" type="text/plain" href={alternateText.href} title={alternateText.title} />
+      ) : null
+    }
+    {
+      !noindex ? (
+        <>
+          <link rel="preload" href="/fonts/overused-grotesk-var.woff2" as="font" type="font/woff2" crossorigin />
+          <link rel="preload" href="/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin />
+        </>
+      ) : null
+    }
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    {
+      !noindex ? (
+        <>
+          <meta property="og:site_name" content={SITE_CONFIG.displayName} />
+          <meta property="og:locale" content="en_US" />
+          <meta property="og:title" content={fullTitle} />
+          <meta property="og:description" content={description} />
+          <meta property="og:type" content={ogType} />
+          <meta property="og:url" content={canonical} />
+          {ogType === 'article' && dateModified ? (
+            <meta property="article:modified_time" content={dateModified} />
+          ) : null}
+          <meta property="og:image" content={ogImage} />
+          <meta property="og:image:type" content="image/png" />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={ogImageAlt} />
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content={fullTitle} />
+          <meta name="twitter:description" content={description} />
+          <meta name="twitter:image" content={ogImage} />
+          <meta name="twitter:image:alt" content={ogImageAlt} />
+          <script type="application/ld+json" set:html={structuredData} />
+        </>
+      ) : null
+    }
+    {
+      analyticsEnabled ? (
+        <script>
+          import '../lib/analytics';
+        </script>
+      ) : null
+    }
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,125 @@
+@layer bound.components {
+  .status {
+    position: relative;
+  }
+
+  .statusBlock {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .statusInline {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-cell-pad-y);
+    min-inline-size: 0;
+  }
+
+  .skeleton {
+    box-sizing: border-box;
+    display: block;
+    /* border-subtle stays distinct on light, dark, and AAA canvas/elevated surfaces. */
+    background-color: var(--bound-border-subtle);
+  }
+
+  .text {
+    border-radius: var(--bound-radius-sm);
+  }
+
+  .text.sm {
+    block-size: var(--bound-text-xs);
+  }
+
+  .text.md {
+    block-size: var(--bound-text-sm);
+  }
+
+  .text.lg {
+    block-size: var(--bound-text-xl);
+  }
+
+  .block {
+    border-radius: var(--bound-radius-md);
+  }
+
+  .block.sm {
+    block-size: var(--bound-space-16);
+  }
+
+  .block.md {
+    block-size: calc(var(--bound-space-16) * 2);
+  }
+
+  .block.lg {
+    block-size: calc(var(--bound-space-16) * 3);
+  }
+
+  .circle {
+    flex-shrink: 0;
+    border-radius: var(--bound-radius-full);
+  }
+
+  .circle.sm {
+    inline-size: var(--bound-control-height-sm);
+    block-size: var(--bound-control-height-sm);
+  }
+
+  .circle.md {
+    inline-size: var(--bound-control-height-md);
+    block-size: var(--bound-control-height-md);
+  }
+
+  .circle.lg {
+    inline-size: var(--bound-control-height-lg);
+    block-size: var(--bound-control-height-lg);
+  }
+
+  .widthQuarter {
+    inline-size: 25%;
+  }
+
+  .widthHalf {
+    inline-size: 50%;
+  }
+
+  .widthThreeQuarters {
+    inline-size: 75%;
+  }
+
+  .widthFull {
+    inline-size: 100%;
+  }
+
+  .lastLine {
+    inline-size: 75%;
+  }
+
+  .animated {
+    animation: skeletonPulse var(--bound-duration-ambient) var(--bound-ease-in-out) infinite;
+  }
+
+  @keyframes skeletonPulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.55;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .skeleton {
+      background-color: Canvas;
+      border: 1px dashed GrayText;
+      animation: none;
+    }
+  }
+}

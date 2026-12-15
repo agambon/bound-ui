@@ -1,0 +1,60 @@
+---
+import WorkbenchLayout from '../../layouts/WorkbenchLayout.astro';
+import ComponentsIndexRoute from '../../islands/ComponentsIndexRoute';
+import { COMPONENT_GROUPS } from '../../lib/component-groups';
+import {
+  BASE_UI_COMPONENT_COUNT,
+  CONTRACTS,
+  EXCLUDED_PRIMITIVES,
+  NATIVE_COMPONENT_COUNT,
+  contractById,
+} from '../../lib/contracts';
+import { buildShellData, collectionPageGraph } from '../../lib/site';
+
+const shell = buildShellData('components');
+const title = `${CONTRACTS.length} Accessible React & Base UI Components`;
+const description = `Try live demos and read plain-text specs, props, and keyboard shortcuts for all ${CONTRACTS.length} accessible React components (${BASE_UI_COMPONENT_COUNT} on Base UI, ${NATIVE_COMPONENT_COUNT} native HTML).`;
+const groups = COMPONENT_GROUPS.map((group) => ({
+  id: group.id,
+  name: group.name,
+  shortLabel: group.shortLabel,
+  entries: group.ids.map((id) => {
+    const contract = contractById(id);
+    return {
+      id,
+      name: contract.displayName,
+      summary: contract.summary,
+      primitive: contract.baseUiPrimitive,
+      backingKind: contract.backing.kind,
+    };
+  }),
+}));
+const collectionItems = CONTRACTS.map((contract) => ({
+  name: contract.displayName,
+  path: `/components/${contract.id}/`,
+  description: contract.summary,
+}));
+---
+
+<WorkbenchLayout
+  title={title}
+  description={description}
+  path="/components/"
+  ogImage="/og-components.png"
+  ogImageAlt="Bound UI Components card showing Base UI and native HTML component counts beside contract-locked primitives and RTL, high contrast, density, and motion badges"
+  jsonLd={collectionPageGraph({
+    name: title,
+    path: '/components/',
+    description,
+    items: collectionItems,
+    breadcrumbName: 'Components',
+    imagePath: '/og-components.png',
+  })}
+>
+  <ComponentsIndexRoute
+    client:load
+    shell={shell}
+    groups={groups}
+    excludedPrimitives={EXCLUDED_PRIMITIVES}
+  />
+</WorkbenchLayout>

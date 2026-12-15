@@ -1,0 +1,127 @@
+@layer bound.components {
+  /* Label over control stack shared by Field, Select, and Combobox. */
+  .stack {
+    display: grid;
+    gap: var(--bound-space-1);
+    min-width: 0;
+    font-family: var(--bound-font-sans);
+  }
+
+  .label {
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+    line-height: var(--bound-leading-tight);
+    color: var(--bound-text-primary);
+  }
+
+  /*
+   * Shared text control chrome for Input, Textarea, Select trigger, and Combobox group.
+   * :where() gives the base classes zero specificity, so component modules that extend them
+   * (Combobox .group) win regardless of bundle order, while state pseudo classes still apply.
+   */
+  :where(.control) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--bound-control-height-md);
+    margin: 0;
+    padding: 0 var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-comp-input-border);
+    border-radius: var(--bound-comp-input-radius);
+    background-color: var(--bound-comp-input-bg);
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-sans);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-normal);
+  }
+
+  :where(.control)::placeholder {
+    color: var(--bound-text-muted);
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :where(.control):hover:not(:disabled, [data-disabled]) {
+      border-color: var(--bound-border-strong);
+    }
+  }
+
+  :where(.control):focus-visible,
+  :where(.control)[data-popup-open] {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  :where(.control)[data-invalid],
+  :where(.control)[aria-invalid='true'] {
+    border-color: var(--bound-status-danger-border);
+  }
+
+  :where(.control):disabled,
+  :where(.control)[data-disabled] {
+    background-color: var(--bound-disabled-bg);
+    color: var(--bound-disabled-fg);
+    cursor: not-allowed;
+  }
+
+  /* Every non-editable element matches :read-only, so only text fields get the inset fill. */
+  :where(.control):is(input, textarea):read-only:not(:disabled) {
+    background-color: var(--bound-surface-inset);
+  }
+
+  :where(.multiline) {
+    padding-block: var(--bound-space-2);
+    resize: vertical;
+  }
+
+  /* Button-shaped controls such as the Select trigger align a value with a trailing chevron. */
+  :where(.trigger) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .placeholder {
+    color: var(--bound-text-muted);
+  }
+
+  .adornment {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: var(--bound-icon-md);
+    height: var(--bound-icon-md);
+    color: var(--bound-text-secondary);
+  }
+
+  .adornment > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (pointer: coarse) {
+    :where(.control) {
+      min-height: 2.75rem;
+      font-size: var(--bound-text-base);
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where(.control) {
+      border: 1px solid CanvasText;
+    }
+
+    :where(.control):focus-visible,
+    :where(.control)[data-popup-open] {
+      outline: 2px solid Highlight;
+    }
+
+    :where(.control):disabled,
+    :where(.control)[data-disabled] {
+      border-color: GrayText;
+      color: GrayText;
+    }
+  }
+}

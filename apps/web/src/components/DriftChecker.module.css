@@ -1,0 +1,244 @@
+@layer bound.app {
+  .page {
+    display: grid;
+    gap: var(--bound-space-6);
+    padding: var(--bound-space-6);
+  }
+
+  .head {
+    display: grid;
+    gap: var(--bound-space-2);
+    max-width: 72ch;
+  }
+
+  .title {
+    font-size: var(--bound-type-h1-size);
+    font-weight: var(--bound-weight-bold);
+  }
+
+  .lead {
+    color: var(--bound-text-secondary);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--bound-space-5);
+    align-items: start;
+  }
+
+  .editorPane,
+  .resultsPane {
+    display: grid;
+    gap: var(--bound-space-4);
+    min-width: 0;
+    padding: var(--bound-space-5);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-lg);
+    background-color: var(--bound-surface-canvas);
+  }
+
+  .failure {
+    display: grid;
+    gap: var(--bound-space-3);
+    justify-items: start;
+  }
+
+  .paneTitle {
+    font-size: var(--bound-text-lg);
+    font-weight: var(--bound-weight-bold);
+  }
+
+  .resultsHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-3);
+  }
+
+  .fixBanner {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-3);
+  }
+
+  .fixSummary {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--bound-space-4);
+  }
+
+  .preset {
+    flex: 1 1 16rem;
+  }
+
+  .syntax {
+    display: grid;
+    gap: var(--bound-space-1);
+  }
+
+  .controlLabel {
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+    line-height: var(--bound-leading-tight);
+  }
+
+  /* Code editing reads in the monospace face with tabs and long lines preserved. */
+  .editor textarea {
+    min-height: 24rem;
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-sm);
+    font-variant-ligatures: none;
+    line-height: var(--bound-leading-relaxed);
+    tab-size: 2;
+    white-space: pre;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-3);
+  }
+
+  .status {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+
+  .panel {
+    display: grid;
+    gap: var(--bound-space-3);
+    min-width: 0;
+  }
+
+  .findings {
+    display: grid;
+    gap: var(--bound-space-2);
+  }
+
+  .finding {
+    display: grid;
+    gap: var(--bound-space-2);
+    padding: var(--bound-space-3) var(--bound-space-4);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+  }
+
+  .findingHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-2);
+  }
+
+  .rule {
+    font-size: var(--bound-text-sm);
+  }
+
+  .location {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .message {
+    font-size: var(--bound-text-sm);
+  }
+
+  .suggestion {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+
+  .note {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+
+  .diffHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-3);
+  }
+
+  .diff,
+  .json {
+    padding: var(--bound-space-3) 0;
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-inset);
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-relaxed);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .json {
+    padding: var(--bound-space-3);
+  }
+
+  .diff > code > span {
+    display: block;
+    padding-inline: var(--bound-space-3);
+  }
+
+  .add {
+    background-color: var(--bound-diff-add-bg);
+    color: var(--bound-diff-add-fg);
+  }
+
+  .remove {
+    background-color: var(--bound-diff-remove-bg);
+    color: var(--bound-diff-remove-fg);
+  }
+
+  .hunk {
+    color: var(--bound-syntax-keyword);
+  }
+
+  .meta {
+    color: var(--bound-text-secondary);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .context {
+    color: var(--bound-text-primary);
+  }
+
+  @media (width < 64rem) {
+    .page {
+      gap: var(--bound-space-4);
+      padding: var(--bound-space-4) var(--bound-space-3);
+    }
+
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .editorPane,
+    .resultsPane {
+      padding: var(--bound-space-4);
+    }
+
+    .title {
+      font-size: var(--bound-text-2xl);
+    }
+
+    .editor textarea {
+      min-height: 16rem;
+      font-size: var(--bound-text-base);
+    }
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "comp": {
+    "badge": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.full}",
+        "$description": "Badge corner radius.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    },
+    "button": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.md}",
+        "$description": "Button corner radius.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.2}",
+        "$description": "Gap between a button label and its icon or spinner.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    },
+    "input": {
+      "bg": {
+        "$type": "color",
+        "$value": "{surface.elevated}",
+        "$description": "Input and textarea fill.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border.default}",
+        "$description": "Input and textarea boundary.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.md}",
+        "$description": "Input, textarea, select, and combobox corner radius.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    },
+    "dialog": {
+      "bg": {
+        "$type": "color",
+        "$value": "{surface.elevated}",
+        "$description": "Dialog and alert dialog panel fill.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      },
+      "max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "rem"
+        },
+        "$description": "Maximum dialog panel width (512px).",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    },
+    "drawer": {
+      "bg": {
+        "$type": "color",
+        "$value": "{surface.elevated}",
+        "$description": "Drawer panel fill.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "rem"
+        },
+        "$description": "Drawer panel width (384px).",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    },
+    "menu": {
+      "bg": {
+        "$type": "color",
+        "$value": "{surface.elevated}",
+        "$description": "Menu popup fill.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    },
+    "popover": {
+      "bg": {
+        "$type": "color",
+        "$value": "{surface.elevated}",
+        "$description": "Popover panel fill.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    },
+    "tooltip": {
+      "bg": {
+        "$type": "color",
+        "$value": "{text.primary}",
+        "$description": "Tooltip fill; inverse of the page so tooltips read as transient.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{text.inverse}",
+        "$description": "Tooltip text.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      },
+      "max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "rem"
+        },
+        "$description": "Maximum tooltip width (320px).",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    },
+    "toast": {
+      "bg": {
+        "$type": "color",
+        "$value": "{surface.elevated}",
+        "$description": "Toast panel fill.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    },
+    "table": {
+      "header-bg": {
+        "$type": "color",
+        "$value": "{surface.subtle}",
+        "$description": "Table header row fill.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      },
+      "row": {
+        "hover": {
+          "$type": "color",
+          "$value": "{action.ghost.hover}",
+          "$description": "Table body row fill while hovered.",
+          "$extensions": {
+            "bound.tier": "scoped"
+          }
+        },
+        "height": {
+          "$type": "dimension",
+          "$value": "{control.height.md}",
+          "$description": "Minimum table body row height; follows density.",
+          "$extensions": {
+            "bound.tier": "scoped"
+          }
+        }
+      }
+    },
+    "palette": {
+      "max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "rem"
+        },
+        "$description": "Maximum command palette width (640px).",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    },
+    "card": {
+      "bg": {
+        "$type": "color",
+        "$value": "{surface.canvas}",
+        "$description": "Card container fill.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.lg}",
+        "$description": "Card corner radius.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    },
+    "progress": {
+      "track-bg": {
+        "$type": "color",
+        "$value": "{surface.inset}",
+        "$description": "Progress bar track fill.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      },
+      "fill-bg": {
+        "$type": "color",
+        "$value": "{action.primary.bg}",
+        "$description": "Progress bar indicator fill.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    },
+    "slider": {
+      "track-bg": {
+        "$type": "color",
+        "$value": "{surface.inset}",
+        "$description": "Slider track fill.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      },
+      "range-bg": {
+        "$type": "color",
+        "$value": "{action.primary.bg}",
+        "$description": "Slider active range fill.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    },
+    "avatar": {
+      "bg": {
+        "$type": "color",
+        "$value": "{surface.inset}",
+        "$description": "Avatar fallback container fill.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{text.primary}",
+        "$description": "Avatar fallback initials color.",
+        "$extensions": {
+          "bound.tier": "scoped"
+        }
+      }
+    }
+  }
+}

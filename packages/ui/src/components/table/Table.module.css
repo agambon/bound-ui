@@ -1,0 +1,88 @@
+@layer bound.components {
+  /* min-width: 0 lets the scroller shrink inside grid/flex parents; position: relative traps
+     any absolutely positioned cell children (such as visually-hidden text) inside the scroll box. */
+  .container {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+  }
+
+  /* Sticky headers need a bounded scroll box because the container is already a scroll container. */
+  .container:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  /* Scroll padding keeps a row reached by Tab or Shift+Tab from landing under the sticky header. */
+  .sticky {
+    max-height: 70dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-top: calc(var(--bound-comp-table-row-height) + var(--bound-space-2));
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: var(--bound-font-sans);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-normal);
+    color: var(--bound-text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .caption {
+    padding: var(--bound-cell-pad-y) var(--bound-cell-pad-x);
+    caption-side: top;
+    text-align: start;
+    font-weight: var(--bound-weight-semibold);
+    color: var(--bound-text-secondary);
+  }
+
+  .table th,
+  .table td {
+    height: var(--bound-comp-table-row-height);
+    padding: var(--bound-cell-pad-y) var(--bound-cell-pad-x);
+    border-bottom: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  .table thead th {
+    background-color: var(--bound-comp-table-header-bg);
+    color: var(--bound-text-secondary);
+    font-weight: var(--bound-weight-semibold);
+    white-space: nowrap;
+  }
+
+  .sticky thead th {
+    position: sticky;
+    top: 0;
+    z-index: var(--bound-z-sticky);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .table tbody tr:hover {
+      background-color: var(--bound-comp-table-row-hover);
+    }
+  }
+
+  .table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  @media (forced-colors: active) {
+    .container {
+      border: 1px solid CanvasText;
+    }
+
+    .table th,
+    .table td {
+      border-bottom: 1px solid CanvasText;
+    }
+  }
+}

@@ -1,0 +1,139 @@
+@layer bound.components {
+  .group {
+    box-sizing: border-box;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    gap: var(--bound-space-1);
+    padding: var(--bound-space-1);
+    border: var(--bound-border-width-thin) solid var(--bound-border-default);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-inset);
+  }
+
+  .indicator {
+    box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    /* physical: offsetLeft and offsetTop report physical padding-box coordinates */
+    left: 0;
+    z-index: 0;
+    width: var(--_tg-w, 0);
+    height: var(--_tg-h, 0);
+    border: var(--bound-border-width-thin) solid var(--bound-selected-border);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-selected-bg);
+    translate: var(--_tg-x, 0px) var(--_tg-y, 0px);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .group[data-indicator-ready='true'] .indicator {
+    opacity: 1;
+  }
+
+  .indicator[data-animated='true'] {
+    /* layout-animation: sliding pill stays critically damped so variable-width travel never overshoots the track */
+    transition:
+      translate var(--bound-duration-base) var(--bound-ease-standard),
+      width var(--bound-duration-base) var(--bound-ease-standard),
+      height var(--bound-duration-base) var(--bound-ease-standard);
+  }
+
+  .item {
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    border: var(--bound-border-width-thin) solid transparent;
+    border-radius: var(--bound-radius-sm);
+    background-color: transparent;
+    color: var(--bound-text-secondary);
+    font-family: var(--bound-font-sans);
+    font-weight: var(--bound-weight-medium);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--bound-duration-fast) var(--bound-ease-standard);
+  }
+
+  /* Keep small toggles at or above the 24px WCAG 2.2 target floor even in compact density. */
+  .sm {
+    height: max(var(--bound-space-6), calc(var(--bound-control-height-sm) - var(--bound-space-2)));
+    padding: 0 var(--bound-space-2);
+    font-size: var(--bound-text-xs);
+  }
+
+  .md {
+    height: calc(var(--bound-control-height-md) - var(--bound-space-2));
+    padding: 0 var(--bound-space-3);
+    font-size: var(--bound-text-sm);
+  }
+
+  .lg {
+    height: calc(var(--bound-control-height-lg) - var(--bound-space-2));
+    padding: 0 var(--bound-space-4);
+    font-size: var(--bound-text-base);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .item:hover:not([data-disabled]) {
+      color: var(--bound-text-primary);
+    }
+  }
+
+  .item[data-pressed] {
+    border-color: var(--bound-selected-border);
+    background-color: var(--bound-selected-bg);
+    color: var(--bound-selected-fg);
+  }
+
+  .group[data-indicator-ready='true'] .item[data-pressed] {
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  .item:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .item[data-disabled] {
+    color: var(--bound-disabled-fg);
+    cursor: not-allowed;
+  }
+
+  @media (pointer: coarse) {
+    .item {
+      min-inline-size: 2.75rem;
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .indicator {
+      display: none;
+    }
+
+    .group {
+      border: 1px solid CanvasText;
+    }
+
+    .item {
+      border: 1px solid transparent;
+    }
+
+    .item[data-pressed],
+    .group[data-indicator-ready='true'] .item[data-pressed] {
+      border: 2px solid Highlight;
+    }
+
+    .item:focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+}

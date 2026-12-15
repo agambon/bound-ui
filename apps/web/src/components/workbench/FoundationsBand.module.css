@@ -1,0 +1,358 @@
+@layer bound.app {
+  /* Typography, spacing roles, and canonical breakpoints band */
+  .foundations {
+    display: grid;
+    gap: var(--bound-space-4);
+    min-inline-size: 0;
+  }
+
+  .head {
+    display: grid;
+    gap: var(--bound-space-2);
+    max-inline-size: 68ch;
+  }
+
+  .sectionTitle {
+    font-size: var(--bound-text-lg);
+    font-weight: var(--bound-weight-bold);
+    scroll-margin-block-start: calc(3.5rem + var(--bound-space-6));
+  }
+
+  .sectionText {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+
+  .splitGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--bound-space-3);
+    min-inline-size: 0;
+  }
+
+  .panel {
+    display: grid;
+    gap: var(--bound-space-4);
+    align-content: start;
+    min-inline-size: 0;
+    padding: var(--bound-space-4);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .panelHead {
+    display: grid;
+    gap: var(--bound-space-1);
+  }
+
+  .blockTitle {
+    font-family: var(--bound-font-sans);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-semibold);
+    letter-spacing: var(--bound-tracking-normal);
+  }
+
+  .panelNote {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+  }
+
+  .ladder,
+  .meterList {
+    display: grid;
+    gap: var(--bound-space-1);
+    list-style: none;
+    min-inline-size: 0;
+  }
+
+  .interactiveItem {
+    min-inline-size: 0;
+  }
+
+  .interactiveItem > button {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    min-block-size: 2.75rem;
+    padding: var(--bound-space-2) var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-canvas);
+    text-align: start;
+    white-space: normal;
+  }
+
+  .interactiveItem[data-selected] > button {
+    border-color: var(--bound-selected-border);
+    background-color: var(--bound-selected-bg);
+  }
+
+  .ladderRow {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--bound-space-3);
+    min-inline-size: 0;
+  }
+
+  .tag {
+    color: var(--bound-text-secondary);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sampleH1,
+  .sampleH2,
+  .sampleH3,
+  .sampleH4,
+  .sampleH5,
+  .sampleH6 {
+    min-inline-size: 0;
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-display);
+    font-weight: var(--bound-weight-bold);
+    line-height: var(--bound-leading-tight);
+    overflow-wrap: break-word;
+  }
+
+  .sampleH1 {
+    font-size: var(--bound-type-h1-size);
+    letter-spacing: var(--bound-tracking-tight);
+  }
+
+  .sampleH2 {
+    font-size: var(--bound-type-h2-size);
+    letter-spacing: var(--bound-tracking-tight);
+  }
+
+  .sampleH3 {
+    font-size: var(--bound-type-h3-size);
+  }
+
+  .sampleH4 {
+    font-size: var(--bound-type-h4-size);
+  }
+
+  .sampleH5 {
+    font-size: var(--bound-type-h5-size);
+  }
+
+  .sampleH6 {
+    font-size: var(--bound-type-h6-size);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .rowMeta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--bound-space-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tokenName {
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-medium);
+    font-variant-ligatures: none;
+    overflow-wrap: anywhere;
+  }
+
+  .sizeValue {
+    color: var(--bound-text-secondary);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .proseBlock {
+    display: grid;
+    gap: var(--bound-space-3);
+    padding-block-start: var(--bound-space-4);
+    border-block-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .proseHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+  }
+
+  .proseLabel {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  .measureAction > button {
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    background-color: var(--bound-surface-canvas);
+  }
+
+  .measureAction[data-selected] > button {
+    border-color: var(--bound-selected-border);
+    background-color: var(--bound-selected-bg);
+  }
+
+  .proseSpecimen {
+    padding: var(--bound-space-3) var(--bound-space-4);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-inline-start: var(--bound-border-width-strong) solid var(--bound-action-primary-bg);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-canvas);
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-sm);
+  }
+
+  .meterRow {
+    display: grid;
+    gap: var(--bound-space-2);
+    min-inline-size: 0;
+  }
+
+  .meterHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+  }
+
+  .meterTrack {
+    display: block;
+    block-size: var(--bound-space-2);
+    overflow: hidden;
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-surface-inset);
+  }
+
+  .meterFill {
+    display: block;
+    inline-size: var(--meter-ratio);
+    block-size: 100%;
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-action-primary-bg);
+  }
+
+  .meterCaption {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+  }
+
+  .breakpointItem {
+    padding: var(--bound-space-2) var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-canvas);
+  }
+
+  .breakpointName {
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .rangeRef {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+  }
+
+  .easeRow {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--bound-space-3);
+    min-inline-size: 0;
+  }
+
+  .easeThumb {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    display: block;
+  }
+
+  .easeGrid {
+    fill: var(--bound-surface-subtle);
+    stroke: var(--bound-border-subtle);
+    stroke-width: 2;
+  }
+
+  .easeRef {
+    stroke: var(--bound-border-default);
+    stroke-width: 2;
+    stroke-dasharray: 4 4;
+  }
+
+  .easeStroke {
+    fill: none;
+    stroke: var(--bound-action-primary-bg);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .easeInfo {
+    display: grid;
+    gap: var(--bound-space-1);
+    min-inline-size: 0;
+  }
+
+  .motionLink {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: var(--bound-space-1);
+    color: var(--bound-text-link);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-semibold);
+    text-decoration: none;
+  }
+
+  .motionLink:hover {
+    color: var(--bound-text-link-hover);
+    text-decoration: underline;
+  }
+
+  @media (width < 64rem) {
+    .splitGrid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ladderRow {
+      grid-template-columns: 2rem minmax(0, 1fr);
+    }
+
+    .rowMeta {
+      grid-column: 2;
+      justify-content: flex-start;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .meterTrack {
+      border: 1px solid CanvasText;
+    }
+
+    .meterFill {
+      background-color: Highlight;
+    }
+
+    .easeStroke {
+      stroke: Highlight;
+    }
+
+    .interactiveItem[data-selected] > button,
+    .measureAction[data-selected] > button {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

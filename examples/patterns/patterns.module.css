@@ -1,0 +1,70 @@
+@layer bound.app {
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-stack-gap);
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-group-gap);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--bound-stack-gap);
+  }
+
+  .searchSlot {
+    flex: 1 1 16rem;
+    min-inline-size: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-inline-gap);
+  }
+
+  .numericCell {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .metaList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--bound-stack-gap);
+    margin: 0;
+  }
+
+  .metaTerm {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  .metaValue {
+    margin-block: var(--bound-space-1) 0;
+    margin-inline: 0;
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-sm);
+  }
+
+  .hint {
+    margin: 0;
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+
+  @media (width < 48rem) {
+    .metaList {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

@@ -1,0 +1,83 @@
+@layer bound.components {
+  .viewport {
+    position: fixed;
+    inset: 0;
+    z-index: var(--bound-z-overlay);
+    display: flex;
+    pointer-events: none;
+  }
+
+  .panel {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-panel-gap);
+    width: min(var(--bound-comp-drawer-width), 100vw);
+    height: 100dvh;
+    /* physical: docked to JS-resolved viewport edge */
+    margin-left: auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--bound-panel-pad);
+    /* physical: docked to JS-resolved viewport edge */
+    border-left: var(--bound-border-width-thin) solid var(--bound-border-default);
+    background-color: var(--bound-comp-drawer-bg);
+    color: var(--bound-text-primary);
+    box-shadow: var(--bound-shadow-popover);
+    font-family: var(--bound-font-sans);
+    outline: 0;
+    pointer-events: auto;
+    transform: translateX(var(--drawer-swipe-movement-x, 0px));
+    transition: transform var(--bound-duration-slow) var(--bound-ease-standard);
+  }
+
+  .panel[data-side='left'] {
+    /* physical: docked to JS-resolved viewport edge */
+    margin-right: auto;
+    /* physical: docked to JS-resolved viewport edge */
+    margin-left: 0;
+    /* physical: docked to JS-resolved viewport edge */
+    border-right: var(--bound-border-width-thin) solid var(--bound-border-default);
+    /* physical: docked to JS-resolved viewport edge */
+    border-left: 0;
+  }
+
+  .panel[data-starting-style],
+  .panel[data-ending-style] {
+    transform: translateX(100%);
+  }
+
+  .panel[data-side='left'][data-starting-style],
+  .panel[data-side='left'][data-ending-style] {
+    transform: translateX(-100%);
+  }
+
+  .panel[data-ending-style] {
+    transition-duration: var(--bound-duration-base);
+    transition-timing-function: var(--bound-ease-exit);
+  }
+
+  .panel[data-swiping] {
+    transition-duration: 0ms;
+  }
+
+  .content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--bound-panel-gap);
+    min-height: 0;
+  }
+
+  @media (forced-colors: active) {
+    .panel {
+      /* physical: docked to JS-resolved viewport edge */
+      border-left: 1px solid CanvasText;
+    }
+
+    .panel[data-side='left'] {
+      /* physical: docked to JS-resolved viewport edge */
+      border-right: 1px solid CanvasText;
+    }
+  }
+}

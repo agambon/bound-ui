@@ -1,0 +1,195 @@
+@layer bound.components {
+  /* Anchored near the top so results grow downward without the input jumping while filtering. */
+  .palette {
+    top: 15dvh;
+    gap: 0;
+    inline-size: min(var(--bound-comp-palette-max-width), calc(100vw - var(--bound-space-8)));
+    max-block-size: 70dvh;
+    padding: 0;
+    overflow: hidden;
+    border-color: var(--bound-border-default);
+    box-shadow: var(--bound-shadow-popover);
+    --_bound-dialog-y: 0px;
+  }
+
+  .searchBar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--bound-space-2);
+    min-block-size: var(--bound-control-height-lg);
+    padding-inline: var(--bound-space-4) var(--bound-space-2);
+    border-block-end: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .searchBar:focus-within {
+    border-block-end-color: var(--bound-border-default);
+  }
+
+  .searchIcon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--bound-icon-sm);
+    block-size: var(--bound-icon-sm);
+    color: var(--bound-text-muted);
+  }
+
+  .searchIcon > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .search {
+    box-sizing: border-box;
+    flex: 1;
+    min-inline-size: 0;
+    block-size: var(--bound-control-height-lg);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: var(--bound-text-primary);
+    font-family: inherit;
+    font-size: var(--bound-text-base);
+    outline: 0;
+  }
+
+  .search::placeholder {
+    color: var(--bound-text-muted);
+    opacity: 1;
+  }
+
+  .clearButton {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    block-size: var(--bound-control-height-sm);
+    margin: 0;
+    padding-inline: var(--bound-space-2);
+    border: var(--bound-border-width-thin) solid transparent;
+    border-radius: var(--bound-radius-sm);
+    background-color: transparent;
+    color: var(--bound-text-secondary);
+    font-family: inherit;
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-medium);
+    cursor: pointer;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .clearButton:hover {
+      background-color: var(--bound-action-ghost-hover);
+      color: var(--bound-text-primary);
+    }
+  }
+
+  .clearButton:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .results {
+    flex: 1;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--bound-space-2);
+  }
+
+  .group + .group {
+    margin-block-start: var(--bound-space-2);
+    padding-block-start: var(--bound-space-2);
+    border-block-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .groupLabel {
+    padding-inline: var(--bound-space-2);
+  }
+
+  .item {
+    min-block-size: var(--bound-control-height-md);
+    padding-inline: var(--bound-space-2);
+  }
+
+  .footer {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-3);
+    padding: var(--bound-space-2) var(--bound-space-4);
+    border-block-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    background-color: var(--bound-surface-subtle);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+  }
+
+  .hints {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-3);
+  }
+
+  .hintPair {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bound-space-1);
+  }
+
+  .keycap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--bound-space-5);
+    padding: 0 var(--bound-space-1);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-surface-canvas);
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-normal);
+  }
+
+  .count {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (width < 40rem) {
+    .hints {
+      display: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .clearButton,
+    .item {
+      min-block-size: 2.75rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .searchBar {
+      border-block-end: 1px solid CanvasText;
+    }
+
+    .searchBar:focus-within {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+
+    .footer {
+      border-block-start: 1px solid CanvasText;
+    }
+
+    .keycap {
+      border: 1px solid CanvasText;
+    }
+  }
+}

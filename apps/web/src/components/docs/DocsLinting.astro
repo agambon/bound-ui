@@ -1,0 +1,464 @@
+---
+import {
+  BREAKPOINTS,
+  ESLINT_ONLY_RULE_IDS,
+  FIXABLE_STYLELINT_RULE_IDS,
+  LINT_RULE_IDS,
+  STYLELINT_RULE_IDS,
+} from '@bound/contracts/literals';
+import { Table } from '@bound/ui';
+import type { DocsSnippets } from '../../lib/docs-snippets';
+import styles from '../../styles/Docs.module.css';
+
+interface Props {
+  snippets: Pick<
+    DocsSnippets,
+    | 'componentMapOverride'
+    | 'rulesOverride'
+    | 'eslint'
+    | 'eslintAgent'
+    | 'stylelint'
+    | 'baseline'
+    | 'codemodRun'
+    | 'codemodDiff'
+  >;
+}
+
+const { snippets } = Astro.props;
+const LINT_RULE_COUNT = LINT_RULE_IDS.length;
+const ESLINT_ONLY_RULES = new Set<string>(ESLINT_ONLY_RULE_IDS);
+const CSS_RULE_COUNT = STYLELINT_RULE_IDS.filter((id) => !ESLINT_ONLY_RULES.has(id)).length;
+const FIXABLE_CSS_RULE_COUNT = FIXABLE_STYLELINT_RULE_IDS.length;
+---
+
+<section id="linting" class={styles.section} aria-labelledby="linting-heading">
+  <h2 id="linting-heading">Automatic code checks (ESLint and Stylelint)</h2>
+  <p>
+    <code>@bound/lint</code> plugs {LINT_RULE_COUNT} design-system rules into ESLint 10 (for TSX and
+    Astro templates) and {CSS_RULE_COUNT} CSS rules into Stylelint 18 (for CSS files and Astro style
+    blocks). All {LINT_RULE_COUNT} rules default to <code>error</code> and share one engine from{' '}
+    <code>@bound/lint/core</code>, so CSS files, JSX inline styles, class helper calls (
+    <code>clsx</code>, <code>cn</code>, or <code>cva</code>), Tailwind arbitrary property utilities
+    (<code>[prop:value]</code>), Astro templates, the MCP server, and the browser Code Checker all
+    report identical diagnostics. Safe token auto-fixes apply only for near-exact matches through{' '}
+    <code>eslint --fix</code> (TSX and Astro), <code>stylelint --fix</code> ({FIXABLE_CSS_RULE_COUNT}{' '}
+    fixable CSS rules: near-exact colors, on-scale lengths, close unknown-token typos, exact font
+    weights, and exact <code>fast</code>/<code>base</code>/<code>slow</code> motion durations), MCP{' '}
+    <code>validate_snippet</code> <code>fixedCode</code>, and <a href="/checker/">/checker/</a>;
+    distant colors, layout rules, and non-allowlist motion rules are reported without autofix.
+  </p>
+  <p>
+    The {LINT_RULE_COUNT} rules are grouped below by concern: color and tokens, components and
+    inline styles, layout and responsive breakpoints, layering, motion governance, typography, and
+    direction and RTL.
+  </p>
+  <Table caption={`All ${LINT_RULE_COUNT} lint rules grouped by purpose`}>
+    <thead>
+      <tr>
+        <th scope="col">Rule</th>
+        <th scope="col">What it catches and key exemptions</th>
+        <th scope="col">Runs in</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>bound/no-hardcoded-color</code></th>
+        <td>
+          Hex colors, named colors, and color functions in CSS properties, SVG attributes, and
+          Tailwind palette, arbitrary value, or arbitrary property (<code>[color:...]</code>)
+          classes (auto-fixable only for near-exact token matches on single literals via ESLint,
+          Stylelint, MCP <code>fixedCode</code>, and Code Checker; distant colors are reported
+          without autofix)
+        </td>
+        <td class={styles.codeCell}>ESLint, Stylelint</td>
+      </tr>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>bound/no-off-scale-spacing</code></th>
+        <td>
+          Raw <code>px</code>, <code>rem</code>, and <code>em</code> values for spacing, corner
+          radius, and font size, plus off-scale Tailwind spacing, arbitrary radius, font-size, and
+          arbitrary property (<code>[padding:...]</code>) classes (auto-fixable when snapping to
+          scale via ESLint, Stylelint, MCP <code>fixedCode</code>, and Code Checker)
+        </td>
+        <td class={styles.codeCell}>ESLint, Stylelint</td>
+      </tr>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>bound/no-unknown-token</code></th>
+        <td>
+          <code>var(--bound-*)</code> names that do not exist, suggesting and auto-fixing close
+          matches across ESLint, Stylelint, MCP, and Code Checker
+        </td>
+        <td class={styles.codeCell}>ESLint, Stylelint</td>
+      </tr>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>bound/no-protected-token-override</code></th>
+        <td>
+          Redefining a locked token or a private <code>--_bound-full-*</code> full-motion source
+          variable anywhere outside <code>protectedTokenGlobs</code>
+        </td>
+        <td class={styles.codeCell}>ESLint, Stylelint</td>
+      </tr>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>bound/no-raw-html-controls</code></th>
+        <td>
+          10 contract-derived raw HTML elements that have a governed <code>@bound/ui</code>{' '}
+          replacement: <code>button</code>, <code>input</code>, <code>textarea</code>,{' '}
+          <code>select</code>, <code>dialog</code>, <code>fieldset</code>, <code>details</code>,{' '}
+          <code>hr</code>, <code>progress</code>, and <code>table</code>, plus typed{' '}
+          <code>&lt;input&gt;</code> controls (<code>checkbox</code>, <code>radio</code>,{' '}
+          <code>range</code>, and button types <code>submit</code>, <code>reset</code>,{' '}
+          <code>button</code>). 9 native input types without a governed replacement stay allowed (
+          <code>hidden</code>, <code>file</code>, <code>date</code>, <code>color</code>,{' '}
+          <code>time</code>, <code>datetime-local</code>, <code>month</code>, <code>week</code>,{' '}
+          <code>image</code>)
+        </td>
+        <td class={styles.codeCell}>ESLint</td>
+      </tr>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>bound/no-inline-style-drift</code></th>
+        <td>
+          Hardcoded colors and off-scale lengths inside JSX <code>style</code> objects and style
+          strings (auto-fixable for near-exact color and on-scale length matches on single values)
+        </td>
+        <td class={styles.codeCell}>ESLint</td>
+      </tr>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>bound/no-arbitrary-breakpoint</code></th>
+        <td>
+          Arbitrary <code>@media</code> width queries, Tailwind arbitrary{' '}
+          <code>min-[...]:</code> / <code>max-[...]:</code> variants, and Tailwind{' '}
+          <code>2xl:</code> / <code>max-2xl:</code> variants outside the canonical{' '}
+          <code>{BREAKPOINTS.sm}</code>, <code>{BREAKPOINTS.md}</code>, <code>{BREAKPOINTS.lg}</code>
+          , and <code>{BREAKPOINTS.xl}</code> scale (align Tailwind&apos;s <code>@theme</code> with{' '}
+          <code>--breakpoint-xl: {BREAKPOINTS.xl}</code> and <code>--breakpoint-2xl: initial</code>);
+          exempts <code>@container</code> and Tailwind <code>@min-[...]:</code> /{' '}
+          <code>@max-[...]:</code> container queries (suggestion only)
+        </td>
+        <td class={styles.codeCell}>ESLint, Stylelint</td>
+      </tr>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>bound/no-raw-vh</code></th>
+        <td>
+          Raw <code>vh</code> height units and Tailwind <code>h-screen</code> /{' '}
+          <code>min-h-screen</code> / <code>max-h-screen</code> that shift under mobile browser
+          chrome; exempts a <code>vh</code> declaration immediately followed by <code>dvh</code>,{' '}
+          <code>svh</code>, or <code>lvh</code> (suggestion only)
+        </td>
+        <td class={styles.codeCell}>ESLint, Stylelint</td>
+      </tr>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>bound/no-arbitrary-z-index</code></th>
+        <td>
+          Arbitrary <code>z-index</code> integers and Tailwind <code>z-*</code> classes; allows{' '}
+          <code>-1</code>, <code>0</code>, <code>1</code>, <code>auto</code>,{' '}
+          <code>--bound-z-*</code>, and <code>calc(... +/- 1)</code> (suggestion only, never
+          auto-fixed)
+        </td>
+        <td class={styles.codeCell}>ESLint, Stylelint</td>
+      </tr>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>bound/no-transition-all</code></th>
+        <td>
+          <code>transition: all</code>, <code>transition-property: all</code>, Tailwind{' '}
+          <code>transition-all</code>, and transitions that omit an explicit property name
+          (suggestion only)
+        </td>
+        <td class={styles.codeCell}>ESLint, Stylelint</td>
+      </tr>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>bound/no-arbitrary-motion</code></th>
+        <td>
+          Non-zero raw time literals (<code>300ms</code>, <code>0.25s</code>), raw timing functions
+          (<code>ease</code>, <code>ease-in</code>, <code>ease-out</code>, <code>ease-in-out</code>,{' '}
+          <code>cubic-bezier(...)</code>, functional <code>linear(...)</code>,{' '}
+          <code>steps(...)</code>, <code>step-start</code>, <code>step-end</code>), raw fallbacks in{' '}
+          <code>var(--x, 200ms)</code>, unregistered <code>var(--...)</code> references in duration
+          or easing properties, duration multipliers greater than <code>1</code> outside capped{' '}
+          <code>min(...)</code> stagger expressions, custom motion properties (
+          <code>--*-duration</code>, <code>--*-delay</code>, <code>--*-ease</code>,{' '}
+          <code>--*-easing</code>), Tailwind <code>duration-*</code>, <code>delay-*</code>,{' '}
+          <code>ease-*</code>, <code>animate-bounce</code>, <code>animate-ping</code>,{' '}
+          <code>animate-pulse</code>, and <code>animate-[...]</code> utilities, plus hardcoded JS
+          animation literals in Web Animations API <code>*.animate(...)</code> options and{' '}
+          <code>&lt;motion.* transition=&#123;&#123; ... &#125;&#125;&gt;</code> props (steering JS
+          consumers to <code>selectMotionTransition(...)</code>). Auto-fixes strictly in CSS and
+          Tailwind duration slots for exact positive millisecond matches against the interaction
+          allowlist (<code>--bound-duration-fast</code>, <code>--bound-duration-base</code>,{' '}
+          <code>--bound-duration-slow</code>); delays stay suggestion-only, and never auto-fixes to{' '}
+          <code>spinner</code>, <code>ambient</code>, <code>crossfade</code>, or spring tokens.
+          Exempts <code>0ms</code>/<code>0s</code>, <code>none</code>, bare <code>linear</code>,
+          bounded math expressions over <code>--bound-*</code> tokens, Tailwind{' '}
+          <code>duration-0</code> / <code>delay-0</code> / <code>ease-linear</code> /{' '}
+          <code>--bound-*</code> references, general timers (<code>setTimeout</code> /{' '}
+          <code>requestAnimationFrame</code>), and a preceding lowercase start-of-comment{' '}
+          <code>/* motion: reason */</code> escape hatch
+        </td>
+        <td class={styles.codeCell}>ESLint, Stylelint</td>
+      </tr>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>bound/no-layout-animation</code></th>
+        <td>
+          Layout-reflow properties (<code>width</code>, <code>height</code>,{' '}
+          <code>inline-size</code>, <code>block-size</code>, <code>top</code>/<code>right</code>/
+          <code>bottom</code>/<code>left</code>/<code>inset*</code>, <code>margin*</code>,{' '}
+          <code>padding*</code>, <code>border-*-width</code>, <code>font-size</code>,{' '}
+          <code>font-weight</code>, <code>line-height</code>, <code>letter-spacing</code>,{' '}
+          <code>gap</code>, <code>flex*</code>, <code>grid-template*</code>) in{' '}
+          <code>transition</code>, <code>transition-property</code>, <code>@keyframes</code>,{' '}
+          <code>will-change</code>, inline <code>style</code>, Tailwind{' '}
+          <code>transition-[...]</code> / <code>will-change-[...]</code> utilities, WAAPI{' '}
+          <code>*.animate(...)</code> keyframes, and <code>&lt;motion.*&gt;</code> target props (
+          <code>animate</code>, <code>initial</code>, <code>exit</code>, <code>whileHover</code>,{' '}
+          <code>whileTap</code>, <code>whileInView</code>, <code>whileFocus</code>), suggesting
+          compositor or paint alternatives (<code>transform</code>, <code>opacity</code>,{' '}
+          <code>clip-path</code>). Exempts <code>transition: none</code>, zero-duration transitions,
+          and a preceding <code>/* layout-animation: reason */</code> escape hatch (suggestion only)
+        </td>
+        <td class={styles.codeCell}>ESLint, Stylelint</td>
+      </tr>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>bound/require-reduced-motion</code></th>
+        <td>
+          Unguarded CSS <code>animation</code> / <code>animation-name</code>,{' '}
+          <code>scroll-behavior: smooth</code>, <code>@view-transition &#123; navigation: auto; &#125;</code>,
+          inline <code>style</code> animations and <code>scrollBehavior: &apos;smooth&apos;</code>,
+          bare Tailwind <code>animate-*</code>, <code>scroll-smooth</code>, and{' '}
+          <code>[scroll-behavior:smooth]</code> utilities, SVG SMIL tags (<code>&lt;animate&gt;</code>,{' '}
+          <code>&lt;animateTransform&gt;</code>, <code>&lt;animateMotion&gt;</code>), and unguarded
+          JS <code>*.animate(...)</code>, smooth-scroll calls (<code>behavior: &apos;smooth&apos;</code>
+          ), and <code>startViewTransition(...)</code> calls (intentionally leaving{' '}
+          <code>setTimeout</code>, <code>&lt;canvas&gt;</code>, and <code>&lt;video&gt;</code>{' '}
+          unflagged to avoid false positives). Passes when active CSS animations use registered{' '}
+          <code>--bound-duration-*</code> tokens whose <code>reduced</code> and <code>none</code>{' '}
+          values are <code>0ms</code> (excluding <code>spinner</code> and <code>crossfade</code>),
+          when the stylesheet overrides the selector under{' '}
+          <code>@media (prefers-reduced-motion: reduce)</code> plus both{' '}
+          <code>[data-motion=&quot;reduced&quot;]</code> and{' '}
+          <code>[data-motion=&quot;none&quot;]</code> (or{' '}
+          <code>[data-motion]:not([data-motion=&quot;full&quot;])</code>), when JS calls sit inside
+          a scope guarded by <code>resolveMotionForElement</code> /{' '}
+          <code>selectMotionTransition</code> / <code>useResolvedMotion</code> /{' '}
+          <code>prefers-reduced-motion</code>, when paired with Tailwind{' '}
+          <code>motion-reduce:animate-none</code> (or <code>motion-reduce:scroll-auto</code> for
+          smooth scroll), when wrapped in <code>@media (prefers-reduced-motion: no-preference)</code>{' '}
+          or Tailwind <code>motion-safe:</code> (note: these OS-only guards honor only the OS media
+          query; use zeroing <code>--bound-duration-*</code> tokens, dual overrides, or{' '}
+          <code>resolveMotionForElement</code> to honor all three <code>data-motion</code> modes),
+          or when preceded by a <code>/* reduced-motion: reason */</code> escape hatch (suggestion
+          only)
+        </td>
+        <td class={styles.codeCell}>ESLint, Stylelint</td>
+      </tr>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>bound/no-off-scale-font-weight</code></th>
+        <td>
+          Raw or off-scale font weights in CSS, inline styles, and Tailwind <code>font-*</code>{' '}
+          utilities; skips <code>@font-face</code>, <code>@property</code>, and{' '}
+          <code>@font-palette-values</code>, auto-fixes exact scale values (<code>400</code>,{' '}
+          <code>500</code>, <code>600</code>, <code>700</code>) to <code>--bound-weight-*</code> via
+          ESLint, Stylelint, MCP, and Code Checker, and suggests the nearest scale step for
+          off-scale weights
+        </td>
+        <td class={styles.codeCell}>ESLint, Stylelint</td>
+      </tr>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>bound/no-physical-direction</code></th>
+        <td>
+          Physical horizontal properties and Tailwind classes (such as <code>margin-left</code>,{' '}
+          <code>padding-right</code>, <code>left</code>, <code>right</code>,{' '}
+          <code>text-align: left</code>, <code>ml-*</code>, <code>pr-*</code>, and arbitrary{' '}
+          <code>[margin-left:...]</code>); supports a preceding{' '}
+          <code>/* physical: reason */</code> comment escape hatch on CSS declarations, TSX{' '}
+          <code>style</code> properties, and JSX attributes, and automatically exempts{' '}
+          <code>left-1/2 -translate-x-1/2</code> centering pairs (suggestion only)
+        </td>
+        <td class={styles.codeCell}>ESLint, Stylelint</td>
+      </tr>
+    </tbody>
+  </Table>
+
+  <h3>Default element map and per-rule overrides</h3>
+  <p>
+    The default <code>componentMap</code> is derived directly from component contracts so adding a
+    new governed replacement updates the linter automatically. Native <code>&lt;a&gt;</code> tags
+    stay unblocked by default because layout, card, and navigation anchors remain valid HTML while{' '}
+    <code>Link</code> and <code>LinkButton</code> govern styled links. In{' '}
+    <code>bound-guard.config.json</code>, set any tag to <code>false</code> to opt out of its
+    default check, or map a tag to your own component and import path per repository:
+  </p>
+  <Fragment set:html={snippets.componentMapOverride} />
+  <p>
+    Add an optional <code>rules</code> map in <code>bound-guard.config.json</code> to downgrade or
+    disable individual rules (<code>&apos;off&apos;</code>, <code>&apos;warn&apos;</code>, or{' '}
+    <code>&apos;error&apos;</code>) across ESLint, Stylelint, and MCP <code>validate_snippet</code>{' '}
+    from one file:
+  </p>
+  <Fragment set:html={snippets.rulesOverride} />
+
+  <h3>ESLint and Stylelint setup</h3>
+  <p>
+    Both configs below mirror <code>examples/</code>. Calling <code>loadBoundGuardConfig</code>{' '}
+    reads <code>bound-guard.config.json</code> and its built token manifest, throwing immediately if
+    the manifest is missing so an unbuilt checkout can never pass as clean. Passing{' '}
+    <code>config.rules</code> to <code>recommendedConfig</code> enables all {LINT_RULE_COUNT} rules
+    at their configured levels, inspects class strings inside <code>className</code>,{' '}
+    <code>class</code>, <code>class:list</code>, <code>clsx(...)</code>, <code>cn(...)</code>, and{' '}
+    <code>cva(...)</code>, and adds <code>no-restricted-imports</code> to block direct{' '}
+    <code>@base-ui/react</code> imports in governed apps.
+  </p>
+  <Fragment set:html={snippets.eslint} />
+  <p>
+    The Stylelint config runs all {CSS_RULE_COUNT} CSS rules (with <code>stylelint --fix</code> on{' '}
+    {FIXABLE_CSS_RULE_COUNT} fixable CSS rules: near-exact colors, on-scale lengths, close
+    unknown-token typos, exact font weights, and exact <code>fast</code>/<code>base</code>/
+    <code>slow</code> motion durations; distant colors, layout rules, and non-allowlist motion rules
+    are reported without autofix) across CSS files and Astro style blocks through{' '}
+    <code>recommendedStylelintRules(stylelintOptions, config.rules)</code>:
+  </p>
+  <Fragment set:html={snippets.stylelint} />
+
+  <h3>Legacy baseline ratchet</h3>
+  <p>
+    Legacy apps with existing hardcoded colors can adopt strict rules incrementally without blocking
+    unrelated pull requests. The baseline helper (<code>@bound/lint/baseline</code>) records
+    existing findings by file, rule, and message rather than line number, avoiding churn from
+    ordinary edits. CI fails only on new violations, and <code>assertBaselineShrinks</code> rejects
+    any baseline update that raises the total count.
+  </p>
+  <Fragment set:html={snippets.baseline} />
+
+  <h3 id="codemod">Example migration codemod</h3>
+  <p>
+    When a forked design system ships a breaking prop change, an AST codemod migrates call sites
+    safely in one pass instead of editing files by hand.{' '}
+    <code>scripts/codemods/migrate-v2.mjs</code> provides a working template: it renames{' '}
+    <code>Button intent</code> to <code>variant</code> (mapping <code>danger</code> to{' '}
+    <code>destructive</code>) and converts <code>Dialog confirmDestructive</code> into{' '}
+    <code>AlertDialog</code>, using targeted range edits that preserve surrounding quotes, comments,
+    and formatting.
+  </p>
+  <Fragment set:html={snippets.codemodRun} />
+  <Fragment set:html={snippets.codemodDiff} />
+  <p>
+    Any call site the script cannot safely rewrite automatically, such as a dynamic{' '}
+    <code>intent</code> expression or a computed <code>confirmDestructive</code> prop, is reported
+    for manual review and left untouched. Astro files are reported rather than edited. The command
+    exits <code>0</code> when every rewrite applied (converted <code>AlertDialog</code> call sites
+    still list the props to review), <code>2</code> when manual edits remain, and <code>1</code> on
+    a usage error, missing path, or parse failure.
+  </p>
+</section>
+
+<section id="rollout" class={styles.section} aria-labelledby="rollout-heading">
+  <h2 id="rollout-heading">Team rollout, trust tiers, and suppression guards</h2>
+  <p>
+    Design systems fail when humans experience them as policing, and AI coding tools fail when rules
+    exist only as prose requests. Bound UI separates the two: <strong>effortless for humans</strong>{' '}
+    (single-tag components that already handle focus traps, 44px touch targets, four themes, RTL,
+    and governed motion, plus a clear custom-UI lane in <code>@layer bound.app</code>), and{' '}
+    <strong>strict for machines</strong> (deterministic build, type, and lint checks that catch
+    mechanical drift in private before a human opens code review).
+  </p>
+
+  <h3>Four-step brownfield rollout</h3>
+  <ol class={styles.orderedList}>
+    <li>
+      <strong>Baseline existing debt first:</strong> snapshot current violations with{' '}
+      <code>@bound/lint/baseline</code> so legacy files never block unrelated pull requests while
+      new drift fails CI immediately.
+    </li>
+    <li>
+      <strong>Start with color and safe autofix:</strong> enable{' '}
+      <code>bound/no-hardcoded-color</code> and <code>eslint --fix</code> /{' '}
+      <code>stylelint --fix</code> first. Wait to enforce spacing and motion rules until your token
+      set covers every common pattern so agents never invent missing token names.
+    </li>
+    <li>
+      <strong>Hold AI-edited files to the target bar immediately:</strong> while legacy directories
+      stay on <code>warn</code> in <code>bound-guard.config.json</code>, run{' '}
+      <code>agentStrictConfig</code> (from <code>@bound/lint/eslint</code>) on staged or
+      agent-edited files so every <code>warn</code> escalates to <code>error</code> without
+      grandfathering legacy habits into generated code.
+    </li>
+    <li>
+      <strong>Promote warnings to errors as the baseline shrinks:</strong> use{' '}
+      <code>assertBaselineShrinks</code> in CI so debt only moves down.
+    </li>
+  </ol>
+
+  <h3>Action trust tiers</h3>
+  <p>
+    Bound UI separates automated changes by risk and confidence so neither scripts nor AI agents can
+    silently alter visual contracts:
+  </p>
+  <Table caption="Action trust tiers across tokens, linting, and CI">
+    <thead>
+      <tr>
+        <th scope="col">Tier</th>
+        <th scope="col">What runs automatically</th>
+        <th scope="col">Where it applies</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Safe auto-fix (high confidence, low risk)</th>
+        <td>
+          Deterministic in-place replacements only: near-exact colors, on-scale lengths, close token
+          typos, exact font weights, and exact <code>fast</code>/<code>base</code>/<code>slow</code>{' '}
+          CSS durations
+        </td>
+        <td>
+          <code>eslint --fix</code>, <code>stylelint --fix</code>, MCP <code>fixedCode</code>, and{' '}
+          <a href="/checker/">/checker/</a>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Suggestion plus human or agent decision</th>
+        <td>
+          Distant off-brand colors, raw HTML control replacements, z-index, physical directions,
+          breakpoints, layout animations, and reduced-motion guards
+        </td>
+        <td>Reported with exact locations and guidance; never silently rewritten</td>
+      </tr>
+      <tr>
+        <th scope="row">Protected approval gate (human sign-off required)</th>
+        <td>
+          Edits to <code>packages/tokens/src/protected/</code> (scales, semantic palettes, motion
+          bounds) and new component contracts
+        </td>
+        <td>
+          Blocked unless <code>ALLOW_PROTECTED_TOKEN_EDIT=1</code> or the{' '}
+          <code>approved-token-change</code> PR label and <code>.github/CODEOWNERS</code> approve
+        </td>
+      </tr>
+    </tbody>
+  </Table>
+
+  <h3>Auditable escape hatches and suppression guards</h3>
+  <p>
+    Coding agents iterating against a failing linter will often insert bare{' '}
+    <code>eslint-disable</code> comments to force a green build. Pair{' '}
+    <code>agentStrictConfig</code> with <code>requireBoundSuppressionReasonConfig</code> (mirrored
+    in <code>examples/eslint.agent.config.example.mjs</code>) to block blanket disables and require
+    a standard <code>-- &lt;reason&gt;</code> explanation on every suppression targeting a{' '}
+    <code>bound/*</code> rule. For CSS and CI waiver audits, call{' '}
+    <code>auditBoundSuppressions</code> from <code>@bound/lint/baseline</code>: one waiver is an
+    outlier, two is worth watching, and three for the same reason signals a missing component or
+    token.
+  </p>
+  <Fragment set:html={snippets.eslintAgent} />
+
+  <h3>What static linting does not catch</h3>
+  <p>
+    Green lint and TypeScript checks verify mechanical correctness, not visual judgment. In
+    particular, a hand-styled <code>&lt;div&gt;</code> card or <code>&lt;span&gt;</code> status pill
+    built entirely from valid <code>--bound-*</code> tokens passes every static rule even though{' '}
+    <code>Card</code> and <code>Badge</code> already exist in <code>@bound/ui</code>. Close that gap
+    in three ways: point agents at the CI-compiled golden screens in{' '}
+    <code>examples/patterns/</code> so they copy real compositions instead of inventing wrappers,
+    add one review check to every pull request (<em>does any new file duplicate a primitive in{' '}
+    <code>@bound/ui</code>?</em>), and layer a product-specific <code>DESIGN_PRINCIPLES.md</code>{' '}
+    plus Playwright screenshot review in your fork when you want automated checks on hierarchy,
+    density, and empty states.
+  </p>
+</section>

@@ -1,0 +1,13 @@
+---
+interface Props {
+  /** Full https://.../engage endpoint URL derived from PUBLIC_NEWSLETTER_ENDPOINT's origin. */
+  endpoint: string;
+}
+
+const { endpoint } = Astro.props;
+// Cookie-free ?et= reader engagement check: strips the token from the address bar immediately and
+// posts once after 2s of visible dwell plus a real user gesture.
+const script = `(function(){var g=${JSON.stringify(endpoint)},T=2e3,d=40,u=window.location.search||"",l=u.match(/(?:^\\?|&)et=([^&]*)/i);if(!l)return;var c=l[1]||"",i="";try{i=decodeURIComponent(c.replace(/\\+/g," ")).trim()}catch(e){i=c.trim()}try{var S=u.replace(/(?:^\\?|&)et=[^&]*/gi,"").replace(/^&/,"?"),_=window.location.pathname+S+window.location.hash;window.history.replaceState(window.history.state,"",_)}catch(e){}if(!i||i.length<20||i.length>512||i.indexOf("v1.")!==0)return;var r=T,w=0,s=!1,a=!1,m=!1,t=null,v=null,f=null;function M(){window.removeEventListener("wheel",y),window.removeEventListener("touchmove",n),window.removeEventListener("pointerdown",n),window.removeEventListener("touchstart",n),window.removeEventListener("keydown",n),window.removeEventListener("pointermove",E),document.removeEventListener("visibilitychange",p),t&&(clearTimeout(t),t=null)}function o(){if(!(m||!s||!a||document.visibilityState!=="visible")){m=!0,M();try{fetch(g,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({et:i}),mode:"cors",credentials:"omit",keepalive:!0}).catch(function(){})}catch(e){}}}function h(){s||t||document.visibilityState!=="visible"||(w=Date.now(),t=setTimeout(function(){s=!0,r=0,t=null,o()},r))}function p(){document.visibilityState==="visible"?h():t&&(r=Math.max(0,r-(Date.now()-w)),clearTimeout(t),t=null)}function n(e){e&&e.isTrusted===!1||(a=!0,o())}function y(e){e&&e.isTrusted===!1||e&&e.deltaX===0&&e.deltaY===0||(a=!0,o())}function E(e){if(!(e&&e.isTrusted===!1)){if(v===null){v=e.clientX,f=e.clientY;return}var L=e.clientX-v,b=e.clientY-f;L*L+b*b>=d*d&&(a=!0,o())}}window.addEventListener("wheel",y,{passive:!0}),window.addEventListener("touchmove",n,{passive:!0}),window.addEventListener("pointerdown",n,{passive:!0}),window.addEventListener("touchstart",n,{passive:!0}),window.addEventListener("keydown",n,{passive:!0}),window.addEventListener("pointermove",E,{passive:!0}),document.addEventListener("visibilitychange",p),h()})();`;
+---
+
+<script is:inline data-engage="2" set:html={script} />

@@ -1,0 +1,31 @@
+@layer bound.components {
+  .separator {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    margin: 0;
+    border: 0;
+  }
+
+  .horizontal {
+    width: 100%;
+    height: 0;
+    border-top: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .vertical {
+    align-self: stretch;
+    width: 0;
+    min-height: var(--bound-space-4);
+    border-inline-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  @media (forced-colors: active) {
+    .horizontal {
+      border-top-color: CanvasText;
+    }
+
+    .vertical {
+      border-inline-start-color: CanvasText;
+    }
+  }
+}

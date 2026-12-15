@@ -1,0 +1,856 @@
+{
+  "surface": {
+    "canvas": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [1, 0, 0],
+        "alpha": 1
+      },
+      "$description": "Page background behind all content. Do not use for raised cards or overlays; use --bound-surface-elevated.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.955, 0.005, 250],
+        "alpha": 1
+      },
+      "$description": "Quiet studio background for panels, toolbars, and code blocks. Do not use for floating dialogs or cards; use --bound-surface-elevated.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "elevated": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [1, 0, 0],
+        "alpha": 1
+      },
+      "$description": "Raised layers such as dialogs, drawers, popovers, menus, and cards. Do not use for the page canvas or recessed tracks; use --bound-surface-canvas or --bound-surface-inset.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "inset": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.92, 0.006, 250],
+        "alpha": 1
+      },
+      "$description": "Recessed wells such as inline code and grouped control tracks. Do not use for floating panels or page backgrounds; use --bound-surface-elevated or --bound-surface-canvas.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0, 0, 0],
+        "alpha": 0.68
+      },
+      "$description": "Translucent overlay behind modal dialogs and drawers.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0, 0, 0],
+        "alpha": 1
+      },
+      "$description": "Primary ink for headings, body text, and form labels. Do not use on dark inverted surfaces; use --bound-text-inverse.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.24, 0.01, 250],
+        "alpha": 1
+      },
+      "$description": "Supporting text such as descriptions and metadata. Do not use for primary headings or form control labels; use --bound-text-primary.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.34, 0.01, 250],
+        "alpha": 1
+      },
+      "$description": "Lowest emphasis readable text such as hints and timestamps. Do not use for primary labels, interactive controls, or body paragraphs; use --bound-text-primary or --bound-text-secondary.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [1, 0, 0],
+        "alpha": 1
+      },
+      "$description": "Text on inverse surfaces that use primary ink as background, such as tooltips. Do not use on primary buttons; use --bound-action-primary-fg.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "link": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.29, 0.05, 218],
+        "alpha": 1
+      },
+      "$description": "Inline link text.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "link-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.22, 0.036, 218],
+        "alpha": 1
+      },
+      "$description": "Inline link text while hovered.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "border": {
+    "subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.46, 0.01, 250],
+        "alpha": 1
+      },
+      "$description": "Decorative dividers and card outlines that do not identify a control. Do not use for form input borders; use --bound-border-default (WCAG 1.4.11 non-text contrast).",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "default": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.26, 0.01, 250],
+        "alpha": 1
+      },
+      "$description": "Boundaries that identify form controls; meets non-text contrast on every surface. Do not use for passive card dividers; use --bound-border-subtle.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.12, 0.008, 250],
+        "alpha": 1
+      },
+      "$description": "High emphasis boundaries such as checked controls and table header rules. Do not use for passive card borders; use --bound-border-subtle.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "action": {
+    "primary": {
+      "bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.29, 0.05, 218],
+          "alpha": 1
+        },
+        "$description": "Primary action button background. Do not use for status banners or active list rows; use --bound-status-*-bg or --bound-selected-bg.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      },
+      "hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.23, 0.038, 218],
+          "alpha": 1
+        },
+        "$description": "Primary action background while hovered.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      },
+      "active": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.18, 0.03, 218],
+          "alpha": 1
+        },
+        "$description": "Primary action background while pressed.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0],
+          "alpha": 1
+        },
+        "$description": "Label and icon color on primary actions.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      }
+    },
+    "secondary": {
+      "bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.91, 0.006, 250],
+          "alpha": 1
+        },
+        "$description": "Secondary action background.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      },
+      "hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.85, 0.008, 250],
+          "alpha": 1
+        },
+        "$description": "Secondary action background while hovered.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 1
+        },
+        "$description": "Label and icon color on secondary actions.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      }
+    },
+    "ghost": {
+      "hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 0.11
+        },
+        "$description": "Translucent hover fill for ghost actions, menu items, and table rows.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      }
+    },
+    "danger": {
+      "bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.38, 0.145, 27],
+          "alpha": 1
+        },
+        "$description": "Destructive action button background (delete, revoke, remove). Do not use for passive error banners; use --bound-status-danger-bg.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      },
+      "hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.31, 0.125, 27],
+          "alpha": 1
+        },
+        "$description": "Destructive action background while hovered.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0],
+          "alpha": 1
+        },
+        "$description": "Label and icon color on destructive actions.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      }
+    }
+  },
+  "selected": {
+    "bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.9, 0.036, 215],
+        "alpha": 1
+      },
+      "$description": "Background of the selected item in lists, menus, tabs, and toggle groups. Do not use for primary CTA buttons or highlighted text selection; use --bound-action-primary-bg or --bound-selection-bg.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.21, 0.034, 218],
+        "alpha": 1
+      },
+      "$description": "Text color of the selected item.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.29, 0.05, 218],
+        "alpha": 1
+      },
+      "$description": "Indicator stroke for the selected item.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "disabled": {
+    "bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.91, 0.006, 250],
+        "alpha": 1
+      },
+      "$description": "Background of disabled controls. Exempt from contrast minimums under WCAG 1.4.3.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.46, 0.01, 250],
+        "alpha": 1
+      },
+      "$description": "Text of disabled controls. Exempt from contrast minimums under WCAG 1.4.3.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "selection": {
+    "bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.29, 0.05, 218],
+        "alpha": 1
+      },
+      "$description": "Background of highlighted browser text selection (::selection). Do not use for selected UI controls; use --bound-selected-bg.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [1, 0, 0],
+        "alpha": 1
+      },
+      "$description": "Text color inside highlighted text selection.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "focus": {
+    "ring": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.29, 0.05, 218],
+        "alpha": 1
+      },
+      "$description": "Keyboard focus outline color.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "status": {
+    "success": {
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.33, 0.08, 150],
+          "alpha": 1
+        },
+        "$description": "Success message text and icons.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.955, 0.032, 150],
+          "alpha": 1
+        },
+        "$description": "Success message background.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.36, 0.09, 150],
+          "alpha": 1
+        },
+        "$description": "Success message outline.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      }
+    },
+    "warning": {
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.35, 0.08, 60],
+          "alpha": 1
+        },
+        "$description": "Warning message text and icons.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.96, 0.036, 85],
+          "alpha": 1
+        },
+        "$description": "Warning message background.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.4, 0.086, 65],
+          "alpha": 1
+        },
+        "$description": "Warning message outline.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      }
+    },
+    "danger": {
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.37, 0.14, 27],
+          "alpha": 1
+        },
+        "$description": "Danger message text and icons.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.95, 0.024, 25],
+          "alpha": 1
+        },
+        "$description": "Passive error or danger alert background paired with --bound-status-danger-fg. Do not use for destructive buttons; use --bound-action-danger-bg.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.4, 0.15, 27],
+          "alpha": 1
+        },
+        "$description": "Danger message outline.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      }
+    },
+    "info": {
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.34, 0.095, 250],
+          "alpha": 1
+        },
+        "$description": "Info message text and icons.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.95, 0.024, 250],
+          "alpha": 1
+        },
+        "$description": "Info message background.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.38, 0.105, 250],
+          "alpha": 1
+        },
+        "$description": "Info message outline.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      }
+    }
+  },
+  "syntax": {
+    "keyword": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.33, 0.14, 300],
+        "alpha": 1
+      },
+      "$description": "Code keywords.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "string": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.33, 0.08, 150],
+        "alpha": 1
+      },
+      "$description": "Code string literals.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "number": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.35, 0.09, 50],
+        "alpha": 1
+      },
+      "$description": "Code numeric literals.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "comment": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.34, 0.01, 250],
+        "alpha": 1
+      },
+      "$description": "Code comments.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "punct": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.24, 0.01, 250],
+        "alpha": 1
+      },
+      "$description": "Code punctuation and operators.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "fn": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.33, 0.105, 255],
+        "alpha": 1
+      },
+      "$description": "Code function and method names.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  },
+  "diff": {
+    "add": {
+      "bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.94, 0.05, 150],
+          "alpha": 1
+        },
+        "$description": "Background of added lines in a diff.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.3, 0.08, 150],
+          "alpha": 1
+        },
+        "$description": "Text of added lines in a diff.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      }
+    },
+    "remove": {
+      "bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.94, 0.027, 25],
+          "alpha": 1
+        },
+        "$description": "Background of removed lines in a diff.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.35, 0.13, 27],
+          "alpha": 1
+        },
+        "$description": "Text of removed lines in a diff.",
+        "$extensions": {
+          "bound.tier": "protected"
+        }
+      }
+    }
+  },
+  "shadow": {
+    "none": {
+      "$type": "shadow",
+      "$value": [],
+      "$description": "Flat layers with no elevation.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "sm": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0.55
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Low elevation for raised controls. High contrast mode pairs each shadow with a crisp outline.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "md": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0.72
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0.16
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 6,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -1,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Medium elevation for cards and drawers. High contrast mode pairs each shadow with a crisp outline.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "popover": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0.9
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 2,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0.24
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 8,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 24,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -4,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Floating layers such as popovers, menus, selects, and tooltips. High contrast mode pairs each shadow with a crisp outline.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
+  }
+}

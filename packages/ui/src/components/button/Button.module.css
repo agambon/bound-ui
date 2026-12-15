@@ -1,0 +1,208 @@
+@layer bound.components {
+  .button {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--bound-comp-button-gap);
+    margin: 0;
+    border: var(--bound-border-width-thin) solid transparent;
+    border-radius: var(--bound-comp-button-radius);
+    font-family: var(--bound-font-sans);
+    font-weight: var(--bound-weight-medium);
+    line-height: var(--bound-leading-tight);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: scale var(--bound-duration-fast) var(--bound-ease-exit);
+  }
+
+  .button:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .sm {
+    height: var(--bound-control-height-sm);
+    padding: 0 var(--bound-space-3);
+    font-size: var(--bound-text-xs);
+  }
+
+  .md {
+    height: var(--bound-control-height-md);
+    padding: 0 var(--bound-space-4);
+    font-size: var(--bound-text-sm);
+  }
+
+  .lg {
+    height: var(--bound-control-height-lg);
+    padding: 0 var(--bound-space-5);
+    font-size: var(--bound-text-base);
+  }
+
+  /* Icon-only buttons stay square at every density. */
+  .icon {
+    padding: 0;
+    aspect-ratio: 1;
+  }
+
+  .fullWidth {
+    width: 100%;
+  }
+
+  .primary {
+    background-color: var(--bound-action-primary-bg);
+    color: var(--bound-action-primary-fg);
+  }
+
+  .secondary {
+    border-color: var(--bound-border-default);
+    background-color: var(--bound-action-secondary-bg);
+    color: var(--bound-action-secondary-fg);
+  }
+
+  .secondary[data-popup-open] {
+    background-color: var(--bound-action-secondary-hover);
+  }
+
+  .secondary[aria-pressed='true'],
+  .ghost[aria-pressed='true'] {
+    border-color: var(--bound-selected-border);
+    background-color: var(--bound-selected-bg);
+    color: var(--bound-selected-fg);
+  }
+
+  .ghost {
+    background-color: transparent;
+    color: var(--bound-text-primary);
+  }
+
+  .ghost[data-popup-open] {
+    background-color: var(--bound-action-ghost-hover);
+  }
+
+  .destructive {
+    background-color: var(--bound-action-danger-bg);
+    color: var(--bound-action-danger-fg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .primary:hover {
+      background-color: var(--bound-action-primary-hover);
+    }
+
+    .secondary:hover {
+      background-color: var(--bound-action-secondary-hover);
+    }
+
+    .ghost:hover {
+      background-color: var(--bound-action-ghost-hover);
+    }
+
+    .secondary[aria-pressed='true']:hover,
+    .ghost[aria-pressed='true']:hover {
+      border-color: var(--bound-selected-border);
+      background-color: var(--bound-selected-bg);
+    }
+
+    .destructive:hover {
+      background-color: var(--bound-action-danger-hover);
+    }
+  }
+
+  .button:active:not(:disabled, [data-disabled], [aria-disabled='true'], [aria-busy='true']) {
+    scale: var(--bound-motion-scale-enter);
+  }
+
+  .primary:active {
+    background-color: var(--bound-action-primary-active);
+  }
+
+  /* Pending buttons are disabled for input but keep their variant colors so the action stays
+     recognizable while busy. */
+  .button:is(:disabled, [data-disabled], [aria-disabled='true']):not([aria-busy='true']) {
+    border-color: transparent;
+    background-color: var(--bound-disabled-bg);
+    color: var(--bound-disabled-fg);
+    cursor: not-allowed;
+  }
+
+  .button[aria-busy='true'] {
+    cursor: progress;
+  }
+
+  .spinner {
+    width: var(--bound-icon-sm);
+    height: var(--bound-icon-sm);
+    border: var(--bound-border-width-strong) solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: var(--bound-radius-full);
+    animation: spin var(--bound-duration-spinner) linear infinite;
+  }
+
+  .glyph {
+    display: inline-flex;
+    width: var(--bound-icon-md);
+    height: var(--bound-icon-md);
+  }
+
+  .sm .glyph {
+    width: var(--bound-icon-sm);
+    height: var(--bound-icon-sm);
+  }
+
+  .lg .glyph {
+    width: var(--bound-icon-lg);
+    height: var(--bound-icon-lg);
+  }
+
+  .glyph > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .sm,
+    .md {
+      min-height: 2.75rem;
+    }
+
+    .sm.icon,
+    .md.icon {
+      min-width: 2.75rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .button {
+      border: 1px solid ButtonText;
+    }
+
+    .ghost {
+      border: 1px solid transparent;
+    }
+
+    .secondary[aria-pressed='true'],
+    .ghost[aria-pressed='true'] {
+      border: 2px solid Highlight;
+    }
+
+    .button:focus-visible {
+      outline: 2px solid Highlight;
+    }
+
+    .button:is(:disabled, [data-disabled], [aria-disabled='true']):not([aria-busy='true']) {
+      border-color: GrayText;
+      color: GrayText;
+    }
+  }
+}

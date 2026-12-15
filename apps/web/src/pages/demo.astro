@@ -1,0 +1,27 @@
+---
+import WorkbenchLayout from '../layouts/WorkbenchLayout.astro';
+import DemoRoute from '../islands/DemoRoute';
+import { buildShellData, webApplicationGraph } from '../lib/site';
+
+const shell = buildShellData('demo');
+const title = 'Demo Workspace & Example Brand Skins';
+const description =
+  'Test nine token-only example brands across a composed Bound UI dashboard with verified WCAG contrast, nested ThemeProvider zones, RTL, density, and motion.';
+---
+
+<WorkbenchLayout
+  title={title}
+  description={description}
+  path="/demo/"
+  ogImage="/og-components.png"
+  ogImageAlt="Bound UI Demo workspace showing locked React components reshaped across multiple token-only example brands with verified contrast and governed motion"
+  jsonLd={webApplicationGraph({
+    name: title,
+    path: '/demo/',
+    description,
+    breadcrumbName: 'Demo',
+    imagePath: '/og-components.png',
+  })}
+>
+  <DemoRoute client:load shell={shell} />
+</WorkbenchLayout>

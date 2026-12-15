@@ -1,0 +1,32 @@
+/*
+ * Starter Tailwind CSS v4 entry point for applications adopting Bound UI.
+ * Declares the cascade layer order before importing Tailwind and Bound UI so
+ * @bound/ui component styles sit cleanly between Tailwind's base and utilities layers.
+ */
+@layer reset, theme, base, bound, components, utilities;
+
+@import 'tailwindcss';
+@import '@bound/tokens/tokens.css';
+@import '@bound/ui/base.css';
+@import '@bound/ui/styles.css';
+
+/* Align Tailwind responsive variants with Bound UI's four canonical rem breakpoints. */
+@theme {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 75rem;
+  --breakpoint-2xl: initial;
+}
+
+/* Map governed Bound UI motion tokens inline so scoped data-motion overrides stay live. */
+@theme inline {
+  --ease-standard: var(--bound-ease-standard);
+  --ease-enter: var(--bound-ease-enter);
+  --ease-exit: var(--bound-ease-exit);
+  --ease-in-out: var(--bound-ease-in-out);
+  --ease-spring: var(--bound-ease-spring);
+  --ease-spring-snappy: var(--bound-ease-spring-snappy);
+  --default-transition-duration: var(--bound-duration-fast);
+  --default-transition-timing-function: var(--bound-ease-standard);
+}

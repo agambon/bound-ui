@@ -1,0 +1,30 @@
+@layer bound.components {
+  .popover {
+    display: grid;
+    gap: var(--bound-space-2);
+    max-width: min(24rem, calc(100vw - var(--bound-space-8)));
+    padding: var(--bound-surface-pad);
+    background-color: var(--bound-comp-popover-bg);
+    line-height: var(--bound-leading-normal);
+    transition:
+      opacity var(--bound-duration-crossfade) var(--bound-ease-enter),
+      scale var(--bound-duration-spring-snappy) var(--bound-ease-spring-snappy);
+  }
+
+  .popover[data-ending-style] {
+    transition-duration: var(--bound-duration-crossfade), var(--bound-duration-fast);
+    transition-timing-function: var(--bound-ease-exit);
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  @media (forced-colors: active) {
+    .popover {
+      border: 1px solid CanvasText;
+    }
+  }
+}

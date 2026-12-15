@@ -1,0 +1,26 @@
+---
+import WorkbenchLayout from '../layouts/WorkbenchLayout.astro';
+import WorkbenchRoute from '../islands/WorkbenchRoute';
+import { buildShellData, webApplicationGraph } from '../lib/site';
+import { TOKENS } from '../lib/tokens';
+
+const shell = buildShellData('tokens');
+const description = `Explore ${TOKENS.length} OKLCH tokens across 4 themes, test your own brand accent with live WCAG proofs, and export W3C DTCG JSON.`;
+---
+
+<WorkbenchLayout
+  title="Design Tokens and Contrast"
+  description={description}
+  path="/tokens/"
+  ogImage="/og-tokens.png"
+  ogImageAlt="Bound UI Tokens and Contrast card showing OKLCH token and verified contrast pair counts beside Light, Dark, Light High Contrast, and Dark High Contrast theme previews"
+  jsonLd={webApplicationGraph({
+    name: 'Design Tokens and Contrast',
+    path: '/tokens/',
+    description,
+    breadcrumbName: 'Tokens',
+    imagePath: '/og-tokens.png',
+  })}
+>
+  <WorkbenchRoute client:load shell={shell} />
+</WorkbenchLayout>

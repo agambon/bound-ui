@@ -1,0 +1,155 @@
+@layer bound.app {
+  /* Core palette strip */
+  .stripSection {
+    display: grid;
+    gap: var(--bound-space-3);
+    min-inline-size: 0;
+    container-type: inline-size;
+  }
+
+  .stripHead {
+    display: grid;
+    gap: var(--bound-space-1);
+    max-inline-size: 68ch;
+  }
+
+  .stripTitle {
+    font-size: var(--bound-text-lg);
+    font-weight: var(--bound-weight-bold);
+  }
+
+  .stripLegend {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--bound-space-2);
+  }
+
+  @container (min-width: 64rem) {
+    .strip {
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
+  }
+
+  /* Positioned so visually hidden text stays inside the horizontally scrolled strip on phones. */
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    min-block-size: 5.5rem;
+    padding: var(--bound-space-1);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--swatch-bg);
+    color: var(--bound-text-primary);
+    text-decoration: none;
+    forced-color-adjust: none;
+  }
+
+  .tile:hover {
+    color: var(--bound-text-primary);
+  }
+
+  .tileChip {
+    display: grid;
+    padding: var(--bound-space-1) var(--bound-space-2);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-surface-canvas);
+    color: var(--bound-text-primary);
+    box-shadow: 0 0 0 1px var(--bound-border-subtle);
+  }
+
+  .tile[aria-current='true'] {
+    box-shadow:
+      0 0 0 2px var(--bound-surface-canvas),
+      0 0 0 4px var(--bound-selected-border);
+  }
+
+  .tileLabel {
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-semibold);
+    line-height: var(--bound-leading-tight);
+  }
+
+  .tileHex {
+    color: var(--bound-text-secondary);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--bound-leading-tight);
+    white-space: nowrap;
+  }
+
+  /* Live color chips */
+  .swatch,
+  .swatchLarge,
+  .swatchEmpty {
+    display: inline-block;
+    flex-shrink: 0;
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    border: var(--bound-border-width-thin) solid var(--bound-border-default);
+    border-radius: var(--bound-radius-sm);
+    forced-color-adjust: none;
+  }
+
+  .swatch,
+  .swatchLarge {
+    background-color: var(--swatch-bg);
+  }
+
+  .swatchLarge {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  .swatchEmpty {
+    border-style: dashed;
+  }
+
+  @media (width < 64rem) {
+    .strip {
+      grid-template-columns: none;
+      grid-auto-columns: 6rem;
+      grid-auto-flow: column;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      padding-block: var(--bound-space-1);
+      padding-inline: var(--bound-space-1) var(--bound-space-8);
+      scroll-padding-inline: var(--bound-space-1);
+      scroll-snap-type: x proximity;
+      /* physical: fade cue at trailing horizontal scroll edge */
+      mask-image: linear-gradient(to right, currentColor calc(100% - 2.5rem), transparent 100%);
+    }
+
+    :global([dir='rtl']) .strip {
+      /* physical: fade cue at trailing horizontal scroll edge in RTL */
+      mask-image: linear-gradient(to left, currentColor calc(100% - 2.5rem), transparent 100%);
+    }
+
+    .tile {
+      min-block-size: 4.5rem;
+      scroll-snap-align: start;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tile,
+    .swatch,
+    .swatchLarge,
+    .swatchEmpty {
+      border: 1px solid CanvasText;
+    }
+
+    .tile[aria-current='true'] {
+      outline: 3px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
+}

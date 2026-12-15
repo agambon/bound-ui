@@ -1,0 +1,266 @@
+---
+import { LINT_RULE_IDS } from '@bound/contracts/literals';
+import {
+  BOUND_MOTION_DURATIONS,
+  DEFAULT_MOTION_BOUNDS,
+  FULL_AMBIENT_MIN_MS,
+  FULL_SPINNER_MIN_MS,
+} from '@bound/tokens/motion';
+import { Table } from '@bound/ui';
+import { FORCED_COLORS_CAPTURES } from '../../data/a11y-evidence';
+import { CONTRACTS, EXCLUDED_PRIMITIVES } from '../../lib/contracts';
+import type { DocsSnippets } from '../../lib/docs-snippets';
+import { CORE_ROUTES } from '../../lib/routes';
+import { MANIFEST } from '../../lib/tokens';
+import styles from '../../styles/Docs.module.css';
+
+interface Props {
+  snippets: Pick<DocsSnippets, 'mcpConfig' | 'claudeHooks' | 'agents'>;
+}
+
+const { snippets } = Astro.props;
+const LINT_RULE_COUNT = LINT_RULE_IDS.length;
+const CORE_ROUTE_COUNT = CORE_ROUTES.length;
+// Every built HTML page: all governed component pages, the non-component core routes, and /404.html.
+const nonComponentCoreRoutes = CORE_ROUTES.filter(
+  (route) => route === '/components/' || !route.startsWith('/components/'),
+).length;
+const builtPageCount = CONTRACTS.length + nonComponentCoreRoutes + 1;
+const minZeta = DEFAULT_MOTION_BOUNDS.minDampingRatio;
+const maxOvershootPct = (
+  Math.exp((-Math.PI * minZeta) / Math.sqrt(1 - minZeta * minZeta)) * 100
+).toFixed(2);
+const reducedCrossfadeMs = BOUND_MOTION_DURATIONS.crossfade.reducedMs;
+const reducedSpinnerMs = BOUND_MOTION_DURATIONS.spinner.reducedMs;
+const PALETTE_LABELS = { light: 'light system palette', dark: 'dark system palette' } as const;
+---
+
+<section id="mcp" class={styles.section} aria-labelledby="mcp-heading">
+  <h2 id="mcp-heading">AI coding tools (MCP and AGENTS.md)</h2>
+  <p>
+    Without live access to your component contracts and token registry, AI coding assistants invent
+    prop names and fall back to hardcoded hex colors. <code>@bound/mcp</code> gives your editor or
+    agent direct, local access to the built component contracts, token manifest, canonical
+    breakpoints, and lint engine so it can look up real props, search valid tokens, and lint
+    generated code before showing it to you. On startup, <code>BOUND_MCP_INSTRUCTIONS</code> briefs
+    the assistant on component lookup, semantic spacing roles, canonical breakpoints, governed
+    motion tokens and reduced-motion guards, and snippet validation.
+  </p>
+  <p>
+    The server runs locally over standard input and output (JSON-RPC over stdio). It opens no
+    network ports and refuses any file path outside the configured workspace root, including through
+    symlinks or Windows junctions.
+  </p>
+
+  <h3>Setting up the MCP server</h3>
+  <p>
+    Inside a Bound UI checkout, no extra setup is required: the root <code>.mcp.json</code> already
+    registers the server, and clients that read project MCP files (such as Claude Code) offer to
+    start it once <code>npm run build</code> has generated <code>packages/mcp/dist</code>.
+  </p>
+  <p>
+    For a client configured outside the repository, point it at the built binary using absolute
+    paths. Pass <code>--root</code> with the workspace directory that holds{' '}
+    <code>bound-guard.config.json</code> and the token and contract manifests it references:
+  </p>
+  <Fragment set:html={snippets.mcpConfig} />
+  <p>
+    On Windows, write both paths with forward slashes (for example{' '}
+    <code>C:/projects/bound-ui/packages/mcp/dist/bin.js</code>). Node accepts forward slashes
+    directly, avoiding backslash escaping in JSON.
+  </p>
+
+  <Table caption="Tools the MCP server exposes">
+    <thead>
+      <tr>
+        <th scope="col">Tool</th>
+        <th scope="col">What it returns</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>list_components</code></th>
+        <td>
+          All {CONTRACTS.length} governed components with id, name, group, Base UI primitive, and
+          summary (with optional query filtering), plus all {EXCLUDED_PRIMITIVES.length}{' '}
+          intentionally excluded Base UI primitives and recommended alternatives
+        </td>
+      </tr>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>get_component_contract</code></th>
+        <td>
+          The full spec for one component: typed props, keyboard shortcuts, dos and don&apos;ts, and
+          a usage example
+        </td>
+      </tr>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>search_tokens</code></th>
+        <td>
+          Tokens matching a text query, filterable by tier and category, up to 50 per call. Querying{' '}
+          <code>&quot;breakpoint&quot;</code> (or <code>&quot;media&quot;</code>,{' '}
+          <code>&quot;responsive&quot;</code>, <code>&quot;screen&quot;</code>) also returns the
+          four canonical rem <code>breakpoints</code>. Whenever any returned token has{' '}
+          <code>category: &quot;motion&quot;</code>, the response attaches a{' '}
+          <code>motionSummary</code> with Bound UI&apos;s active house motion bounds and
+          reduced-motion policy alongside each token&apos;s <code>motion</code> metadata (reduced
+          and none values plus solved spring parameters)
+        </td>
+      </tr>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>validate_snippet</code></th>
+        <td>
+          Diagnostics for all {LINT_RULE_COUNT} rules (honoring <code>bound-guard.config.json</code>{' '}
+          <code>rules</code>) on TSX or CSS up to 64 KB within a 2 second time limit, plus{' '}
+          <code>fixedCode</code> with safe token fixes applied only for near-exact matches; distant
+          colors and layout rules are reported without autofix
+        </td>
+      </tr>
+    </tbody>
+  </Table>
+
+  <h3>Real-time edit hooks (Claude Code PostToolUse)</h3>
+  <p>
+    Waiting for pull-request CI makes AI feedback slow. Drop{' '}
+    <code>examples/claude-hooks.json</code> into <code>.claude/settings.json</code> to run{' '}
+    <code>eslint.agent.config.mjs --fix</code> on edited <code>.ts</code>/<code>.tsx</code>/
+    <code>.astro</code> files and <code>stylelint --fix</code> on edited <code>.css</code> files
+    right after every <code>Edit</code> or <code>Write</code> call, returning exact diagnostics into
+    the agent&apos;s immediate loop.
+  </p>
+  <Fragment set:html={snippets.claudeHooks} />
+
+  <h3>CI-verified golden patterns (examples/patterns/)</h3>
+  <p>
+    Models copy nearby code more reliably than long prose rules, and prose rots silently whenever a
+    prop changes. Bound UI ships four reference screens under <code>examples/patterns/</code> (
+    <code>SettingsFormPattern.tsx</code>, <code>FilterableTablePattern.tsx</code>,{' '}
+    <code>DestructiveConfirmPattern.tsx</code>, and <code>DetailDrawerPattern.tsx</code> with{' '}
+    <code>patterns.module.css</code>) that are typechecked by <code>npm run typecheck</code> and
+    linted by both ESLint and Stylelint in CI so they stay current on every commit.
+  </p>
+
+  <h3 id="agents">AGENTS.md starter</h3>
+  <p>
+    Drop this compact routing file into any repository adopting Bound UI so AI coding tools follow
+    your foundations, query <code>@bound/mcp</code>, and copy from <code>examples/patterns/</code>{' '}
+    from the first prompt without bloating the context window. The exact file is served raw at{' '}
+    <a href="/agents.md">/agents.md</a>, alongside the full machine-readable index at{' '}
+    <a href="/llms.txt">/llms.txt</a>.
+  </p>
+  <Fragment set:html={snippets.agents} />
+</section>
+
+<section id="accessibility" class={styles.section} aria-labelledby="accessibility-heading">
+  <h2 id="accessibility-heading">Accessibility verification</h2>
+  <p>
+    Automated checks run on every build and pull request to catch contrast, motion, semantic, and
+    focus regressions early; the third column records assistive-technology checks that still require
+    manual testing on real devices. For motion guardrails, touch ergonomics, and RTL wiring, see{' '}
+    <a href="#motion">Motion governance</a>, <a href="#components">Components</a>, and{' '}
+    <a href="#integration">App integration</a>.
+  </p>
+  <Table caption="Accessibility verification by method">
+    <thead>
+      <tr>
+        <th scope="col">Checked automatically</th>
+        <th scope="col">Simulated in the browser</th>
+        <th scope="col">Not yet tested by hand</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          WCAG 2.1 and APCA contrast for all {MANIFEST.contrastPairs.length} contrast pairs across
+          Light, Dark, Light High Contrast, and Dark High Contrast themes, plus{' '}
+          {MANIFEST.motionProofs.length} build-time motion proofs (enforcing damping floor{' '}
+          <code>{`zeta >= ${minZeta.toFixed(2)}`}</code> capping overshoot at {maxOvershootPct}%,
+          settling ceiling <code>{`<= ${DEFAULT_MOTION_BOUNDS.maxSettlingMs}ms`}</code> with calm
+          loader floors of spinner <code>{`>= ${FULL_SPINNER_MIN_MS}ms`}</code> and ambient{' '}
+          <code>{`>= ${FULL_AMBIENT_MIN_MS}ms`}</code>, bounded displacement, and complete{' '}
+          <code>reduced</code> and <code>none</code> collapse)
+        </td>
+        <td>
+          Windows forced colors via Chromium emulation: forced-colors mode is detected and control
+          borders remain solid and visible
+        </td>
+        <td>Screen-reader announcements in NVDA, JAWS, VoiceOver, and TalkBack</td>
+      </tr>
+      <tr>
+        <td>
+          Automated axe-core scans find zero critical or serious violations on all {builtPageCount}{' '}
+          built pages across Light, Dark, Light High Contrast, and Dark High Contrast themes in
+          Chromium on every push and pull request. Light mode is scanned again at 390px wide and
+          with a dialog, alert dialog, drawer, command palette, select list, and menu open. All{' '}
+          {CORE_ROUTE_COUNT} core pages repeat the four-theme scan in Firefox and Safari (WebKit) in{' '}
+          <code>npm run test:e2e</code>.
+        </td>
+        <td>
+          OS dark mode and increased contrast preferences (<code>prefers-color-scheme: dark</code>{' '}
+          and <code>prefers-contrast: more</code>), which compose independently across both light
+          and dark schemes and update the browser toolbar color when no override is saved
+        </td>
+        <td>Real Windows High Contrast themes with custom palettes</td>
+      </tr>
+      <tr>
+        <td>
+          Keyboard and RTL flows: focus returns to the trigger after dialogs and drawers close,
+          Escape in a nested list closes only that list while keeping a Combobox selection,
+          destructive confirmations focus Cancel first, failed confirmations stay open with an
+          inline alert, <code>ThemeProvider dir</code> propagates to portaled overlays without
+          remounting, and logical <code>Drawer</code> sides (defaulting to{' '}
+          <code>side=&quot;end&quot;</code>) resolve per direction
+        </td>
+        <td>
+          Reduced motion preferences (<code>prefers-reduced-motion: reduce</code> and{' '}
+          <code>data-motion=&quot;reduced&quot;</code>), collapsing spatial transitions and ambient
+          loops to zero (<code>--bound-motion-enabled: 0</code>), keeping a non-spatial{' '}
+          {reducedCrossfadeMs}ms opacity crossfade on overlays, and slowing spinners to{' '}
+          {reducedSpinnerMs}ms, plus developer opt-out{' '}
+          <code>data-motion=&quot;none&quot;</code> enforcing strict 0ms everywhere across nested
+          scopes and portaled overlays
+        </td>
+        <td>Speech input, switch access, and screen magnifiers</td>
+      </tr>
+      <tr>
+        <td>
+          Unique element IDs on every built page, and an accessible name on every control axe checks
+        </td>
+        <td>390px phone viewports, with zero horizontal overflow on the Tokens and Motion pages</td>
+        <td>Text-spacing overrides and 400 percent zoom on real devices</td>
+      </tr>
+    </tbody>
+  </Table>
+
+  {
+    FORCED_COLORS_CAPTURES.length > 0 ? (
+      <>
+        <h3>Windows High Contrast (forced colors)</h3>
+        <p>
+          When Windows High Contrast is active, the browser strips custom backgrounds and applies
+          the user&apos;s system palette. Every <code>@bound/ui</code> component includes{' '}
+          <code>@media (forced-colors: active)</code> fallbacks so borders, focus outlines, and
+          selected states stay visible.
+        </p>
+        <div class={styles.evidenceGrid}>
+          {FORCED_COLORS_CAPTURES.map((capture) => (
+            <figure class={styles.evidenceCard}>
+              <img
+                class={styles.evidenceImage}
+                src={capture.src}
+                width={capture.width}
+                height={capture.height}
+                loading="lazy"
+                decoding="async"
+                alt={`Design Tokens and Contrast page rendered by ${capture.browser} with forced colors active in the ${capture.palette} system palette`}
+              />
+              <figcaption class={styles.evidenceCaption}>
+                {capture.browser}, forced colors active, {PALETTE_LABELS[capture.palette]}. Captured{' '}
+                {capture.capturedAt}.
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </>
+    ) : null
+  }
+</section>
