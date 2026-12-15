@@ -83,10 +83,45 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
     <code>error</code> level (and keep it as an internal docs portal if useful). Inside an existing
     monorepo, copy <code>packages/*</code> and <code>bound-guard.config.json</code> into your
     workspace (or publish the five packages to your private npm registry) and omit{' '}
-    <code>apps/web/</code>. The runtime packages (<code>@bound/tokens</code>,{' '}
-    <code>@bound/contracts</code>, and <code>@bound/ui</code>) compile to standard ESM, TypeScript
-    declarations, and CSS layers for any React 19 app, while Node <code>22.23.4+</code>, ESLint 10,
-    Stylelint 18, and Astro 7 apply to this repository&apos;s lint and docs toolchain.
+    <code>apps/web/</code>. <code>@bound/tokens</code> and <code>@bound/contracts</code> are
+    framework-agnostic ESM and CSS packages, <code>@bound/ui</code> targets React 19, and Node{' '}
+    <code>22.23.4+</code>, ESLint 10, Stylelint 18, and Astro 7 apply to this repository&apos;s lint
+    and docs toolchain.
+  </p>
+
+  <h3>Using Bound UI without React</h3>
+  <p>
+    Only <code>@bound/ui</code> (the 39 locked components) and the JSX rules in{' '}
+    <code>@bound/lint/eslint</code> require React 19. The rest of the governance stack has zero
+    React dependency and works on Astro, Vue, Svelte, Angular, PHP, or plain HTML and CSS:
+  </p>
+  <ul class={styles.list}>
+    <li>
+      <strong>Tokens, proofs, and motion (<code>@bound/tokens</code>):</strong> emits standard CSS
+      custom properties (<code>tokens.css</code> and <code>tokens.unlayered.css</code>), W3C DTCG
+      JSON, all {MANIFEST.contrastPairs.length} WCAG and APCA contrast proofs, analytical CSS{' '}
+      <code>linear()</code> springs, and framework-free DOM helpers in{' '}
+      <code>@bound/tokens/motion</code>.
+    </li>
+    <li>
+      <strong>CSS drift linting (<code>@bound/lint/stylelint</code>):</strong> runs all 13 PostCSS
+      rules, safe token autofixes, and the baseline ratchet across <code>.css</code>,{' '}
+      <code>.astro</code>, <code>.vue</code>, and <code>.svelte</code> files (via{' '}
+      <code>postcss-html</code>).
+    </li>
+    <li>
+      <strong>Pre-paint theming, base CSS, and MCP:</strong> <code>THEME_INIT_SCRIPT</code> (
+      <code>@bound/ui/theme-script</code>) is plain inline JavaScript, <code>base.css</code> is
+      plain CSS, and <code>@bound/mcp</code> token lookup and CSS snippet validation run without
+      React.
+    </li>
+  </ul>
+  <p>
+    In Astro sites (like this documentation site), you can run CSS governance everywhere and mount{' '}
+    <code>@bound/ui</code> as React islands only where interactive controls live. In Vue, Svelte,
+    PHP, or vanilla HTML apps, drop <code>@bound/ui</code>, keep <code>@bound/tokens</code> +{' '}
+    <code>@bound/lint/stylelint</code> + <code>bound-guard.config.json</code>, and style your
+    stack&apos;s own primitives with <code>--bound-*</code> tokens.
   </p>
 
   <h3>Rebranding beyond accent color and syncing with Figma</h3>

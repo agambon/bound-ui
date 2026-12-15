@@ -129,6 +129,8 @@ function buildDocsMarkdown(): string {
       '4. Run `npm run ci:check` to verify formatting, TypeScript types, ESLint and Stylelint rules, unit tests, and repository hygiene.',
       '',
       'Protected-token edits require `ALLOW_PROTECTED_TOKEN_EDIT=1` locally (or the `approved-token-change` PR label in CI). Update `.github/CODEOWNERS` and `PRODUCTION_HOST` in `site.config.ts` before deploying.',
+      '',
+      '**Using Bound UI without React:** Only `@bound/ui` (the 39 components) and the JSX rules in `@bound/lint/eslint` require React 19. `@bound/tokens` (CSS variables, contrast and motion proofs, W3C DTCG JSON, and DOM helpers in `@bound/tokens/motion`), `@bound/lint/stylelint` (all 13 PostCSS rules and autofix across `.css`, `.astro`, `.vue`, and `.svelte`), `THEME_INIT_SCRIPT`, `base.css`, and `@bound/mcp` token and CSS validation have zero React dependency. Astro sites can mix static CSS governance with `@bound/ui` islands, while Vue, Svelte, PHP, and vanilla HTML apps can keep `@bound/tokens`, Stylelint, and `bound-guard.config.json` with their own primitives.',
     ].join('\n'),
     '## App integration',
     [
