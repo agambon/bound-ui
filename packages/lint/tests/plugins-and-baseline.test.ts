@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as astroParser from 'astro-eslint-parser';
 import { Linter } from 'eslint';
@@ -7,6 +8,7 @@ import tseslint from 'typescript-eslint';
 import { describe, expect, it } from 'vitest';
 import { LINT_RULE_IDS } from '@bound/contracts/literals';
 import { loadBoundGuardConfig } from '../src/config/index.js';
+import { resolveRepoRelative } from '../src/repo-path.js';
 import {
   assertBaselineShrinks,
   auditBoundSuppressions,
@@ -714,23 +716,69 @@ describe('Stylelint 18 plugin', () => {
   });
 
   it('anchors Stylelint protectedTokenGlobs to options.rootDir', async () => {
-    const anchored = { ...ruleOptions, rootDir: 'F:\\repo' };
+    const virtualRoot = path.resolve('virtual-bound-repo');
+    const anchored = { ...ruleOptions, rootDir: virtualRoot };
     const code = ':root { --bound-action-primary-bg: oklch(0.45 0.09 220); }';
     const realProtected = await stylelint.lint({
       code,
-      codeFilename: 'F:\\repo\\packages\\tokens\\src\\protected\\theme.css',
+      codeFilename: path.join(virtualRoot, 'packages', 'tokens', 'src', 'protected', 'theme.css'),
       config: config(anchored),
     });
     expect(realProtected.results[0]?.warnings).toEqual([]);
 
     const vendored = await stylelint.lint({
       code,
-      codeFilename: 'F:\\repo\\apps\\web\\src\\vendor\\packages\\tokens\\src\\protected\\theme.css',
+      codeFilename: path.join(
+        virtualRoot,
+        'apps',
+        'web',
+        'src',
+        'vendor',
+        'packages',
+        'tokens',
+        'src',
+        'protected',
+        'theme.css',
+      ),
       config: config(anchored),
     });
     expect(vendored.results[0]?.warnings.map((w) => w.rule)).toEqual([
       'bound/no-protected-token-override',
     ]);
+  });
+
+  it('resolveRepoRelative keeps Windows, UNC, POSIX, and mismatched-OS paths anchored', () => {
+    expect(
+      resolveRepoRelative('F:\\repo\\packages\\tokens\\src\\protected\\theme.css', 'F:\\repo', '/'),
+    ).toBe('packages/tokens/src/protected/theme.css');
+    expect(
+      resolveRepoRelative(
+        'F:\\repo\\apps\\web\\src\\vendor\\packages\\tokens\\src\\protected\\theme.css',
+        'F:\\repo',
+        '/',
+      ),
+    ).toBe('apps/web/src/vendor/packages/tokens/src/protected/theme.css');
+    expect(
+      resolveRepoRelative(
+        '\\\\server\\share\\packages\\tokens\\src\\protected\\theme.css',
+        'F:\\repo',
+        '/',
+      ),
+    ).toMatch(/^\.\.\//);
+    expect(
+      resolveRepoRelative(
+        '/home/runner/work/bound-ui/packages/tokens/src/protected/theme.css',
+        'F:\\repo',
+        '/home/runner/work/bound-ui',
+      ),
+    ).toMatch(/^\.\.\//);
+    expect(
+      resolveRepoRelative(
+        '/srv/repo/apps/web/src/vendor/packages/tokens/src/protected/theme.css',
+        '/srv/repo',
+        '/srv/repo',
+      ),
+    ).toBe('apps/web/src/vendor/packages/tokens/src/protected/theme.css');
   });
 
   it('rejects rule options without a tokens manifest', async () => {

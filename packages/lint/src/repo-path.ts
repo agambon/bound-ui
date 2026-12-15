@@ -5,7 +5,7 @@ function isWindowsDrivePath(value: string): boolean {
 }
 
 function isAbsoluteAny(value: string): boolean {
-  return value.startsWith('/') || isWindowsDrivePath(value);
+  return value.startsWith('/') || value.startsWith('\\') || isWindowsDrivePath(value);
 }
 
 /**
