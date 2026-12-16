@@ -35,7 +35,10 @@ function walk(dir: string, out: string[] = []): string[] {
 }
 
 function htmlPages(): string[] {
-  return walk(DIST).filter((file) => file.endsWith('.html'));
+  return walk(DIST).filter(
+    (file) =>
+      file.endsWith('.html') && !fs.readFileSync(file, 'utf8').includes('http-equiv="refresh"'),
+  );
 }
 
 /** Every JS chunk a page can load: its scripts, island components and renderers, and their imports. */
@@ -152,6 +155,12 @@ describe.skipIf(!HAS_DIST)('apps/web static build', () => {
     expect(read('docs.md')).toContain('## Quickstart');
     expect(() => JSON.parse(read('tokens.dtcg.json'))).not.toThrow();
     expect(read('robots.txt')).toMatch(/^Sitemap: https?:\/\/\S+\/sitemap-index\.xml$/m);
+    const demoStub = read('demo/index.html');
+    expect(demoStub).toContain('http-equiv="refresh" content="0;url=/create/"');
+    expect(demoStub).toContain('name="robots" content="noindex"');
+    const sitemapChunk = read('sitemap-0.xml');
+    expect(sitemapChunk).toContain('/create/</loc>');
+    expect(sitemapChunk).not.toContain('/demo/</loc>');
   });
 
   it('serves the AGENTS.md starter raw at /agents.md, byte for byte', () => {

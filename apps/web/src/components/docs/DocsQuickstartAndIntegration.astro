@@ -126,11 +126,31 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
 
   <h3>Rebranding beyond accent color and syncing with Figma</h3>
   <p>
-    The <a href="/tokens/">Tokens page</a> Brand Accent Playground re-themes your brand accent in
-    minutes, and the <a href="/demo/">Demo workspace</a> demonstrates how
-    swapping token JSON alone reshapes the exact same locked components into Editorial, Swiss Mono,
-    and Rounded example brands with zero component CSS edits. Non-accent brand identity lives in
-    three token files:
+    The <a href="/create/">Create Theme Workbench</a> lets you combine six verified token axes
+    (neutral base, continuous OKLCH accent or monochrome CTA, corner radius, typography, density,
+    and motion feel) on a live composed workspace and export <code>bound.theme.json</code> or{' '}
+    <code>tokens.css</code>. Compile your theme locally with{' '}
+    <code>npx @boundui/cli tokens build --theme bound.theme.json --out src/styles/bound-tokens</code>{' '}
+    to verify all contrast pairs and motion proofs, plus emit{' '}
+    <code>tokens.tailwind.css</code> (<code>@theme inline</code> bridge for Tailwind v4) and{' '}
+    <code>tokens.dtcg.json</code>.
+  </p>
+  <p>
+    For Figma sync, import <code>tokens.dtcg.json</code> (or <code>bound.theme.json</code>) through
+    Tokens Studio or Figma&apos;s native W3C DTCG Variables importer. Note plainly that Bound UI
+    ships W3C DTCG token sync today and does not ship a Figma component kit yet. Runtime per-tenant
+    theme switching is also outside the default single-brand build model.
+  </p>
+  <p>
+    When extending a project installed from npm, configure <code>localComponentsDir</code> in{' '}
+    <code>bound-guard.config.json</code> and run{' '}
+    <code>npx @boundui/cli scaffold StatusBanner</code> to create a local governed component whose
+    <code>.contract.json</code> registers automatically in <code>@boundui/mcp</code> and{' '}
+    <code>@boundui/lint</code>. For validated forms, use React Hook Form&apos;s{' '}
+    <code>Controller</code> with <code>Field</code> (see <code>ReactHookFormZodPattern.tsx</code>)
+    or React 19 <code>useActionState</code> + <code>FormData</code> + <code>Button</code>{' '}
+    <code>name</code>/<code>value</code> intent submits (see{' '}
+    <code>ServerActionFormPattern.tsx</code>). Non-accent brand identity lives in three token files:
   </p>
   <ul class={styles.list}>
     <li>

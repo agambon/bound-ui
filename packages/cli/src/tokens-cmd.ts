@@ -1,12 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildTokens, type TokenSourceOverrides } from '@boundui/tokens/build';
+import { compileThemeRecipe, parseThemeJsonFile } from '@boundui/tokens/theme-recipe';
 
 export interface RunTokensBuildOptions {
   readonly cwd: string;
   readonly outDir?: string | undefined;
   readonly sourcesDir?: string | undefined;
   readonly overridesFile?: string | undefined;
+  readonly themeFile?: string | undefined;
   readonly configFile?: string | undefined;
   readonly updateConfig?: boolean | undefined;
 }
@@ -30,11 +32,17 @@ function registerProtectedOutputGlob(cwd: string, outDir: string, configPath: st
 export async function runTokensBuild(options: RunTokensBuildOptions) {
   const cwd = path.resolve(options.cwd);
   const outDir = path.resolve(cwd, options.outDir ?? 'src/styles/bound-tokens');
-  const overrides = options.overridesFile
-    ? (JSON.parse(
-        fs.readFileSync(path.resolve(cwd, options.overridesFile), 'utf8'),
-      ) as TokenSourceOverrides)
-    : undefined;
+  let overrides: TokenSourceOverrides | undefined;
+  if (options.themeFile) {
+    const recipe = parseThemeJsonFile(
+      JSON.parse(fs.readFileSync(path.resolve(cwd, options.themeFile), 'utf8')),
+    );
+    overrides = compileThemeRecipe(recipe).tokenOverrides;
+  } else if (options.overridesFile) {
+    overrides = JSON.parse(
+      fs.readFileSync(path.resolve(cwd, options.overridesFile), 'utf8'),
+    ) as TokenSourceOverrides;
+  }
 
   const result = await buildTokens({
     sourcesDir: options.sourcesDir ? path.resolve(cwd, options.sourcesDir) : undefined,

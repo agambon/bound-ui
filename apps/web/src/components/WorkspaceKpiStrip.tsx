@@ -1,26 +1,37 @@
 import { useEffect, useRef } from 'react';
 import { Badge, Card, Progress, ThemeProvider } from '@boundui/ui';
 import type { ThemeMode } from '@boundui/tokens';
-import type { ColorScheme, ContrastMode } from '@boundui/contracts/literals';
-import type { StatusTone } from '@boundui/contracts/literals';
+import type { ColorScheme, ContrastMode, StatusTone } from '@boundui/contracts/literals';
 import {
-  ALL_EXAMPLE_BRAND_VAR_NAMES,
+  applyCompiledRecipeVars,
+  clearCompiledRecipeVars,
   getInvertedThemeMode,
-  resolveExampleBrandVars,
-  type ExampleBrandSpec,
+  type CompiledThemeRecipe,
+  type DemoLayoutOptions,
 } from './workspace-brand-skins';
 import { SEAT_LIMIT, type WorkspaceMember } from './workspace-preview-data';
 import { ApproverBars, SeatSparkline } from './WorkspaceMicroCharts';
 import styles from './WorkspacePreview.module.css';
 
 interface WorkspaceKpiStripProps {
-  readonly brand: ExampleBrandSpec;
+  readonly isDefaultRecipe: boolean;
+  readonly compiled: CompiledThemeRecipe;
+  readonly layout: DemoLayoutOptions;
   readonly siteTheme: ThemeMode;
+  readonly motionActive: boolean;
   readonly members: readonly WorkspaceMember[];
   readonly seatTone: StatusTone;
 }
 
-export function WorkspaceKpiStrip({ brand, siteTheme, members, seatTone }: WorkspaceKpiStripProps) {
+export function WorkspaceKpiStrip({
+  isDefaultRecipe,
+  compiled,
+  layout,
+  siteTheme,
+  motionActive,
+  members,
+  seatTone,
+}: WorkspaceKpiStripProps) {
   const contrastScopeRef = useRef<HTMLDivElement>(null);
   const activeCount = members.filter((member) => member.status === 'active').length;
   const invitedCount = members.filter((member) => member.status === 'invited').length;
@@ -29,33 +40,21 @@ export function WorkspaceKpiStrip({ brand, siteTheme, members, seatTone }: Works
   ).length;
   const adminCount = members.filter((member) => member.role === 'admin').length;
 
-  const isHybrid = Boolean(brand.hybridAccentCard);
+  const isHybrid = layout.hybridAccentCard;
   const invertedTheme = getInvertedThemeMode(siteTheme);
   const invertedScheme: ColorScheme = siteTheme.startsWith('dark') ? 'light' : 'dark';
   const invertedContrast: ContrastMode = siteTheme.endsWith('-contrast') ? 'high' : 'standard';
 
-  // Apply the brand's opposite-polarity tokens inside the nested ThemeProvider on hybrid skins.
   useEffect(() => {
     const node = contrastScopeRef.current;
     if (!node) return;
-    if (!isHybrid) {
-      for (const name of ALL_EXAMPLE_BRAND_VAR_NAMES) {
-        node.style.removeProperty(name);
-      }
+    if (!isHybrid || isDefaultRecipe) {
+      clearCompiledRecipeVars(node);
       return;
     }
-    const vars = resolveExampleBrandVars(brand.id, invertedTheme);
-    for (const name of ALL_EXAMPLE_BRAND_VAR_NAMES) {
-      const value = vars[name];
-      if (value !== undefined) node.style.setProperty(name, value);
-      else node.style.removeProperty(name);
-    }
-    return () => {
-      for (const name of ALL_EXAMPLE_BRAND_VAR_NAMES) {
-        node.style.removeProperty(name);
-      }
-    };
-  }, [brand.id, invertedTheme, isHybrid]);
+    applyCompiledRecipeVars(node, compiled, invertedTheme, motionActive);
+    return () => clearCompiledRecipeVars(node);
+  }, [compiled, invertedTheme, isDefaultRecipe, isHybrid, motionActive]);
 
   const usageCard = (
     <Card surface="elevated" padding="md">
@@ -128,7 +127,7 @@ export function WorkspaceKpiStrip({ brand, siteTheme, members, seatTone }: Works
                 <bdi dir="ltr">reviewers</bdi>
               </span>
             </div>
-            <ApproverBars barRadius={brand.chartBarRadius} />
+            <ApproverBars barRadius={layout.chartBarRadius} />
           </div>
           <p className={styles.kpiFoot}>
             <bdi dir="ltr">Two approvals required before deploy</bdi>

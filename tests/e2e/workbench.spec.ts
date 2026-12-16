@@ -1207,16 +1207,16 @@ test.describe('accessibility scan with overlays open', () => {
     });
   }
 
-  test('Demo route loads directly, switches example brands, inspects brand tokens, and passes axe', async ({
+  test('Create route loads directly, switches presets and composable axes, exports theme, and passes axe', async ({
     page,
     browserName,
   }) => {
-    await gotoHydrated(page, '/demo/');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Demo workspace');
+    await gotoHydrated(page, '/create/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Create a Bound UI theme');
     await expect(page.getByRole('heading', { name: 'Workspace members' })).toBeVisible();
 
     await page
-      .getByRole('group', { name: 'Example brand' })
+      .getByRole('group', { name: 'Starter presets' })
       .getByRole('button', { name: 'Swiss Mono' })
       .click();
     await expect(page.getByTestId('workspace-brand-scope')).toHaveAttribute(
@@ -1224,8 +1224,8 @@ test.describe('accessibility scan with overlays open', () => {
       'swiss',
     );
 
-    await page.getByRole('button', { name: 'Inspect brand tokens' }).click();
-    const tokenDialog = page.getByRole('dialog', { name: /Swiss Mono token overrides/ });
+    await page.getByRole('button', { name: 'Export theme' }).click();
+    const tokenDialog = page.getByRole('dialog', { name: /Export Swiss Mono theme/ });
     await expect(tokenDialog).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(tokenDialog).toBeHidden();

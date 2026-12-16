@@ -5,10 +5,11 @@ import type { ColorScheme, ContrastMode } from '@boundui/contracts/literals';
 import type { IconName } from '../lib/icon-names';
 import { Icon } from './Icon';
 import {
-  ALL_EXAMPLE_BRAND_VAR_NAMES,
+  applyCompiledRecipeVars,
+  clearCompiledRecipeVars,
   getInvertedThemeMode,
-  resolveExampleBrandVars,
-  type ExampleBrandSpec,
+  type CompiledThemeRecipe,
+  type DemoLayoutOptions,
 } from './workspace-brand-skins';
 import styles from './WorkspacePreview.module.css';
 
@@ -22,27 +23,32 @@ interface NavEntry {
 }
 
 interface WorkspaceNavRailProps {
-  readonly brand: ExampleBrandSpec;
+  readonly presetLabel: string;
+  readonly isDefaultRecipe: boolean;
+  readonly compiled: CompiledThemeRecipe;
+  readonly layout: DemoLayoutOptions;
   readonly siteTheme: ThemeMode;
+  readonly motionActive: boolean;
   readonly activeSection: WorkspaceSectionId;
   readonly memberCount: number;
   readonly onSelectSection: (section: WorkspaceSectionId) => void;
 }
 
 export function WorkspaceNavRail({
-  brand,
+  presetLabel,
+  isDefaultRecipe,
+  compiled,
+  layout,
   siteTheme,
+  motionActive,
   activeSection,
   memberCount,
   onSelectSection,
 }: WorkspaceNavRailProps) {
   const invertScopeRef = useRef<HTMLDivElement>(null);
-  const isInverted = brand.railStyle === 'inverted';
-  const isFloating = brand.railStyle === 'floating';
-  const activeVariant =
-    brand.id === 'clinical' || brand.id === 'default' || brand.id === 'editorial'
-      ? 'secondary'
-      : 'primary';
+  const isInverted = layout.railStyle === 'inverted';
+  const isFloating = layout.railStyle === 'floating';
+  const activeVariant = isInverted || isFloating ? 'primary' : 'secondary';
   const invertedTheme = getInvertedThemeMode(siteTheme);
   const invertedScheme: ColorScheme = siteTheme.startsWith('dark') ? 'light' : 'dark';
   const invertedContrast: ContrastMode = siteTheme.endsWith('-contrast') ? 'high' : 'standard';
@@ -50,24 +56,13 @@ export function WorkspaceNavRail({
   useEffect(() => {
     const node = invertScopeRef.current;
     if (!node) return;
-    if (!isInverted) {
-      for (const name of ALL_EXAMPLE_BRAND_VAR_NAMES) {
-        node.style.removeProperty(name);
-      }
+    if (!isInverted || isDefaultRecipe) {
+      clearCompiledRecipeVars(node);
       return;
     }
-    const vars = resolveExampleBrandVars(brand.id, invertedTheme);
-    for (const name of ALL_EXAMPLE_BRAND_VAR_NAMES) {
-      const value = vars[name];
-      if (value !== undefined) node.style.setProperty(name, value);
-      else node.style.removeProperty(name);
-    }
-    return () => {
-      for (const name of ALL_EXAMPLE_BRAND_VAR_NAMES) {
-        node.style.removeProperty(name);
-      }
-    };
-  }, [brand.id, invertedTheme, isInverted]);
+    applyCompiledRecipeVars(node, compiled, invertedTheme, motionActive);
+    return () => clearCompiledRecipeVars(node);
+  }, [compiled, invertedTheme, isDefaultRecipe, isInverted, motionActive]);
 
   const items: readonly NavEntry[] = [
     { id: 'overview', label: 'Overview', icon: 'home' },
@@ -90,7 +85,7 @@ export function WorkspaceNavRail({
             <span className={styles.railSub}>Sample app</span>
           </div>
         </div>
-        <Badge tone="neutral">{brand.id === 'default' ? 'Starter' : brand.label}</Badge>
+        <Badge tone="neutral">{isDefaultRecipe ? 'Starter' : presetLabel}</Badge>
       </div>
 
       <nav className={styles.railNav} aria-label="Sample workspace sections">
@@ -125,7 +120,7 @@ export function WorkspaceNavRail({
             <span className={styles.railUserName}>
               <bdi dir="ltr">Elena Park</bdi>
             </span>
-            <span className={styles.railUserRole}>Owner · Local demo</span>
+            <span className={styles.railUserRole}>Owner · Local preview</span>
           </div>
         </div>
       </div>
@@ -141,7 +136,7 @@ export function WorkspaceNavRail({
   );
 
   return (
-    <aside className={styles.railColumn} data-rail-style={brand.railStyle}>
+    <aside className={styles.railColumn} data-rail-style={layout.railStyle}>
       {isInverted ? (
         <ThemeProvider theme={invertedScheme} contrast={invertedContrast}>
           <div ref={invertScopeRef} className={styles.kpiInvertScope}>

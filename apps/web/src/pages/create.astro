@@ -1,0 +1,27 @@
+---
+import WorkbenchLayout from '../layouts/WorkbenchLayout.astro';
+import CreateRoute from '../islands/CreateRoute';
+import { buildShellData, webApplicationGraph } from '../lib/site';
+
+const shell = buildShellData('create');
+const title = 'Create Theme Workbench';
+const description =
+  'Compose neutral palettes, OKLCH accents, radius, typography, density, and motion in a live Bound UI workspace with verified WCAG contrast and DTCG export.';
+---
+
+<WorkbenchLayout
+  title={title}
+  description={description}
+  path="/create/"
+  ogImage="/og-components.png"
+  ogImageAlt="Bound UI Create Theme Workbench showing 6 composable token axes, live WCAG contrast proofs across four themes, and a composed React workspace"
+  jsonLd={webApplicationGraph({
+    name: title,
+    path: '/create/',
+    description,
+    breadcrumbName: 'Create',
+    imagePath: '/og-components.png',
+  })}
+>
+  <CreateRoute client:load shell={shell} />
+</WorkbenchLayout>

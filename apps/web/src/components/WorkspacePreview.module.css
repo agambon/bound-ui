@@ -110,40 +110,159 @@
     line-height: var(--bound-leading-normal);
   }
 
-  /* Wrapper for example brand token injection; never declares transform/contain so portals stay anchored. */
+  .presetHeaderRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--bound-space-3);
+  }
+
+  .workbenchActionRow {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-2);
+  }
+
+  .recipeGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bound-space-4);
+    padding-block-start: var(--bound-space-3);
+    border-block-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .recipeSection {
+    display: grid;
+    gap: var(--bound-space-2);
+    min-inline-size: 0;
+  }
+
+  .axisHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--bound-space-2);
+  }
+
+  .axisTitle {
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .axisMeta {
+    color: var(--bound-text-muted);
+    font-size: var(--bound-text-xs);
+  }
+
+  .chipRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bound-space-2);
+  }
+
+  .sliderPair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--bound-space-4);
+    padding-block-start: var(--bound-space-2);
+  }
+
+  .monoHint {
+    margin: var(--bound-space-0);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-normal);
+  }
+
+  .proofStrip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-2);
+    padding-block-start: var(--bound-space-1);
+  }
+
+  .proofChip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bound-space-1);
+    padding-block: var(--bound-space-1);
+    padding-inline: var(--bound-space-2);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-surface-elevated);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .selectRow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    align-items: end;
+    gap: var(--bound-space-3);
+  }
+
+  .layoutSeparator {
+    display: grid;
+    gap: var(--bound-space-3);
+    padding-block-start: var(--bound-space-3);
+    border-block-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .layoutHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+  }
+
+  .exportContrastRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bound-space-2);
+  }
+
+  .exportContrastChip {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .exportPane {
+    display: grid;
+    gap: var(--bound-space-3);
+    padding-block-start: var(--bound-space-3);
+  }
+
+  .exportActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bound-space-2);
+  }
+
+  /* Wrapper for recipe token injection; never declares transform/contain so portals stay anchored. */
   .skinScope {
     display: block;
     min-inline-size: 0;
   }
 
-  /* Scoped component token overrides for example brands (also apply to portaled and nested themes). */
-  .skinScope[data-brand-example='editorial'] :is([data-density], [data-theme]) {
+  /* Scoped component token overrides keyed on recipe radius axis so nested scopes inherit cleanly. */
+  .skinScope[data-recipe-radius='sharp'] :is([data-density], [data-theme]) {
+    --bound-comp-badge-radius: var(--bound-radius-none);
+  }
+
+  .skinScope[data-recipe-radius='crisp'] :is([data-density], [data-theme]) {
     --bound-comp-badge-radius: var(--bound-radius-sm);
   }
 
-  .skinScope[data-brand-example='swiss'] :is([data-density], [data-theme]) {
-    --bound-comp-badge-radius: 0px;
-  }
-
-  .skinScope[data-brand-example='industrial'] :is([data-density], [data-theme]),
-  .skinScope[data-brand-example='carbon-lime'] :is([data-density], [data-theme]) {
-    --bound-comp-badge-radius: var(--bound-radius-sm);
-    --bound-comp-table-header-bg: var(--bound-surface-inset);
-  }
-
-  .skinScope[data-brand-example='clinical'] :is([data-density], [data-theme]) {
-    --bound-comp-badge-radius: var(--bound-radius-sm);
-    --bound-comp-table-header-bg: var(--bound-surface-inset);
-  }
-
-  .skinScope[data-brand-example='frosted'] :is([data-density], [data-theme]),
-  .skinScope[data-brand-example='eucalyptus'] :is([data-density], [data-theme]) {
+  .skinScope[data-recipe-radius='pill'] :is([data-density], [data-theme]) {
     --bound-comp-button-radius: var(--bound-radius-full);
     --bound-comp-input-radius: var(--bound-radius-full);
-  }
-
-  .skinScope[data-brand-example='violet'] :is([data-density], [data-theme]) {
-    --bound-comp-button-radius: var(--bound-radius-full);
   }
 
   .workspace {

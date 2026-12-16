@@ -31,10 +31,12 @@ import {
 } from '../src/components/motion/motion-presets';
 import { CalibrationStudio } from '../src/components/workbench/CalibrationStudio';
 import {
-  BRAND_PRESETS,
-  buildBrandTokensExport,
-  solveBrandAccent,
-} from '../src/components/workbench/oklch-brand';
+  ACCENT_STOPS,
+  THEME_PRESETS,
+  compileThemeRecipe,
+  decodeThemePreset,
+  encodeThemePreset,
+} from '@boundui/tokens/theme-recipe';
 import { WorkspacePreview } from '../src/components/WorkspacePreview';
 import { CHECKER_PRESETS } from '../src/data/checker-presets';
 import { buildIconMap } from '../src/lib/icons';
@@ -363,7 +365,7 @@ describe('motion support derivation and Motion Workbench contracts', () => {
     }
 
     expect(CORE_ROUTES).toContain('/motion/');
-    expect(CORE_ROUTES).toContain('/demo/');
+    expect(CORE_ROUTES).toContain('/create/');
     expect(CORE_ROUTES).toContain('/benchmarks/');
     expect(CORE_ROUTES).toHaveLength(10);
     expect(NAV_ROUTES).toHaveLength(7);
@@ -371,13 +373,13 @@ describe('motion support derivation and Motion Workbench contracts', () => {
       'components',
       'tokens',
       'motion',
-      'demo',
+      'create',
       'checker',
       'benchmarks',
       'docs',
     ]);
     expect(NAV_ROUTES.find((route) => route.key === 'motion')?.href).toBe('/motion/');
-    expect(NAV_ROUTES.find((route) => route.key === 'demo')?.href).toBe('/demo/');
+    expect(NAV_ROUTES.find((route) => route.key === 'create')?.href).toBe('/create/');
     expect(NAV_ROUTES.find((route) => route.key === 'benchmarks')?.href).toBe('/benchmarks/');
     expect(NAV_ROUTES.find((route) => route.key === 'benchmarks')?.label).toBe('Benchmarks');
   });
@@ -530,29 +532,28 @@ describe('motion support derivation and Motion Workbench contracts', () => {
   });
 });
 
-describe('OKLCH Brand Accent Playground and Demo Workspace Preview', () => {
-  it('solves WCAG-compliant sRGB tokens across all 6 brand presets and 4 themes and exports valid JSON', () => {
-    for (const preset of BRAND_PRESETS) {
-      const solved = solveBrandAccent(preset.hue, preset.chroma);
+describe('Create Theme Workbench and 6-axis OKLCH Recipe Engine', () => {
+  it('solves WCAG-compliant sRGB tokens across all 10 accent stops and 4 themes and round-trips presets', () => {
+    for (const stop of ACCENT_STOPS) {
+      const compiled = compileThemeRecipe({
+        neutral: 'slate',
+        accent: stop.accent,
+        radius: 'balanced',
+        typography: 'sans',
+        density: 'comfortable',
+        motionFeel: 'crisp',
+      });
+      expect(compiled.allThemesPassContrast, `${stop.id} should pass all 4 themes`).toBe(true);
       for (const mode of THEME_MODES) {
-        const entry = solved.themes[mode];
-        expect(entry.allPass, `${preset.id} ${mode} should pass all WCAG floors`).toBe(true);
+        const entry = compiled.accents[mode];
         const minText = mode === 'light-contrast' || mode === 'dark-contrast' ? 7 : 4.5;
-        expect(entry.primaryContrast, `${preset.id} ${mode} primary`).toBeGreaterThanOrEqual(
-          minText,
-        );
-        expect(entry.linkContrast, `${preset.id} ${mode} link`).toBeGreaterThanOrEqual(minText);
+        expect(entry.primaryContrast, `${stop.id} ${mode} primary`).toBeGreaterThanOrEqual(minText);
+        expect(entry.linkContrast, `${stop.id} ${mode} link`).toBeGreaterThanOrEqual(minText);
       }
-      const exported = JSON.parse(buildBrandTokensExport(preset.hue, preset.chroma)) as {
-        readonly files: Record<string, unknown>;
-      };
-      expect(Object.keys(exported.files).sort()).toEqual([
-        'semantic.dark-contrast.tokens.json',
-        'semantic.dark.tokens.json',
-        'semantic.light-contrast.tokens.json',
-        'semantic.light.tokens.json',
-      ]);
+      const encoded = encodeThemePreset(compiled.recipe);
+      expect(decodeThemePreset(encoded)).toEqual(compiled.recipe);
     }
+    expect(THEME_PRESETS).toHaveLength(9);
   });
 
   it('renders WorkspacePreview with density, RTL, motion toggles, and interactive member flows', async () => {

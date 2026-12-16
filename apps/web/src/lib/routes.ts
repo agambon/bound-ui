@@ -10,7 +10,7 @@ export const CORE_ROUTES = [
   '/checker/',
   '/components/',
   '/components/dialog/',
-  '/demo/',
+  '/create/',
   '/benchmarks/',
   '/docs/',
   '/privacy/',

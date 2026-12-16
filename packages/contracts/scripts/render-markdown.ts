@@ -53,9 +53,9 @@ const ROUTES = [
     "Live demos and plain-text specs for every locked @boundui/ui component, with props, keyboard shortcuts, and dos and don'ts.",
   ],
   [
-    'Demo',
-    '/demo/',
-    'Composed product workspace demonstrating nine token-only example brands (surfaces, typography, radii, motion, RTL, and density) with zero component CSS edits.',
+    'Create',
+    '/create/',
+    'Interactive six-axis Theme Workbench (neutral base, OKLCH accent or mono CTA, radius, typography, density, and motion feel) on a composed product workspace with live WCAG contrast proofs and DTCG export.',
   ],
   [
     'Docs',

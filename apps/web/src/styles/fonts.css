@@ -15,7 +15,7 @@
   font-display: swap;
 }
 
-/* Loaded on demand only when the Editorial example brand renders on /demo/. */
+/* Loaded on demand only when the Editorial typography preset renders on /create/. */
 @font-face {
   font-family: 'Newsreader';
   src: url('/fonts/newsreader-var.woff2') format('woff2');

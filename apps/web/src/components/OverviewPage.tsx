@@ -96,8 +96,8 @@ function toolsFor(facts: OverviewFacts): readonly Tool[] {
       body: `${facts.componentCount} locked React components with built-in RTL, motion governance, 44px touch targets, and a demo workspace showing how example brand tokens reshape every component.`,
       link: `Browse ${facts.componentCount} Components`,
       secondaryLink: {
-        href: '/demo/',
-        label: 'Open demo workspace',
+        href: '/create/',
+        label: 'Open Theme Workbench',
       },
     },
     {

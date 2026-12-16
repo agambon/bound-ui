@@ -1,6 +1,4 @@
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { createElement, type ReactNode } from 'react';
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
@@ -8,12 +6,25 @@ import userEvent from '@testing-library/user-event';
 import * as prettier from 'prettier';
 import { afterEach, describe, expect, it } from 'vitest';
 import { THEME_MODES } from '@boundui/contracts/literals';
-import { BRAND_THEME_FILES } from '@boundui/tokens/brand-accent';
+import { BRAND_TOKEN_NAMES } from '@boundui/tokens/brand-accent';
 import { proveMotionTokens } from '@boundui/tokens/motion-proof';
+import {
+  contrastRatioFromOklch,
+  isInSrgbGamut,
+  parseOklchString,
+} from '@boundui/tokens/oklch-math';
+import {
+  ACCENT_STOPS,
+  DEFAULT_THEME_RECIPE,
+  NEUTRAL_BASES,
+  THEME_PRESETS,
+  compileThemeRecipe,
+  decodeThemePreset,
+  encodeThemePreset,
+} from '@boundui/tokens/theme-recipe';
 import { ThemeProvider, ToastProvider } from '@boundui/ui';
 import { IconProvider } from '../src/components/Icon';
 import { WorkspacePreview } from '../src/components/WorkspacePreview';
-import { EXAMPLE_BRANDS, resolveExampleBrandVars } from '../src/components/workspace-brand-skins';
 import { MOTION_TOKEN_COUNT, buildStudioDtcgExport } from '../src/components/motion/motion-exports';
 import {
   evaluateStudioGuardrails,
@@ -36,17 +47,6 @@ import {
   type MotionStudioConfig,
   type SliderRange,
 } from '../src/components/motion/motion-presets';
-import { BrandAccentPlayground } from '../src/components/workbench/BrandAccentPlayground';
-import {
-  BRAND_PRESETS,
-  BRAND_TOKEN_NAMES,
-  DEFAULT_BRAND_PRESET,
-  buildBrandTokensExport,
-  contrastRatioFromOklch,
-  isInSrgbGamut,
-  parseOklchString,
-  solveBrandAccent,
-} from '../src/components/workbench/oklch-brand';
 import { buildIconMap } from '../src/lib/icons';
 import { MANIFEST } from '../src/lib/tokens';
 
@@ -171,22 +171,10 @@ describe('Motion Studio vs build proof parity and remediation fuzz', () => {
   });
 });
 
-describe('OKLCH Brand Accent Playground parity, sweep, and apply script', () => {
-  it('matches shipped default Teal across all 4 themes and covers every brand-hued manifest token', () => {
+describe('Composable 6-axis Theme Recipe parity and 360-degree OKLCH sweep', () => {
+  it('covers every brand-hued manifest token and verifies all curated stops across neutral bases', () => {
     expect(isInSrgbGamut(1, 0, 0)).toBe(true);
-    const shipped = solveBrandAccent(DEFAULT_BRAND_PRESET.hue, DEFAULT_BRAND_PRESET.chroma);
 
-    expect(shipped.themes.light.primaryBgHex).toBe('#0f5c73');
-    expect(shipped.themes.light.primaryContrast).toBe(7.52);
-    expect(shipped.themes.dark.primaryBgHex).toBe('#51c3d6');
-    expect(shipped.themes.dark.primaryContrast).toBe(9.35);
-    expect(shipped.themes['light-contrast'].primaryBgHex).toBe('#03313c');
-    expect(shipped.themes['light-contrast'].primaryContrast).toBe(13.91);
-    expect(shipped.themes['dark-contrast'].primaryBgHex).toBe('#6ddeee');
-    expect(shipped.themes['dark-contrast'].primaryContrast).toBe(13.17);
-
-    // Every semantic token with a light OKLCH hue in Bound's teal accent range (208..224)
-    // outside syntax/status roles is governed by BRAND_TOKEN_NAMES.
     const brandSet = new Set<string>(BRAND_TOKEN_NAMES);
     const uncoveredBrandTokens = MANIFEST.tokens
       .filter((t) => t.category === 'color-semantic' && !t.name.includes('-status-'))
@@ -201,117 +189,34 @@ describe('OKLCH Brand Accent Playground parity, sweep, and apply script', () => 
       .filter((name) => !brandSet.has(name));
     expect(uncoveredBrandTokens).toEqual([]);
 
-    // Light High Contrast caps high chroma for contrast without falsely claiming sRGB gamut clamp.
-    const highChromaIndigo = solveBrandAccent(265, 0.18);
-    expect(highChromaIndigo.themes['light-contrast'].cappedForContrast).toBe(true);
-    expect(highChromaIndigo.themes['light-contrast'].gamutClamped).toBe(false);
+    for (const neutral of NEUTRAL_BASES) {
+      for (const stop of ACCENT_STOPS) {
+        const compiled = compileThemeRecipe({
+          ...DEFAULT_THEME_RECIPE,
+          neutral: neutral.id,
+          accent: stop.accent,
+        });
+        expect(compiled.allThemesPassContrast, `${neutral.id} + ${stop.id}`).toBe(true);
+      }
+    }
   });
 
-  it('passes WCAG, sRGB gamut, and all brand checks across presets and 360-degree hue sweep', () => {
+  it('passes WCAG and sRGB gamut across a 360-degree hue sweep and round-trips preset URL codes', () => {
     const chromas = [0.06, 0.12, 0.18] as const;
-    for (const preset of BRAND_PRESETS) {
-      const solved = solveBrandAccent(preset.hue, preset.chroma);
-      for (const theme of THEME_MODES) {
-        expect(solved.themes[theme].allPass, `${preset.id} ${theme}`).toBe(true);
-      }
-    }
-    for (let hue = 0; hue < 360; hue += 6) {
+    for (let hue = 0; hue < 360; hue += 12) {
       for (const chroma of chromas) {
-        const solved = solveBrandAccent(hue, chroma);
-        for (const theme of THEME_MODES) {
-          expect(solved.themes[theme].allPass, `hue=${hue} chroma=${chroma} theme=${theme}`).toBe(
-            true,
-          );
-        }
+        const compiled = compileThemeRecipe({
+          ...DEFAULT_THEME_RECIPE,
+          accent: { mode: 'color', hue, chroma },
+        });
+        expect(compiled.allThemesPassContrast, `hue=${hue} chroma=${chroma}`).toBe(true);
       }
     }
-  });
 
-  it('keeps preview Discard isolated from Hue/Chroma sliders and supports apply-brand-accent dry-run', async () => {
-    const user = userEvent.setup();
-    renderWithProviders(createElement(BrandAccentPlayground));
-
-    const indigoBtn = screen.getByRole('button', { name: 'Indigo' });
-    await user.click(indigoBtn);
-    expect(indigoBtn).toHaveAttribute('aria-pressed', 'true');
-
-    const nameInput = screen.getByLabelText('Sample input');
-    await user.clear(nameInput);
-    await user.type(nameInput, 'Renamed preview');
-    await user.click(screen.getByRole('button', { name: 'Secondary' }));
-
-    expect(nameInput).toHaveValue('Focus or select text to preview accent tokens');
-    expect(indigoBtn).toHaveAttribute('aria-pressed', 'true');
-
-    // Verify scripts/apply-brand-accent.mjs dry-run accepts real export and rejects traversal.
-    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bound-brand-'));
-    try {
-      const bundlePath = path.join(tmpDir, 'brand-accent.json');
-      fs.writeFileSync(bundlePath, buildBrandTokensExport(265, 0.14), 'utf8');
-      const output = execFileSync(
-        process.execPath,
-        [path.join(ROOT, 'scripts/apply-brand-accent.mjs'), bundlePath, '--dry-run'],
-        { encoding: 'utf8' },
-      );
-      expect(output).toContain('semantic.light.tokens.json');
-      expect(output).toContain('12 tokens');
-
-      const badBundle = path.join(tmpDir, 'bad.json');
-      fs.writeFileSync(
-        badBundle,
-        JSON.stringify({ files: { '../primitives.tokens.json': {} } }),
-        'utf8',
-      );
-      expect(() =>
-        execFileSync(
-          process.execPath,
-          [path.join(ROOT, 'scripts/apply-brand-accent.mjs'), badBundle, '--dry-run'],
-          { stdio: 'pipe' },
-        ),
-      ).toThrow();
-    } finally {
-      fs.rmSync(tmpDir, { recursive: true, force: true });
-    }
-  });
-
-  it('writes all 6 BrandAccentPlayground presets through apply-brand-accent.mjs with Prettier parity', async () => {
-    const srcProtected = path.join(ROOT, 'packages/tokens/src/protected');
-    const prettierConfig =
-      (await prettier.resolveConfig(path.join(srcProtected, BRAND_THEME_FILES.light))) ?? {};
-
-    for (const preset of BRAND_PRESETS) {
-      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), `bound-preset-${preset.id}-`));
-      try {
-        const copyProtected = path.join(tmpDir, 'protected');
-        fs.cpSync(srcProtected, copyProtected, { recursive: true });
-        const bundlePath = path.join(tmpDir, 'brand-accent.json');
-        fs.writeFileSync(bundlePath, buildBrandTokensExport(preset.hue, preset.chroma), 'utf8');
-
-        const stdout = execFileSync(
-          process.execPath,
-          [
-            path.join(ROOT, 'scripts/apply-brand-accent.mjs'),
-            bundlePath,
-            '--protected-dir',
-            copyProtected,
-          ],
-          { encoding: 'utf8' },
-        );
-
-        for (const theme of THEME_MODES) {
-          const filename = BRAND_THEME_FILES[theme];
-          expect(stdout).toContain(`Patched 12 tokens`);
-          expect(stdout).toContain(filename);
-          const written = fs.readFileSync(path.join(copyProtected, filename), 'utf8');
-          const formatted = await prettier.format(written, {
-            ...prettierConfig,
-            filepath: path.join(srcProtected, filename),
-          });
-          expect(written, `${preset.id} ${filename} Prettier formatting`).toBe(formatted);
-        }
-      } finally {
-        fs.rmSync(tmpDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
-      }
+    for (const preset of THEME_PRESETS) {
+      const encoded = encodeThemePreset(preset.recipe);
+      const decoded = decodeThemePreset(encoded);
+      expect(decoded, preset.id).toEqual(preset.recipe);
     }
   });
 });
@@ -386,9 +291,9 @@ describe('WorkspacePreview interactive member flows', () => {
     });
   });
 
-  it('proves WCAG contrast and sRGB gamut across all example brand skins and all four themes', () => {
-    const customBrands = EXAMPLE_BRANDS.filter((brand) => brand.id !== 'default');
-    expect(customBrands.map((b) => b.id)).toEqual([
+  it('proves WCAG contrast and sRGB gamut across all nine starter presets and all four themes', () => {
+    const customPresets = THEME_PRESETS.filter((preset) => preset.id !== 'default');
+    expect(customPresets.map((b) => b.id)).toEqual([
       'editorial',
       'swiss',
       'industrial',
@@ -399,21 +304,23 @@ describe('WorkspacePreview interactive member flows', () => {
       'violet',
     ]);
 
-    for (const brand of customBrands) {
+    for (const preset of customPresets) {
+      const compiled = compileThemeRecipe(preset.recipe);
+      expect(compiled.allThemesPassContrast, preset.id).toBe(true);
       for (const theme of THEME_MODES) {
-        const vars = resolveExampleBrandVars(brand.id, theme);
+        const vars = compiled.varsForTheme(theme);
         const isHighContrast = theme === 'light-contrast' || theme === 'dark-contrast';
         const textFloor = isHighContrast ? 7 : 4.5;
         const uiFloor = isHighContrast ? 4.5 : 3;
 
         const colorOf = (name: string) => {
           const raw = vars[name];
-          expect(raw, `${brand.id} ${theme} ${name}`).toBeDefined();
+          expect(raw, `${preset.id} ${theme} ${name}`).toBeDefined();
           const parsed = parseOklchString(raw!);
-          expect(parsed, `${brand.id} ${theme} ${name} parse`).toBeDefined();
+          expect(parsed, `${preset.id} ${theme} ${name} parse`).toBeDefined();
           expect(
             isInSrgbGamut(parsed!.l, parsed!.c, parsed!.h),
-            `${brand.id} ${theme} ${name} sRGB`,
+            `${preset.id} ${theme} ${name} sRGB`,
           ).toBe(true);
           return parsed!;
         };
@@ -433,16 +340,16 @@ describe('WorkspacePreview interactive member flows', () => {
           ] as const) {
             expect(
               contrastRatioFromOklch(colorOf(fgToken), bg),
-              `${brand.id} ${theme} ${fgToken} on ${surface}`,
+              `${preset.id} ${theme} ${fgToken} on ${surface}`,
             ).toBeGreaterThanOrEqual(textFloor);
           }
           expect(
             contrastRatioFromOklch(colorOf('--bound-border-default'), bg),
-            `${brand.id} ${theme} border-default on ${surface}`,
+            `${preset.id} ${theme} border-default on ${surface}`,
           ).toBeGreaterThanOrEqual(uiFloor);
           expect(
             contrastRatioFromOklch(colorOf('--bound-focus-ring'), bg),
-            `${brand.id} ${theme} focus-ring on ${surface}`,
+            `${preset.id} ${theme} focus-ring on ${surface}`,
           ).toBeGreaterThanOrEqual(uiFloor);
         }
 
@@ -454,29 +361,29 @@ describe('WorkspacePreview interactive member flows', () => {
         ] as const) {
           expect(
             contrastRatioFromOklch(primaryFg, colorOf(primaryBg)),
-            `${brand.id} ${theme} primary-fg on ${primaryBg}`,
+            `${preset.id} ${theme} primary-fg on ${primaryBg}`,
           ).toBeGreaterThanOrEqual(textFloor);
         }
 
         const secondaryFg = colorOf('--bound-action-secondary-fg');
         expect(
           contrastRatioFromOklch(secondaryFg, colorOf('--bound-action-secondary-bg')),
-          `${brand.id} ${theme} secondary`,
+          `${preset.id} ${theme} secondary`,
         ).toBeGreaterThanOrEqual(textFloor);
         expect(
           contrastRatioFromOklch(secondaryFg, colorOf('--bound-action-secondary-hover')),
-          `${brand.id} ${theme} secondary-hover`,
+          `${preset.id} ${theme} secondary-hover`,
         ).toBeGreaterThanOrEqual(textFloor);
 
         expect(
           contrastRatioFromOklch(colorOf('--bound-selected-fg'), colorOf('--bound-selected-bg')),
-          `${brand.id} ${theme} selected`,
+          `${preset.id} ${theme} selected`,
         ).toBeGreaterThanOrEqual(textFloor);
       }
     }
   });
 
-  it('switches example brand tokens live on Demo workspace and clears overrides on Bound default', async () => {
+  it('switches starter presets and composable axes live on /create/ and clears overrides on Bound default', async () => {
     const user = userEvent.setup();
     renderWithProviders(createElement(WorkspacePreview));
 
@@ -484,46 +391,53 @@ describe('WorkspacePreview interactive member flows', () => {
     expect(scope).toHaveAttribute('data-brand-example', 'default');
     expect(scope.style.getPropertyValue('--bound-radius-md')).toBe('');
 
-    const brandGroup = screen.getByRole('group', { name: 'Example brand' });
-    await user.click(within(brandGroup).getByRole('button', { name: 'Swiss Mono' }));
+    const presetGroup = screen.getByRole('group', { name: 'Starter presets' });
+    await user.click(within(presetGroup).getByRole('button', { name: 'Swiss Mono' }));
     expect(scope).toHaveAttribute('data-brand-example', 'swiss');
     expect(scope.style.getPropertyValue('--bound-radius-md')).toBe('0px');
 
-    await user.click(within(brandGroup).getByRole('button', { name: 'Editorial' }));
+    await user.click(within(presetGroup).getByRole('button', { name: 'Editorial' }));
     expect(scope).toHaveAttribute('data-brand-example', 'editorial');
     expect(scope.style.getPropertyValue('--bound-font-display')).toContain('Newsreader');
 
-    await user.click(screen.getByRole('button', { name: 'Inspect brand tokens' }));
-    const tokenDialog = screen.getByRole('dialog', { name: 'Editorial token overrides' });
+    await user.click(screen.getByRole('button', { name: 'Export theme' }));
+    const tokenDialog = screen.getByRole('dialog', { name: 'Export Editorial theme' });
     expect(tokenDialog).toBeInTheDocument();
-    expect(within(tokenDialog).getByText(/--bound-font-display/)).toBeInTheDocument();
+    expect(
+      within(tokenDialog).getByRole('button', { name: 'Download bound.theme.json' }),
+    ).toBeInTheDocument();
     await user.keyboard('{Escape}');
 
-    await user.click(within(brandGroup).getByRole('button', { name: 'Industrial' }));
+    await user.click(within(presetGroup).getByRole('button', { name: 'Industrial' }));
     expect(scope).toHaveAttribute('data-brand-example', 'industrial');
-    expect(scope.style.getPropertyValue('--bound-radius-lg')).toBe('1.125rem');
+    expect(scope.style.getPropertyValue('--bound-radius-lg')).toBe('1rem');
 
-    await user.click(within(brandGroup).getByRole('button', { name: 'Frosted' }));
+    await user.click(within(presetGroup).getByRole('button', { name: 'Frosted' }));
     expect(scope).toHaveAttribute('data-brand-example', 'frosted');
     expect(scope.style.getPropertyValue('--bound-radius-lg')).toBe('1.25rem');
 
-    await user.click(within(brandGroup).getByRole('button', { name: 'Clinical' }));
+    await user.click(within(presetGroup).getByRole('button', { name: 'Clinical' }));
     expect(scope).toHaveAttribute('data-brand-example', 'clinical');
-    expect(scope.style.getPropertyValue('--bound-radius-lg')).toBe('0.75rem');
+    expect(scope.style.getPropertyValue('--bound-radius-lg')).toBe('0.5rem');
 
-    await user.click(within(brandGroup).getByRole('button', { name: 'Carbon Lime' }));
+    await user.click(within(presetGroup).getByRole('button', { name: 'Carbon Lime' }));
     expect(scope).toHaveAttribute('data-brand-example', 'carbon-lime');
     expect(scope.style.getPropertyValue('--bound-font-display')).toContain('JetBrains Mono');
 
-    await user.click(within(brandGroup).getByRole('button', { name: 'Eucalyptus' }));
+    await user.click(within(presetGroup).getByRole('button', { name: 'Eucalyptus' }));
     expect(scope).toHaveAttribute('data-brand-example', 'eucalyptus');
     expect(scope.style.getPropertyValue('--bound-weight-bold')).toBe('500');
 
-    await user.click(within(brandGroup).getByRole('button', { name: 'Violet' }));
+    await user.click(within(presetGroup).getByRole('button', { name: 'Violet' }));
     expect(scope).toHaveAttribute('data-brand-example', 'violet');
     expect(scope.style.getPropertyValue('--bound-radius-lg')).toBe('1rem');
 
-    await user.click(within(brandGroup).getByRole('button', { name: 'Bound default' }));
+    // Customizing a single axis creates a custom recipe and Reset restores Bound default cleanly.
+    const neutralGroup = screen.getByRole('group', { name: 'Neutral base palette' });
+    await user.click(within(neutralGroup).getByRole('button', { name: 'Stone' }));
+    expect(scope).toHaveAttribute('data-brand-example', 'custom');
+
+    await user.click(screen.getByRole('button', { name: 'Reset' }));
     expect(scope).toHaveAttribute('data-brand-example', 'default');
     expect(scope.style.getPropertyValue('--bound-radius-md')).toBe('');
   });

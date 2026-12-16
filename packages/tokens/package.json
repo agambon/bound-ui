@@ -38,6 +38,14 @@
       "types": "./dist/brand-accent.d.ts",
       "default": "./dist/brand-accent.js"
     },
+    "./oklch-math": {
+      "types": "./dist/oklch-math.d.ts",
+      "default": "./dist/oklch-math.js"
+    },
+    "./theme-recipe": {
+      "types": "./dist/theme-recipe.d.ts",
+      "default": "./dist/theme-recipe.js"
+    },
     "./motion-solver": {
       "types": "./dist/motion-solver.d.ts",
       "default": "./dist/motion-solver.js"

@@ -59,10 +59,21 @@ const ROUTE_SOURCES = {
     'packages/tokens/src/protected/motion.tokens.json',
     'apps/web/src/components/motion',
   ],
+  '/create/': [
+    'apps/web/src/pages/create.astro',
+    'apps/web/src/components/CreatePage.tsx',
+    'apps/web/src/components/WorkspacePreview.tsx',
+    'packages/tokens/src/theme-recipe.ts',
+  ],
   '/checker/': [
     'apps/web/src/pages/checker.astro',
     'apps/web/src/components/DriftChecker.tsx',
     'packages/lint/src',
+  ],
+  '/benchmarks/': [
+    'apps/web/src/pages/benchmarks.astro',
+    'apps/web/src/components/BenchmarksPage.tsx',
+    'apps/web/src/data/agent-eval-results.json',
   ],
   '/components/': [
     'apps/web/src/pages/components/index.astro',
@@ -95,6 +106,7 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
+      filter: (page) => !page.endsWith('/demo/'),
       serialize(item) {
         const pathname = new URL(item.url).pathname;
         return { ...item, lastmod: gitModifiedDate(sourcesForPathname(pathname)) };

@@ -175,6 +175,8 @@ function rewriteBlock(origin) {
     String.raw`  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?]`,
     String.raw`  RewriteRule ^(.*/)?index\.html$ ${target}/$1 [R=301,L]`,
     '',
+    String.raw`  RewriteRule ^demo/?$ ${target}/create/ [R=301,L]`,
+    '',
     '  RewriteCond %{REQUEST_FILENAME} -d',
     '  RewriteCond %{REQUEST_URI} !/$',
     `  RewriteRule ^(.*[^/])$ ${target}/$1/ [R=301,L]`,

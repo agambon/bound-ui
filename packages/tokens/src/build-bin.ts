@@ -3,12 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { buildTokens, type TokenSourceOverrides } from './build/build-tokens.js';
+import { compileThemeRecipe, parseThemeJsonFile } from './theme-recipe.js';
 
 interface ParsedArgs {
   readonly packageBuild: boolean;
   readonly outDir: string;
   readonly sourcesDir?: string | undefined;
   readonly overridesFile?: string | undefined;
+  readonly themeFile?: string | undefined;
   readonly configFile?: string | undefined;
   readonly updateConfig: boolean;
 }
@@ -18,6 +20,7 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
   let outDir = '';
   let sourcesDir: string | undefined;
   let overridesFile: string | undefined;
+  let themeFile: string | undefined;
   let configFile: string | undefined;
   let updateConfig = true;
 
@@ -31,6 +34,8 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
       sourcesDir = argv[++i];
     } else if (arg === '--overrides' && argv[i + 1]) {
       overridesFile = argv[++i];
+    } else if (arg === '--theme' && argv[i + 1]) {
+      themeFile = argv[++i];
     } else if (arg === '--config' && argv[i + 1]) {
       configFile = argv[++i];
     } else if (arg === '--no-config-update') {
@@ -56,7 +61,7 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
     }
   }
 
-  return { packageBuild, outDir, sourcesDir, overridesFile, configFile, updateConfig };
+  return { packageBuild, outDir, sourcesDir, overridesFile, themeFile, configFile, updateConfig };
 }
 
 function registerProtectedOutputGlob(cwd: string, outDir: string, configPath: string): boolean {
@@ -92,11 +97,17 @@ async function main(): Promise<void> {
 
   const cwd = process.cwd();
   const outDir = path.resolve(cwd, args.outDir || 'src/styles/bound-tokens');
-  const overrides = args.overridesFile
-    ? (JSON.parse(
-        fs.readFileSync(path.resolve(cwd, args.overridesFile), 'utf8'),
-      ) as TokenSourceOverrides)
-    : undefined;
+  let overrides: TokenSourceOverrides | undefined;
+  if (args.themeFile) {
+    const parsedTheme = parseThemeJsonFile(
+      JSON.parse(fs.readFileSync(path.resolve(cwd, args.themeFile), 'utf8')),
+    );
+    overrides = compileThemeRecipe(parsedTheme).tokenOverrides;
+  } else if (args.overridesFile) {
+    overrides = JSON.parse(
+      fs.readFileSync(path.resolve(cwd, args.overridesFile), 'utf8'),
+    ) as TokenSourceOverrides;
+  }
 
   const result = await buildTokens({
     sourcesDir: args.sourcesDir ? path.resolve(cwd, args.sourcesDir) : undefined,

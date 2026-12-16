@@ -1,9 +1,8 @@
 import type { CSSProperties } from 'react';
-import { Button } from '@boundui/ui';
+import { Button, LinkButton } from '@boundui/ui';
 import { BREAKPOINT_NAMES, BREAKPOINT_REM_VALUES, BREAKPOINTS } from '@boundui/contracts/literals';
 import { findToken, resolveTokenValue } from '../../lib/tokens';
 import { Icon } from '../Icon';
-import { BrandAccentPlayground } from './BrandAccentPlayground';
 import { durationToMs, easeCurveGeometry } from './easing-geometry';
 import styles from './FoundationsBand.module.css';
 
@@ -103,7 +102,22 @@ interface FoundationsBandProps {
 export function FoundationsBand({ selected, onSelect }: FoundationsBandProps) {
   return (
     <>
-      <BrandAccentPlayground />
+      <section className={styles.panel} aria-labelledby="theme-workbench-link-heading">
+        <div className={styles.panelHead}>
+          <h2 id="theme-workbench-link-heading" className={styles.blockTitle}>
+            Customize colors, neutrals, radius, type, and motion
+          </h2>
+          <p className={styles.panelNote}>
+            The interactive OKLCH brand accent solver and six-axis theme configurator now live in
+            the Theme Workbench with live four-theme contrast proofs and CLI export.
+          </p>
+          <div>
+            <LinkButton href="/create/" variant="primary" size="sm">
+              Open Theme Workbench
+            </LinkButton>
+          </div>
+        </div>
+      </section>
       <section className={styles.foundations} aria-labelledby="foundations-heading">
         <div className={styles.head}>
           <h2 id="foundations-heading" className={styles.sectionTitle}>

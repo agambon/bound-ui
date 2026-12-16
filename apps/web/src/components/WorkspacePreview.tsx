@@ -18,7 +18,8 @@ import {
   type AccordionItem,
 } from '@boundui/ui';
 import { useResolvedMotion, useResolvedTheme } from '@boundui/ui/theme';
-import type { DensityMode, Direction, MotionMode } from '@boundui/contracts/literals';
+import type { Direction, MotionMode } from '@boundui/contracts/literals';
+import { useCopyToClipboard } from '../lib/clipboard';
 import { useSiteSyncedState } from '../lib/stage-controls';
 import { pick } from './specimens/options';
 import { useWorkspaceMembers } from './useWorkspaceMembers';
@@ -27,10 +28,18 @@ import { WorkspaceKpiStrip } from './WorkspaceKpiStrip';
 import { WorkspaceNavRail, type WorkspaceSectionId } from './WorkspaceNavRail';
 import { WorkspaceStageToolbar } from './WorkspaceStageToolbar';
 import {
-  ALL_EXAMPLE_BRAND_VAR_NAMES,
-  EXAMPLE_BRANDS,
-  resolveExampleBrandVars,
-  type ExampleBrandId,
+  DEFAULT_THEME_RECIPE,
+  THEME_PRESETS,
+  applyCompiledRecipeVars,
+  clearCompiledRecipeVars,
+  compileThemeRecipe,
+  decodeThemePreset,
+  encodeThemePreset,
+  findMatchingPreset,
+  recipesEqual,
+  type DemoLayoutOptions,
+  type ThemePresetSpec,
+  type ThemeRecipe,
 } from './workspace-brand-skins';
 import {
   MEMBER_ROLES,
@@ -46,12 +55,14 @@ import {
 } from './workspace-preview-data';
 import styles from './WorkspacePreview.module.css';
 
+const PRESET_PARAM = 'preset';
+const DEFAULT_LAYOUT: DemoLayoutOptions = THEME_PRESETS[0]!.demoLayout;
+
 const POLICY_ACCORDION_ITEMS: readonly AccordionItem[] = POLICY_ITEMS.map((item) => ({
   ...item,
   content: <bdi dir="ltr">{item.content}</bdi>,
 }));
 
-/** Isolates LTR strings inside plain-string props (such as overlay titles) when previewing RTL. */
 function isolateLtrText(text: string, dir: Direction): string {
   return dir === 'rtl' ? `\u2066${text}\u2069` : text;
 }
@@ -75,6 +86,7 @@ function MemberIdentity({ member }: { member: WorkspaceMember }) {
 export function WorkspacePreview() {
   const siteMotion = useResolvedMotion();
   const siteTheme = useResolvedTheme();
+  const copyToClipboard = useCopyToClipboard();
   const skinScopeRef = useRef<HTMLDivElement>(null);
   const membersHeadingRef = useRef<HTMLHeadingElement>(null);
   const focusMembersHeading = () => {
@@ -84,13 +96,67 @@ export function WorkspacePreview() {
   };
   const ws = useWorkspaceMembers(focusMembersHeading);
 
-  const [brand, setBrand] = useState<ExampleBrandId>('default');
-  const [density, setDensity] = useState<DensityMode>('comfortable');
+  const [recipe, setRecipe] = useState<ThemeRecipe>(DEFAULT_THEME_RECIPE);
+  const [layout, setLayout] = useState<DemoLayoutOptions>(DEFAULT_LAYOUT);
   const [dir, setDir] = useState<Direction>('ltr');
   const [motion, setMotion] = useSiteSyncedState<MotionMode>(siteMotion);
   const [activeSection, setActiveSection] = useState<WorkspaceSectionId>('overview');
   const [tokensOpen, setTokensOpen] = useState(false);
   const policyRegionRef = useRef<HTMLDivElement>(null);
+
+  // Hydrate shareable `?preset=` URL query on mount so links reproduce the exact 6-axis theme.
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get(PRESET_PARAM);
+    const decoded = decodeThemePreset(requested);
+    if (!decoded) return;
+    setRecipe(decoded);
+    const match = findMatchingPreset(decoded);
+    if (match) setLayout(match.demoLayout);
+  }, []);
+
+  const matchedPreset = useMemo(() => findMatchingPreset(recipe), [recipe]);
+  const isDefaultRecipe = useMemo(() => recipesEqual(recipe, DEFAULT_THEME_RECIPE), [recipe]);
+  const compiled = useMemo(() => compileThemeRecipe(recipe), [recipe]);
+  const motionActive = motion === 'full';
+
+  const syncPresetUrl = (next: ThemeRecipe) => {
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    if (recipesEqual(next, DEFAULT_THEME_RECIPE)) url.searchParams.delete(PRESET_PARAM);
+    else url.searchParams.set(PRESET_PARAM, encodeThemePreset(next));
+    window.history.replaceState(window.history.state, '', url);
+  };
+
+  const handleSelectPreset = (preset: ThemePresetSpec) => {
+    setRecipe(preset.recipe);
+    setLayout(preset.demoLayout);
+    syncPresetUrl(preset.recipe);
+  };
+
+  const handleChangeRecipe = (patch: Partial<ThemeRecipe>) => {
+    setRecipe((current) => {
+      const next = { ...current, ...patch };
+      syncPresetUrl(next);
+      return next;
+    });
+  };
+
+  const handleReset = () => {
+    setRecipe(DEFAULT_THEME_RECIPE);
+    setLayout(DEFAULT_LAYOUT);
+    syncPresetUrl(DEFAULT_THEME_RECIPE);
+  };
+
+  const handleCopyLink = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.set(PRESET_PARAM, encodeThemePreset(recipe));
+    void copyToClipboard(url.toString(), {
+      successTitle: 'Copied shareable theme link',
+      successDescription: `Preset ${encodeThemePreset(recipe)} copied to clipboard.`,
+      errorTitle: 'Copy failed',
+      errorDescription: 'Copy the URL from your browser address bar.',
+    });
+  };
 
   const handleSelectSection = (section: WorkspaceSectionId) => {
     setActiveSection(section);
@@ -111,64 +177,64 @@ export function WorkspacePreview() {
     }
   };
 
-  const activeBrand = useMemo(
-    () => EXAMPLE_BRANDS.find((entry) => entry.id === brand) ?? EXAMPLE_BRANDS[0]!,
-    [brand],
-  );
-
-  // Inject only --bound-* token variables on the wrapper so component CSS stays untouched.
   useEffect(() => {
     const node = skinScopeRef.current;
     if (!node) return;
-    const vars = resolveExampleBrandVars(brand, siteTheme);
-    for (const name of ALL_EXAMPLE_BRAND_VAR_NAMES) {
-      const value = vars[name];
-      if (value !== undefined) node.style.setProperty(name, value);
-      else node.style.removeProperty(name);
-    }
-    return () => {
-      for (const name of ALL_EXAMPLE_BRAND_VAR_NAMES) {
-        node.style.removeProperty(name);
-      }
-    };
-  }, [brand, siteTheme]);
+    applyCompiledRecipeVars(node, isDefaultRecipe ? null : compiled, siteTheme, motionActive);
+    return () => clearCompiledRecipeVars(node);
+  }, [compiled, isDefaultRecipe, motionActive, siteTheme]);
+
+  const presetLabel = matchedPreset ? matchedPreset.label : 'Custom';
 
   return (
     <div className={styles.root}>
       <WorkspaceStageToolbar
-        brand={brand}
-        activeBrand={activeBrand}
-        density={density}
+        recipe={recipe}
+        compiled={compiled}
+        matchedPreset={matchedPreset}
+        isDefaultRecipe={isDefaultRecipe}
+        layout={layout}
         dir={dir}
         motion={motion}
-        onSelectBrand={setBrand}
-        onSelectDensity={setDensity}
+        onSelectPreset={handleSelectPreset}
+        onChangeRecipe={handleChangeRecipe}
+        onChangeLayout={(patch) => setLayout((cur) => ({ ...cur, ...patch }))}
         onSelectDir={setDir}
         onSelectMotion={setMotion}
-        onInspectTokens={() => setTokensOpen(true)}
+        onReset={handleReset}
+        onCopyLink={handleCopyLink}
+        onExportTokens={() => setTokensOpen(true)}
       />
 
       <div
         ref={skinScopeRef}
         className={styles.skinScope}
-        data-brand-example={brand}
+        data-brand-example={matchedPreset?.id ?? 'custom'}
+        data-recipe-radius={recipe.radius}
         data-testid="workspace-brand-scope"
       >
-        <ThemeProvider density={density} dir={dir} motion={motion}>
+        <ThemeProvider density={recipe.density} dir={dir} motion={motion}>
           <div className={styles.workspace} data-nosnippet="">
             <div className={styles.appFrame}>
               <div className={styles.shellGrid}>
                 <WorkspaceNavRail
-                  brand={activeBrand}
+                  presetLabel={presetLabel}
+                  isDefaultRecipe={isDefaultRecipe}
+                  compiled={compiled}
+                  layout={layout}
                   siteTheme={siteTheme}
+                  motionActive={motionActive}
                   activeSection={activeSection}
                   memberCount={ws.members.length}
                   onSelectSection={handleSelectSection}
                 />
                 <div className={styles.shellMain}>
                   <WorkspaceKpiStrip
-                    brand={activeBrand}
+                    isDefaultRecipe={isDefaultRecipe}
+                    compiled={compiled}
+                    layout={layout}
                     siteTheme={siteTheme}
+                    motionActive={motionActive}
                     members={ws.members}
                     seatTone={ws.seatTone}
                   />
@@ -360,8 +426,8 @@ export function WorkspacePreview() {
           <BrandTokensDialog
             open={tokensOpen}
             onOpenChange={setTokensOpen}
-            brand={activeBrand}
-            theme={siteTheme}
+            label={presetLabel}
+            compiled={compiled}
           />
 
           <Drawer

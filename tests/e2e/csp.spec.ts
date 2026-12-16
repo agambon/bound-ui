@@ -74,8 +74,17 @@ test.describe('production Content-Security-Policy', () => {
       const { errors } = await instrument(page);
       await gotoHydrated(page, route);
 
-      if (route === '/demo/') {
+      if (route === '/create/') {
         await expect(page.getByRole('heading', { name: 'Workspace members' })).toBeVisible();
+        await page
+          .getByRole('group', { name: 'Curated accent stops' })
+          .getByRole('button', { name: 'Indigo' })
+          .click();
+        await expect(
+          page
+            .getByRole('group', { name: 'Curated accent stops' })
+            .getByRole('button', { name: 'Indigo' }),
+        ).toHaveAttribute('aria-pressed', 'true');
       }
 
       if (route === '/') {
@@ -89,11 +98,7 @@ test.describe('production Content-Security-Policy', () => {
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(
           'Design Tokens and Contrast',
         );
-        await page.getByRole('button', { name: 'Indigo' }).click();
-        await expect(page.getByRole('button', { name: 'Indigo' })).toHaveAttribute(
-          'aria-pressed',
-          'true',
-        );
+        await expect(page.getByRole('link', { name: 'Open Theme Workbench' })).toBeVisible();
       }
       if (route === '/components/') {
         await expect(page.getByRole('heading', { level: 1 })).toHaveText('Components');

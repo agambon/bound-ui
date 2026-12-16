@@ -37,10 +37,10 @@ export function ComponentCatalog({
   const [query, setQuery] = useState('');
   const [selectedGroup, setSelectedGroup] = useState('all');
 
-  // Preserve legacy /components/?view=workspace bookmarks by forwarding to the dedicated /demo/ route.
+  // Preserve legacy /components/?view=workspace bookmarks by forwarding to /create/.
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get('view') === 'workspace') {
-      window.location.replace('/demo/');
+      window.location.replace('/create/');
     }
   }, []);
 
@@ -227,8 +227,8 @@ export function ComponentCatalog({
           </p>
         </div>
         <div className={styles.headActions}>
-          <LinkButton href="/demo/" variant="secondary" size="sm">
-            Open live Demo
+          <LinkButton href="/create/" variant="secondary" size="sm">
+            Open Theme Workbench
           </LinkButton>
         </div>
       </header>

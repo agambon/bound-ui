@@ -1,27 +1,25 @@
 ---
-import WorkbenchLayout from '../layouts/WorkbenchLayout.astro';
-import DemoRoute from '../islands/DemoRoute';
-import { buildShellData, webApplicationGraph } from '../lib/site';
+import { SITE_CONFIG } from '../../../../site.config';
 
-const shell = buildShellData('demo');
-const title = 'Demo Workspace & Example Brand Skins';
-const description =
-  'Test nine token-only example brands across a composed Bound UI dashboard with verified WCAG contrast, nested ThemeProvider zones, RTL, density, and motion.';
+const target = `${SITE_CONFIG.origin.replace(/\/$/, '')}/create/`;
 ---
 
-<WorkbenchLayout
-  title={title}
-  description={description}
-  path="/demo/"
-  ogImage="/og-components.png"
-  ogImageAlt="Bound UI Demo workspace showing locked React components reshaped across multiple token-only example brands with verified contrast and governed motion"
-  jsonLd={webApplicationGraph({
-    name: title,
-    path: '/demo/',
-    description,
-    breadcrumbName: 'Demo',
-    imagePath: '/og-components.png',
-  })}
->
-  <DemoRoute client:load shell={shell} />
-</WorkbenchLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta
+      name="description"
+      content="The Bound UI Demo workspace moved to the Create Theme Workbench at /create/."
+    />
+    <meta http-equiv="refresh" content="0;url=/create/" />
+    <link rel="canonical" href={target} />
+    <title>Redirecting to Create Theme Workbench</title>
+  </head>
+  <body>
+    <p>
+      The Demo workspace moved to the <a href="/create/">Create Theme Workbench</a>.
+    </p>
+  </body>
+</html>

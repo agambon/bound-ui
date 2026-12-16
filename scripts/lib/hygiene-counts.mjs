@@ -197,7 +197,10 @@ export function checkDocCountParity({ root, requireDist, walkFiles, relative, re
 
   const tokens = Array.isArray(tokensManifest.tokens) ? tokensManifest.tokens : [];
   const pageCount = fs.existsSync(path.join(distDir, 'index.html'))
-    ? walkFiles(distDir, (f) => f.endsWith('.html')).length
+    ? walkFiles(
+        distDir,
+        (f) => f.endsWith('.html') && !fs.readFileSync(f, 'utf8').includes('http-equiv="refresh"'),
+      ).length
     : null;
   const counts = {
     tokenCount: tokens.length,
