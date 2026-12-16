@@ -34,7 +34,7 @@ export function EmptyStateSpecimen() {
   return (
     <>
       <Controls>
-        <Switch label="Compact" checked={compact} onCheckedChange={setCompact} />
+        <Switch label="Compact padding" checked={compact} onCheckedChange={setCompact} />
         <Switch label="Show icon" checked={withIcon} onCheckedChange={setWithIcon} />
       </Controls>
       <Stage label="EmptyState specimen">
@@ -145,7 +145,7 @@ export function DatePickerSpecimen() {
       </Controls>
       <Stage label="DatePicker specimen">
         <div className={styles.formColumn}>
-          <Field description="Shipped at @boundui/ui/date-picker with zero bytes in core bundles.">
+          <Field description="Last day to merge changes before the release lock.">
             <DatePicker
               label="Release freeze date"
               value={date}

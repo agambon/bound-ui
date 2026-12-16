@@ -1,12 +1,12 @@
 import { Badge, Card } from '@boundui/ui';
 import { MetricBanner } from '../components/local/MetricBanner';
-import { RECENT_ACTIVITY, REVENUE_QUARTERS } from '../data/saas-data';
+import { RECENT_ACTIVITY, REVENUE_SEGMENTS } from '../data/saas-data';
 import styles from '../styles/app.module.css';
 
 const BAR_CLASSES = [styles.bar1, styles.bar2, styles.bar3, styles.bar4] as const;
 
 export function OverviewView() {
-  const maxK = Math.max(...REVENUE_QUARTERS.map((q) => q.amountK));
+  const maxK = Math.max(...REVENUE_SEGMENTS.map((seg) => seg.amountK));
 
   return (
     <div className={styles.stack}>
@@ -14,8 +14,7 @@ export function OverviewView() {
         <div className={styles.pageHeading}>
           <h1 className={styles.pageTitle}>Billing overview</h1>
           <p className={styles.pageLead}>
-            Quarterly recurring revenue, settled invoices, and local governed components running on
-            published @boundui/* packages.
+            Annualized recurring revenue, settled invoices, and recent billing activity.
           </p>
         </div>
       </header>
@@ -48,25 +47,26 @@ export function OverviewView() {
         <Card surface="elevated" padding="md">
           <div className={styles.stack}>
             <div>
-              <h2 className={styles.chartTitle}>Quarterly ARR trajectory</h2>
+              <h2 className={styles.chartTitle}>ARR by plan segment</h2>
               <p className={styles.chartCaption}>
-                Zero-baseline bars rendered with --bound-chart-1 to --bound-chart-4 contrast tokens.
+                Active annualized recurring revenue split across four customer plan tiers ($482k
+                total).
               </p>
             </div>
             <svg
               className={styles.chartSvg}
               viewBox="0 0 420 185"
               role="img"
-              aria-label="Quarterly ARR from Q3 2025 ($310k) to Q2 2026 ($482k)"
+              aria-label="ARR by plan segment: Enterprise $228k, Mid-market $134k, Self-serve $76k, Add-ons $44k"
             >
-              {REVENUE_QUARTERS.map((q, idx) => {
-                const slot = 400 / REVENUE_QUARTERS.length;
+              {REVENUE_SEGMENTS.map((seg, idx) => {
+                const slot = 400 / REVENUE_SEGMENTS.length;
                 const width = 46;
                 const x = 10 + idx * slot + (slot - width) / 2;
-                const height = Math.round((q.amountK / maxK) * 118);
+                const height = Math.round((seg.amountK / maxK) * 118);
                 const y = 148 - height;
                 return (
-                  <g key={q.quarter}>
+                  <g key={seg.segment}>
                     <rect
                       x={x}
                       y={y}
@@ -81,7 +81,7 @@ export function OverviewView() {
                       textAnchor="middle"
                       className={styles.valueLabel}
                     >
-                      {q.label}
+                      {seg.label}
                     </text>
                     <text
                       x={x + width / 2}
@@ -89,7 +89,7 @@ export function OverviewView() {
                       textAnchor="middle"
                       className={styles.axisLabel}
                     >
-                      {q.quarter}
+                      {seg.segment}
                     </text>
                   </g>
                 );
@@ -98,16 +98,16 @@ export function OverviewView() {
             </svg>
             <div className={styles.legendRow} aria-hidden="true">
               <span className={styles.legendItem}>
-                <span className={styles.swatch1} /> Q3 2025
+                <span className={styles.swatch1} /> Enterprise
               </span>
               <span className={styles.legendItem}>
-                <span className={styles.swatch2} /> Q4 2025
+                <span className={styles.swatch2} /> Mid-market
               </span>
               <span className={styles.legendItem}>
-                <span className={styles.swatch3} /> Q1 2026
+                <span className={styles.swatch3} /> Self-serve
               </span>
               <span className={styles.legendItem}>
-                <span className={styles.swatch4} /> Q2 2026
+                <span className={styles.swatch4} /> Add-ons
               </span>
             </div>
           </div>

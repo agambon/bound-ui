@@ -103,7 +103,7 @@ describe('B2B primitives: EmptyState, MultiSelect, FileUpload, and subpath DateP
     expect(onValidationError).toHaveBeenCalledTimes(1);
     const alert = screen.getByRole('alert');
     expect(alert).toHaveTextContent('unsupported file type');
-    expect(alert).toHaveTextContent('exceeds 1.0 KB limit');
+    expect(alert).toHaveTextContent('exceeds 1 KB limit');
 
     await user.click(screen.getByRole('button', { name: 'Remove invoice-q1.pdf' }));
     expect(onRemove).toHaveBeenCalledWith('1');

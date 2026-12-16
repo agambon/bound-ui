@@ -1,9 +1,13 @@
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import { loadBoundGuardConfig } from '@boundui/lint/config';
-import { agentStrictConfig, localComponentsConfig } from '@boundui/lint/eslint';
+import {
+  agentStrictConfig,
+  localComponentsConfig,
+  requireBoundSuppressionReasonConfig,
+} from '@boundui/lint/eslint';
 
-const { config, eslintOptions } = loadBoundGuardConfig(import.meta.dirname);
+const loaded = loadBoundGuardConfig(import.meta.dirname);
 
 export default tseslint.config(
   { ignores: ['dist/**', 'node_modules/**'] },
@@ -17,9 +21,15 @@ export default tseslint.config(
     },
   },
   {
-    ...agentStrictConfig(eslintOptions, config.rules),
-    files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/components/local/**'],
+    ...agentStrictConfig(loaded.eslintOptions, loaded.rules),
+    files: [...loaded.config.governedAppGlobs],
+    ignores: [...loaded.localComponentsGlobs],
   },
-  localComponentsConfig(eslintOptions, ['src/components/local/**/*.{ts,tsx}'], config.rules),
+  ...(loaded.localComponentsGlobs.length > 0
+    ? [localComponentsConfig(loaded.eslintOptions, loaded.localComponentsGlobs, loaded.rules)]
+    : []),
+  requireBoundSuppressionReasonConfig([
+    ...loaded.config.governedAppGlobs,
+    ...loaded.localComponentsGlobs,
+  ]),
 );

@@ -99,6 +99,8 @@ export interface BuildTokensOptions {
   readonly outDir: string;
   /** Optional partial DTCG override trees merged onto base sources before running all proofs. */
   readonly overrides?: TokenSourceOverrides | undefined;
+  /** Default density emitted on `:root` (defaults to `comfortable`). */
+  readonly defaultDensity?: DensityMode | undefined;
   /** Emit `motion.js`, `motion.d.ts`, and `motion.source.json` alongside CSS and manifests. */
   readonly emitMotionRuntimeFiles?: boolean | undefined;
   /** Copy `protected/` and `scoped/` base DTCG JSON templates into `<outDir>/sources/` for consumers. */
@@ -244,7 +246,7 @@ function assertCoverage(emitted: readonly string[], expected: readonly string[],
 
 /**
  * Compiles Bound UI DTCG sources (with optional consumer overrides) through Style Dictionary,
- * runs all 388 WCAG/APCA contrast checks across 4 themes and all 8 motion proofs, and writes
+ * runs WCAG/APCA contrast checks across 4 themes and all motion proofs, and writes
  * verified CSS, Tailwind bridge, manifest, and DTCG outputs into `outDir`.
  */
 export async function buildTokens(options: BuildTokensOptions): Promise<BuildTokensResult> {
@@ -258,6 +260,25 @@ export async function buildTokens(options: BuildTokensOptions): Promise<BuildTok
 
   try {
     if (options.overrides) {
+      const allowedKeys = new Set<string>([
+        'primitives',
+        'light',
+        'dark',
+        'light-contrast',
+        'dark-contrast',
+        'density',
+        'motion',
+        'scoped/components.tokens.json',
+        'scoped/spacing-roles.tokens.json',
+        'scoped/typography.tokens.json',
+      ]);
+      for (const key of Object.keys(options.overrides)) {
+        if (!allowedKeys.has(key)) {
+          throw new Error(
+            `Unknown overrides key "${key}". Expected one of: ${[...allowedKeys].join(', ')}.`,
+          );
+        }
+      }
       tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'boundui-tokens-build-'));
       copyJsonTree(baseSourcesDir, tempDir);
       const overrideEntries: readonly [string, JsonObject | undefined][] = [
@@ -422,6 +443,7 @@ export async function buildTokens(options: BuildTokensOptions): Promise<BuildTok
       semantic,
       comfortable,
       compact,
+      defaultDensity: options.defaultDensity,
       motionFull,
       motionReduced,
       motionNone,

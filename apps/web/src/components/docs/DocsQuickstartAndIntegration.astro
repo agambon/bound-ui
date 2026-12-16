@@ -18,13 +18,17 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
 ---
 
 <section id="rebranding" class={styles.section} aria-labelledby="rebranding-heading">
-  <h2 id="rebranding-heading">5-minute fork and brand setup</h2>
+  <h2 id="rebranding-heading">5-minute setup and brand customization</h2>
   <p>
-    Bound UI ships as five private workspace packages inside a forkable monorepo (
-    <code>@boundui/tokens</code>, <code>@boundui/contracts</code>, <code>@boundui/ui</code>,{' '}
-    <code>@boundui/lint</code>, and <code>@boundui/mcp</code>). Nothing is published to the public npm
-    registry, and this website is static documentation plus a browser playground. Every build check,
-    lint rule, and AI lookup runs locally in your repository.
+    Bound UI ships as six packages (<code>@boundui/tokens</code>, <code>@boundui/contracts</code>,{' '}
+    <code>@boundui/ui</code>, <code>@boundui/lint</code>, <code>@boundui/mcp</code>, and{' '}
+    <code>@boundui/cli</code>) ready for npm installation or monorepo forking. Install directly in
+    an existing Vite/React app with{' '}
+    <code>npm install @boundui/ui @boundui/tokens</code> and{' '}
+    <code>npm install -D @boundui/lint @boundui/mcp @boundui/cli</code> (then run{' '}
+    <code>npx @boundui/cli init --write</code>), or fork this repository to own the full token and
+    component source tree. Every build check, lint rule, and AI lookup runs locally in your
+    repository.
   </p>
   <ol class={styles.orderedList}>
     <li>
@@ -82,9 +86,10 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
     here so skeptical teams can inspect <code>@boundui/lint</code> enforcing a real frontend at{' '}
     <code>error</code> level (and keep it as an internal docs portal if useful). Inside an existing
     monorepo, copy <code>packages/*</code> and <code>bound-guard.config.json</code> into your
-    workspace (or publish the five packages to your private npm registry) and omit{' '}
+    workspace (or install the six <code>@boundui/*</code> packages from npm) and omit{' '}
     <code>apps/web/</code>. <code>@boundui/tokens</code> and <code>@boundui/contracts</code> are
-    framework-agnostic ESM and CSS packages, <code>@boundui/ui</code> targets React 19, and Node{' '}
+    framework-agnostic ESM and CSS packages, <code>@boundui/ui</code> supports React 18.3 and 19,
+    and Node{' '}
     <code>22.23.4+</code>, ESLint 10, Stylelint 18, and Astro 7 apply to this repository&apos;s lint
     and docs toolchain.
   </p>
@@ -92,7 +97,8 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
   <h3>Using Bound UI without React</h3>
   <p>
     Only <code>@boundui/ui</code> (the 43 locked components) and the JSX rules in{' '}
-    <code>@boundui/lint/eslint</code> require React 19. The rest of the governance stack has zero
+    <code>@boundui/lint/eslint</code> require React 18.3 or 19. The rest of the governance stack has
+    zero
     React dependency and works on Astro, Vue, Svelte, Angular, PHP, or plain HTML and CSS:
   </p>
   <ul class={styles.list}>
@@ -137,14 +143,14 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
   </p>
   <p>
     For Figma sync, import <code>tokens.dtcg.json</code> (or <code>bound.theme.json</code>) through
-    Tokens Studio or Figma&apos;s native W3C DTCG Variables importer. Note plainly that Bound UI
-    ships W3C DTCG token sync today and does not ship a Figma component kit yet. Runtime per-tenant
+    Tokens Studio or Figma&apos;s native W3C DTCG Variables importer. Bound UI syncs Figma Variables
+    through W3C DTCG JSON today; a Figma component kit is not included yet. Runtime per-tenant
     theme switching is also outside the default single-brand build model.
   </p>
   <p>
     When extending a project installed from npm, configure <code>localComponentsDir</code> in{' '}
     <code>bound-guard.config.json</code> and run{' '}
-    <code>npx @boundui/cli scaffold StatusBanner</code> to create a local governed component whose
+    <code>npx @boundui/cli scaffold StatusBanner</code> to create a local governed component whose{' '}
     <code>.contract.json</code> registers automatically in <code>@boundui/mcp</code> and{' '}
     <code>@boundui/lint</code>. For validated forms, use React Hook Form&apos;s{' '}
     <code>Controller</code> with <code>Field</code> (see <code>ReactHookFormZodPattern.tsx</code>)
@@ -219,7 +225,7 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
     rem scale (clearing Tailwind&apos;s default <code>2xl</code> breakpoint), and map governed
     motion easings inside <code>@theme inline</code> so scoped <code>data-motion</code> overrides
     stay live. The Tailwind CSS v4 and Next.js App Router snippets on this page are reference
-    starters; CI verifies Vite 8 + React 19 bundling and Node SSR directly.
+    starters; CI verifies Vite 8 + React 18.3/19 bundling and Node SSR directly.
   </p>
   <Fragment set:html={snippets.tailwindLayers} />
   <p>

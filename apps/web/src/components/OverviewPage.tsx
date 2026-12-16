@@ -69,7 +69,7 @@ function toolsFor(facts: OverviewFacts): readonly Tool[] {
       title: 'Design Tokens and Contrast',
       href: '/tokens/',
       icon: 'tool-tokens',
-      body: 'Test your own OKLCH brand accent across Light, Dark, and High Contrast with live WCAG proofs, inspect all spacing, typography, and motion scales, and export DTCG JSON.',
+      body: `Inspect all ${facts.tokenCount} OKLCH color, chart, spacing, typography, and motion tokens across Light, Dark, and High Contrast with live WCAG and APCA contrast pairs, and export DTCG JSON.`,
       link: 'Open Tokens',
     },
     {
@@ -93,7 +93,7 @@ function toolsFor(facts: OverviewFacts): readonly Tool[] {
       title: 'Components',
       href: '/components/',
       icon: 'tool-components',
-      body: `${facts.componentCount} locked React components with built-in RTL, motion governance, 44px touch targets, and a demo workspace showing how example brand tokens reshape every component.`,
+      body: `${facts.componentCount} locked React 18.3 and 19 components with built-in RTL, motion governance, 44px touch targets, and the Create Theme Workbench to test custom brand themes live.`,
       link: `Browse ${facts.componentCount} Components`,
       secondaryLink: {
         href: '/create/',
@@ -113,16 +113,16 @@ function toolsFor(facts: OverviewFacts): readonly Tool[] {
 
 const ADOPT_PATHS = [
   {
-    title: 'Fork it for your own brand',
+    title: 'Customize for your own brand',
     icon: 'adopt-fork' as const,
-    body: 'The slate-and-teal theme here is a starting palette, not a fixed look. Preview nine token-only example brands on the Demo page, or edit packages/tokens/src/protected/ and run npm run build to re-theme the components, re-verify contrast, and update the lint rules.',
-    href: '/docs/#rebranding',
-    link: 'See how tokens and theming work',
+    body: 'The slate-and-teal theme here is a starting palette, not a fixed look. Compose neutrals, OKLCH accents, corners, typography, density, and motion in the Theme Workbench, export bound.theme.json, and compile verified CSS tokens with @boundui/cli or inside your fork.',
+    href: '/create/',
+    link: 'Open the Theme Workbench',
   },
   {
     title: 'Connect your AI coding tool',
     icon: 'adopt-ai' as const,
-    body: 'Drop the starter AGENTS.md into your fork and point your editor at @boundui/mcp. Assistants query the built contracts and lint snippets locally over stdio.',
+    body: 'Drop the starter AGENTS.md into your repo (or run npx @boundui/cli init --write) and connect @boundui/mcp. Assistants query built contracts and lint snippets locally over stdio.',
     href: '/docs/#mcp',
     link: 'Set up local AI guardrails',
   },
@@ -240,7 +240,7 @@ function ToolPreview({
 }
 
 /** A link label whose arrow stays glued to the last word when the label wraps. */
-function LinkLabel({ text, arrow = true }: { text: string; arrow?: boolean }) {
+function LinkLabel({ text, arrow = false }: { text: string; arrow?: boolean }) {
   if (!arrow) return <>{text}</>;
   const split = text.lastIndexOf(' ');
   return (
@@ -274,8 +274,8 @@ export function OverviewPage({ facts, proof, specs, checkerPreview, icons }: Ove
               How it enforces the rules
             </h2>
             <p className={styles.bandLead}>
-              Bound UI is a forkable monorepo with five workspace packages. Rules run locally at
-              four stages.
+              Bound UI ships six packages (tokens, contracts, ui, lint, mcp, and cli) for npm
+              installation or monorepo forking. Rules run locally at four stages.
             </p>
           </header>
           <ol className={styles.stages}>
@@ -302,8 +302,8 @@ export function OverviewPage({ facts, proof, specs, checkerPreview, icons }: Ove
               Inspect the system live
             </h2>
             <p className={styles.bandLead}>
-              Open each workbench tool in your browser to test the tokens, motion physics,
-              components, and lint engine before forking the repository.
+              Open each workbench tool in your browser to test the tokens, motion physics, themes,
+              components, and lint engine before adopting Bound UI.
             </p>
           </header>
           <ul className={styles.tools}>
@@ -354,7 +354,7 @@ export function OverviewPage({ facts, proof, specs, checkerPreview, icons }: Ove
             {FOOT_LINKS.map((link) => (
               <li key={link.href}>
                 <a className={styles.cardLink} href={link.href}>
-                  <LinkLabel text={link.text} arrow={true} />
+                  <LinkLabel text={link.text} />
                 </a>
               </li>
             ))}

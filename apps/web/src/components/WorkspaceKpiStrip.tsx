@@ -61,7 +61,7 @@ export function WorkspaceKpiStrip({
       <div className={styles.kpiCard}>
         <div className={styles.kpiHeader}>
           <span className={styles.kpiLabel}>Build quota</span>
-          <Badge tone="neutral">{isHybrid ? 'Nested ThemeProvider' : '64% used'}</Badge>
+          <Badge tone="neutral">64% used</Badge>
         </div>
         <div className={styles.kpiValueRow}>
           <span className={styles.kpiValue}>

@@ -50,7 +50,8 @@
     "./hook": {
       "types": "./dist/hook.d.ts",
       "default": "./dist/hook.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "scripts": {
     "build": "tsc --project tsconfig.build.json",

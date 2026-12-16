@@ -118,6 +118,50 @@
     gap: var(--bound-space-3);
   }
 
+  .recipeCardHeading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+  }
+
+  .mobileAxesToggle {
+    display: none;
+  }
+
+  .stackedToggle {
+    display: grid;
+    justify-items: start;
+    gap: var(--bound-space-1);
+    min-inline-size: 0;
+  }
+
+  .stackedToggleLabel {
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+    line-height: var(--bound-leading-tight);
+  }
+
+  .previewShell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-lg);
+    background-color: var(--bound-surface-subtle);
+    overflow: hidden;
+  }
+
+  .previewOptionsBar {
+    display: grid;
+    gap: var(--bound-space-2);
+    padding: var(--bound-space-3) var(--bound-space-4);
+    border-block-end: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    background-color: var(--bound-surface-elevated);
+  }
+
   .workbenchActionRow {
     display: inline-flex;
     flex-wrap: wrap;
@@ -206,6 +250,16 @@
     gap: var(--bound-space-3);
   }
 
+  @media (width < 64rem) {
+    .mobileAxesToggle {
+      display: inline-flex;
+    }
+
+    .recipeGrid[data-mobile-open='false'] {
+      display: none;
+    }
+  }
+
   .layoutSeparator {
     display: grid;
     gap: var(--bound-space-3);
@@ -278,8 +332,6 @@
     gap: var(--bound-panel-gap);
     min-inline-size: 0;
     padding: var(--bound-panel-pad);
-    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
-    border-radius: var(--bound-radius-lg);
     background-color: var(--bound-surface-canvas);
   }
 

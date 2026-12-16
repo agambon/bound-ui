@@ -354,7 +354,7 @@ test.describe('overview page', () => {
       ['Explore Colors and Tokens', '/tokens/'],
       [/^Browse \d+ Components$/, '/components/'],
       ['Read the Docs', '/docs/'],
-      ['See how tokens and theming work', '/docs/#rebranding'],
+      ['Open the Theme Workbench', '/create/'],
       ['Set up local AI guardrails', '/docs/#mcp'],
       ['Compare Bound UI vs. Base UI alone', '/docs/#why-not-base-ui'],
       ['See what is tested automatically vs. manually', '/docs/#accessibility'],

@@ -18,8 +18,6 @@ export const MOTION_FEEL_IDS = [
 ] as const;
 export type MotionFeelId = (typeof MOTION_FEEL_IDS)[number];
 
-export type WorkspaceRailStyle = 'panel' | 'floating' | 'inverted';
-
 export interface ThemeRecipe {
   readonly neutral: NeutralBaseId;
   readonly accent: AccentRecipe;
@@ -27,13 +25,6 @@ export interface ThemeRecipe {
   readonly typography: TypographyPresetId;
   readonly density: DensityMode;
   readonly motionFeel: MotionFeelId;
-}
-
-/** Page-level layout choices shown on /create/ separately from the token recipe. */
-export interface DemoLayoutOptions {
-  readonly railStyle: WorkspaceRailStyle;
-  readonly hybridAccentCard: boolean;
-  readonly chartBarRadius: number;
 }
 
 export interface AccentStopSpec {
@@ -119,15 +110,22 @@ export const RADIUS_PRESETS: readonly RadiusPresetSpec[] = [
   { id: 'sharp', label: 'Sharp (0px)', smRem: 0, mdRem: 0, lgRem: 0, squareBadges: true },
   {
     id: 'crisp',
-    label: 'Crisp (4px)',
-    smRem: 0.1875,
+    label: 'Crisp (6px)',
+    smRem: 0.125,
     mdRem: 0.25,
     lgRem: 0.375,
     squareBadges: true,
   },
-  { id: 'balanced', label: 'Balanced (8px)', smRem: 0.125, mdRem: 0.25, lgRem: 0.5 },
-  { id: 'soft', label: 'Soft (16px)', smRem: 0.375, mdRem: 0.625, lgRem: 1 },
-  { id: 'pill', label: 'Pill controls', smRem: 0.5, mdRem: 0.875, lgRem: 1.25, pillControls: true },
+  { id: 'balanced', label: 'Balanced (8px)', smRem: 0.1875, mdRem: 0.375, lgRem: 0.5 },
+  { id: 'soft', label: 'Soft (14px)', smRem: 0.375, mdRem: 0.625, lgRem: 0.875 },
+  {
+    id: 'pill',
+    label: 'Pill controls (20px)',
+    smRem: 0.5,
+    mdRem: 0.875,
+    lgRem: 1.25,
+    pillControls: true,
+  },
 ];
 
 export interface TypographyPresetSpec {
@@ -175,7 +173,7 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPresetSpec[] = [
     displayCss: "'Overused Grotesk', system-ui, -apple-system, sans-serif",
     weightBold: 500,
     weightSemibold: 500,
-    trackingTightRem: -0.015,
+    trackingTightRem: -0.025,
   },
 ];
 

@@ -120,13 +120,13 @@ function buildDocsMarkdown(): string {
 
   return [
     `# ${SITE_CONFIG.displayName} Documentation`,
-    `> Complete plain-Markdown guide for ${SITE_CONFIG.displayName}, a forkable, self-enforcing React 19 and Base UI ${BASE_UI_VERSION} design system. Interactive web docs: ${absoluteUrl('/docs/')}. Repository: ${SITE_CONFIG.repoUrl}.`,
+    `> Complete plain-Markdown guide for ${SITE_CONFIG.displayName}, a self-enforcing React 18.3 and 19 design system built on Base UI ${BASE_UI_VERSION}. Interactive web docs: ${absoluteUrl('/docs/')}. Repository: ${SITE_CONFIG.repoUrl}.`,
     '## Quickstart and rebranding',
     [
-      'Bound UI ships as five private workspace packages inside a forkable monorepo (`@boundui/tokens`, `@boundui/contracts`, `@boundui/ui`, `@boundui/lint`, and `@boundui/mcp`). Nothing is published to the public npm registry.',
+      'Bound UI ships as six packages (`@boundui/tokens`, `@boundui/contracts`, `@boundui/ui`, `@boundui/lint`, `@boundui/mcp`, and `@boundui/cli`) for npm installation or monorepo forking.',
       '',
-      '1. Clone your fork on Node `22.23.4` or later (see `.nvmrc`) and run `npm ci`. To adopt inside an existing monorepo instead, copy `packages/*` and `bound-guard.config.json` into your workspace (or publish `@boundui/*` privately) and omit `apps/web/`.',
-      '2. Edit your palette in `packages/tokens/src/protected/` (accent themes, or `primitives.tokens.json` for neutral warmth, radii, and font families) and `packages/tokens/src/scoped/` for component aliases, spacing roles, and heading sizes. To apply a brand accent exported from `/tokens/` directly into all four protected semantic theme files, run `node scripts/apply-brand-accent.mjs brand-accent.json`. Import built `tokens.dtcg.json` into Figma Variables or Tokens Studio to keep design synced to code.',
+      '1. **Install in an existing app:** run `npm install @boundui/ui @boundui/tokens` and `npm install -D @boundui/lint @boundui/mcp @boundui/cli`, then `npx @boundui/cli init --write`. Or **fork this monorepo** on Node `22.23.4` or later (see `.nvmrc`) and run `npm ci`.',
+      '2. **Customize your brand theme:** compose neutrals, OKLCH accent, corners, typography, density, and motion on `/create/`, download `bound.theme.json`, and compile verified CSS and Tailwind tokens with `npx @boundui/cli tokens build --theme bound.theme.json --out src/styles/bound-tokens` (or edit `packages/tokens/src/protected/` and `packages/tokens/src/scoped/` in a fork). Import built `tokens.dtcg.json` into Figma Variables or Tokens Studio to keep design synced to code.',
       `3. Run \`npm run build\` to compile CSS, W3C DTCG JSON, manifests, and re-verify all ${MANIFEST.contrastPairs.length} contrast pairs and ${MOTION_PROOF_COUNT} motion proofs. Run \`npm run build:og\` after rebranding to regenerate \`apps/web/public/og-*.png\`.`,
       '4. Run `npm run ci:check` to verify formatting, TypeScript types, ESLint and Stylelint rules, unit tests, and repository hygiene.',
       '',
@@ -165,7 +165,7 @@ function buildDocsMarkdown(): string {
     ].join('\n'),
     `## Components (${CONTRACTS.length}) and excluded Base UI primitives (${EXCLUDED_PRIMITIVES.length})`,
     [
-      `${CONTRACTS.length} locked single-tag components (${BASE_UI_COMPONENT_COUNT} wrapping ${BASE_UI_ENTRY_COUNT} Base UI ${BASE_UI_VERSION} primitives and ${NATIVE_COMPONENT_COUNT} semantic native HTML components). Every component omits \`className\` and \`style\` props and enforces accessible labels at compile time. Parent containers in \`@layer bound.app\` own layout, \`Table\` wraps \`@tanstack/react-table\`, native \`<input type="date">\` stays allowed while date pickers remain outside v0.1, and forks add new locked components by pairing \`packages/ui/src/components/\` with a contract in \`packages/contracts/src/data/components/\`.`,
+      `${CONTRACTS.length} locked single-tag components (${BASE_UI_COMPONENT_COUNT} wrapping ${BASE_UI_ENTRY_COUNT} Base UI ${BASE_UI_VERSION} primitives and ${NATIVE_COMPONENT_COUNT} semantic native HTML components). Every component omits \`className\` and \`style\` props and enforces accessible labels at compile time. Parent containers in \`@layer bound.app\` own layout, \`Table\` wraps \`@tanstack/react-table\`, optional \`DatePicker\` ships at \`@boundui/ui/date-picker\` with isolated CSS (\`@boundui/ui/date-picker/styles.css\`), and consumer apps add local governed components via \`npx @boundui/cli scaffold <Name>\` inside \`localComponentsDir\`.`,
       '',
       ...componentLines,
       '',

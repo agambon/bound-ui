@@ -90,10 +90,10 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
   return (
     <div className={styles.page}>
       <header className={styles.pageHead}>
-        <p className={styles.eyebrow}>
-          Claude Sonnet 5.5 · {evalData.taskCount} UI tasks · 48 generated screens · Dec 15, 2026
-        </p>
         <h1 className={styles.title}>Agent evaluation benchmark</h1>
+        <p className={styles.eyebrow}>
+          Claude Sonnet 5.5, {evalData.taskCount} UI tasks, 48 generated screens (Dec 15, 2026)
+        </p>
         <p className={styles.lead}>
           Writing rules in a style guide or <code>AGENTS.md</code> is not enough to keep AI coding
           tools on a design system. Left to follow prose instructions, even with verified CSS tokens
@@ -159,7 +159,9 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
             Every setup ran the exact same 16 prompts and model settings. The first two setups ran
             in an empty folder with no Bound UI files in context, and received one TypeScript-only
             fix pass so every baseline screen could compile and render in Chrome. We report general
-            CSS and UI bugs separately from Bound UI&apos;s full 15-rule check.
+            CSS and UI bugs separately from Bound UI&apos;s 15 error-level lint rules active during
+            the Dec 15 benchmark run (prior to adding the advisory{' '}
+            <code>bound/no-primitive-duplication</code> rule).
           </p>
         </div>
 

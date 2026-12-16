@@ -36,6 +36,12 @@ const STATUS_TONE: Readonly<Record<InvoiceStatus, 'success' | 'warning' | 'dange
   failed: 'danger',
 };
 
+const STATUS_LABEL: Readonly<Record<InvoiceStatus, string>> = {
+  paid: 'Paid',
+  pending: 'Pending',
+  failed: 'Failed',
+};
+
 type SortCol = 'id' | 'customer' | 'amountCents';
 
 export function InvoicesView() {
@@ -96,8 +102,7 @@ export function InvoicesView() {
         <div className={styles.pageHeading}>
           <h1 className={styles.pageTitle}>Invoices</h1>
           <p className={styles.pageLead}>
-            Sortable, filterable B2B table with select-all checkboxes, loading Skeleton, and
-            EmptyState zero-results recovery.
+            Filter customer invoices, export selected records, or issue refunds.
           </p>
         </div>
         <Switch label="Preview loading state" checked={loading} onCheckedChange={setLoading} />
@@ -166,9 +171,10 @@ export function InvoicesView() {
             <Table caption="Workspace invoices" stickyHeader>
               <thead>
                 <tr>
-                  <th scope="col">
+                  <th scope="col" className={styles.checkboxCol}>
                     <Checkbox
                       label="Select all visible invoices"
+                      labelHidden
                       checked={allSelected}
                       indeterminate={someSelected}
                       onCheckedChange={(checked) =>
@@ -182,12 +188,12 @@ export function InvoicesView() {
                   </th>
                   <th scope="col" aria-sort={sortCol === 'id' ? sortDir : 'none'}>
                     <Button variant="ghost" size="sm" onClick={() => toggleSort('id')}>
-                      Invoice
+                      {`Invoice${sortCol === 'id' ? (sortDir === 'ascending' ? ' ↑' : ' ↓') : ''}`}
                     </Button>
                   </th>
                   <th scope="col" aria-sort={sortCol === 'customer' ? sortDir : 'none'}>
                     <Button variant="ghost" size="sm" onClick={() => toggleSort('customer')}>
-                      Customer
+                      {`Customer${sortCol === 'customer' ? (sortDir === 'ascending' ? ' ↑' : ' ↓') : ''}`}
                     </Button>
                   </th>
                   <th scope="col">Status</th>
@@ -196,9 +202,11 @@ export function InvoicesView() {
                     className={styles.numericCell}
                     aria-sort={sortCol === 'amountCents' ? sortDir : 'none'}
                   >
-                    <Button variant="ghost" size="sm" onClick={() => toggleSort('amountCents')}>
-                      Amount
-                    </Button>
+                    <span className={styles.sortHeaderNumeric}>
+                      <Button variant="ghost" size="sm" onClick={() => toggleSort('amountCents')}>
+                        {`Amount${sortCol === 'amountCents' ? (sortDir === 'ascending' ? ' ↑' : ' ↓') : ''}`}
+                      </Button>
+                    </span>
                   </th>
                   <th scope="col">Actions</th>
                 </tr>
@@ -206,9 +214,10 @@ export function InvoicesView() {
               <tbody>
                 {visible.map((inv) => (
                   <tr key={inv.id}>
-                    <td>
+                    <td className={styles.checkboxCol}>
                       <Checkbox
                         label={`Select invoice ${inv.id}`}
+                        labelHidden
                         checked={selectedIds.includes(inv.id)}
                         onCheckedChange={(checked) =>
                           setSelectedIds((prev) =>
@@ -220,7 +229,7 @@ export function InvoicesView() {
                     <td>{inv.id}</td>
                     <td>{inv.customer}</td>
                     <td>
-                      <Badge tone={STATUS_TONE[inv.status]}>{inv.status}</Badge>
+                      <Badge tone={STATUS_TONE[inv.status]}>{STATUS_LABEL[inv.status]}</Badge>
                     </td>
                     <td className={styles.numericCell}>{formatCurrency(inv.amountCents)}</td>
                     <td>
@@ -269,7 +278,7 @@ export function InvoicesView() {
             <p className={styles.activityMeta}>
               {`Issued ${inspecting.issuedOn} · ${formatCurrency(inspecting.amountCents)}`}
             </p>
-            <Badge tone={STATUS_TONE[inspecting.status]}>{inspecting.status}</Badge>
+            <Badge tone={STATUS_TONE[inspecting.status]}>{STATUS_LABEL[inspecting.status]}</Badge>
           </div>
         ) : null}
       </Drawer>

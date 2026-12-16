@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Badge, Link, ThemeProvider, ToastProvider, type BoundLinkRenderProps } from '@boundui/ui';
-import type {
-  ColorScheme,
-  ContrastMode,
-  DensityMode,
-  Direction,
-  MotionMode,
+import {
+  LINT_RULE_IDS,
+  type ColorScheme,
+  type ContrastMode,
+  type DensityMode,
+  type Direction,
+  type MotionMode,
 } from '@boundui/contracts/literals';
 import { InvoicesView } from './pages/InvoicesView';
 import { OverviewView } from './pages/OverviewView';
@@ -19,7 +20,7 @@ const NAV_ITEMS: readonly { readonly href: RoutePath; readonly label: string }[]
   { href: '/', label: 'Overview' },
   { href: '/invoices', label: 'Invoices' },
   { href: '/team', label: 'Team & Compliance' },
-  { href: '/settings', label: 'Schedule & Settings' },
+  { href: '/settings', label: 'Schedule & settings' },
 ];
 
 function readRouteFromHash(): RoutePath {
@@ -77,7 +78,7 @@ export function App() {
           <aside className={styles.rail} aria-label="Workspace navigation">
             <div className={styles.brand}>
               <p className={styles.brandTitle}>Northstar Billing</p>
-              <p className={styles.brandSub}>Reference SaaS · @boundui/ui</p>
+              <p className={styles.brandSub}>Workspace billing</p>
             </div>
             <nav aria-label="Primary">
               <ul className={styles.navList}>
@@ -89,14 +90,16 @@ export function App() {
                       className={styles.navItem}
                       data-active={active ? 'true' : undefined}
                     >
-                      <Link href={item.href}>{item.label}</Link>
+                      <Link href={item.href} variant="subtle">
+                        {item.label}
+                      </Link>
                     </li>
                   );
                 })}
               </ul>
             </nav>
             <div className={styles.railFooter}>
-              <Badge tone="success">16 lint rules active</Badge>
+              <Badge tone="success">{`${LINT_RULE_IDS.length} lint rules active`}</Badge>
             </div>
           </aside>
 

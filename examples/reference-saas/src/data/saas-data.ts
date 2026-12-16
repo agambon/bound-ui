@@ -52,11 +52,11 @@ export const INITIAL_INVOICES: readonly InvoiceRecord[] = [
   },
 ];
 
-export const REVENUE_QUARTERS = [
-  { quarter: 'Q3 2025', amountK: 310, label: '$310k', series: 1 },
-  { quarter: 'Q4 2025', amountK: 368, label: '$368k', series: 2 },
-  { quarter: 'Q1 2026', amountK: 424, label: '$424k', series: 3 },
-  { quarter: 'Q2 2026', amountK: 482, label: '$482k', series: 4 },
+export const REVENUE_SEGMENTS = [
+  { segment: 'Enterprise', amountK: 228, label: '$228k', series: 1 },
+  { segment: 'Mid-market', amountK: 134, label: '$134k', series: 2 },
+  { segment: 'Self-serve', amountK: 76, label: '$76k', series: 3 },
+  { segment: 'Add-ons', amountK: 44, label: '$44k', series: 4 },
 ] as const;
 
 export const REVIEWER_OPTIONS = [

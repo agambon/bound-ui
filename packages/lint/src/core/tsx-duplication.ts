@@ -10,16 +10,20 @@ import {
   type RunState,
 } from './tsx-ast.js';
 
-const DUPLICATED_WIDGET_ROLES: Readonly<Record<string, string>> = {
-  dialog: 'Dialog or Drawer',
-  alertdialog: 'AlertDialog',
-  button: 'Button or IconButton',
-  alert: 'Alert',
-  tablist: 'Tabs',
-  checkbox: 'Checkbox',
-  switch: 'Switch',
-  progressbar: 'Progress',
+const DUPLICATED_WIDGET_ROLES: Readonly<Record<string, readonly string[]>> = {
+  dialog: ['Dialog', 'Drawer'],
+  alertdialog: ['AlertDialog'],
+  button: ['Button', 'IconButton'],
+  alert: ['Alert'],
+  tablist: ['Tabs'],
+  checkbox: ['Checkbox'],
+  switch: ['Switch'],
+  progressbar: ['Progress'],
 };
+
+function formatComponentChoices(names: readonly string[]): string {
+  return names.map((name) => `<${name}>`).join(' or ');
+}
 
 const RAW_CONTAINER_TAGS = new Set(['div', 'span', 'section', 'aside', 'p', 'a']);
 const PILL_BADGE_CLASS_RE = /\brounded-full\b/;
@@ -59,13 +63,13 @@ export function checkPrimitiveDuplication(run: RunState, element: AstNode): void
 
   const role = staticAttr(opening, 'role')?.trim().toLowerCase();
   if (role !== undefined && Object.hasOwn(DUPLICATED_WIDGET_ROLES, role)) {
-    const replacement = DUPLICATED_WIDGET_ROLES[role]!;
+    const formatted = formatComponentChoices(DUPLICATED_WIDGET_ROLES[role]!);
     collector.add(
       'bound/no-primitive-duplication',
-      `Avoid duplicating governed primitives with <${tag} role="${role}">; use <${replacement}> from "${GOVERNED_UI_PACKAGE}".`,
+      `Avoid duplicating governed primitives with <${tag} role="${role}">; use ${formatted} from "${GOVERNED_UI_PACKAGE}".`,
       startOf(nameNode),
       endOf(nameNode),
-      { suggestion: `<${replacement}> from "${GOVERNED_UI_PACKAGE}"` },
+      { suggestion: `${formatted} from "${GOVERNED_UI_PACKAGE}"` },
     );
     return;
   }

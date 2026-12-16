@@ -1,4 +1,4 @@
-// eslint.config.mjs: adds all 15 Bound UI rules to an existing flat config. TSX files also need
+// eslint.config.mjs: adds all 16 Bound UI rules to an existing flat config. TSX files also need
 // a TypeScript parser such as typescript-eslint, and Astro files need eslint-plugin-astro.
 import { loadBoundGuardConfig } from '@boundui/lint/config';
 import { recommendedConfig } from '@boundui/lint/eslint';

@@ -7,6 +7,7 @@ import {
   MOTION_FEELS,
   NEUTRAL_BASES,
   RADIUS_PRESETS,
+  RECIPE_VAR_NAMES,
   THEME_PRESETS,
   TYPOGRAPHY_PRESETS,
   compileThemeRecipe,
@@ -17,7 +18,6 @@ import {
   recipesEqual,
   type AccentRecipe,
   type CompiledThemeRecipe,
-  type DemoLayoutOptions,
   type MotionFeelId,
   type NeutralBaseId,
   type RadiusPresetId,
@@ -25,8 +25,32 @@ import {
   type ThemePresetSpec,
   type ThemeRecipe,
   type TypographyPresetId,
-  type WorkspaceRailStyle,
 } from '@boundui/tokens/theme-recipe';
+
+export type WorkspaceRailStyle = 'panel' | 'floating' | 'inverted';
+
+/** Preview-only page layout choices shown on /create/ separately from exported theme tokens. */
+export interface DemoLayoutOptions {
+  readonly railStyle: WorkspaceRailStyle;
+  readonly hybridAccentCard: boolean;
+  readonly chartBarRadius: number;
+}
+
+export const PRESET_DEMO_LAYOUTS: Readonly<Record<ThemePresetId, DemoLayoutOptions>> = {
+  default: { railStyle: 'panel', hybridAccentCard: false, chartBarRadius: 3 },
+  editorial: { railStyle: 'panel', hybridAccentCard: false, chartBarRadius: 2 },
+  swiss: { railStyle: 'panel', hybridAccentCard: false, chartBarRadius: 0 },
+  industrial: { railStyle: 'inverted', hybridAccentCard: true, chartBarRadius: 2 },
+  frosted: { railStyle: 'floating', hybridAccentCard: false, chartBarRadius: 5 },
+  clinical: { railStyle: 'panel', hybridAccentCard: false, chartBarRadius: 3 },
+  'carbon-lime': { railStyle: 'inverted', hybridAccentCard: true, chartBarRadius: 2 },
+  eucalyptus: { railStyle: 'floating', hybridAccentCard: false, chartBarRadius: 5 },
+  violet: { railStyle: 'panel', hybridAccentCard: false, chartBarRadius: 5 },
+};
+
+export function getPresetDemoLayout(id: ThemePresetId): DemoLayoutOptions {
+  return PRESET_DEMO_LAYOUTS[id] ?? PRESET_DEMO_LAYOUTS.default;
+}
 
 export {
   ACCENT_CHROMA_RANGE,
@@ -46,7 +70,6 @@ export {
   recipesEqual,
   type AccentRecipe,
   type CompiledThemeRecipe,
-  type DemoLayoutOptions,
   type MotionFeelId,
   type NeutralBaseId,
   type RadiusPresetId,
@@ -54,7 +77,6 @@ export {
   type ThemePresetSpec,
   type ThemeRecipe,
   type TypographyPresetId,
-  type WorkspaceRailStyle,
 };
 
 /** Returns the opposite color-scheme theme mode while preserving standard or high contrast. */
@@ -65,18 +87,11 @@ export function getInvertedThemeMode(theme: ThemeMode): ThemeMode {
   return 'light-contrast';
 }
 
-const TRACKED_VAR_NAMES = new Set<string>(
-  Object.keys(compileThemeRecipe(THEME_PRESETS[4]!.recipe).varsForTheme('light', true)).concat([
-    '--bound-comp-badge-radius',
-    '--bound-comp-button-radius',
-    '--bound-comp-input-radius',
-    '--bound-comp-table-header-bg',
-    '--bound-comp-progress-fill-bg',
-    '--bound-comp-slider-range-bg',
-  ]),
-);
-
-export const ALL_RECIPE_VAR_NAMES: readonly string[] = [...TRACKED_VAR_NAMES];
+export const ALL_RECIPE_VAR_NAMES: readonly string[] = [
+  ...RECIPE_VAR_NAMES,
+  '--bound-comp-progress-fill-bg',
+  '--bound-comp-slider-range-bg',
+];
 
 /** Applies compiled public `--bound-*` variables to a preview host element, clearing stale keys. */
 export function applyCompiledRecipeVars(

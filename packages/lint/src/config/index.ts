@@ -128,6 +128,9 @@ export function loadBoundGuardConfig(
     ?.replace(/\\/g, '/')
     .replace(/^\.\//, '')
     .replace(/\/+$/, '');
+  if (normalizedLocalDir !== undefined) {
+    validateLocalComponentsDirScope(normalizedLocalDir, config.governedAppGlobs, configLabel);
+  }
   const localComponentsGlobs = normalizedLocalDir
     ? [`${normalizedLocalDir}/**/*.{ts,tsx,js,jsx,mts,cts,mjs}`]
     : [];
@@ -209,6 +212,39 @@ function needsValuesByDefault(
     token.name.startsWith(`${prefix}weight-`) ||
     token.name.startsWith(`${prefix}duration-`)
   );
+}
+
+/** Rejects overly broad `localComponentsDir` values that would waive Base UI import checks across the whole app. */
+function validateLocalComponentsDirScope(
+  normalizedLocalDir: string,
+  governedAppGlobs: readonly string[],
+  configLabel: string,
+): void {
+  if (
+    normalizedLocalDir.length === 0 ||
+    normalizedLocalDir === '.' ||
+    normalizedLocalDir === '..'
+  ) {
+    throw new Error(
+      `Invalid ${configLabel}: localComponentsDir "${normalizedLocalDir}" cannot target the workspace root.`,
+    );
+  }
+  const appRoots = governedAppGlobs
+    .map(
+      (glob) =>
+        glob.replace(/\\/g, '/').replace(/^\.\//, '').split('*')[0]?.replace(/\/+$/, '') ?? '',
+    )
+    .filter((prefix) => prefix.length > 0);
+  if (
+    appRoots.length > 0 &&
+    appRoots.every(
+      (appRoot) => appRoot === normalizedLocalDir || appRoot.startsWith(`${normalizedLocalDir}/`),
+    )
+  ) {
+    throw new Error(
+      `Invalid ${configLabel}: localComponentsDir "${normalizedLocalDir}" covers every governedAppGlobs root (${appRoots.join(', ')}). Scope localComponentsDir to a dedicated subfolder such as "src/components/governed".`,
+    );
+  }
 }
 
 /** Rejects `@boundui/ui` targets in `componentMap` that do not match a contract `displayName`. */

@@ -208,8 +208,8 @@ export function SiteFooter({ shell }: SiteFooterProps) {
             {shell.brand}
           </a>
           <p className={styles.tagline}>
-            A forkable React 19 and Base UI design system with verified contrast, governed motion,
-            locked components, and local code checks.
+            A React 18.3+ and Base UI design system with verified contrast, governed motion, locked
+            components, and local code checks.
           </p>
           <p className={styles.attribution}>
             Built by{' '}

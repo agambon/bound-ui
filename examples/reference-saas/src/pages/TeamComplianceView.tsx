@@ -66,8 +66,7 @@ export function TeamComplianceView() {
         <div className={styles.pageHeading}>
           <h1 className={styles.pageTitle}>Team &amp; compliance</h1>
           <p className={styles.pageLead}>
-            Validated React Hook Form + Zod workflow combining Input, MultiSelect, and FileUpload
-            under Bound UI Field contracts.
+            Prepare quarterly audit packets, assign reviewer teams, and attach supporting evidence.
           </p>
         </div>
       </header>
@@ -78,98 +77,100 @@ export function TeamComplianceView() {
         </Alert>
       ) : null}
 
-      <Card surface="elevated" padding="lg">
-        <form className={styles.stack} onSubmit={onSubmit} noValidate>
-          <Controller
-            name="title"
-            control={control}
-            render={({ field, fieldState }) => (
-              <Field error={fieldState.error?.message} required>
-                <Input
-                  label="Audit packet title"
-                  name={field.name}
-                  value={field.value}
-                  onValueChange={field.onChange}
-                  onBlur={field.onBlur}
-                />
-              </Field>
-            )}
-          />
-
-          <Controller
-            name="ownerEmail"
-            control={control}
-            render={({ field, fieldState }) => (
-              <Field
-                description="Sign-off alerts go to this owner."
-                error={fieldState.error?.message}
-                required
-              >
-                <Input
-                  label="Compliance owner email"
-                  type="email"
-                  autoComplete="email"
-                  name={field.name}
-                  value={field.value}
-                  onValueChange={field.onChange}
-                  onBlur={field.onBlur}
-                />
-              </Field>
-            )}
-          />
-
-          <Controller
-            name="reviewers"
-            control={control}
-            render={({ field, fieldState }) => (
-              <Field
-                description="All selected teams must approve before release."
-                error={fieldState.error?.message}
-                required
-              >
-                <MultiSelect
-                  label="Reviewer teams"
-                  options={REVIEWER_OPTIONS}
-                  value={field.value}
-                  onValueChange={field.onChange}
-                  maxVisibleTags={3}
-                  name={field.name}
-                />
-              </Field>
-            )}
-          />
-
-          <Field description="PDF or CSV evidence files up to 5 MB each.">
-            <FileUpload
-              label="Evidence attachments"
-              accept=".pdf,.csv"
-              multiple
-              maxSizeBytes={5 * 1024 * 1024}
-              maxFiles={4}
-              files={files}
-              onFilesAdded={(added) => {
-                setFiles((prev) => [
-                  ...prev,
-                  ...added.map((file, idx) => ({
-                    id: `${file.name}-${Date.now()}-${idx}`,
-                    name: file.name,
-                    size: file.size,
-                    progress: 100,
-                    status: 'complete' as const,
-                  })),
-                ]);
-              }}
-              onFileRemove={(id) => setFiles((prev) => prev.filter((item) => item.id !== id))}
+      <div className={styles.formCard}>
+        <Card surface="elevated" padding="lg">
+          <form className={styles.stack} onSubmit={onSubmit} noValidate>
+            <Controller
+              name="title"
+              control={control}
+              render={({ field, fieldState }) => (
+                <Field error={fieldState.error?.message} required>
+                  <Input
+                    label="Audit packet title"
+                    name={field.name}
+                    value={field.value}
+                    onValueChange={field.onChange}
+                    onBlur={field.onBlur}
+                  />
+                </Field>
+              )}
             />
-          </Field>
 
-          <div className={styles.actions}>
-            <Button type="submit" name="intent" value="publish" variant="primary">
-              Publish packet
-            </Button>
-          </div>
-        </form>
-      </Card>
+            <Controller
+              name="ownerEmail"
+              control={control}
+              render={({ field, fieldState }) => (
+                <Field
+                  description="Sign-off alerts go to this owner."
+                  error={fieldState.error?.message}
+                  required
+                >
+                  <Input
+                    label="Compliance owner email"
+                    type="email"
+                    autoComplete="email"
+                    name={field.name}
+                    value={field.value}
+                    onValueChange={field.onChange}
+                    onBlur={field.onBlur}
+                  />
+                </Field>
+              )}
+            />
+
+            <Controller
+              name="reviewers"
+              control={control}
+              render={({ field, fieldState }) => (
+                <Field
+                  description="All selected teams must approve before release."
+                  error={fieldState.error?.message}
+                  required
+                >
+                  <MultiSelect
+                    label="Reviewer teams"
+                    options={REVIEWER_OPTIONS}
+                    value={field.value}
+                    onValueChange={field.onChange}
+                    maxVisibleTags={3}
+                    name={field.name}
+                  />
+                </Field>
+              )}
+            />
+
+            <Field description="PDF or CSV evidence files up to 5 MB each.">
+              <FileUpload
+                label="Evidence attachments"
+                accept=".pdf,.csv"
+                multiple
+                maxSizeBytes={5 * 1024 * 1024}
+                maxFiles={4}
+                files={files}
+                onFilesAdded={(added) => {
+                  setFiles((prev) => [
+                    ...prev,
+                    ...added.map((file, idx) => ({
+                      id: `${file.name}-${Date.now()}-${idx}`,
+                      name: file.name,
+                      size: file.size,
+                      progress: 100,
+                      status: 'complete' as const,
+                    })),
+                  ]);
+                }}
+                onFileRemove={(id) => setFiles((prev) => prev.filter((item) => item.id !== id))}
+              />
+            </Field>
+
+            <div className={styles.actions}>
+              <Button type="submit" name="intent" value="publish" variant="primary">
+                Publish packet
+              </Button>
+            </div>
+          </form>
+        </Card>
+      </div>
     </div>
   );
 }

@@ -108,8 +108,9 @@ export function FoundationsBand({ selected, onSelect }: FoundationsBandProps) {
             Customize colors, neutrals, radius, type, and motion
           </h2>
           <p className={styles.panelNote}>
-            The interactive OKLCH brand accent solver and six-axis theme configurator now live in
-            the Theme Workbench with live four-theme contrast proofs and CLI export.
+            Build a custom theme from your brand color, neutral palette, corners, typography, and
+            motion settings in the Theme Workbench, with live four-theme contrast checks and CLI
+            export.
           </p>
           <div>
             <LinkButton href="/create/" variant="primary" size="sm">

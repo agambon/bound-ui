@@ -61,6 +61,7 @@
   .railFooter {
     margin-block-start: auto;
     display: grid;
+    justify-items: start;
     gap: var(--bound-space-2);
     padding-block-start: var(--bound-space-4);
     border-block-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
@@ -123,6 +124,40 @@
     display: flex;
     flex-direction: column;
     gap: var(--bound-stack-gap);
+  }
+
+  .formCard {
+    max-inline-size: var(--bound-measure-prose);
+    inline-size: 100%;
+  }
+
+  .settingList {
+    display: grid;
+    gap: var(--bound-space-4);
+  }
+
+  .settingRow {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--bound-space-1);
+  }
+
+  .settingLabel {
+    margin: 0;
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+    color: var(--bound-text-primary);
+  }
+
+  .checkboxCol {
+    inline-size: var(--bound-space-10);
+  }
+
+  .sortHeaderNumeric {
+    display: inline-flex;
+    justify-content: flex-end;
+    inline-size: 100%;
   }
 
   .toolbar {

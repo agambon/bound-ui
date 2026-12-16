@@ -20,7 +20,7 @@ import styles from '../styles/Docs.module.css';
 const shell = buildShellData('docs');
 const snippets = await loadDocsSnippets();
 const description =
-  'Fork and brand Bound UI, wire CSS layers, pre-paint theming, RTL, and governed motion springs, configure ESLint and Stylelint rules, and set up local MCP.';
+  'Install or fork Bound UI, customize tokens, wire CSS layers, theming, RTL, and governed motion, enforce lint rules, and set up local MCP.';
 const dateModified = gitModifiedDate([
   'apps/web/src/pages/docs.astro',
   'apps/web/src/components/docs',
@@ -28,7 +28,7 @@ const dateModified = gitModifiedDate([
 ]);
 
 const SECTIONS = [
-  { id: 'rebranding', label: '5-minute fork and brand setup' },
+  { id: 'rebranding', label: '5-minute setup and brand customization' },
   { id: 'integration', label: 'App integration' },
   { id: 'tokens', label: 'Tokens, typography, spacing, and breakpoints' },
   { id: 'motion', label: 'Motion governance and springs' },
@@ -66,9 +66,9 @@ const SECTIONS = [
       <header class={styles.header}>
         <h1 class={styles.title}>Docs</h1>
         <p class={styles.lead}>
-          Fork and rebrand Bound UI, wire CSS layers, base styles, theming, RTL, and governed motion
-          into your app, enforce {LINT_RULE_IDS.length} lint rules across ESLint and Stylelint, and
-          connect AI tools over local MCP.
+          Install or fork Bound UI, customize your brand tokens, wire CSS layers, base styles,
+          theming, RTL, and governed motion into your app, enforce {LINT_RULE_IDS.length} lint
+          rules across ESLint and Stylelint, and connect AI tools over local MCP.
         </p>
       </header>
       <nav class={styles.toc} aria-label="On this page">

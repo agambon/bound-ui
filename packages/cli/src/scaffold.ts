@@ -2,6 +2,27 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { LocalComponentContractSchema } from '@boundui/contracts/schemas';
 
+const DEFAULT_LOCAL_DIR = 'src/components/governed';
+
+function readConfiguredLocalDir(cwd: string): string {
+  const configPath = path.join(cwd, 'bound-guard.config.json');
+  if (!fs.existsSync(configPath)) return DEFAULT_LOCAL_DIR;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(configPath, 'utf8')) as {
+      localComponentsDir?: unknown;
+    };
+    if (
+      typeof parsed.localComponentsDir === 'string' &&
+      parsed.localComponentsDir.trim().length > 0
+    ) {
+      return parsed.localComponentsDir.trim();
+    }
+  } catch {
+    // Fall back to default directory if config cannot be parsed.
+  }
+  return DEFAULT_LOCAL_DIR;
+}
+
 export interface ScaffoldComponentOptions {
   readonly cwd: string;
   /** PascalCase component name (for example "StatusBanner"). */
@@ -41,11 +62,17 @@ export function scaffoldLocalComponent(options: ScaffoldComponentOptions): Scaff
       `Component name "${options.name}" must be PascalCase letters and digits (for example "StatusBanner").`,
     );
   }
+  const cwd = path.resolve(options.cwd);
   const id = toKebabCase(displayName);
-  const relDir = (options.localComponentsDir ?? 'src/components/governed')
+  const relDir = (options.localComponentsDir ?? readConfiguredLocalDir(cwd))
     .replace(/\\/g, '/')
+    .replace(/^\.\//, '')
     .replace(/\/+$/, '');
-  const targetDir = path.resolve(options.cwd, relDir, id);
+  const targetDir = path.resolve(cwd, relDir, id);
+  const relCheck = path.relative(cwd, targetDir);
+  if (relCheck.startsWith('..') || path.isAbsolute(relCheck)) {
+    throw new Error(`Scaffold directory "${relDir}" must stay inside "${cwd}".`);
+  }
   const importPath = `./${relDir}/${id}/${displayName}`;
 
   const contract = LocalComponentContractSchema.parse({
@@ -112,7 +139,7 @@ export function scaffoldLocalComponent(options: ScaffoldComponentOptions): Scaff
     `  display: grid;`,
     `  gap: var(--bound-space-2);`,
     `  padding: var(--bound-space-4);`,
-    `  border: var(--bound-border-width) solid var(--bound-border-default);`,
+    `  border: var(--bound-border-width-thin) solid var(--bound-border-default);`,
     `  border-radius: var(--bound-radius-lg);`,
     `  background: var(--bound-surface-elevated);`,
     `}`,

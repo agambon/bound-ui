@@ -44,8 +44,21 @@ export interface FileUploadProps {
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  if (bytes < 1024 * 1024) {
+    const kb = bytes / 1024;
+    return `${Number.isInteger(kb) ? kb : kb.toFixed(1)} KB`;
+  }
+  const mb = bytes / (1024 * 1024);
+  return `${Number.isInteger(mb) ? mb : mb.toFixed(1)} MB`;
+}
+
+function formatAcceptDisplay(accept: string): string {
+  return accept
+    .split(',')
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => (part.startsWith('.') ? part.slice(1).toUpperCase() : part))
+    .join(', ');
 }
 
 function matchesAccept(file: File, accept: string | undefined): boolean {
@@ -159,13 +172,18 @@ export function FileUpload({
     onFileRemove?.(id);
   };
 
-  const constraints = [
-    accept ? `Types: ${accept}` : undefined,
-    maxSizeBytes !== undefined ? `Max ${formatBytes(maxSizeBytes)}` : undefined,
-    maxFiles !== undefined ? `Up to ${maxFiles} file${maxFiles === 1 ? '' : 's'}` : undefined,
-  ]
-    .filter(Boolean)
-    .join(' · ');
+  const limitNotes = [
+    maxSizeBytes !== undefined ? `max ${formatBytes(maxSizeBytes)}` : undefined,
+    maxFiles !== undefined ? `up to ${maxFiles} file${maxFiles === 1 ? '' : 's'}` : undefined,
+  ].filter(Boolean);
+  const acceptText = accept ? `Accepted: ${formatAcceptDisplay(accept)}` : undefined;
+  const constraints = acceptText
+    ? limitNotes.length > 0
+      ? `${acceptText} (${limitNotes.join(', ')})`
+      : acceptText
+    : limitNotes.length > 0
+      ? limitNotes.join(', ').replace(/^[a-z]/, (c) => c.toUpperCase())
+      : '';
 
   return (
     <div className={styles.root}>

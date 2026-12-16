@@ -3,6 +3,7 @@ import { Badge, Button, Dialog, Tabs, useToast } from '@boundui/ui';
 import { THEME_META, THEME_MODES } from '@boundui/contracts/literals';
 import { useCopyToClipboard } from '../lib/clipboard';
 import { downloadTextFile } from '../lib/download';
+import { MANIFEST } from '../lib/tokens';
 import {
   encodeThemePreset,
   getMotionFeel,
@@ -17,6 +18,9 @@ interface BrandTokensDialogProps {
   readonly compiled: CompiledThemeRecipe;
 }
 
+const CONTRAST_PAIR_COUNT = MANIFEST.contrastPairs.length;
+const MOTION_PROOF_COUNT = MANIFEST.motionProofs.length;
+
 const TAILWIND_AND_FIGMA_SNIPPET = `/* 1. App entry CSS (Tailwind v4 + Bound UI) */
 @layer reset, theme, base, bound, components, utilities;
 @import 'tailwindcss';
@@ -25,12 +29,12 @@ const TAILWIND_AND_FIGMA_SNIPPET = `/* 1. App entry CSS (Tailwind v4 + Bound UI)
 @import '@boundui/ui/base.css';
 @import '@boundui/ui/styles.css';
 
-/* 2. Compile your downloaded bound.theme.json with full 388-pair + 8-motion proofs */
+/* 2. Compile bound.theme.json with all ${CONTRAST_PAIR_COUNT} contrast pairs and ${MOTION_PROOF_COUNT} motion proofs */
 npx @boundui/cli tokens build --theme bound.theme.json --out src/styles/bound-tokens
 
 /* 3. Figma Variables / Tokens Studio sync */
 /* Import the generated tokens.dtcg.json (or bound.theme.json) via Tokens Studio */
-/* or Figma's native W3C DTCG Variables importer. Note: no Figma component kit ships yet. */`;
+/* or Figma's native W3C DTCG Variables importer. A Figma component kit is not included yet. */`;
 
 export function BrandTokensDialog({ open, onOpenChange, label, compiled }: BrandTokensDialogProps) {
   const [tab, setTab] = useState<'json' | 'css' | 'bridge'>('json');
@@ -64,7 +68,7 @@ export function BrandTokensDialog({ open, onOpenChange, label, compiled }: Brand
     downloadTextFile(filename, text);
     toast({
       title: `Downloaded ${filename}`,
-      description: `Run npx @boundui/cli tokens build --theme ${filename} to compile and verify all 388 contrast pairs.`,
+      description: `Run npx @boundui/cli tokens build --theme ${filename} to run all ${CONTRAST_PAIR_COUNT} contrast checks.`,
       tone: 'success',
     });
   };
@@ -75,7 +79,7 @@ export function BrandTokensDialog({ open, onOpenChange, label, compiled }: Brand
       onOpenChange={onOpenChange}
       size="lg"
       title={`Export ${label} theme`}
-      description="Download bound.theme.json for verified CLI builds and Figma DTCG import, or copy ready-to-paste CSS tokens. Notice this dialog inherits your active theme tokens live."
+      description="Download bound.theme.json for verified CLI builds and Figma DTCG import, or copy layered CSS tokens directly."
       footer={{ cancelLabel: 'Close' }}
     >
       <div className={styles.tokenDialogBody}>
@@ -83,11 +87,10 @@ export function BrandTokensDialog({ open, onOpenChange, label, compiled }: Brand
           <div className={styles.tokenDialogBadges}>
             <Badge tone={compiled.allThemesPassContrast ? 'success' : 'danger'}>
               {compiled.allThemesPassContrast
-                ? 'WCAG AA/AAA verified (4 themes)'
+                ? 'Accent contrast solved (4 themes)'
                 : 'Contrast warning'}
             </Badge>
             <Badge tone="neutral">{motionLabel}</Badge>
-            <Badge tone="neutral">{presetCode}</Badge>
           </div>
           <div className={styles.exportContrastRow}>
             {THEME_MODES.map((mode) => (
@@ -97,6 +100,10 @@ export function BrandTokensDialog({ open, onOpenChange, label, compiled }: Brand
             ))}
           </div>
         </div>
+        <p className={styles.tokenDialogNote}>
+          Preset ID: <code>{presetCode}</code>. Full {CONTRAST_PAIR_COUNT}-pair WCAG and{' '}
+          {MOTION_PROOF_COUNT}-proof motion verification runs during the CLI build.
+        </p>
 
         <Tabs
           value={tab}

@@ -3,11 +3,13 @@ import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
 import type { ToggleControlLayout } from '@boundui/contracts/literals';
 import { cx } from '../shared/cx';
 import { CheckIcon, MinusIcon } from '../shared/icons';
+import a11y from '../../styles/a11y.module.css';
 import choice from '../../styles/choice.module.css';
 import styles from './Checkbox.module.css';
 
 export interface CheckboxProps {
   label: string;
+  labelHidden?: boolean | undefined;
   description?: string | undefined;
   layout?: ToggleControlLayout | undefined;
   checked?: boolean | undefined;
@@ -22,6 +24,7 @@ export interface CheckboxProps {
 export const Checkbox = forwardRef<HTMLElement, Omit<CheckboxProps, 'ref'>>(function Checkbox(
   {
     label,
+    labelHidden = false,
     description,
     layout = 'inline',
     checked,
@@ -36,8 +39,8 @@ export const Checkbox = forwardRef<HTMLElement, Omit<CheckboxProps, 'ref'>>(func
   const baseId = useId();
   const labelId = `${baseId}-label`;
   const descriptionId = `${baseId}-description`;
-  const isRow = layout === 'row';
-  const hasSeparateText = Boolean(description) || isRow;
+  const isRow = layout === 'row' && !labelHidden;
+  const hasSeparateText = !labelHidden && (Boolean(description) || isRow);
   const controlNode = (
     <BaseCheckbox.Root
       ref={ref}
@@ -48,7 +51,7 @@ export const Checkbox = forwardRef<HTMLElement, Omit<CheckboxProps, 'ref'>>(func
       onCheckedChange={onCheckedChange}
       disabled={disabled}
       name={name}
-      aria-labelledby={hasSeparateText ? labelId : undefined}
+      aria-labelledby={hasSeparateText || labelHidden ? labelId : undefined}
       aria-describedby={description ? descriptionId : undefined}
     >
       <BaseCheckbox.Indicator className={styles.indicator}>
@@ -56,7 +59,11 @@ export const Checkbox = forwardRef<HTMLElement, Omit<CheckboxProps, 'ref'>>(func
       </BaseCheckbox.Indicator>
     </BaseCheckbox.Root>
   );
-  const textNode = hasSeparateText ? (
+  const textNode = labelHidden ? (
+    <span id={labelId} className={a11y.srOnly}>
+      {label}
+    </span>
+  ) : hasSeparateText ? (
     <span className={choice.choiceText}>
       <span id={labelId} className={choice.choiceLabel}>
         {label}

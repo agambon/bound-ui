@@ -48,3 +48,28 @@ node scripts/smoke-live.mjs https://boundui.com
 ```
 
 The smoke test sends read-only `GET` requests without following redirects, checking every redirect hop, the custom 404 page, HTTP reachability of `/.well-known/` ACME challenges, static asset content types, and security headers, exiting `1` on any failure. Set `REQUIRE_HSTS=1` to require the HSTS header once `hsts` is enabled in `site.config.ts`.
+
+## Publishing `@boundui/*` packages to npm
+
+Six packages publish in dependency order: `@boundui/tokens`, `@boundui/contracts`, `@boundui/ui`, `@boundui/lint`, `@boundui/mcp`, and `@boundui/cli`.
+
+### First-time bootstrap (`v0.2.0`)
+
+npm OIDC trusted publishers can only be configured on packages that already exist on npm, and local `npm publish` cannot generate CI provenance attestations. For the initial bootstrap only (with explicit owner approval):
+
+```sh
+npm run build:packages && npm run ci:check && node scripts/tarball-consumer-smoke.mjs
+for pkg in packages/tokens packages/contracts packages/ui packages/lint packages/mcp packages/cli; do
+  npm publish --workspace="./$pkg" --access public --provenance=false
+done
+```
+
+After the first version lands on npm:
+
+1. In npm settings for each of the 6 `@boundui/*` packages, add a **Trusted Publisher** for GitHub repository `agambon/bound-ui`, workflow `publish-npm.yml`, and environment `npm`.
+2. In GitHub repository settings, require manual reviewer approval on the `npm` environment.
+3. Run `.github/workflows/publish-npm.yml` once via `workflow_dispatch` (which always runs `--dry-run`) to confirm npm `>= 11.5.1` and tarball verification.
+
+### Ongoing releases (`v0.2.1+`)
+
+Bump all 6 package versions together so they match the git release tag `v<version>`, push, and publish a GitHub Release. `publish-npm.yml` verifies and packs all 6 tarballs in an unprivileged `verify` job (zero `id-token` access during `npm ci`), then hands the tarballs to an isolated `publish` job gated by the `npm` environment to publish with OIDC `--provenance` and skip any package version already on npm.

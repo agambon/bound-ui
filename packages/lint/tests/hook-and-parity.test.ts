@@ -178,11 +178,45 @@ describe('bound/no-primitive-duplication rule', () => {
     );
     expect(findings).toHaveLength(4);
     expect(findings.every((f) => f.severity === 'warning')).toBe(true);
+    expect(findings[0]?.message).toContain('<Dialog> or <Drawer>');
+    expect(findings[0]?.message).not.toContain('<Dialog or Drawer>');
+    expect(findings[1]?.message).toContain('<Button> or <IconButton>');
 
     const rec = recommendedConfig({ tokensManifest: manifest });
     expect(rec.rules?.['bound/no-primitive-duplication']).toBe('warn');
 
     const strict = agentStrictConfig({ tokensManifest: manifest });
     expect(strict.rules?.['bound/no-primitive-duplication']).toBe('error');
+  });
+});
+
+describe('governance guardrails for bound-guard.config.json and localComponentsDir', () => {
+  it('blocks silent edits to bound-guard.config.json in bound-hook and rejects broad localComponentsDir', () => {
+    const dir = makeTempDir('bound-guard-scope-');
+    const manifestPath = path.join(dir, 'tokens.manifest.json');
+    const configPath = path.join(dir, 'bound-guard.config.json');
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest), 'utf8');
+    fs.writeFileSync(
+      configPath,
+      JSON.stringify({
+        schemaVersion: 1,
+        tokenPrefix: '--bound-',
+        tokensManifest: 'tokens.manifest.json',
+        contractsManifest: 'contracts.json',
+        protectedTokenGlobs: [],
+        governedAppGlobs: ['src/**/*.{ts,tsx}'],
+        localComponentsDir: 'src',
+        componentMap: {},
+      }),
+      'utf8',
+    );
+
+    expect(() => loadBoundGuardConfig(dir)).toThrow(/covers every governedAppGlobs root/);
+
+    const hookResult = runPostEditHook(JSON.stringify({ tool_input: { file_path: configPath } }), {
+      cwd: dir,
+    });
+    expect(hookResult.exitCode).toBe(2);
+    expect(hookResult.stderr).toContain('human review is required');
   });
 });

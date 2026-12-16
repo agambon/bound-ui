@@ -185,6 +185,7 @@ export function FilterableTablePattern({
               <th scope="col">
                 <Checkbox
                   label="Select all visible orders"
+                  labelHidden
                   checked={allSelected}
                   indeterminate={someSelected}
                   onCheckedChange={toggleAll}
@@ -221,6 +222,7 @@ export function FilterableTablePattern({
                   <td>
                     <Checkbox
                       label={`Select order ${order.id}`}
+                      labelHidden
                       checked={checked}
                       onCheckedChange={(next) => toggleRow(order.id, next)}
                     />

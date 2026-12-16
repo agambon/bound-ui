@@ -36,7 +36,9 @@ const FIXABLE_CSS_RULE_COUNT = FIXABLE_STYLELINT_RULE_IDS.length;
   <p>
     <code>@boundui/lint</code> plugs {LINT_RULE_COUNT} design-system rules into ESLint 10 (for TSX and
     Astro templates) and {CSS_RULE_COUNT} CSS rules into Stylelint 18 (for CSS files and Astro style
-    blocks). All {LINT_RULE_COUNT} rules default to <code>error</code> and share one engine from{' '}
+    blocks). Fifteen rules default to <code>error</code> and <code>bound/no-primitive-duplication</code>{' '}
+    defaults to <code>warn</code> (escalated to <code>error</code> under{' '}
+    <code>agentStrictConfig</code>). All {LINT_RULE_COUNT} rules share one engine from{' '}
     <code>@boundui/lint/core</code>, so CSS files, JSX inline styles, class helper calls (
     <code>clsx</code>, <code>cn</code>, or <code>cva</code>), Tailwind arbitrary property utilities
     (<code>[prop:value]</code>), Astro templates, the MCP server, and the browser Code Checker all
@@ -274,6 +276,17 @@ const FIXABLE_CSS_RULE_COUNT = FIXABLE_STYLELINT_RULE_IDS.length;
         </td>
         <td class={styles.codeCell}>ESLint, Stylelint</td>
       </tr>
+      <tr>
+        <th scope="row" class={styles.codeCell}><code>bound/no-primitive-duplication</code></th>
+        <td>
+          Raw HTML wrappers duplicating governed widgets via ARIA roles (such as{' '}
+          <code>&lt;div role=&quot;dialog|button|alert|tablist|checkbox|switch|progressbar&quot;&gt;</code>
+          ) or pill-styled status <code>&lt;span&gt;</code> tags duplicating{' '}
+          <code>&lt;Badge&gt;</code>. Defaults to <code>warn</code> in <code>recommendedConfig</code>{' '}
+          and escalates to <code>error</code> in <code>agentStrictConfig</code> (suggestion only)
+        </td>
+        <td class={styles.codeCell}>ESLint</td>
+      </tr>
     </tbody>
   </Table>
 
@@ -450,10 +463,11 @@ const FIXABLE_CSS_RULE_COUNT = FIXABLE_STYLELINT_RULE_IDS.length;
 
   <h3>What static linting does not catch</h3>
   <p>
-    Green lint and TypeScript checks verify mechanical correctness, not visual judgment. In
-    particular, a hand-styled <code>&lt;div&gt;</code> card or <code>&lt;span&gt;</code> status pill
-    built entirely from valid <code>--bound-*</code> tokens passes every static rule even though{' '}
-    <code>Card</code> and <code>Badge</code> already exist in <code>@boundui/ui</code>. Close that gap
+    Green lint and TypeScript checks verify mechanical correctness, not visual judgment. Even with{' '}
+    <code>bound/no-primitive-duplication</code> catching ARIA-role wrappers and pill-styled{' '}
+    <code>&lt;span&gt;</code> badges, a hand-styled <code>&lt;div&gt;</code> card built entirely
+    from valid <code>--bound-*</code> tokens still passes static checks even though{' '}
+    <code>Card</code> already exists in <code>@boundui/ui</code>. Close that gap
     in three ways: point agents at the CI-compiled golden screens in{' '}
     <code>examples/patterns/</code> so they copy real compositions instead of inventing wrappers,
     add one review check to every pull request (<em>does any new file duplicate a primitive in{' '}

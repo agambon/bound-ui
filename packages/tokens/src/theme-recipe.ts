@@ -1,5 +1,5 @@
 import { BRAND_ACCENT_TOKEN_SPECS } from './brand-accent.js';
-import type { ThemeMode } from './index.js';
+import { CSS_LAYER_ORDER, type ThemeMode } from './index.js';
 import { solveSpring } from './motion-solver.js';
 import { formatOklch, normalizeHue, round3, type OklchColor } from './oklch-math.js';
 import {
@@ -46,7 +46,6 @@ export {
   getRadiusPreset,
   getTypographyPreset,
   type AccentStopSpec,
-  type DemoLayoutOptions,
   type MotionFeelId,
   type MotionFeelSpec,
   type RadiusPresetId,
@@ -54,7 +53,6 @@ export {
   type ThemeRecipe,
   type TypographyPresetId,
   type TypographyPresetSpec,
-  type WorkspaceRailStyle,
 } from './theme-axes.js';
 
 export {
@@ -71,6 +69,57 @@ export {
 
 const THEMES: readonly ThemeMode[] = ['light', 'dark', 'light-contrast', 'dark-contrast'];
 const CSS_REM = (rem: number) => (rem === 0 ? '0px' : `${rem}rem`);
+
+const COMPACT_DENSITY_VARS: Readonly<Record<string, string>> = {
+  '--bound-control-height-sm': '1.75rem',
+  '--bound-control-height-md': '2rem',
+  '--bound-control-height-lg': '2.5rem',
+  '--bound-cell-pad-x': '0.5rem',
+  '--bound-cell-pad-y': '0.375rem',
+  '--bound-surface-pad': '0.75rem',
+  '--bound-panel-pad': '1rem',
+  '--bound-panel-gap': '0.75rem',
+};
+
+/** Complete list of public CSS custom properties a compiled ThemeRecipe may emit. */
+export const RECIPE_VAR_NAMES: readonly string[] = [
+  '--bound-surface-canvas',
+  '--bound-surface-subtle',
+  '--bound-surface-elevated',
+  '--bound-surface-inset',
+  '--bound-text-primary',
+  '--bound-text-secondary',
+  '--bound-text-muted',
+  '--bound-border-subtle',
+  '--bound-border-default',
+  '--bound-border-strong',
+  '--bound-action-secondary-bg',
+  '--bound-action-secondary-hover',
+  '--bound-action-secondary-fg',
+  ...BRAND_ACCENT_TOKEN_SPECS.map((spec) => spec.name),
+  '--bound-font-display',
+  '--bound-weight-bold',
+  '--bound-weight-semibold',
+  '--bound-tracking-tight',
+  '--bound-radius-sm',
+  '--bound-radius-md',
+  '--bound-radius-lg',
+  '--bound-comp-button-radius',
+  '--bound-comp-input-radius',
+  '--bound-comp-badge-radius',
+  '--bound-duration-fast',
+  '--bound-duration-base',
+  '--bound-duration-slow',
+  '--bound-duration-stagger',
+  '--bound-duration-spinner',
+  '--bound-duration-ambient',
+  '--bound-duration-spring',
+  '--bound-duration-spring-snappy',
+  '--bound-ease-spring',
+  '--bound-ease-spring-snappy',
+  '--bound-motion-distance-sm',
+  '--bound-motion-distance-md',
+];
 
 function dtcgColor(color: OklchColor): JsonObject {
   return {
@@ -175,7 +224,7 @@ export function compileThemeRecipe(recipe: ThemeRecipe): CompiledThemeRecipe {
     '--bound-motion-distance-md': `${feel.distanceMdPx}px`,
   };
 
-  // Build deep DTCG TokenSourceOverrides so `buildTokens({ overrides })` proves all 388 pairs & 8 motion proofs.
+  // Build deep DTCG TokenSourceOverrides so `buildTokens({ overrides })` runs full contrast and motion proofs.
   const semanticOverrides: Record<ThemeMode, JsonObject> = {
     light: {},
     dark: {},
@@ -276,7 +325,7 @@ export function compileThemeRecipe(recipe: ThemeRecipe): CompiledThemeRecipe {
 
   const themeJson: JsonObject = {
     $description:
-      'Bound UI theme recipe in W3C DTCG format. Compile via: npx @boundui/cli tokens build --theme bound.theme.json',
+      'Bound UI theme recipe (W3C DTCG). Run: npx @boundui/cli tokens build --theme bound.theme.json',
     $extensions: {
       'bound.recipe': {
         schemaVersion: 1,
@@ -322,38 +371,89 @@ export function compileThemeRecipe(recipe: ThemeRecipe): CompiledThemeRecipe {
     ...(motionActive ? motionVars : {}),
   });
 
+  const indentCss = (text: string): string =>
+    text
+      .split('\n')
+      .map((line) => (line === '' ? line : `  ${line}`))
+      .join('\n');
+
   const formatBlock = (selector: string, vars: Readonly<Record<string, string>>): string => {
     const lines = Object.entries(vars).map(([k, v]) => `  ${k}: ${v};`);
     return `${selector} {\n${lines.join('\n')}\n}`;
   };
 
+  const lightColors = { ...surfaces.light.cssVars, ...accents.light.cssVars };
+  const darkColors = { ...surfaces.dark.cssVars, ...accents.dark.cssVars };
+  const lightHcColors = {
+    ...surfaces['light-contrast'].cssVars,
+    ...accents['light-contrast'].cssVars,
+  };
+  const darkHcColors = {
+    ...surfaces['dark-contrast'].cssVars,
+    ...accents['dark-contrast'].cssVars,
+  };
+
+  const motionFallbackVars: Record<string, string> = {
+    ...motionVars,
+    '--bound-ease-spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+    '--bound-ease-spring-snappy': 'cubic-bezier(0.2, 0.9, 0.3, 1)',
+  };
+  const motionLinearVars: Record<string, string> = {
+    '--bound-ease-spring': overlaySpring.cssLinear,
+    '--bound-ease-spring-snappy': controlSpring.cssLinear,
+  };
+  const fullMotionSelector =
+    ':root:not([data-motion="reduced"]):not([data-motion="none"]), [data-motion="full"]';
+
+  // Wrapped in @layer bound.tokens with the same media + attribute selector matrix as tokens.css
+  // so pasting this override preserves OS dark mode, OS high contrast, and reduced-motion collapse.
+  const layeredBody = [
+    formatBlock(':root', { ...geometryVars, ...scopedVars }),
+    formatBlock(':root, [data-theme="light"]', lightColors),
+    formatBlock('[data-theme="dark"]', darkColors),
+    `@media (prefers-color-scheme: dark) {\n${indentCss(formatBlock(':root:not([data-theme])', darkColors))}\n}`,
+    formatBlock(
+      '[data-contrast="high"]:not([data-theme="dark"]), [data-theme="light"][data-contrast="high"]',
+      lightHcColors,
+    ),
+    `@media (prefers-contrast: more) {\n${indentCss(
+      [
+        formatBlock(':root:not([data-theme="dark"]):not([data-contrast])', lightHcColors),
+        formatBlock('[data-theme="light"]:not([data-contrast])', lightHcColors),
+      ].join('\n\n'),
+    )}\n}`,
+    formatBlock('[data-theme="dark"][data-contrast="high"]', darkHcColors),
+    `@media (prefers-color-scheme: dark) {\n${indentCss(formatBlock(':root:not([data-theme])[data-contrast="high"]', darkHcColors))}\n}`,
+    `@media (prefers-contrast: more) {\n${indentCss(formatBlock('[data-theme="dark"]:not([data-contrast])', darkHcColors))}\n}`,
+    `@media (prefers-color-scheme: dark) and (prefers-contrast: more) {\n${indentCss(formatBlock(':root:not([data-theme]):not([data-contrast])', darkHcColors))}\n}`,
+    ...(recipe.density === 'compact'
+      ? [formatBlock(':root:not([data-density="comfortable"])', COMPACT_DENSITY_VARS)]
+      : []),
+    `@media (prefers-reduced-motion: no-preference) {\n${indentCss(
+      [
+        formatBlock(fullMotionSelector, motionFallbackVars),
+        `@supports (animation-timing-function: linear(0, 1)) {\n${indentCss(formatBlock(fullMotionSelector, motionLinearVars))}\n}`,
+      ].join('\n\n'),
+    )}\n}`,
+    formatBlock('[data-motion="full"]', motionFallbackVars),
+    `@supports (animation-timing-function: linear(0, 1)) {\n${indentCss(formatBlock('[data-motion="full"]', motionLinearVars))}\n}`,
+    ...(Object.keys(scopedVars).length > 0
+      ? [
+          formatBlock(
+            ':root, [data-theme], [data-contrast], [data-density], [data-motion]',
+            scopedVars,
+          ),
+        ]
+      : []),
+  ].join('\n\n');
+
   const cssText =
     [
+      CSS_LAYER_ORDER,
       `/* Bound UI theme preset: ${encodeThemePreset(recipe)} */`,
-      `/* For full 388-pair build verification, save bound.theme.json and run: npx @boundui/cli tokens build --theme bound.theme.json */`,
-      formatBlock(':root, [data-theme="light"]', {
-        ...surfaces.light.cssVars,
-        ...accents.light.cssVars,
-        ...geometryVars,
-        ...scopedVars,
-        ...motionVars,
-      }),
-      formatBlock('[data-theme="dark"]', {
-        ...surfaces.dark.cssVars,
-        ...accents.dark.cssVars,
-      }),
-      formatBlock(
-        '[data-contrast="high"]:not([data-theme="dark"]), [data-theme="light"][data-contrast="high"]',
-        {
-          ...surfaces['light-contrast'].cssVars,
-          ...accents['light-contrast'].cssVars,
-        },
-      ),
-      formatBlock('[data-theme="dark"][data-contrast="high"]', {
-        ...surfaces['dark-contrast'].cssVars,
-        ...accents['dark-contrast'].cssVars,
-      }),
-    ].join('\n\n') + '\n';
+      `/* For full build verification, save bound.theme.json and run: npx @boundui/cli tokens build --theme bound.theme.json */`,
+      `@layer bound.tokens {\n${indentCss(layeredBody)}\n}`,
+    ].join('\n') + '\n';
 
   return {
     recipe,
@@ -383,17 +483,42 @@ export function parseThemeJsonFile(raw: unknown): ThemeRecipe {
   if (typeof recipeBlock !== 'object' || recipeBlock === null || Array.isArray(recipeBlock)) {
     throw new Error('bound.theme.json is missing $extensions["bound.recipe"].');
   }
-  const presetStr = (recipeBlock as Record<string, unknown>)['preset'];
-  if (typeof presetStr === 'string') {
+
+  const block = recipeBlock as Record<string, unknown>;
+  const presetStr = typeof block['preset'] === 'string' ? block['preset'].trim() : undefined;
+  const hasExplicitAxes =
+    block['neutral'] !== undefined ||
+    block['accent'] !== undefined ||
+    block['radius'] !== undefined ||
+    block['typography'] !== undefined ||
+    block['density'] !== undefined ||
+    block['motionFeel'] !== undefined;
+
+  if (hasExplicitAxes) {
+    const rec = block as Partial<ThemeRecipe>;
+    const encodedFromAxes =
+      rec.neutral && rec.accent && rec.radius && rec.typography && rec.density && rec.motionFeel
+        ? encodeThemePreset(rec as ThemeRecipe)
+        : undefined;
+    const decodedAxes = decodeThemePreset(encodedFromAxes);
+    if (!decodedAxes) {
+      throw new Error('Invalid bound.theme.json recipe axes.');
+    }
+    if (presetStr) {
+      const decodedPreset = decodeThemePreset(presetStr);
+      if (!decodedPreset || encodeThemePreset(decodedPreset) !== encodeThemePreset(decodedAxes)) {
+        throw new Error(
+          `bound.theme.json preset "${presetStr}" conflicts with explicit axes "${encodeThemePreset(decodedAxes)}". Update or remove the "preset" field.`,
+        );
+      }
+    }
+    return decodedAxes;
+  }
+
+  if (presetStr) {
     const decoded = decodeThemePreset(presetStr);
     if (decoded) return decoded;
   }
-  const rec = recipeBlock as Partial<ThemeRecipe>;
-  const encoded =
-    rec.neutral && rec.accent && rec.radius && rec.typography && rec.density && rec.motionFeel
-      ? encodeThemePreset(rec as ThemeRecipe)
-      : undefined;
-  const decoded = decodeThemePreset(encoded);
-  if (!decoded) throw new Error('Invalid bound.theme.json recipe axes.');
-  return decoded;
+
+  throw new Error('Invalid bound.theme.json recipe axes.');
 }

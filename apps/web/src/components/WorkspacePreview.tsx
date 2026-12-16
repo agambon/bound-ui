@@ -26,16 +26,17 @@ import { useWorkspaceMembers } from './useWorkspaceMembers';
 import { BrandTokensDialog } from './BrandTokensDialog';
 import { WorkspaceKpiStrip } from './WorkspaceKpiStrip';
 import { WorkspaceNavRail, type WorkspaceSectionId } from './WorkspaceNavRail';
-import { WorkspaceStageToolbar } from './WorkspaceStageToolbar';
+import { WorkspacePreviewOptionsBar, WorkspaceStageToolbar } from './WorkspaceStageToolbar';
 import {
   DEFAULT_THEME_RECIPE,
-  THEME_PRESETS,
+  PRESET_DEMO_LAYOUTS,
   applyCompiledRecipeVars,
   clearCompiledRecipeVars,
   compileThemeRecipe,
   decodeThemePreset,
   encodeThemePreset,
   findMatchingPreset,
+  getPresetDemoLayout,
   recipesEqual,
   type DemoLayoutOptions,
   type ThemePresetSpec,
@@ -56,7 +57,7 @@ import {
 import styles from './WorkspacePreview.module.css';
 
 const PRESET_PARAM = 'preset';
-const DEFAULT_LAYOUT: DemoLayoutOptions = THEME_PRESETS[0]!.demoLayout;
+const DEFAULT_LAYOUT: DemoLayoutOptions = PRESET_DEMO_LAYOUTS.default;
 
 const POLICY_ACCORDION_ITEMS: readonly AccordionItem[] = POLICY_ITEMS.map((item) => ({
   ...item,
@@ -111,7 +112,7 @@ export function WorkspacePreview() {
     if (!decoded) return;
     setRecipe(decoded);
     const match = findMatchingPreset(decoded);
-    if (match) setLayout(match.demoLayout);
+    if (match) setLayout(getPresetDemoLayout(match.id));
   }, []);
 
   const matchedPreset = useMemo(() => findMatchingPreset(recipe), [recipe]);
@@ -129,7 +130,7 @@ export function WorkspacePreview() {
 
   const handleSelectPreset = (preset: ThemePresetSpec) => {
     setRecipe(preset.recipe);
-    setLayout(preset.demoLayout);
+    setLayout(getPresetDemoLayout(preset.id));
     syncPresetUrl(preset.recipe);
   };
 
@@ -193,306 +194,313 @@ export function WorkspacePreview() {
         compiled={compiled}
         matchedPreset={matchedPreset}
         isDefaultRecipe={isDefaultRecipe}
-        layout={layout}
-        dir={dir}
-        motion={motion}
         onSelectPreset={handleSelectPreset}
         onChangeRecipe={handleChangeRecipe}
-        onChangeLayout={(patch) => setLayout((cur) => ({ ...cur, ...patch }))}
-        onSelectDir={setDir}
-        onSelectMotion={setMotion}
         onReset={handleReset}
         onCopyLink={handleCopyLink}
         onExportTokens={() => setTokensOpen(true)}
       />
 
-      <div
-        ref={skinScopeRef}
-        className={styles.skinScope}
-        data-brand-example={matchedPreset?.id ?? 'custom'}
-        data-recipe-radius={recipe.radius}
-        data-testid="workspace-brand-scope"
-      >
-        <ThemeProvider density={recipe.density} dir={dir} motion={motion}>
-          <div className={styles.workspace} data-nosnippet="">
-            <div className={styles.appFrame}>
-              <div className={styles.shellGrid}>
-                <WorkspaceNavRail
-                  presetLabel={presetLabel}
-                  isDefaultRecipe={isDefaultRecipe}
-                  compiled={compiled}
-                  layout={layout}
-                  siteTheme={siteTheme}
-                  motionActive={motionActive}
-                  activeSection={activeSection}
-                  memberCount={ws.members.length}
-                  onSelectSection={handleSelectSection}
-                />
-                <div className={styles.shellMain}>
-                  <WorkspaceKpiStrip
+      <div className={styles.previewShell}>
+        <WorkspacePreviewOptionsBar
+          layout={layout}
+          dir={dir}
+          motion={motion}
+          onChangeLayout={(patch) => setLayout((cur) => ({ ...cur, ...patch }))}
+          onSelectDir={setDir}
+          onSelectMotion={setMotion}
+        />
+
+        <div
+          ref={skinScopeRef}
+          className={styles.skinScope}
+          data-brand-example={matchedPreset?.id ?? 'custom'}
+          data-recipe-radius={recipe.radius}
+          data-testid="workspace-brand-scope"
+        >
+          <ThemeProvider density={recipe.density} dir={dir} motion={motion}>
+            <div className={styles.workspace} data-nosnippet="">
+              <div className={styles.appFrame}>
+                <div className={styles.shellGrid}>
+                  <WorkspaceNavRail
+                    presetLabel={presetLabel}
                     isDefaultRecipe={isDefaultRecipe}
                     compiled={compiled}
                     layout={layout}
                     siteTheme={siteTheme}
                     motionActive={motionActive}
-                    members={ws.members}
-                    seatTone={ws.seatTone}
+                    activeSection={activeSection}
+                    memberCount={ws.members.length}
+                    onSelectSection={handleSelectSection}
                   />
-                  <Card surface="elevated" padding="lg">
-                    <div className={styles.appStack}>
-                      <header className={styles.appHeader}>
-                        <div className={styles.appHeadingGroup}>
-                          <div className={styles.titleRow}>
-                            <h2 ref={membersHeadingRef} tabIndex={-1} className={styles.appTitle}>
-                              Workspace members
-                            </h2>
-                            <Badge tone={ws.seatTone}>
-                              <bdi dir="ltr">{`${ws.members.length} of ${SEAT_LIMIT} seats`}</bdi>
-                            </Badge>
+                  <div className={styles.shellMain}>
+                    <WorkspaceKpiStrip
+                      isDefaultRecipe={isDefaultRecipe}
+                      compiled={compiled}
+                      layout={layout}
+                      siteTheme={siteTheme}
+                      motionActive={motionActive}
+                      members={ws.members}
+                      seatTone={ws.seatTone}
+                    />
+                    <Card surface="elevated" padding="lg">
+                      <div className={styles.appStack}>
+                        <header className={styles.appHeader}>
+                          <div className={styles.appHeadingGroup}>
+                            <div className={styles.titleRow}>
+                              <h2 ref={membersHeadingRef} tabIndex={-1} className={styles.appTitle}>
+                                Workspace members
+                              </h2>
+                              <Badge tone={ws.seatTone}>
+                                <bdi dir="ltr">{`${ws.members.length} of ${SEAT_LIMIT} seats`}</bdi>
+                              </Badge>
+                            </div>
+                            <p className={styles.appSubtitle}>
+                              <bdi dir="ltr">
+                                Manage team roles, release approvals, and sign-in access for
+                                Northstar Cloud.
+                              </bdi>
+                            </p>
                           </div>
-                          <p className={styles.appSubtitle}>
-                            <bdi dir="ltr">
-                              Manage team roles, release approvals, and sign-in access for Northstar
-                              Cloud.
-                            </bdi>
-                          </p>
-                        </div>
-                        <div className={styles.appHeaderAction}>
-                          <Dialog
-                            open={ws.inviteOpen}
-                            onOpenChange={ws.handleInviteOpenChange}
-                            title="Invite member"
-                            description={isolateLtrText(
-                              'Send a workspace invite and choose their release access level.',
-                              dir,
-                            )}
-                            trigger="Invite member"
-                            triggerVariant="primary"
-                            footer={{
-                              cancelLabel: 'Cancel',
-                              primaryAction: {
-                                label: 'Send invite',
-                                type: 'submit',
-                                form: 'workspace-invite-form',
-                              },
-                            }}
-                          >
-                            <form
-                              id="workspace-invite-form"
-                              className={styles.dialogForm}
-                              onSubmit={(event) => {
-                                event.preventDefault();
-                                ws.submitInvite();
+                          <div className={styles.appHeaderAction}>
+                            <Dialog
+                              open={ws.inviteOpen}
+                              onOpenChange={ws.handleInviteOpenChange}
+                              title="Invite member"
+                              description={isolateLtrText(
+                                'Send a workspace invite and choose their release access level.',
+                                dir,
+                              )}
+                              trigger="Invite member"
+                              triggerVariant="primary"
+                              footer={{
+                                cancelLabel: 'Cancel',
+                                primaryAction: {
+                                  label: 'Send invite',
+                                  type: 'submit',
+                                  form: 'workspace-invite-form',
+                                },
                               }}
-                              noValidate
                             >
-                              <Field
-                                description={isolateLtrText(
-                                  'Work email used for SSO sign-in.',
-                                  dir,
-                                )}
-                                error={
-                                  ws.inviteError ? isolateLtrText(ws.inviteError, dir) : undefined
-                                }
-                                required
+                              <form
+                                id="workspace-invite-form"
+                                className={styles.dialogForm}
+                                onSubmit={(event) => {
+                                  event.preventDefault();
+                                  ws.submitInvite();
+                                }}
+                                noValidate
                               >
-                                <Input
-                                  label="Work email"
-                                  type="email"
-                                  autoComplete="email"
-                                  inputMode="email"
-                                  placeholder="jordan.chen@northstar.dev"
-                                  value={ws.inviteEmail}
-                                  onValueChange={ws.updateInviteEmail}
+                                <Field
+                                  description={isolateLtrText(
+                                    'Work email used for SSO sign-in.',
+                                    dir,
+                                  )}
+                                  error={
+                                    ws.inviteError ? isolateLtrText(ws.inviteError, dir) : undefined
+                                  }
+                                  required
+                                >
+                                  <Input
+                                    label="Work email"
+                                    type="email"
+                                    autoComplete="email"
+                                    inputMode="email"
+                                    placeholder="jordan.chen@northstar.dev"
+                                    value={ws.inviteEmail}
+                                    onValueChange={ws.updateInviteEmail}
+                                  />
+                                </Field>
+                                <Select
+                                  label="Role"
+                                  options={MEMBER_ROLE_OPTIONS}
+                                  value={ws.inviteRole}
+                                  onValueChange={pick(MEMBER_ROLES, ws.setInviteRole)}
                                 />
-                              </Field>
-                              <Select
-                                label="Role"
-                                options={MEMBER_ROLE_OPTIONS}
-                                value={ws.inviteRole}
-                                onValueChange={pick(MEMBER_ROLES, ws.setInviteRole)}
-                              />
-                            </form>
-                          </Dialog>
-                        </div>
-                      </header>
-
-                      <div className={styles.filterBar}>
-                        <div className={styles.searchField}>
-                          <Input
-                            label="Filter by name or email"
-                            labelHidden
-                            type="search"
-                            placeholder="Filter by name or email"
-                            value={ws.searchQuery}
-                            onValueChange={ws.setSearchQuery}
-                          />
-                        </div>
-                        <div className={styles.roleSelect}>
-                          <Select
-                            label="Filter by role"
-                            labelHidden
-                            options={ROLE_FILTER_OPTIONS}
-                            value={ws.roleFilter}
-                            onValueChange={pick(ROLE_FILTERS, ws.setRoleFilter)}
-                          />
-                        </div>
-                        <div className={styles.activeSwitch}>
-                          <Switch
-                            label="Active only"
-                            checked={ws.activeOnly}
-                            onCheckedChange={ws.setActiveOnly}
-                          />
-                        </div>
-                      </div>
-
-                      {ws.visibleMembers.length === 0 ? (
-                        <div className={styles.emptyState}>
-                          <p className={styles.emptyText}>
-                            <bdi dir="ltr">
-                              {ws.hasFilters
-                                ? 'No workspace members match the current filters.'
-                                : 'All workspace seats are currently empty.'}
-                            </bdi>
-                          </p>
-                          <Button
-                            variant="secondary"
-                            onClick={ws.hasFilters ? ws.resetFilters : ws.restoreTeam}
-                          >
-                            {ws.hasFilters ? 'Reset filters' : 'Restore sample team'}
-                          </Button>
-                        </div>
-                      ) : (
-                        <div className={styles.tableRegion}>
-                          <div className={styles.tableWrap}>
-                            <Table caption="Active, invited, and paused accounts">
-                              <thead>
-                                <tr>
-                                  <th scope="col">Member</th>
-                                  <th scope="col">Role</th>
-                                  <th scope="col">Status</th>
-                                  <th scope="col" className={styles.actionsCol}>
-                                    Actions
-                                  </th>
-                                </tr>
-                              </thead>
-                              <tbody>
-                                {ws.visibleMembers.map((member) => (
-                                  <tr key={member.id}>
-                                    <th scope="row" className={styles.memberCell}>
-                                      <MemberIdentity member={member} />
-                                    </th>
-                                    <td>
-                                      <Badge tone="neutral">{ROLE_LABELS[member.role]}</Badge>
-                                    </td>
-                                    <td>
-                                      <Badge tone={STATUS_TONES[member.status]}>
-                                        {STATUS_LABELS[member.status]}
-                                      </Badge>
-                                    </td>
-                                    <td className={styles.actionsCell}>
-                                      <Menu
-                                        trigger="Manage"
-                                        triggerLabel={`Manage ${member.name}`}
-                                        triggerVariant="secondary"
-                                        triggerSize="sm"
-                                        align="end"
-                                        items={ws.rowMenuItems(member)}
-                                      />
-                                    </td>
-                                  </tr>
-                                ))}
-                              </tbody>
-                            </Table>
+                              </form>
+                            </Dialog>
                           </div>
-                          <p className={styles.tableScrollHint}>
-                            <bdi dir="ltr">Swipe table to view status and actions.</bdi>
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  </Card>
+                        </header>
 
-                  <div ref={policyRegionRef}>
-                    <Card surface="elevated" padding="md">
-                      <Accordion headingLevel={3} items={POLICY_ACCORDION_ITEMS} />
+                        <div className={styles.filterBar}>
+                          <div className={styles.searchField}>
+                            <Input
+                              label="Filter by name or email"
+                              labelHidden
+                              type="search"
+                              placeholder="Filter by name or email"
+                              value={ws.searchQuery}
+                              onValueChange={ws.setSearchQuery}
+                            />
+                          </div>
+                          <div className={styles.roleSelect}>
+                            <Select
+                              label="Filter by role"
+                              labelHidden
+                              options={ROLE_FILTER_OPTIONS}
+                              value={ws.roleFilter}
+                              onValueChange={pick(ROLE_FILTERS, ws.setRoleFilter)}
+                            />
+                          </div>
+                          <div className={styles.activeSwitch}>
+                            <Switch
+                              label="Active only"
+                              checked={ws.activeOnly}
+                              onCheckedChange={ws.setActiveOnly}
+                            />
+                          </div>
+                        </div>
+
+                        {ws.visibleMembers.length === 0 ? (
+                          <div className={styles.emptyState}>
+                            <p className={styles.emptyText}>
+                              <bdi dir="ltr">
+                                {ws.hasFilters
+                                  ? 'No workspace members match the current filters.'
+                                  : 'All workspace seats are currently empty.'}
+                              </bdi>
+                            </p>
+                            <Button
+                              variant="secondary"
+                              onClick={ws.hasFilters ? ws.resetFilters : ws.restoreTeam}
+                            >
+                              {ws.hasFilters ? 'Reset filters' : 'Restore sample team'}
+                            </Button>
+                          </div>
+                        ) : (
+                          <div className={styles.tableRegion}>
+                            <div className={styles.tableWrap}>
+                              <Table caption="Active, invited, and paused accounts">
+                                <thead>
+                                  <tr>
+                                    <th scope="col">Member</th>
+                                    <th scope="col">Role</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col" className={styles.actionsCol}>
+                                      Actions
+                                    </th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {ws.visibleMembers.map((member) => (
+                                    <tr key={member.id}>
+                                      <th scope="row" className={styles.memberCell}>
+                                        <MemberIdentity member={member} />
+                                      </th>
+                                      <td>
+                                        <Badge tone="neutral">{ROLE_LABELS[member.role]}</Badge>
+                                      </td>
+                                      <td>
+                                        <Badge tone={STATUS_TONES[member.status]}>
+                                          {STATUS_LABELS[member.status]}
+                                        </Badge>
+                                      </td>
+                                      <td className={styles.actionsCell}>
+                                        <Menu
+                                          trigger="Manage"
+                                          triggerLabel={`Manage ${member.name}`}
+                                          triggerVariant="secondary"
+                                          triggerSize="sm"
+                                          align="end"
+                                          items={ws.rowMenuItems(member)}
+                                        />
+                                      </td>
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </Table>
+                            </div>
+                            <p className={styles.tableScrollHint}>
+                              <bdi dir="ltr">Swipe table to view status and actions.</bdi>
+                            </p>
+                          </div>
+                        )}
+                      </div>
                     </Card>
+
+                    <div ref={policyRegionRef}>
+                      <Card surface="elevated" padding="md">
+                        <Accordion headingLevel={3} items={POLICY_ACCORDION_ITEMS} />
+                      </Card>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <BrandTokensDialog
-            open={tokensOpen}
-            onOpenChange={setTokensOpen}
-            label={presetLabel}
-            compiled={compiled}
-          />
+            <BrandTokensDialog
+              open={tokensOpen}
+              onOpenChange={setTokensOpen}
+              label={presetLabel}
+              compiled={compiled}
+            />
 
-          <Drawer
-            open={ws.editOpen}
-            onOpenChange={ws.setEditOpen}
-            title={isolateLtrText(
-              ws.editingMember ? `Edit ${ws.editingMember.name}` : 'Edit member',
-              dir,
-            )}
-            description={ws.editingMember ? isolateLtrText(ws.editingMember.email, dir) : undefined}
-          >
-            <div className={styles.drawerBody}>
-              {ws.editingMember ? (
-                <div className={styles.drawerSummary}>
-                  <MemberIdentity member={ws.editingMember} />
-                  <Badge tone={STATUS_TONES[ws.editingMember.status]}>
-                    {STATUS_LABELS[ws.editingMember.status]}
-                  </Badge>
-                </div>
-              ) : null}
-              <Select
-                label="Role"
-                options={MEMBER_ROLE_OPTIONS}
-                value={ws.draftRole}
-                onValueChange={pick(MEMBER_ROLES, ws.setDraftRole)}
-              />
-              <div className={styles.drawerField}>
-                <Switch
-                  label="Release approval notifications"
-                  checked={ws.draftAlerts}
-                  onCheckedChange={ws.setDraftAlerts}
+            <Drawer
+              open={ws.editOpen}
+              onOpenChange={ws.setEditOpen}
+              title={isolateLtrText(
+                ws.editingMember ? `Edit ${ws.editingMember.name}` : 'Edit member',
+                dir,
+              )}
+              description={
+                ws.editingMember ? isolateLtrText(ws.editingMember.email, dir) : undefined
+              }
+            >
+              <div className={styles.drawerBody}>
+                {ws.editingMember ? (
+                  <div className={styles.drawerSummary}>
+                    <MemberIdentity member={ws.editingMember} />
+                    <Badge tone={STATUS_TONES[ws.editingMember.status]}>
+                      {STATUS_LABELS[ws.editingMember.status]}
+                    </Badge>
+                  </div>
+                ) : null}
+                <Select
+                  label="Role"
+                  options={MEMBER_ROLE_OPTIONS}
+                  value={ws.draftRole}
+                  onValueChange={pick(MEMBER_ROLES, ws.setDraftRole)}
                 />
-                <p className={styles.drawerHint}>
-                  <bdi dir="ltr">Send an alert when a production deploy waits for sign-off.</bdi>
-                </p>
+                <div className={styles.drawerField}>
+                  <Switch
+                    label="Release approval notifications"
+                    checked={ws.draftAlerts}
+                    onCheckedChange={ws.setDraftAlerts}
+                  />
+                  <p className={styles.drawerHint}>
+                    <bdi dir="ltr">Send an alert when a production deploy waits for sign-off.</bdi>
+                  </p>
+                </div>
+                <div className={styles.drawerActions}>
+                  <Button variant="ghost" onClick={() => ws.setEditOpen(false)}>
+                    Cancel
+                  </Button>
+                  <Button variant="primary" onClick={ws.saveMemberEdit}>
+                    Save changes
+                  </Button>
+                </div>
               </div>
-              <div className={styles.drawerActions}>
-                <Button variant="ghost" onClick={() => ws.setEditOpen(false)}>
-                  Cancel
-                </Button>
-                <Button variant="primary" onClick={ws.saveMemberEdit}>
-                  Save changes
-                </Button>
-              </div>
-            </div>
-          </Drawer>
+            </Drawer>
 
-          <AlertDialog
-            open={ws.removeOpen}
-            onOpenChange={ws.setRemoveOpen}
-            title={isolateLtrText(
-              ws.removingMember ? `Remove ${ws.removingMember.name}?` : 'Remove member?',
-              dir,
-            )}
-            description={isolateLtrText(
-              ws.removingMember
-                ? `${ws.removingMember.email} will lose workspace and release access immediately.`
-                : 'This member will lose workspace access immediately.',
-              dir,
-            )}
-            confirmLabel="Remove member"
-            cancelLabel="Cancel"
-            onConfirm={ws.confirmRemoveMember}
-          />
-        </ThemeProvider>
+            <AlertDialog
+              open={ws.removeOpen}
+              onOpenChange={ws.setRemoveOpen}
+              title={isolateLtrText(
+                ws.removingMember ? `Remove ${ws.removingMember.name}?` : 'Remove member?',
+                dir,
+              )}
+              description={isolateLtrText(
+                ws.removingMember
+                  ? `${ws.removingMember.email} will lose workspace and release access immediately.`
+                  : 'This member will lose workspace access immediately.',
+                dir,
+              )}
+              confirmLabel="Remove member"
+              cancelLabel="Cancel"
+              onConfirm={ws.confirmRemoveMember}
+            />
+          </ThemeProvider>
+        </div>
       </div>
     </div>
   );

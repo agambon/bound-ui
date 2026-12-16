@@ -10,7 +10,7 @@ export const datePickerContract: ComponentContract = {
   backing: { kind: 'base-ui', entries: ['popover'] },
   requiresLabel: true,
   summary:
-    'An optional subpath single-date calendar popover using ISO YYYY-MM-DD strings, RTL-aware grid keyboard navigation, and 44px touch cells. Ships at @boundui/ui/date-picker with @boundui/ui/date-picker/styles.css so apps without calendars pay zero bytes.',
+    'A single-date calendar popover with ISO YYYY-MM-DD values, RTL keyboard navigation, and 44px touch cells. Imported separately from @boundui/ui/date-picker.',
   whenToUse:
     'Use for scheduling dates, billing cutoffs, and deadlines where visual calendar navigation helps pick the right day of week.',
   whenNotToUse:

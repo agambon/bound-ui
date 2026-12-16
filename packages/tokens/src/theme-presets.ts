@@ -5,7 +5,6 @@ import {
   MOTION_FEEL_IDS,
   RADIUS_PRESET_IDS,
   TYPOGRAPHY_PRESET_IDS,
-  type DemoLayoutOptions,
   type MotionFeelId,
   type RadiusPresetId,
   type ThemeRecipe,
@@ -30,8 +29,6 @@ export interface ThemePresetSpec {
   readonly label: string;
   readonly description: string;
   readonly recipe: ThemeRecipe;
-  /** Preview-only layout defaults kept explicitly outside the exported token recipe. */
-  readonly demoLayout: DemoLayoutOptions;
 }
 
 export const DEFAULT_THEME_RECIPE: ThemeRecipe = {
@@ -50,13 +47,12 @@ export const THEME_PRESETS: readonly ThemePresetSpec[] = [
     label: 'Bound default',
     description: 'Cool slate neutral, subtle teal accent, balanced 8px corners, and crisp motion.',
     recipe: DEFAULT_THEME_RECIPE,
-    demoLayout: { railStyle: 'panel', hybridAccentCard: false, chartBarRadius: 3 },
   },
   {
     id: 'editorial',
     label: 'Editorial',
     description:
-      'Warm stone alabaster, serif display headings, sienna accent, crisp 4px corners, and calm motion.',
+      'Warm stone alabaster, serif display headings, sienna accent, crisp 6px corners, and calm motion.',
     recipe: {
       neutral: 'stone',
       accent: { mode: 'color', hue: 52, chroma: 0.115 },
@@ -65,7 +61,6 @@ export const THEME_PRESETS: readonly ThemePresetSpec[] = [
       density: 'comfortable',
       motionFeel: 'calm',
     },
-    demoLayout: { railStyle: 'panel', hybridAccentCard: false, chartBarRadius: 2 },
   },
   {
     id: 'swiss',
@@ -80,13 +75,12 @@ export const THEME_PRESETS: readonly ThemePresetSpec[] = [
       density: 'comfortable',
       motionFeel: 'snappy',
     },
-    demoLayout: { railStyle: 'panel', hybridAccentCard: false, chartBarRadius: 0 },
   },
   {
     id: 'industrial',
     label: 'Industrial',
     description:
-      'Warm putty ground, signal orange accent, crisp controls, and snappy 170ms motion.',
+      'Warm putty ground, signal orange accent, soft 14px corners, and snappy 170ms motion.',
     recipe: {
       neutral: 'putty',
       accent: { mode: 'color', hue: 36, chroma: 0.185 },
@@ -95,7 +89,6 @@ export const THEME_PRESETS: readonly ThemePresetSpec[] = [
       density: 'comfortable',
       motionFeel: 'snappy',
     },
-    demoLayout: { railStyle: 'inverted', hybridAccentCard: true, chartBarRadius: 2 },
   },
   {
     id: 'frosted',
@@ -110,7 +103,6 @@ export const THEME_PRESETS: readonly ThemePresetSpec[] = [
       density: 'comfortable',
       motionFeel: 'lively',
     },
-    demoLayout: { railStyle: 'floating', hybridAccentCard: false, chartBarRadius: 5 },
   },
   {
     id: 'clinical',
@@ -125,7 +117,6 @@ export const THEME_PRESETS: readonly ThemePresetSpec[] = [
       density: 'comfortable',
       motionFeel: 'calm',
     },
-    demoLayout: { railStyle: 'panel', hybridAccentCard: false, chartBarRadius: 3 },
   },
   {
     id: 'carbon-lime',
@@ -140,7 +131,6 @@ export const THEME_PRESETS: readonly ThemePresetSpec[] = [
       density: 'comfortable',
       motionFeel: 'snappy',
     },
-    demoLayout: { railStyle: 'inverted', hybridAccentCard: true, chartBarRadius: 2 },
   },
   {
     id: 'eucalyptus',
@@ -155,12 +145,11 @@ export const THEME_PRESETS: readonly ThemePresetSpec[] = [
       density: 'comfortable',
       motionFeel: 'calm',
     },
-    demoLayout: { railStyle: 'floating', hybridAccentCard: false, chartBarRadius: 5 },
   },
   {
     id: 'violet',
     label: 'Violet',
-    description: 'Cool slate canvas, amethyst accent, soft 16px cards, and lively spring controls.',
+    description: 'Cool slate canvas, amethyst accent, soft 14px cards, and lively spring controls.',
     recipe: {
       neutral: 'slate',
       accent: { mode: 'color', hue: 286, chroma: 0.175 },
@@ -169,7 +158,6 @@ export const THEME_PRESETS: readonly ThemePresetSpec[] = [
       density: 'comfortable',
       motionFeel: 'lively',
     },
-    demoLayout: { railStyle: 'panel', hybridAccentCard: false, chartBarRadius: 5 },
   },
 ];
 

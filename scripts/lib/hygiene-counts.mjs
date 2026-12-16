@@ -231,6 +231,32 @@ export function checkDocCountParity({ root, requireDist, walkFiles, relative, re
     path.join(root, 'examples', 'AGENTS.md'),
   ].filter((file) => fs.existsSync(file));
 
+  const stalePhrases = [
+    {
+      re: /\bfive\s+(?:private\s+|workspace\s+)?packages\b/i,
+      msg: 'stale "five packages" claim (6 packages ship)',
+    },
+    {
+      re: /\bNothing is published to the public npm registry\b/i,
+      msg: 'stale private-only registry claim',
+    },
+    {
+      re: /\bnpx boundui\s+/i,
+      msg: 'wrong unscoped "npx boundui" command (use "npx @boundui/cli")',
+    },
+    {
+      re: /\btargets React 19\b/i,
+      msg: 'stale "targets React 19" claim (supports React 18.3 and 19)',
+    },
+    { re: /\boutside v0\.1\b/i, msg: 'stale "outside v0.1" claim' },
+  ];
+
+  const proseScanFiles = [
+    ...docs,
+    ...walkFiles(path.join(root, 'apps', 'web', 'src'), (f) => /\.(astro|tsx|ts)$/.test(f)),
+    ...walkFiles(path.join(root, 'packages', 'cli', 'src'), (f) => /\.ts$/.test(f)),
+  ].filter((file) => fs.existsSync(file));
+
   for (const file of docs) {
     const raw = fs.readFileSync(file, 'utf8');
     const rel = relative(file);
@@ -239,6 +265,17 @@ export function checkDocCountParity({ root, requireDist, walkFiles, relative, re
         rel,
         `Line ${mismatch.line}: cites ${mismatch.cited} ${mismatch.label}, but built manifest has ${mismatch.expected}.`,
       );
+    }
+  }
+
+  for (const file of proseScanFiles) {
+    const raw = fs.readFileSync(file, 'utf8');
+    const rel = relative(file);
+    for (const check of stalePhrases) {
+      const m = check.re.exec(raw);
+      if (m) {
+        report(rel, `Line ${lineNumberAt(raw, m.index)}: ${check.msg}.`);
+      }
     }
   }
 }

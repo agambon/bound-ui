@@ -21,12 +21,20 @@ export interface HookRunResult {
 const SCRIPT_EXTENSIONS = new Set(['.ts', '.tsx', '.astro', '.mts', '.cts', '.js', '.mjs', '.jsx']);
 const CSS_EXTENSIONS = new Set(['.css']);
 const AGENT_ESLINT_CONFIG = 'eslint.agent.config.mjs';
+const ESLINT_CONFIG_CANDIDATES = [
+  AGENT_ESLINT_CONFIG,
+  'eslint.config.mjs',
+  'eslint.config.js',
+  'eslint.config.cjs',
+  'eslint.config.ts',
+];
 const STYLELINT_CONFIG_CANDIDATES = [
   'stylelint.config.mjs',
   'stylelint.config.js',
   'stylelint.config.cjs',
   '.stylelintrc.json',
 ];
+const GUARD_CONFIG_NAME = 'bound-guard.config.json';
 
 function resolvePackageBin(packageName: string, binKey: string, cwd: string): string {
   const anchors = [path.join(cwd, 'package.json'), import.meta.url];
@@ -79,13 +87,35 @@ export function runPostEditHook(rawPayload: string, options: HookRunOptions = {}
   const resolvedFile = path.isAbsolute(filePath) ? filePath : path.resolve(cwd, filePath);
   if (!fs.existsSync(resolvedFile)) return { exitCode: 0, stderr: '' };
 
+  if (path.basename(resolvedFile) === GUARD_CONFIG_NAME) {
+    return {
+      exitCode: 2,
+      stderr:
+        'bound-guard.config.json was modified; human review is required before changing governance rules, protectedTokenGlobs, or localComponentsDir.\n',
+    };
+  }
+
   const ext = path.extname(resolvedFile).toLowerCase();
   let binPath: string;
   let args: string[];
   try {
     if (SCRIPT_EXTENSIONS.has(ext)) {
-      binPath = resolvePackageBin('eslint', 'eslint', cwd);
       const explicitConfig = options.eslintConfig;
+      const hasEslintConfig =
+        Boolean(explicitConfig) ||
+        ESLINT_CONFIG_CANDIDATES.some((name) => fs.existsSync(path.join(cwd, name)));
+      try {
+        binPath = resolvePackageBin('eslint', 'eslint', cwd);
+      } catch (error) {
+        if (!hasEslintConfig) {
+          return {
+            exitCode: 0,
+            stderr:
+              'bound-hook: eslint not installed and no eslint.config.* found; skipping script lint.\n',
+          };
+        }
+        throw error;
+      }
       const defaultAgentConfig = path.join(cwd, AGENT_ESLINT_CONFIG);
       const configArgs = explicitConfig
         ? ['--config', explicitConfig]

@@ -128,10 +128,10 @@ function bpPx(rem: number): number {
     <code>packages/tokens/src/protected/</code> and require design-system review to change (set{' '}
     <code>ALLOW_PROTECTED_TOKEN_EDIT=1</code>, or{' '}
     <code>$env:ALLOW_PROTECTED_TOKEN_EDIT = &apos;1&apos;</code> in PowerShell, locally, or apply
-    the <code>approved-token-change</code> PR label in CI). To apply a brand palette exported from
-    the <a href="/tokens/">Tokens page</a> Brand Accent Playground directly into the four protected
-    semantic theme files, run <code>node scripts/apply-brand-accent.mjs brand-accent.json</code> and
-    rebuild with <code>npm run build</code>. Because scoped tokens re-emit on{' '}
+    the <code>approved-token-change</code> PR label in CI). To compile a brand theme created in the{' '}
+    <a href="/create/">Create Theme Workbench</a>, download <code>bound.theme.json</code> and run{' '}
+    <code>npx @boundui/cli tokens build --theme bound.theme.json --out src/styles/bound-tokens</code>{' '}
+    (or run <code>npm run build</code> inside a fork). Because scoped tokens re-emit on{' '}
     <code>[data-theme]</code>, <code>[data-contrast]</code>, <code>[data-density]</code>, and{' '}
     <code>[data-motion]</code> scopes in <code>tokens.css</code>, app-wide overrides belong in the
     token JSON files under <code>packages/tokens/src/scoped/</code> rather than <code>:root</code>{' '}
@@ -359,10 +359,11 @@ function bpPx(rem: number): number {
       through <code>name</code>, <code>required</code>, <code>error</code>, and controlled{' '}
       <code>value</code> / <code>onValueChange</code> props for React Hook Form, TanStack Form, or
       native form actions. <code>Table</code> stays an intentionally thin semantic shell built to
-      wrap <code>@tanstack/react-table</code>. Date pickers and calendars are outside v0.1; native{' '}
-      <code>&lt;input type=&quot;date&quot;&gt;</code> remains allowed by{' '}
-      <code>bound/no-raw-html-controls</code>, or you can wrap a calendar library such as{' '}
-      <code>react-day-picker</code> inside your fork&apos;s <code>@boundui/ui</code> package.
+      wrap <code>@tanstack/react-table</code>. For calendar date inputs, import the optional{' '}
+      <code>DatePicker</code> subpath from <code>@boundui/ui/date-picker</code> alongside{' '}
+      <code>@boundui/ui/date-picker/styles.css</code> (keeping core bundles at zero calendar bytes),
+      or use <code>Input type=&quot;date&quot;</code> for distant birth dates where typing a year is
+      faster.
     </li>
   </ul>
   <Fragment set:html={snippets.formTableRecipes} />

@@ -156,7 +156,7 @@ export function softwareJsonLd(): Record<string, unknown> {
     image: `${SITE_ORIGIN}/og-image.png`,
     isAccessibleForFree: true,
     programmingLanguage: ['TypeScript', 'CSS'],
-    runtimePlatform: 'React 19',
+    runtimePlatform: 'React 18.3 and 19',
     author: AUTHOR_REF,
     codeRepository: SITE_CONFIG.repoUrl,
     sameAs: [SITE_CONFIG.repoUrl],

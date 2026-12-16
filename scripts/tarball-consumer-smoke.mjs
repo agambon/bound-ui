@@ -275,6 +275,7 @@ async function main() {
             '@boundui/mcp': `file:${tarballs.mcp}`,
             '@boundui/cli': `file:${tarballs.cli}`,
             eslint: '10.17.0',
+            'typescript-eslint': '8.58.2',
             stylelint: '18.2.0',
             react: '19.3.1',
             'react-dom': '19.3.1',
@@ -299,8 +300,6 @@ async function main() {
     run(npmCmd, ['install', '--no-audit', '--no-fund'], workspaceRoot);
 
     const cliBin = path.join(workspaceRoot, 'node_modules/@boundui/cli/dist/bin.js');
-    const mcpBin = path.join(workspaceRoot, 'node_modules/@boundui/mcp/dist/bin.js');
-    const hookBin = path.join(workspaceRoot, 'node_modules/@boundui/lint/dist/hook-bin.js');
 
     // Run init --write, tokens build, and scaffold inside the hoisted subfolder app!
     run(process.execPath, [cliBin, 'init', '--write'], appDir);
@@ -311,13 +310,30 @@ async function main() {
       'CLI tokens build must emit tokens.tailwind.css',
     );
 
-    // MCP round trip anchored at the hoisted subfolder (--root apps/dashboard)!
-    const mcpResult = await runMcpRoundTrip(mcpBin, appDir, 'status-banner');
+    // Parse and execute the ACTUAL written .mcp.json and .claude/settings.json commands from appDir!
+    const writtenMcp = JSON.parse(fs.readFileSync(path.join(appDir, '.mcp.json'), 'utf8'));
+    const writtenMcpBin = path.resolve(appDir, writtenMcp.mcpServers.bound.args[0]);
+    assert(
+      fs.existsSync(writtenMcpBin),
+      `Written .mcp.json binary does not exist: ${writtenMcp.mcpServers.bound.args[0]}`,
+    );
+    const mcpResult = await runMcpRoundTrip(writtenMcpBin, appDir, 'status-banner');
     console.log(
-      `   Hoisted MCP round trip passed: ${mcpResult.componentCount} components (including local status-banner), ${mcpResult.validateFindings} drift finding(s).`,
+      `   Hoisted MCP round trip (via written .mcp.json) passed: ${mcpResult.componentCount} components (including local status-banner), ${mcpResult.validateFindings} drift finding(s).`,
     );
 
-    // Verify Stylelint hook via process.execPath inside the hoisted app.
+    const writtenClaude = JSON.parse(
+      fs.readFileSync(path.join(appDir, '.claude/settings.json'), 'utf8'),
+    );
+    const writtenHookCmd = String(writtenClaude.hooks.PostToolUse[0].hooks[0].command);
+    const hookScriptRel = writtenHookCmd.replace(/^node\s+/, '').trim();
+    const writtenHookBin = path.resolve(appDir, hookScriptRel);
+    assert(
+      fs.existsSync(writtenHookBin),
+      `Written .claude/settings.json hook binary does not exist: ${hookScriptRel}`,
+    );
+
+    // Verify Stylelint hook (bad CSS fails with exit 2; scaffolded StatusBanner.module.css passes with exit 0).
     fs.writeFileSync(
       path.join(appDir, 'stylelint.config.mjs'),
       [
@@ -327,11 +343,21 @@ async function main() {
         `export default { plugins: createBoundStylelintPlugins(), rules: recommendedStylelintRules(stylelintOptions, rules) };`,
       ].join('\n'),
     );
+    const scaffoldCss = path.join(
+      appDir,
+      'src/components/governed/status-banner/StatusBanner.module.css',
+    );
+    execFileSync(process.execPath, [writtenHookBin], {
+      cwd: appDir,
+      input: JSON.stringify({ tool_input: { file_path: scaffoldCss } }),
+      encoding: 'utf8',
+      stdio: ['pipe', 'pipe', 'pipe'],
+    });
     const badCss = path.join(appDir, 'src/bad.css');
     fs.writeFileSync(badCss, '.bad { color: #12ab34; }\n');
     let hookExited = 0;
     try {
-      execFileSync(process.execPath, [hookBin], {
+      execFileSync(process.execPath, [writtenHookBin], {
         cwd: appDir,
         input: JSON.stringify({ tool_input: { file_path: badCss } }),
         encoding: 'utf8',
@@ -341,11 +367,46 @@ async function main() {
       hookExited = err.status;
       assert(
         String(err.stderr).includes('bound/no-hardcoded-color'),
-        'Hook stderr must carry diagnostic',
+        'Hook stderr must carry Stylelint diagnostic',
       );
     }
-    assert(hookExited === 2, `Expected bound-hook exit code 2, got ${hookExited}`);
-    console.log('   Cross-platform bound-hook exited 2 with Stylelint stderr diagnostic.');
+    assert(hookExited === 2, `Expected Stylelint hook exit code 2, got ${hookExited}`);
+
+    // Verify ESLint branch of the written hook on a raw <button> TSX edit!
+    fs.writeFileSync(
+      path.join(appDir, 'eslint.config.mjs'),
+      [
+        `import tseslint from 'typescript-eslint';`,
+        `import { loadBoundGuardConfig } from '@boundui/lint/config';`,
+        `import { recommendedConfig } from '@boundui/lint/eslint';`,
+        `const loaded = loadBoundGuardConfig(import.meta.dirname);`,
+        `export default tseslint.config(`,
+        `  ...tseslint.configs.recommended,`,
+        `  { ...recommendedConfig(loaded.eslintOptions, loaded.rules), files: loaded.config.governedAppGlobs },`,
+        `);`,
+      ].join('\n'),
+    );
+    const badTsx = path.join(appDir, 'src/BadButton.tsx');
+    fs.writeFileSync(badTsx, 'export const BadButton = () => <button type="button">Go</button>;\n');
+    let eslintHookExited = 0;
+    try {
+      execFileSync(process.execPath, [writtenHookBin], {
+        cwd: appDir,
+        input: JSON.stringify({ tool_input: { file_path: badTsx } }),
+        encoding: 'utf8',
+        stdio: ['pipe', 'pipe', 'pipe'],
+      });
+    } catch (err) {
+      eslintHookExited = err.status;
+      assert(
+        String(err.stderr).includes('bound/no-raw-html-controls'),
+        `ESLint hook stderr must carry bound/no-raw-html-controls, got: ${err.stderr}`,
+      );
+    }
+    assert(eslintHookExited === 2, `Expected ESLint hook exit code 2, got ${eslintHookExited}`);
+    console.log(
+      '   Written .claude/settings.json hook passed: scaffold CSS exit 0, bad CSS exit 2, raw <button> TSX exit 2.',
+    );
 
     // --- Scenario C: Real React 18.3.1 render & forwardRef compatibility ---
     console.log('4. Verifying real React 18.3.1 compatibility...');
@@ -398,7 +459,7 @@ async function main() {
         `  ),`,
         `);`,
         `if (!html.includes('name="intent"') || !html.includes('value="save"')) throw new Error('Button name/value missing in React 18 SSR output');`,
-        `console.log('   React ' + React.version + ' SSR + forwardRef + Context.Provider passed (' + html.length + ' chars).');`,
+        `console.log('   React ' + React.version + ' SSR + Context.Provider (8 components) passed (' + html.length + ' chars).');`,
       ].join('\n'),
     );
     const r18Out = run(process.execPath, ['check-react18.mjs'], react18App);

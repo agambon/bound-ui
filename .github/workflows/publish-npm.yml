@@ -4,12 +4,6 @@ on:
   release:
     types: [published]
   workflow_dispatch:
-    inputs:
-      dry_run:
-        description: 'Run npm publish --dry-run without uploading packages'
-        required: false
-        default: true
-        type: boolean
 
 permissions:
   contents: read
@@ -19,22 +13,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
-    name: Verify and publish @boundui/* packages
+  verify:
+    name: Build, verify, and pack @boundui/* tarballs
     if: github.repository == 'agambon/bound-ui'
     runs-on: ubuntu-latest
-    # Requires manual reviewer approval in GitHub Environments before OIDC tokens can publish.
-    environment: npm
     permissions:
       contents: read
-      id-token: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.0.0
         with:
           node-version-file: '.nvmrc'
-          registry-url: 'https://registry.npmjs.org'
           cache: 'npm'
 
       - run: npm ci
@@ -45,15 +35,102 @@ jobs:
 
       - run: node scripts/tarball-consumer-smoke.mjs
 
-      - name: Publish packages in dependency order
+      - name: Verify package versions match release tag and pack tarballs
         env:
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          FLAGS="--access public --provenance"
-          if [ "$DRY_RUN" = "true" ]; then
-            FLAGS="$FLAGS --dry-run"
-          fi
-          for pkg in packages/tokens packages/contracts packages/ui packages/lint packages/mcp packages/cli; do
-            echo "Publishing $pkg ($FLAGS)"
-            npm publish --workspace="./$pkg" $FLAGS
-          done
+          mkdir -p dist-tarballs
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const { execSync } = require("node:child_process");
+            const pkgs = ["tokens", "contracts", "ui", "lint", "mcp", "cli"];
+            const versions = new Set();
+            const manifest = [];
+            for (const name of pkgs) {
+              const dir = path.join("packages", name);
+              const pkg = JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8"));
+              versions.add(pkg.version);
+              const tgz = execSync("npm pack --pack-destination ../../dist-tarballs --silent", { cwd: dir, encoding: "utf8" }).trim().split(/\r?\n/).pop();
+              manifest.push({ name: pkg.name, version: pkg.version, tarball: tgz });
+            }
+            if (versions.size !== 1) {
+              throw new Error(`Package versions disagree: ${[...versions].join(", ")}`);
+            }
+            const [ver] = [...versions];
+            if (process.env.EVENT_NAME === "release") {
+              const expectedTag = `v${ver}`;
+              if (process.env.RELEASE_TAG !== expectedTag) {
+                throw new Error(`Release tag "${process.env.RELEASE_TAG}" does not match package version "${expectedTag}".`);
+              }
+            }
+            fs.writeFileSync("dist-tarballs/publish-order.json", JSON.stringify(manifest, null, 2));
+          '
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: boundui-tarballs
+          path: dist-tarballs/
+          retention-days: 1
+
+  publish:
+    name: Publish verified tarballs via npm OIDC
+    needs: verify
+    if: github.repository == 'agambon/bound-ui'
+    runs-on: ubuntu-latest
+    # Requires manual reviewer approval in GitHub Environments before OIDC tokens can publish.
+    environment: npm
+    # Isolated from npm ci / build scripts so no third-party install script ever holds id-token: write.
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: boundui-tarballs
+          path: dist-tarballs
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.0.0
+        with:
+          node-version-file: '.nvmrc'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Upgrade npm CLI for OIDC trusted publishing (>= 11.5.1)
+        run: |
+          npm install -g npm@^11.5.1
+          node -e '
+            const v = require("node:child_process").execSync("npm --version", { encoding: "utf8" }).trim();
+            const [maj, min, pat] = v.split(".").map(Number);
+            const ok = maj > 11 || (maj === 11 && (min > 5 || (min === 5 && pat >= 1)));
+            if (!ok) throw new Error(`npm ${v} is below 11.5.1 required for OIDC trusted publishing.`);
+            console.log(`npm ${v} verified for OIDC trusted publishing.`);
+          '
+
+      - name: Publish tarballs in dependency order (manual runs always dry-run)
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const { execFileSync } = require("node:child_process");
+            const isRealRelease = process.env.EVENT_NAME === "release";
+            const items = JSON.parse(fs.readFileSync("dist-tarballs/publish-order.json", "utf8"));
+            for (const item of items) {
+              if (isRealRelease) {
+                try {
+                  const existing = execFileSync("npm", ["view", `${item.name}@${item.version}`, "version"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+                  if (existing === item.version) {
+                    console.log(`Skipping ${item.name}@${item.version} (already published).`);
+                    continue;
+                  }
+                } catch {}
+              }
+              const tgzPath = path.join("dist-tarballs", item.tarball);
+              const args = ["publish", tgzPath, "--access", "public", "--provenance"];
+              if (!isRealRelease) args.push("--dry-run");
+              console.log(`Running: npm ${args.join(" ")}`);
+              execFileSync("npm", args, { stdio: "inherit" });
+            }
+          '

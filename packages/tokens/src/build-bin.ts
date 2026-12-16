@@ -1,13 +1,10 @@
 #!/usr/bin/env node
-import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { buildTokens, type TokenSourceOverrides } from './build/build-tokens.js';
-import { compileThemeRecipe, parseThemeJsonFile } from './theme-recipe.js';
 
 interface ParsedArgs {
   readonly packageBuild: boolean;
-  readonly outDir: string;
+  readonly outDir?: string | undefined;
   readonly sourcesDir?: string | undefined;
   readonly overridesFile?: string | undefined;
   readonly themeFile?: string | undefined;
@@ -15,9 +12,17 @@ interface ParsedArgs {
   readonly updateConfig: boolean;
 }
 
+function readFlagValue(argv: readonly string[], index: number, flag: string): string {
+  const value = argv[index + 1];
+  if (!value || value.startsWith('--')) {
+    throw new Error(`Missing value after ${flag}.`);
+  }
+  return value;
+}
+
 function parseArgs(argv: readonly string[]): ParsedArgs {
   let packageBuild = false;
-  let outDir = '';
+  let outDir: string | undefined;
   let sourcesDir: string | undefined;
   let overridesFile: string | undefined;
   let themeFile: string | undefined;
@@ -25,19 +30,24 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
   let updateConfig = true;
 
   for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i];
+    const arg = argv[i]!;
     if (arg === '--package-build') {
       packageBuild = true;
-    } else if (arg === '--out' && argv[i + 1]) {
-      outDir = argv[++i] ?? '';
-    } else if (arg === '--sources' && argv[i + 1]) {
-      sourcesDir = argv[++i];
-    } else if (arg === '--overrides' && argv[i + 1]) {
-      overridesFile = argv[++i];
-    } else if (arg === '--theme' && argv[i + 1]) {
-      themeFile = argv[++i];
-    } else if (arg === '--config' && argv[i + 1]) {
-      configFile = argv[++i];
+    } else if (arg === '--out') {
+      outDir = readFlagValue(argv, i, arg);
+      i += 1;
+    } else if (arg === '--sources') {
+      sourcesDir = readFlagValue(argv, i, arg);
+      i += 1;
+    } else if (arg === '--overrides') {
+      overridesFile = readFlagValue(argv, i, arg);
+      i += 1;
+    } else if (arg === '--theme') {
+      themeFile = readFlagValue(argv, i, arg);
+      i += 1;
+    } else if (arg === '--config') {
+      configFile = readFlagValue(argv, i, arg);
+      i += 1;
     } else if (arg === '--no-config-update') {
       updateConfig = false;
     } else if (arg === '--help' || arg === '-h') {
@@ -46,6 +56,7 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
           'Usage: bound-tokens [options]',
           '',
           'Options:',
+          '  --theme <file>        Path to bound.theme.json exported from /create/ (6-axis theme recipe)',
           '  --out <dir>           Output directory for tokens.css, tokens.tailwind.css, and manifests',
           '  --sources <dir>       Custom DTCG source directory (defaults to @boundui/tokens bundled sources)',
           '  --overrides <file>    JSON file with per-source DTCG override trees',
@@ -56,31 +67,32 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
       );
       process.exit(0);
     } else {
-      console.error(`Unknown argument: ${arg}`);
-      process.exit(2);
+      throw new Error(`Unknown argument: ${arg}`);
     }
   }
 
   return { packageBuild, outDir, sourcesDir, overridesFile, themeFile, configFile, updateConfig };
 }
 
-function registerProtectedOutputGlob(cwd: string, outDir: string, configPath: string): boolean {
-  if (!fs.existsSync(configPath)) return false;
-  const raw = JSON.parse(fs.readFileSync(configPath, 'utf8')) as {
-    protectedTokenGlobs?: string[];
-  };
-  if (!Array.isArray(raw.protectedTokenGlobs)) return false;
-  const relDir = path.relative(cwd, outDir).replace(/\\/g, '/').replace(/\/+$/, '');
-  if (relDir.startsWith('..') || path.isAbsolute(relDir)) return false;
-  const glob = relDir.length > 0 ? `${relDir}/tokens*.css` : 'tokens*.css';
-  if (raw.protectedTokenGlobs.includes(glob)) return false;
-  raw.protectedTokenGlobs = [...raw.protectedTokenGlobs, glob];
-  fs.writeFileSync(configPath, `${JSON.stringify(raw, null, 2)}\n`, 'utf8');
-  return true;
+async function loadBuildModule(): Promise<typeof import('./build/index.js')> {
+  try {
+    return await import('./build/index.js');
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code === 'ERR_MODULE_NOT_FOUND') {
+      throw new Error(
+        'bound-tokens requires optional build peers "style-dictionary" and "colorjs.io". Install them as devDependencies, or run "npx @boundui/cli tokens build".',
+        { cause: error },
+      );
+    }
+    throw error;
+  }
 }
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
+  const { buildTokens, runConsumerTokensBuild } = await loadBuildModule();
+
   if (args.packageBuild) {
     const pkgDir = path.resolve(import.meta.dirname, '..');
     const result = await buildTokens({
@@ -96,37 +108,27 @@ async function main(): Promise<void> {
   }
 
   const cwd = process.cwd();
-  const outDir = path.resolve(cwd, args.outDir || 'src/styles/bound-tokens');
-  let overrides: TokenSourceOverrides | undefined;
-  if (args.themeFile) {
-    const parsedTheme = parseThemeJsonFile(
-      JSON.parse(fs.readFileSync(path.resolve(cwd, args.themeFile), 'utf8')),
-    );
-    overrides = compileThemeRecipe(parsedTheme).tokenOverrides;
-  } else if (args.overridesFile) {
-    overrides = JSON.parse(
-      fs.readFileSync(path.resolve(cwd, args.overridesFile), 'utf8'),
-    ) as TokenSourceOverrides;
-  }
-
-  const result = await buildTokens({
-    sourcesDir: args.sourcesDir ? path.resolve(cwd, args.sourcesDir) : undefined,
-    outDir,
-    overrides,
+  const result = await runConsumerTokensBuild({
+    cwd,
+    outDir: args.outDir,
+    sourcesDir: args.sourcesDir,
+    overridesFile: args.overridesFile,
+    themeFile: args.themeFile,
+    configFile: args.configFile,
+    updateConfig: args.updateConfig,
   });
 
-  let updatedConfig = false;
-  if (args.updateConfig) {
-    const configPath = path.resolve(cwd, args.configFile ?? 'bound-guard.config.json');
-    updatedConfig = registerProtectedOutputGlob(cwd, outDir, configPath);
-  }
-
+  const densityNote =
+    result.defaultDensity === 'compact'
+      ? ' Default density set to compact (override with data-density="comfortable").'
+      : '';
   console.log(
-    `Built tokens in ${path.relative(cwd, outDir) || '.'}: ${result.manifest.tokens.length} tokens, ${result.manifest.contrastPairs.length} contrast pairs, ${result.motionProofResult.proofs.length} motion proofs, all passing.${updatedConfig ? ' Registered output glob in bound-guard.config.json.' : ''}`,
+    `Built tokens in ${path.relative(cwd, result.outDir) || '.'}: ${result.manifest.tokens.length} tokens, ${result.manifest.contrastPairs.length} contrast pairs, ${result.motionProofResult.proofs.length} motion proofs, all passing.${densityNote}${result.updatedConfig ? ' Registered output glob in bound-guard.config.json.' : ''}`,
   );
+  if (result.configNote) console.warn(result.configNote);
 }
 
 main().catch((error: unknown) => {
   console.error(error instanceof Error ? error.message : String(error));
-  process.exit(1);
+  process.exit(2);
 });

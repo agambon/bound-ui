@@ -5,7 +5,7 @@
   "tokensManifest": "@boundui/tokens/manifest",
   "contractsManifest": "@boundui/contracts/contracts.json",
   "protectedTokenGlobs": ["node_modules/@boundui/tokens/dist/tokens.css"],
-  "governedAppGlobs": ["src/**/*.{ts,tsx,css}"],
+  "governedAppGlobs": ["src/**/*.{ts,tsx}"],
   "componentMap": {},
   "localComponentsDir": "src/components/local",
   "localContractsDir": "src/components/local",

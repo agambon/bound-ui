@@ -415,7 +415,7 @@ describe('WorkspacePreview interactive member flows', () => {
 
     await user.click(within(presetGroup).getByRole('button', { name: 'Industrial' }));
     expect(scope).toHaveAttribute('data-brand-example', 'industrial');
-    expect(scope.style.getPropertyValue('--bound-radius-lg')).toBe('1rem');
+    expect(scope.style.getPropertyValue('--bound-radius-lg')).toBe('0.875rem');
 
     await user.click(within(presetGroup).getByRole('button', { name: 'Frosted' }));
     expect(scope).toHaveAttribute('data-brand-example', 'frosted');
@@ -435,7 +435,7 @@ describe('WorkspacePreview interactive member flows', () => {
 
     await user.click(within(presetGroup).getByRole('button', { name: 'Violet' }));
     expect(scope).toHaveAttribute('data-brand-example', 'violet');
-    expect(scope.style.getPropertyValue('--bound-radius-lg')).toBe('1rem');
+    expect(scope.style.getPropertyValue('--bound-radius-lg')).toBe('0.875rem');
 
     // Customizing a single axis creates a custom recipe and Reset restores Bound default cleanly.
     const neutralGroup = screen.getByRole('group', { name: 'Neutral base palette' });

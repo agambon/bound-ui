@@ -1,6 +1,6 @@
 # Northstar Billing (Bound UI Reference SaaS)
 
-Standalone multi-page B2B SaaS reference application consuming the published `@boundui/*` packages (`@boundui/tokens`, `@boundui/ui`, `@boundui/ui/date-picker`, `@boundui/contracts`, `@boundui/lint`, `@boundui/cli`).
+Standalone multi-page B2B SaaS reference application consuming the six `@boundui/*` packages (`@boundui/tokens`, `@boundui/ui`, `@boundui/ui/date-picker`, `@boundui/contracts`, `@boundui/lint`, `@boundui/cli`).
 
 ## What it demonstrates
 
@@ -13,6 +13,14 @@ Standalone multi-page B2B SaaS reference application consuming the published `@b
 - **Full theme, contrast, density, RTL, and motion axes:** live toggles verified across Light, Dark, Light High Contrast, Dark High Contrast, Compact, and RTL.
 
 ## Running locally
+
+From the repository root, the tarball smoke suite packs all six local `@boundui/*` tarballs, installs this app in a clean temporary directory, and verifies `tsc`, strict ESLint, Stylelint, and `vite build`:
+
+```bash
+node scripts/tarball-consumer-smoke.mjs
+```
+
+Once `@boundui/*` `v0.2.0` is published on npm, you can also run directly inside this folder:
 
 ```bash
 npm install

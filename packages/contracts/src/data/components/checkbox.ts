@@ -23,6 +23,12 @@ export const checkboxContract: ComponentContract = {
   props: [
     req('label', 'string', 'Visible label associated with the checkbox.'),
     opt(
+      'labelHidden',
+      'boolean',
+      'Visually hides the label while keeping screen-reader naming intact (for table row selection).',
+      'false',
+    ),
+    opt(
       'description',
       'string',
       'Optional muted helper text linked to the checkbox via aria-describedby.',

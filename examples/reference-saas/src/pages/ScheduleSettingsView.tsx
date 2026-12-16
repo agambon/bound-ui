@@ -43,10 +43,9 @@ export function ScheduleSettingsView({
     <div className={styles.stack}>
       <header className={styles.pageHeader}>
         <div className={styles.pageHeading}>
-          <h1 className={styles.pageTitle}>Schedule &amp; preferences</h1>
+          <h1 className={styles.pageTitle}>Schedule &amp; settings</h1>
           <p className={styles.pageLead}>
-            Optional @boundui/ui/date-picker subpath plus live Dark, High Contrast, Compact, RTL,
-            and Motion mode verification.
+            Set the monthly billing cutoff date and adjust workspace display preferences.
           </p>
         </div>
       </header>
@@ -75,69 +74,84 @@ export function ScheduleSettingsView({
         </Card>
 
         <Card surface="elevated" padding="lg">
-          <div className={styles.stack}>
-            <h2 className={styles.chartTitle}>Display &amp; accessibility axes</h2>
-            <ToggleGroup
-              label="Color scheme"
-              size="sm"
-              options={[
-                { value: 'light', label: 'Light' },
-                { value: 'dark', label: 'Dark' },
-              ]}
-              value={scheme}
-              onValueChange={(v) => {
-                if (v === 'light' || v === 'dark') onSchemeChange(v);
-              }}
-            />
-            <ToggleGroup
-              label="Contrast"
-              size="sm"
-              options={[
-                { value: 'standard', label: 'Standard' },
-                { value: 'high', label: 'High contrast' },
-              ]}
-              value={contrast}
-              onValueChange={(v) => {
-                if (v === 'standard' || v === 'high') onContrastChange(v);
-              }}
-            />
-            <ToggleGroup
-              label="Density"
-              size="sm"
-              options={[
-                { value: 'comfortable', label: 'Comfortable' },
-                { value: 'compact', label: 'Compact' },
-              ]}
-              value={density}
-              onValueChange={(v) => {
-                if (v === 'comfortable' || v === 'compact') onDensityChange(v);
-              }}
-            />
-            <ToggleGroup
-              label="Direction"
-              size="sm"
-              options={[
-                { value: 'ltr', label: 'LTR' },
-                { value: 'rtl', label: 'RTL' },
-              ]}
-              value={dir}
-              onValueChange={(v) => {
-                if (v === 'ltr' || v === 'rtl') onDirChange(v);
-              }}
-            />
-            <ToggleGroup
-              label="Motion"
-              size="sm"
-              options={[
-                { value: 'full', label: 'Full' },
-                { value: 'reduced', label: 'Reduced' },
-                { value: 'none', label: 'None' },
-              ]}
-              value={motion}
-              onValueChange={(v) => {
-                if (v === 'full' || v === 'reduced' || v === 'none') onMotionChange(v);
-              }}
-            />
+          <div className={styles.settingList}>
+            <h2 className={styles.chartTitle}>Display &amp; accessibility</h2>
+            <div className={styles.settingRow}>
+              <p className={styles.settingLabel}>Theme</p>
+              <ToggleGroup
+                label="Theme"
+                size="sm"
+                options={[
+                  { value: 'light', label: 'Light' },
+                  { value: 'dark', label: 'Dark' },
+                ]}
+                value={scheme}
+                onValueChange={(v) => {
+                  if (v === 'light' || v === 'dark') onSchemeChange(v);
+                }}
+              />
+            </div>
+            <div className={styles.settingRow}>
+              <p className={styles.settingLabel}>Contrast</p>
+              <ToggleGroup
+                label="Contrast"
+                size="sm"
+                options={[
+                  { value: 'standard', label: 'Standard' },
+                  { value: 'high', label: 'High contrast' },
+                ]}
+                value={contrast}
+                onValueChange={(v) => {
+                  if (v === 'standard' || v === 'high') onContrastChange(v);
+                }}
+              />
+            </div>
+            <div className={styles.settingRow}>
+              <p className={styles.settingLabel}>Density</p>
+              <ToggleGroup
+                label="Density"
+                size="sm"
+                options={[
+                  { value: 'comfortable', label: 'Comfortable' },
+                  { value: 'compact', label: 'Compact' },
+                ]}
+                value={density}
+                onValueChange={(v) => {
+                  if (v === 'comfortable' || v === 'compact') onDensityChange(v);
+                }}
+              />
+            </div>
+            <div className={styles.settingRow}>
+              <p className={styles.settingLabel}>Reading direction</p>
+              <ToggleGroup
+                label="Reading direction"
+                size="sm"
+                options={[
+                  { value: 'ltr', label: 'LTR' },
+                  { value: 'rtl', label: 'RTL' },
+                ]}
+                value={dir}
+                onValueChange={(v) => {
+                  if (v === 'ltr' || v === 'rtl') onDirChange(v);
+                }}
+              />
+            </div>
+            <div className={styles.settingRow}>
+              <p className={styles.settingLabel}>Motion</p>
+              <ToggleGroup
+                label="Motion"
+                size="sm"
+                options={[
+                  { value: 'full', label: 'Full' },
+                  { value: 'reduced', label: 'Reduced' },
+                  { value: 'none', label: 'None' },
+                ]}
+                value={motion}
+                onValueChange={(v) => {
+                  if (v === 'full' || v === 'reduced' || v === 'none') onMotionChange(v);
+                }}
+              />
+            </div>
           </div>
         </Card>
       </div>

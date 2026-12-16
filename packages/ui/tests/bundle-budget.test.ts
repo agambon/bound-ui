@@ -224,28 +224,38 @@ describe('@boundui/ui build output', () => {
         : 'output' in result
           ? result.output
           : [];
-      return output
-        .filter((item): item is Extract<typeof item, { type: 'chunk' }> => item.type === 'chunk')
-        .map((chunk) => chunk.code)
-        .join('\n');
+      const chunks = output.filter(
+        (item): item is Extract<typeof item, { type: 'chunk' }> => item.type === 'chunk',
+      );
+      return {
+        code: chunks.map((chunk) => chunk.code).join('\n'),
+        moduleIds: chunks.flatMap((chunk) => chunk.moduleIds.map((id) => id.replace(/\\/g, '/'))),
+      };
     };
 
-    const coreJs = await bundleEntry('index.js');
-    expect(coreJs.length).toBeGreaterThan(0);
-    expect(coreJs).not.toContain('Previous month');
+    const coreBundle = await bundleEntry('index.js');
+    expect(coreBundle.code.length).toBeGreaterThan(0);
+    expect(coreBundle.moduleIds.filter((id) => id.includes('/components/date-picker/'))).toEqual(
+      [],
+    );
+    expect(coreBundle.code).not.toContain('Previous month');
     const coreCss = readDist('styles.css');
     expect(coreCss).not.toContain('data-outside');
 
     const coreGzipped =
-      gzipSync(coreJs, { level: 9 }).byteLength + gzipSync(coreCss, { level: 9 }).byteLength;
+      gzipSync(coreBundle.code, { level: 9 }).byteLength +
+      gzipSync(coreCss, { level: 9 }).byteLength;
     expect(coreGzipped).toBeLessThanOrEqual(COMBINED_BUDGET_BYTES);
 
-    const dpJs = await bundleEntry('date-picker.js');
+    const dpBundle = await bundleEntry('date-picker.js');
     const dpCss = readDist('date-picker.css');
-    expect(dpJs).toContain('Previous month');
+    expect(
+      dpBundle.moduleIds.some((id) => id.includes('/components/date-picker/DatePicker.js')),
+    ).toBe(true);
+    expect(dpBundle.code).toContain('Previous month');
     expect(dpCss).toContain('data-outside');
     const dpGzipped =
-      gzipSync(dpJs, { level: 9 }).byteLength + gzipSync(dpCss, { level: 9 }).byteLength;
+      gzipSync(dpBundle.code, { level: 9 }).byteLength + gzipSync(dpCss, { level: 9 }).byteLength;
     expect(dpGzipped).toBeLessThanOrEqual(DATE_PICKER_COMBINED_BUDGET_BYTES);
   });
 

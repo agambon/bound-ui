@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Badge, Button, Select, Slider, ToggleGroup, type ToggleGroupOption } from '@boundui/ui';
 import {
   DENSITY_MODES,
@@ -52,15 +53,20 @@ function StageToggle({
   options,
   value,
   onChange,
+  stacked = false,
 }: {
   label: string;
   options: readonly ToggleGroupOption[];
   value: string;
   onChange: (next: string) => void;
+  stacked?: boolean;
 }) {
   return (
-    <div className={styles.toolbarItem}>
-      <span className={styles.toolbarLabel} aria-hidden="true">
+    <div className={stacked ? styles.stackedToggle : styles.toolbarItem}>
+      <span
+        className={stacked ? styles.stackedToggleLabel : styles.toolbarLabel}
+        aria-hidden="true"
+      >
         {label}
       </span>
       <ToggleGroup
@@ -79,14 +85,8 @@ interface WorkspaceStageToolbarProps {
   readonly compiled: CompiledThemeRecipe;
   readonly matchedPreset: ThemePresetSpec | undefined;
   readonly isDefaultRecipe: boolean;
-  readonly layout: DemoLayoutOptions;
-  readonly dir: Direction;
-  readonly motion: MotionMode;
   readonly onSelectPreset: (preset: ThemePresetSpec) => void;
   readonly onChangeRecipe: (patch: Partial<ThemeRecipe>) => void;
-  readonly onChangeLayout: (patch: Partial<DemoLayoutOptions>) => void;
-  readonly onSelectDir: (next: Direction) => void;
-  readonly onSelectMotion: (next: MotionMode) => void;
   readonly onReset: () => void;
   readonly onCopyLink: () => void;
   readonly onExportTokens: () => void;
@@ -97,18 +97,13 @@ export function WorkspaceStageToolbar({
   compiled,
   matchedPreset,
   isDefaultRecipe,
-  layout,
-  dir,
-  motion,
   onSelectPreset,
   onChangeRecipe,
-  onChangeLayout,
-  onSelectDir,
-  onSelectMotion,
   onReset,
   onCopyLink,
   onExportTokens,
 }: WorkspaceStageToolbarProps) {
+  const [mobileAxesOpen, setMobileAxesOpen] = useState(false);
   const isMono = recipe.accent.mode === 'mono';
   const currentHue = recipe.accent.mode === 'color' ? recipe.accent.hue : 224;
   const currentChroma = recipe.accent.mode === 'color' ? recipe.accent.chroma : 0.14;
@@ -123,8 +118,23 @@ export function WorkspaceStageToolbar({
   };
 
   return (
-    <div className={styles.stageToolbar} role="region" aria-label="Theme workbench controls">
+    <div className={styles.stageToolbar} role="region" aria-label="Theme recipe controls">
       <div className={styles.brandRow}>
+        <div className={styles.recipeCardHeading}>
+          <span className={styles.axisTitle}>
+            Theme recipe (exported to <code>bound.theme.json</code>)
+          </span>
+          <div className={styles.mobileAxesToggle}>
+            <Button
+              variant="secondary"
+              size="sm"
+              ariaPressed={mobileAxesOpen}
+              onClick={() => setMobileAxesOpen((open) => !open)}
+            >
+              {mobileAxesOpen ? 'Hide token controls' : 'Customize tokens'}
+            </Button>
+          </div>
+        </div>
         <div className={styles.presetHeaderRow}>
           <div className={styles.brandPicker}>
             <span className={styles.toolbarLabel} id="create-preset-label">
@@ -164,11 +174,16 @@ export function WorkspaceStageToolbar({
         <p className={styles.brandNote}>
           {matchedPreset
             ? matchedPreset.description
-            : 'Custom 6-axis theme recipe. Every combination compiles through the same OKLCH contrast solver and motion guardrails.'}
+            : 'Custom theme. Every combination checks WCAG contrast across all four themes and follows the motion guardrails.'}
         </p>
       </div>
 
-      <div className={styles.recipeGrid} role="region" aria-label="Theme recipe axes (tokens)">
+      <div
+        className={styles.recipeGrid}
+        data-mobile-open={mobileAxesOpen ? 'true' : 'false'}
+        role="region"
+        aria-label="Theme recipe axes (tokens)"
+      >
         <div className={styles.recipeSection}>
           <div className={styles.axisHeader}>
             <span className={styles.axisTitle}>1. Neutral base</span>
@@ -242,8 +257,9 @@ export function WorkspaceStageToolbar({
             </div>
           ) : (
             <p className={styles.monoHint}>
-              Achromatic Mono CTA active: solid dark ink button on light surfaces, crisp off-white
-              CTA on dark surfaces. Pick any color stop above to return to OKLCH sliders.
+              Monochrome accent active: dark primary buttons on light surfaces and light primary
+              buttons on dark surfaces. Pick any color stop above to return to hue and chroma
+              sliders.
             </p>
           )}
           <div className={styles.proofStrip} aria-label="Four-theme WCAG contrast proof status">
@@ -283,52 +299,73 @@ export function WorkspaceStageToolbar({
           />
           <StageToggle
             label="6. Density"
+            stacked
             options={DENSITY_OPTIONS}
             value={recipe.density}
             onChange={pick(DENSITY_MODES, (density: DensityMode) => onChangeRecipe({ density }))}
           />
         </div>
       </div>
+    </div>
+  );
+}
 
-      <div
-        className={styles.layoutSeparator}
-        role="region"
-        aria-label="Page layout options (app code, not theme tokens)"
-      >
-        <div className={styles.layoutHeader}>
-          <span className={styles.axisTitle}>Page layout (app code, not theme tokens)</span>
-          <span className={styles.toolbarNote}>
-            Exports build one single-brand <code>tokens.css</code> at compile time. Sidebar and
-            inverted card polarity below show what your page code owns via nested{' '}
-            <code>ThemeProvider</code>.
-          </span>
-        </div>
-        <div className={styles.toolbarGroup}>
-          <StageToggle
-            label="Sidebar"
-            options={RAIL_OPTIONS}
-            value={layout.railStyle}
-            onChange={(next) => onChangeLayout({ railStyle: next as WorkspaceRailStyle })}
-          />
-          <StageToggle
-            label="Quota card"
-            options={QUOTA_CARD_OPTIONS}
-            value={layout.hybridAccentCard ? 'inverted' : 'standard'}
-            onChange={(next) => onChangeLayout({ hybridAccentCard: next === 'inverted' })}
-          />
-          <StageToggle
-            label="Direction"
-            options={DIRECTION_OPTIONS}
-            value={dir}
-            onChange={pick(DIRECTIONS, onSelectDir)}
-          />
-          <StageToggle
-            label="Motion mode"
-            options={MOTION_OPTIONS}
-            value={motion}
-            onChange={pick(MOTION_MODES, onSelectMotion)}
-          />
-        </div>
+interface WorkspacePreviewOptionsBarProps {
+  readonly layout: DemoLayoutOptions;
+  readonly dir: Direction;
+  readonly motion: MotionMode;
+  readonly onChangeLayout: (patch: Partial<DemoLayoutOptions>) => void;
+  readonly onSelectDir: (next: Direction) => void;
+  readonly onSelectMotion: (next: MotionMode) => void;
+}
+
+/** Docked above the live workspace frame to separate preview-only options from exported theme tokens. */
+export function WorkspacePreviewOptionsBar({
+  layout,
+  dir,
+  motion,
+  onChangeLayout,
+  onSelectDir,
+  onSelectMotion,
+}: WorkspacePreviewOptionsBarProps) {
+  return (
+    <div
+      className={styles.previewOptionsBar}
+      role="region"
+      aria-label="Preview options (not exported)"
+    >
+      <div className={styles.layoutHeader}>
+        <span className={styles.axisTitle}>Preview options (not exported)</span>
+        <span className={styles.toolbarNote}>
+          Preview how your theme behaves with different layouts, RTL, and reduced motion. These
+          options stay in your app code.
+        </span>
+      </div>
+      <div className={styles.toolbarGroup}>
+        <StageToggle
+          label="Sidebar"
+          options={RAIL_OPTIONS}
+          value={layout.railStyle}
+          onChange={(next) => onChangeLayout({ railStyle: next as WorkspaceRailStyle })}
+        />
+        <StageToggle
+          label="Quota card"
+          options={QUOTA_CARD_OPTIONS}
+          value={layout.hybridAccentCard ? 'inverted' : 'standard'}
+          onChange={(next) => onChangeLayout({ hybridAccentCard: next === 'inverted' })}
+        />
+        <StageToggle
+          label="Direction"
+          options={DIRECTION_OPTIONS}
+          value={dir}
+          onChange={pick(DIRECTIONS, onSelectDir)}
+        />
+        <StageToggle
+          label="Motion mode"
+          options={MOTION_OPTIONS}
+          value={motion}
+          onChange={pick(MOTION_MODES, onSelectMotion)}
+        />
       </div>
     </div>
   );

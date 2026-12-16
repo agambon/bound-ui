@@ -27,3 +27,9 @@ export {
   type EmittedMotionRuntime,
 } from './emit-motion-runtime.js';
 export { emitTailwindThemeCss } from './emit-tailwind.js';
+export {
+  registerProtectedOutputGlob,
+  runConsumerTokensBuild,
+  type RunConsumerTokensBuildOptions,
+  type RunConsumerTokensBuildResult,
+} from './run-consumer-build.js';

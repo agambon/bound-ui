@@ -1,4 +1,4 @@
-import { CSS_LAYER_ORDER, type ThemeMode, type TokenName } from '../index.js';
+import { CSS_LAYER_ORDER, type DensityMode, type ThemeMode, type TokenName } from '../index.js';
 import type { SolvedSpringToken } from '../motion-proof.js';
 
 export interface CssTokenDeclaration {
@@ -11,6 +11,7 @@ export interface EmitCssInput {
   readonly semantic: Readonly<Record<ThemeMode, readonly CssTokenDeclaration[]>>;
   readonly comfortable: readonly CssTokenDeclaration[];
   readonly compact: readonly CssTokenDeclaration[];
+  readonly defaultDensity?: DensityMode | undefined;
   readonly motionFull: readonly CssTokenDeclaration[];
   readonly motionReduced: readonly CssTokenDeclaration[];
   readonly motionNone: readonly CssTokenDeclaration[];
@@ -53,6 +54,7 @@ export function emitTokenCss(input: EmitCssInput): EmittedCssArtifacts {
     semantic,
     comfortable,
     compact,
+    defaultDensity = 'comfortable',
     motionFull,
     motionReduced,
     motionNone,
@@ -88,7 +90,9 @@ export function emitTokenCss(input: EmitCssInput): EmittedCssArtifacts {
   const cssBody = [
     rule(':root', declarations(primitives)),
     rule(':root, [data-theme="light"]', lightBlock),
-    rule(':root, [data-density="comfortable"]', declarations(comfortable)),
+    ...(defaultDensity === 'compact'
+      ? [rule(':root, [data-density="compact"]', declarations(compact))]
+      : [rule(':root, [data-density="comfortable"]', declarations(comfortable))]),
     rule('[data-theme="dark"]', darkBlock),
     media('(prefers-color-scheme: dark)', rule(':root:not([data-theme])', darkBlock)),
     rule(
@@ -115,7 +119,9 @@ export function emitTokenCss(input: EmitCssInput): EmittedCssArtifacts {
       '(prefers-color-scheme: dark) and (prefers-contrast: more)',
       rule(':root:not([data-theme]):not([data-contrast])', darkContrastBlock),
     ),
-    rule('[data-density="compact"]', declarations(compact)),
+    ...(defaultDensity === 'compact'
+      ? [rule('[data-density="comfortable"]', declarations(comfortable))]
+      : [rule('[data-density="compact"]', declarations(compact))]),
     // Private full-mode motion source tokens live once on :root so nested [data-motion="full"]
     // containers restore full motion cleanly under OS reduced motion and linear() is emitted once.
     rule(':root', motionPrivateFull),
