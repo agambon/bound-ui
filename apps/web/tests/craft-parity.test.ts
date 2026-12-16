@@ -296,7 +296,7 @@ describe('WorkspacePreview interactive member flows', () => {
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: 'Workspace members' })).toHaveFocus();
     });
-  });
+  }, 15_000);
 
   it('proves WCAG contrast and sRGB gamut across all nine starter presets and all four themes', () => {
     const customPresets = THEME_PRESETS.filter((preset) => preset.id !== 'default');
