@@ -17,7 +17,18 @@ import {
   Tooltip,
   useToast,
 } from '@bound/ui';
-import { DRAWER_SIDES, type DrawerSide } from '@bound/contracts/literals';
+import {
+  ALERT_DIALOG_CONFIRM_VARIANTS,
+  DIALOG_SIZES,
+  DRAWER_SIDES,
+  POPOVER_ALIGNS,
+  POPOVER_SIDES,
+  type AlertDialogConfirmVariant,
+  type DialogSize,
+  type DrawerSide,
+  type PopoverAlign,
+  type PopoverSide,
+} from '@bound/contracts/literals';
 import { Icon } from '../Icon';
 import { CATEGORY_OPTIONS } from './FormSpecimens';
 import { options, pick } from './options';
@@ -28,40 +39,54 @@ const PENDING_MS = 1500;
 
 export function DialogSpecimen() {
   const { toast } = useToast();
+  const [size, setSize] = useState<DialogSize>('md');
   const [name, setName] = useState('Brand refresh');
   const [category, setCategory] = useState<string | null>(null);
   return (
-    <Stage label="Dialog specimen">
-      <Dialog
-        title="Rename token set"
-        description="Escape closes an open category list first, then the dialog, and focus returns to the trigger."
-        trigger="Rename token set"
-        footer={{
-          primaryAction: {
-            label: 'Save',
-            closesDialog: true,
-            onClick: () => toast({ title: `Renamed to ${name}`, tone: 'success' }),
-          },
-          cancelLabel: 'Cancel',
-        }}
-      >
-        <div className={styles.formColumn}>
-          <Input label="Name" value={name} onValueChange={setName} />
-          <Combobox
-            label="Category"
-            options={CATEGORY_OPTIONS}
-            value={category}
-            onValueChange={setCategory}
-            placeholder="Select a category"
-          />
-        </div>
-      </Dialog>
-    </Stage>
+    <>
+      <Controls>
+        <ToggleGroup
+          label="Size"
+          size="sm"
+          options={options(DIALOG_SIZES)}
+          value={size}
+          onValueChange={pick(DIALOG_SIZES, setSize)}
+        />
+      </Controls>
+      <Stage label="Dialog specimen">
+        <Dialog
+          size={size}
+          title="Rename token set"
+          description="Escape closes an open category list first, then the dialog, and focus returns to the trigger."
+          trigger="Rename token set"
+          footer={{
+            primaryAction: {
+              label: 'Save',
+              closesDialog: true,
+              onClick: () => toast({ title: `Renamed to ${name}`, tone: 'success' }),
+            },
+            cancelLabel: 'Cancel',
+          }}
+        >
+          <div className={styles.formColumn}>
+            <Input label="Name" value={name} onValueChange={setName} />
+            <Combobox
+              label="Category"
+              options={CATEGORY_OPTIONS}
+              value={category}
+              onValueChange={setCategory}
+              placeholder="Select a category"
+            />
+          </div>
+        </Dialog>
+      </Stage>
+    </>
   );
 }
 
 export function AlertDialogSpecimen() {
   const { toast } = useToast();
+  const [confirmVariant, setConfirmVariant] = useState<AlertDialogConfirmVariant>('destructive');
   const [shouldFail, setShouldFail] = useState(false);
   const [deleted, setDeleted] = useState(0);
 
@@ -73,7 +98,10 @@ export function AlertDialogSpecimen() {
           return;
         }
         setDeleted((count) => count + 1);
-        toast({ title: 'Token set deleted', tone: 'success' });
+        toast({
+          title: confirmVariant === 'primary' ? 'Release published' : 'Token set deleted',
+          tone: 'success',
+        });
         resolve();
       }, PENDING_MS);
     });
@@ -81,6 +109,13 @@ export function AlertDialogSpecimen() {
   return (
     <>
       <Controls>
+        <ToggleGroup
+          label="Confirm variant"
+          size="sm"
+          options={options(ALERT_DIALOG_CONFIRM_VARIANTS)}
+          value={confirmVariant}
+          onValueChange={pick(ALERT_DIALOG_CONFIRM_VARIANTS, setConfirmVariant)}
+        />
         <Switch
           label="Make the request fail"
           checked={shouldFail}
@@ -90,17 +125,27 @@ export function AlertDialogSpecimen() {
       <Stage label="AlertDialog specimen">
         <div className={styles.formColumn}>
           <AlertDialog
-            title="Delete the Brand refresh token set?"
-            description="This removes 18 scoped tokens. Components that read them fall back to the protected palette."
-            confirmLabel="Delete token set"
+            confirmVariant={confirmVariant}
+            title={
+              confirmVariant === 'primary'
+                ? 'Publish Brand refresh to production?'
+                : 'Delete the Brand refresh token set?'
+            }
+            description={
+              confirmVariant === 'primary'
+                ? 'This updates 18 scoped tokens for all active workspaces.'
+                : 'This removes 18 scoped tokens. Components that read them fall back to the protected palette.'
+            }
+            confirmLabel={confirmVariant === 'primary' ? 'Publish tokens' : 'Delete token set'}
             cancelLabel="Cancel"
-            trigger="Delete token set"
+            trigger={confirmVariant === 'primary' ? 'Publish tokens' : 'Delete token set'}
+            triggerVariant={confirmVariant}
             onConfirm={confirmDelete}
           />
           <Readout>
             {deleted === 0
               ? 'Focus starts on Cancel. Confirming locks the dialog for 1.5 seconds while the request runs.'
-              : `Deleted ${deleted} time${deleted === 1 ? '' : 's'} in this session.`}
+              : `Confirmed ${deleted} time${deleted === 1 ? '' : 's'} in this session.`}
           </Readout>
         </div>
       </Stage>
@@ -109,6 +154,7 @@ export function AlertDialogSpecimen() {
 }
 
 export function DrawerSpecimen() {
+  const { toast } = useToast();
   const { dir } = use(SpecimenContext);
   const [side, setSide] = useState<DrawerSide>('end');
   const isRtl = dir === 'rtl';
@@ -138,6 +184,14 @@ export function DrawerSpecimen() {
               : 'Primary action background, protected tier.'
           }
           trigger="Open token details"
+          footer={{
+            primaryAction: {
+              label: 'Copy CSS var',
+              closesDialog: true,
+              onClick: () => toast({ title: 'Copied --bound-action-primary-bg', tone: 'success' }),
+            },
+            cancelLabel: 'Close',
+          }}
         >
           <dl className={styles.facts}>
             {isRtl ? (
@@ -259,27 +313,52 @@ export function MenuSpecimen() {
 }
 
 export function PopoverSpecimen() {
+  const [side, setSide] = useState<PopoverSide>('bottom');
+  const [align, setAlign] = useState<PopoverAlign>('center');
   return (
-    <Stage label="Popover specimen">
-      <Popover trigger="Contrast details" title="action-primary-fg on action-primary-bg">
-        <dl className={styles.facts}>
-          <div>
-            <dt>WCAG 2.1</dt>
-            <dd>7.52:1</dd>
-          </div>
-          <div>
-            <dt>APCA</dt>
-            <dd>Lc -90.5</dd>
-          </div>
-          <div>
-            <dt>Grade</dt>
-            <dd>
-              <Badge tone="success">AAA</Badge>
-            </dd>
-          </div>
-        </dl>
-      </Popover>
-    </Stage>
+    <>
+      <Controls>
+        <ToggleGroup
+          label="Side"
+          size="sm"
+          options={options(POPOVER_SIDES)}
+          value={side}
+          onValueChange={pick(POPOVER_SIDES, setSide)}
+        />
+        <ToggleGroup
+          label="Align"
+          size="sm"
+          options={options(POPOVER_ALIGNS)}
+          value={align}
+          onValueChange={pick(POPOVER_ALIGNS, setAlign)}
+        />
+      </Controls>
+      <Stage label="Popover specimen">
+        <Popover
+          trigger="Contrast details"
+          title="action-primary-fg on action-primary-bg"
+          side={side}
+          align={align}
+        >
+          <dl className={styles.facts}>
+            <div>
+              <dt>WCAG 2.1</dt>
+              <dd>7.52:1</dd>
+            </div>
+            <div>
+              <dt>APCA</dt>
+              <dd>Lc -90.5</dd>
+            </div>
+            <div>
+              <dt>Grade</dt>
+              <dd>
+                <Badge tone="success">AAA</Badge>
+              </dd>
+            </div>
+          </dl>
+        </Popover>
+      </Stage>
+    </>
   );
 }
 
@@ -295,16 +374,19 @@ export function TabsSpecimen() {
             {
               value: 'light',
               label: 'Light',
+              badge: 79,
               content: <p>White canvas, dark slate text, and a teal accent.</p>,
             },
             {
               value: 'dark',
               label: 'Dark',
+              badge: 79,
               content: <p>Lighter neutral steps for depth, softer accents, and off white text.</p>,
             },
             {
               value: 'high-contrast',
               label: 'High contrast',
+              badge: 158,
               content: <p>Every text pair reaches 7:1 and every UI edge 4.5:1.</p>,
             },
             { value: 'print', label: 'Print', disabled: true, content: <p>Not available.</p> },

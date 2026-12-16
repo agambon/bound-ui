@@ -1,5 +1,6 @@
+import { FIELDSET_VARIANTS } from '../../literals/index.js';
 import type { ComponentContract } from '../../schemas/index.js';
-import { key, opt, req } from './_helpers.js';
+import { key, opt, req, union } from './_helpers.js';
 
 export const fieldsetContract: ComponentContract = {
   id: 'fieldset',
@@ -19,6 +20,7 @@ export const fieldsetContract: ComponentContract = {
   compileTimeGuards: [
     'legend: string is required, so every fieldset has an accessible group name.',
     'description is a plain string linked to the fieldset via aria-describedby.',
+    `variant accepts only ${union(FIELDSET_VARIANTS)}.`,
     'disabled propagates natively and through Base UI field context to contained controls.',
     'There is no className or style prop, so section borders and spacing always follow the design tokens.',
   ],
@@ -28,6 +30,12 @@ export const fieldsetContract: ComponentContract = {
       'description',
       'string',
       'Optional help text linked to the fieldset with aria-describedby.',
+    ),
+    opt(
+      'variant',
+      union(FIELDSET_VARIANTS),
+      'Visual framing: boxed for standalone groups, plain for borderless sections inside a Card, or inset for a transparent notched legend on the top border.',
+      `'boxed'`,
     ),
     opt('disabled', 'boolean', 'Disables all form controls inside the fieldset.'),
     req('children', 'ReactNode', 'Form controls and fields belonging to the section.'),
@@ -40,6 +48,11 @@ export const fieldsetContract: ComponentContract = {
     {
       doText: 'Write a short, concrete legend that describes the whole group of controls.',
       dontText: 'Nest multiple fieldsets deep when flat headings or separate steps are clearer.',
+    },
+    {
+      doText:
+        'Use variant="plain" inside a bordered Card to avoid heavy double frames, and use boxed or inset for standalone form groups.',
+      dontText: 'Stack multiple boxed Fieldset frames inside a bordered Card.',
     },
   ],
   usageExample: `import { Fieldset, Input } from '@bound/ui';

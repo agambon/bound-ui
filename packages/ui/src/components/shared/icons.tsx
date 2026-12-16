@@ -42,3 +42,38 @@ export function SearchIcon() {
     </svg>
   );
 }
+
+export function InfoIcon() {
+  return (
+    <svg {...glyphProps}>
+      <circle cx="8" cy="8" r="6" />
+      <path d="M8 7.5v3.5M8 5h.01" />
+    </svg>
+  );
+}
+
+export function SuccessIcon() {
+  return (
+    <svg {...glyphProps}>
+      <circle cx="8" cy="8" r="6" />
+      <path d="m5.5 8.25 1.75 1.75 3.5-3.75" />
+    </svg>
+  );
+}
+
+export function WarningIcon() {
+  return (
+    <svg {...glyphProps}>
+      <path d="M8 2.25 14 13H2L8 2.25ZM8 6.25v3M8 11h.01" />
+    </svg>
+  );
+}
+
+export function DangerIcon() {
+  return (
+    <svg {...glyphProps}>
+      <circle cx="8" cy="8" r="6" />
+      <path d="m5.75 5.75 4.5 4.5m0-4.5-4.5 4.5" />
+    </svg>
+  );
+}

@@ -31,6 +31,8 @@ const ACCORDION_ITEMS = [
   {
     value: 'protected',
     title: 'Which tokens are protected from brand overrides?',
+    summary: '153 tokens',
+    badge: { label: 'Locked', tone: 'info' as const },
     content: (
       <p>
         Text inks, focus rings, status pairs, and interactive borders stay locked to verified OKLCH
@@ -41,6 +43,8 @@ const ACCORDION_ITEMS = [
   {
     value: 'closed-props',
     title: 'Why do components reject className and style props?',
+    summary: '39 components',
+    badge: { label: 'Enforced', tone: 'success' as const },
     content: (
       <p>
         Closed prop contracts keep layout and spacing on governed tokens so AI edits and feature
@@ -51,6 +55,8 @@ const ACCORDION_ITEMS = [
   {
     value: 'contrast',
     title: 'How are WCAG and APCA contrast pairs checked?',
+    summary: '316 pairs',
+    badge: { label: 'Passing', tone: 'success' as const },
     content: (
       <p>
         Every foreground and background pair in the manifest is measured at build time against WCAG
@@ -92,6 +98,7 @@ export function LinkButtonSpecimen() {
   const [variant, setVariant] = useState<ButtonVariant>('primary');
   const [size, setSize] = useState<ControlSize>('md');
   const [external, setExternal] = useState(false);
+  const [fullWidth, setFullWidth] = useState(false);
 
   return (
     <>
@@ -110,12 +117,21 @@ export function LinkButtonSpecimen() {
           value={size}
           onValueChange={pick(SIZES, setSize)}
         />
+        <Switch label="Full width" checked={fullWidth} onCheckedChange={setFullWidth} />
         <Switch label="External" checked={external} onCheckedChange={setExternal} />
       </Controls>
       <Stage label="LinkButton specimen">
-        <LinkButton href="/tokens/" variant={variant} size={size} external={external}>
-          Explore tokens
-        </LinkButton>
+        <div className={fullWidth ? styles.formColumn : undefined}>
+          <LinkButton
+            href="/tokens/"
+            variant={variant}
+            size={size}
+            fullWidth={fullWidth}
+            external={external}
+          >
+            Explore tokens
+          </LinkButton>
+        </div>
       </Stage>
     </>
   );

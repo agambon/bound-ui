@@ -1,3 +1,4 @@
+import { DIALOG_SIZES } from '../../literals/index.js';
 import type { ComponentContract } from '../../schemas/index.js';
 import {
   TRIGGER_STYLE_GUARD,
@@ -7,6 +8,7 @@ import {
   req,
   triggerProp,
   triggerStyleProps,
+  union,
 } from './_helpers.js';
 
 export const dialogContract: ComponentContract = {
@@ -25,6 +27,7 @@ export const dialogContract: ComponentContract = {
     'Do not use to confirm destructive actions; use AlertDialog. Do not use for side panels with lots of content; use Drawer.',
   compileTimeGuards: [
     'Exactly one of title: string or ariaLabelledBy: string is required; passing both or neither does not compile.',
+    `size accepts only ${union(DIALOG_SIZES)}.`,
     'footer takes ActionDescriptor objects, so a dialog can have at most one primary action.',
     "ActionDescriptor is { label: string; onClick?: () => void; type?: 'button' | 'submit'; form?: string; loading?: boolean; disabled?: boolean; closesDialog?: boolean }.",
     TRIGGER_STYLE_GUARD,
@@ -41,6 +44,12 @@ export const dialogContract: ComponentContract = {
       'Id of an element inside children that names the dialog. Required unless title is set.',
     ),
     ...openStateProps('dialog'),
+    opt(
+      'size',
+      union(DIALOG_SIZES),
+      'Panel max-width preset: sm (compact), md (default), or lg (wide forms and previews).',
+      `'md'`,
+    ),
     opt('description', 'string', 'Supporting sentence linked with aria-describedby.'),
     triggerProp('dialog'),
     ...triggerStyleProps('secondary'),

@@ -11,7 +11,7 @@ export const alertContract: ComponentContract = {
   backing: { kind: 'native', element: 'div' },
   requiresLabel: false,
   summary:
-    'An inline banner for page or section updates. Warning and danger tones use role="alert"; other tones use role="status".',
+    'An inline banner for page or section updates with built-in semantic tone icons. Warning and danger tones use role="alert"; other tones use role="status".',
   whenToUse:
     'Use for messages that stay on the page with its content, such as a summary of a failed import.',
   whenNotToUse:
@@ -25,8 +25,14 @@ export const alertContract: ComponentContract = {
     opt(
       'tone',
       union(TONES),
-      'Status color and live region politeness. Warning and danger announce assertively.',
+      'Status color, built-in 16px semantic tone icon (omitted on neutral), and live region politeness. Warning and danger announce assertively.',
       `'neutral'`,
+    ),
+    opt('action', 'ReactNode', 'Optional inline action button or link aligned to inline-end.'),
+    opt(
+      'onDismiss',
+      '() => void',
+      'When provided, renders an accessible dismiss IconButton with 44px coarse touch target.',
     ),
     opt('children', 'ReactNode', 'Supporting detail or a recovery action.'),
   ],

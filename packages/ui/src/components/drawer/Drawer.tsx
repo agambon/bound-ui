@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer';
 import type { ButtonVariant, ControlSize, DrawerSide } from '@bound/contracts/literals';
 import { useBoundDirection } from '../../theme/direction';
 import { usePortalContainer } from '../../theme/portal-container';
 import { buttonClass } from '../button/Button';
+import { OverlayFooter, type DialogFooterProps } from '../dialog/Dialog';
 import { CloseGlyph, closeButtonClass } from '../shared/close';
 import overlay from '../../styles/overlay.module.css';
 import styles from './Drawer.module.css';
@@ -18,6 +19,7 @@ export interface DrawerProps {
   trigger?: ReactNode | undefined;
   triggerVariant?: ButtonVariant | undefined;
   triggerSize?: ControlSize | undefined;
+  footer?: DialogFooterProps | undefined;
   children: ReactNode;
 }
 
@@ -31,10 +33,12 @@ export function Drawer({
   trigger,
   triggerVariant = 'secondary',
   triggerSize = 'md',
+  footer,
   children,
 }: DrawerProps) {
   const container = usePortalContainer();
   const direction = useBoundDirection();
+  const actionsRef = useRef<BaseDrawer.Root.Actions | null>(null);
   const resolvedSide: 'left' | 'right' =
     side === 'start'
       ? direction === 'rtl'
@@ -51,6 +55,7 @@ export function Drawer({
       open={open}
       defaultOpen={defaultOpen}
       onOpenChange={onOpenChange}
+      actionsRef={actionsRef}
       // Swiping toward the docked physical edge dismisses the panel.
       swipeDirection={resolvedSide}
     >
@@ -76,6 +81,18 @@ export function Drawer({
                 </BaseDrawer.Description>
               ) : null}
               <div className={overlay.body}>{children}</div>
+              {footer ? (
+                <OverlayFooter
+                  footer={footer}
+                  actionsRef={actionsRef}
+                  className={styles.footer}
+                  closeRender={
+                    <BaseDrawer.Close className={buttonClass('ghost')}>
+                      {footer.cancelLabel ?? 'Cancel'}
+                    </BaseDrawer.Close>
+                  }
+                />
+              ) : null}
             </BaseDrawer.Content>
           </BaseDrawer.Popup>
         </BaseDrawer.Viewport>

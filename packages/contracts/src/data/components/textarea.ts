@@ -31,6 +31,12 @@ export const textareaContract: ComponentContract = {
     opt('onValueChange', '(value: string) => void', 'Called with the new value on every edit.'),
     opt('placeholder', 'string', 'Example input shown while empty.'),
     opt('rows', 'number', 'Visible line count.', '4'),
+    opt(
+      'showCount',
+      'boolean',
+      'When true alongside maxLength, displays a live tabular-nums character counter below the textarea.',
+      'false',
+    ),
     ...textControlFormProps('HTMLTextAreaElement'),
   ],
   keyboardMap: [key('Enter', 'Inserts a new line.')],

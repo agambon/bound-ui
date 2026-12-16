@@ -21,7 +21,7 @@ export const tabsContract: ComponentContract = {
     req(
       'items',
       'readonly TabItem[]',
-      'Tabs in order. TabItem is { value: string; label: string; disabled?: boolean; content: ReactNode }.',
+      'Tabs in order. TabItem is { value: string; label: string; badge?: string | number; disabled?: boolean; content: ReactNode }. Optional badge renders a compact tabular-nums count or short status pill beside the tab label.',
     ),
     opt('value', 'string', 'Controlled active tab value.'),
     opt(

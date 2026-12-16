@@ -1,11 +1,15 @@
-import type { Ref } from 'react';
+import { useId, type Ref } from 'react';
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
+import type { ToggleControlLayout } from '@bound/contracts/literals';
+import { cx } from '../shared/cx';
 import { CheckIcon } from '../shared/icons';
 import choice from '../../styles/choice.module.css';
 import styles from './Checkbox.module.css';
 
 export interface CheckboxProps {
   label: string;
+  description?: string | undefined;
+  layout?: ToggleControlLayout | undefined;
   checked?: boolean | undefined;
   defaultChecked?: boolean | undefined;
   onCheckedChange?: ((checked: boolean) => void) | undefined;
@@ -16,6 +20,8 @@ export interface CheckboxProps {
 
 export function Checkbox({
   label,
+  description,
+  layout = 'inline',
   checked,
   defaultChecked,
   onCheckedChange,
@@ -23,22 +29,61 @@ export function Checkbox({
   name,
   ref,
 }: CheckboxProps) {
+  const baseId = useId();
+  const labelId = `${baseId}-label`;
+  const descriptionId = `${baseId}-description`;
+  const isRow = layout === 'row';
+  const hasSeparateText = Boolean(description) || isRow;
+  const controlNode = (
+    <BaseCheckbox.Root
+      ref={ref}
+      className={styles.box}
+      checked={checked}
+      defaultChecked={defaultChecked}
+      onCheckedChange={onCheckedChange}
+      disabled={disabled}
+      name={name}
+      aria-labelledby={hasSeparateText ? labelId : undefined}
+      aria-describedby={description ? descriptionId : undefined}
+    >
+      <BaseCheckbox.Indicator className={styles.indicator}>
+        <CheckIcon />
+      </BaseCheckbox.Indicator>
+    </BaseCheckbox.Root>
+  );
+  const textNode = hasSeparateText ? (
+    <span className={choice.choiceText}>
+      <span id={labelId} className={choice.choiceLabel}>
+        {label}
+      </span>
+      {description ? (
+        <span id={descriptionId} className={choice.choiceDescription}>
+          {description}
+        </span>
+      ) : null}
+    </span>
+  ) : (
+    label
+  );
+
   return (
-    <label className={choice.choice}>
-      <BaseCheckbox.Root
-        ref={ref}
-        className={styles.box}
-        checked={checked}
-        defaultChecked={defaultChecked}
-        onCheckedChange={onCheckedChange}
-        disabled={disabled}
-        name={name}
-      >
-        <BaseCheckbox.Indicator className={styles.indicator}>
-          <CheckIcon />
-        </BaseCheckbox.Indicator>
-      </BaseCheckbox.Root>
-      {label}
+    <label
+      className={cx(
+        choice.choice,
+        isRow ? choice.choiceRow : Boolean(description) && choice.choiceWithDesc,
+      )}
+    >
+      {isRow ? (
+        <>
+          {textNode}
+          {controlNode}
+        </>
+      ) : (
+        <>
+          {controlNode}
+          {textNode}
+        </>
+      )}
     </label>
   );
 }

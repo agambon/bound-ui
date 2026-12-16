@@ -218,6 +218,18 @@ describe('LinkButton', () => {
     expect(external).toHaveAttribute('rel', 'noopener noreferrer');
     expect(external.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
   });
+
+  it('supports fullWidth and forwards ariaCurrent="page"', () => {
+    renderWithProvider(
+      <LinkButton href="/pricing" variant="primary" fullWidth ariaCurrent="page">
+        Current plan
+      </LinkButton>,
+    );
+
+    const link = screen.getByRole('link', { name: 'Current plan' });
+    expect(link.className).toBe(buttonClass('primary', 'md', false, true));
+    expect(link).toHaveAttribute('aria-current', 'page');
+  });
 });
 
 describe('Breadcrumbs', () => {

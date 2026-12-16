@@ -5,6 +5,7 @@ import styles from './Tabs.module.css';
 export interface TabItem {
   readonly value: string;
   readonly label: string;
+  readonly badge?: string | number | undefined;
   readonly disabled?: boolean | undefined;
   readonly content: ReactNode;
 }
@@ -34,6 +35,7 @@ export function Tabs({ items, value, defaultValue, onValueChange, keepMounted }:
             className={styles.tab}
           >
             {item.label}
+            {item.badge !== undefined ? <span className={styles.badge}>{item.badge}</span> : null}
           </BaseTabs.Tab>
         ))}
         <BaseTabs.Indicator className={styles.indicator} />

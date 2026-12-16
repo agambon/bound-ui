@@ -12,6 +12,7 @@ import popup from '../../styles/popup.module.css';
 export interface SelectOption {
   readonly value: string;
   readonly label: string;
+  readonly description?: string | undefined;
   readonly disabled?: boolean | undefined;
 }
 
@@ -87,16 +88,25 @@ export function Select({
                   key={option.value}
                   value={option.value}
                   disabled={option.disabled}
-                  className={popup.item}
+                  className={cx(popup.item, Boolean(option.description) && popup.itemWithDesc)}
                 >
                   <span className={popup.slot}>
                     <BaseSelect.ItemIndicator className={popup.indicator}>
                       <CheckIcon />
                     </BaseSelect.ItemIndicator>
                   </span>
-                  <BaseSelect.ItemText className={popup.itemText}>
-                    {option.label}
-                  </BaseSelect.ItemText>
+                  {option.description ? (
+                    <span className={popup.itemStack}>
+                      <BaseSelect.ItemText className={popup.itemText}>
+                        {option.label}
+                      </BaseSelect.ItemText>
+                      <span className={popup.itemDescription}>{option.description}</span>
+                    </span>
+                  ) : (
+                    <BaseSelect.ItemText className={popup.itemText}>
+                      {option.label}
+                    </BaseSelect.ItemText>
+                  )}
                 </BaseSelect.Item>
               ))}
             </BaseSelect.List>

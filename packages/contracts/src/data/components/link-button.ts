@@ -20,6 +20,7 @@ export const linkButtonContract: ComponentContract = {
     'href is required, so a button-styled link always carries a real destination URL.',
     `variant accepts only ${union(BUTTON_VARIANTS)} from @bound/contracts/literals, matching Button.`,
     `size accepts only ${union(SIZES)}, keeping height locked to the density tokens.`,
+    `ariaCurrent accepts only 'page', preventing misspelled ARIA tokens.`,
     'children is required, so an unlabeled link button does not compile.',
     'There is no className or style prop, so styling always matches Button tokens.',
   ],
@@ -27,12 +28,14 @@ export const linkButtonContract: ComponentContract = {
     req('href', 'string', 'Destination URL or route path.'),
     opt('variant', union(BUTTON_VARIANTS), 'Visual emphasis shared with Button.', `'secondary'`),
     opt('size', union(SIZES), 'Control height from the density tokens.', `'md'`),
+    opt('fullWidth', 'boolean', 'Stretches the link button to fill its container width.', 'false'),
     opt(
       'external',
       'boolean',
       'Opens in a new tab with noopener noreferrer, a decorative arrow cue, and a visually hidden new-tab notice. Always renders a native anchor.',
       'false',
     ),
+    opt('ariaCurrent', `'page'`, 'Marks the current page link in navigation.'),
     req('children', 'ReactNode', 'Visible label.'),
   ],
   keyboardMap: [

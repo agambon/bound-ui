@@ -156,6 +156,51 @@ describe('IconButton', () => {
       'true',
     );
   });
+
+  it('supports loading, form submission, and toggle/disclosure ARIA parity with Button', async () => {
+    const onClick = vi.fn();
+    const onSubmit = vi.fn((event: SubmitEvent) => event.preventDefault());
+    const { user } = renderUi(
+      <>
+        <IconButton
+          label="Sync tokens"
+          icon={<svg data-testid="sync-glyph" />}
+          loading
+          onClick={onClick}
+        />
+        <IconButton
+          label="Pin sidebar"
+          icon={<svg aria-hidden="true" />}
+          ariaPressed
+          ariaExpanded={false}
+          ariaControls="sidebar-panel"
+        />
+        <form id="icon-form" onSubmit={(event) => onSubmit(event.nativeEvent as SubmitEvent)} />
+        <IconButton
+          label="Submit icon form"
+          icon={<svg aria-hidden="true" />}
+          type="submit"
+          form="icon-form"
+        />
+      </>,
+    );
+
+    const loadingBtn = screen.getByRole('button', { name: 'Sync tokens' });
+    expect(loadingBtn).toHaveAttribute('aria-busy', 'true');
+    expect(within(loadingBtn).queryByTestId('sync-glyph')).not.toBeInTheDocument();
+    await user.click(loadingBtn);
+    expect(onClick).not.toHaveBeenCalled();
+
+    const pinBtn = screen.getByRole('button', { name: 'Pin sidebar', pressed: true });
+    expect(pinBtn).toHaveAttribute('aria-expanded', 'false');
+    expect(pinBtn).toHaveAttribute('aria-controls', 'sidebar-panel');
+
+    const submitBtn = screen.getByRole('button', { name: 'Submit icon form' });
+    expect(submitBtn).toHaveAttribute('type', 'submit');
+    expect(submitBtn).toHaveAttribute('form', 'icon-form');
+    await user.click(submitBtn);
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('Badge and Alert', () => {
@@ -165,18 +210,49 @@ describe('Badge and Alert', () => {
   });
 
   it.each([
-    ['danger', 'alert'],
-    ['warning', 'alert'],
-    ['info', 'status'],
-    ['success', 'status'],
-    ['neutral', 'status'],
-  ] as const)('maps %s tone to role %s', (tone, role) => {
+    ['danger', 'alert', true],
+    ['warning', 'alert', true],
+    ['info', 'status', true],
+    ['success', 'status', true],
+    ['neutral', 'status', false],
+  ] as const)('maps %s tone to role %s and built-in tone icon (%s)', (tone, role, hasIcon) => {
     renderUi(
       <Alert tone={tone} title="Heads up">
         Details
       </Alert>,
     );
-    expect(screen.getByRole(role)).toHaveTextContent('Heads upDetails');
+    const region = screen.getByRole(role);
+    expect(region).toHaveTextContent('Heads upDetails');
+    const svgs = region.querySelectorAll('svg');
+    expect(svgs).toHaveLength(hasIcon ? 1 : 0);
+    if (hasIcon) {
+      expect(svgs[0]).toHaveAttribute('aria-hidden', 'true');
+    }
+  });
+
+  it('renders action slot and calls onDismiss from the dismiss button', async () => {
+    const onAction = vi.fn();
+    const onDismiss = vi.fn();
+    const { user } = renderUi(
+      <Alert
+        tone="warning"
+        title="Token drift detected"
+        action={
+          <Button size="sm" onClick={onAction}>
+            Review
+          </Button>
+        }
+        onDismiss={onDismiss}
+      >
+        3 files need updates.
+      </Alert>,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Review' }));
+    expect(onAction).toHaveBeenCalledTimes(1);
+
+    await user.click(screen.getByRole('button', { name: 'Dismiss' }));
+    expect(onDismiss).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -252,6 +328,31 @@ describe('Input and Textarea labels', () => {
     expect(textarea).toHaveAttribute('rows', '3');
     await user.type(textarea, 'Hi');
     expect(onText).toHaveBeenLastCalledWith('Hi', expect.anything());
+  });
+
+  it('supports Input prefix/suffix affixes, date/time types, and Textarea showCount', async () => {
+    const { user } = renderUi(
+      <>
+        <Input label="Monthly cap" prefix="$" suffix="USD" defaultValue="250" />
+        <Input label="Launch date" type="date" defaultValue="2026-12-15" />
+        <Input label="Window start" type="time" defaultValue="09:00" />
+        <Textarea label="Summary" maxLength={50} showCount defaultValue="Hello" />
+        <Textarea label="No limit" showCount defaultValue="Untracked" />
+      </>,
+    );
+
+    const cap = screen.getByRole('textbox', { name: 'Monthly cap' });
+    expect(cap).toHaveValue('250');
+    expect(screen.getByText('$')).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByText('USD')).toHaveAttribute('aria-hidden', 'true');
+
+    expect(screen.getByLabelText('Launch date')).toHaveAttribute('type', 'date');
+    expect(screen.getByLabelText('Window start')).toHaveAttribute('type', 'time');
+
+    expect(screen.getByText('5 / 50')).toBeInTheDocument();
+    await user.type(screen.getByRole('textbox', { name: 'Summary' }), '!');
+    expect(screen.getByText('6 / 50')).toBeInTheDocument();
+    expect(screen.queryByText(/9 \//)).not.toBeInTheDocument();
   });
 });
 
@@ -337,6 +438,37 @@ describe('Checkbox and Switch', () => {
     control.focus();
     await user.keyboard(' ');
     expect(onCheckedChange).toHaveBeenCalledWith(true, expect.anything());
+  });
+
+  it('links description via aria-describedby and supports layout="row" on Checkbox and Switch', async () => {
+    const onCheckboxChange = vi.fn();
+    const onSwitchChange = vi.fn();
+    const { user } = renderUi(
+      <>
+        <Checkbox
+          label="Email digest"
+          description="Sent once per week on Monday."
+          layout="row"
+          onCheckedChange={onCheckboxChange}
+        />
+        <Switch
+          label="Auto-deploy"
+          description="Deploy automatically when checks pass."
+          layout="row"
+          onCheckedChange={onSwitchChange}
+        />
+      </>,
+    );
+
+    const checkbox = screen.getByRole('checkbox', { name: 'Email digest' });
+    expect(checkbox).toHaveAccessibleDescription('Sent once per week on Monday.');
+    await user.click(screen.getByText('Email digest'));
+    expect(onCheckboxChange).toHaveBeenCalledWith(true, expect.anything());
+
+    const toggle = screen.getByRole('switch', { name: 'Auto-deploy' });
+    expect(toggle).toHaveAccessibleDescription('Deploy automatically when checks pass.');
+    await user.click(screen.getByText('Auto-deploy'));
+    expect(onSwitchChange).toHaveBeenCalledWith(true, expect.anything());
   });
 });
 
@@ -425,6 +557,20 @@ describe('Tabs', () => {
     expect(tokenPanel).toBeInTheDocument();
     expect(tokenPanel).toHaveAttribute('hidden');
     expect(tokenPanel).not.toBeVisible();
+  });
+
+  it('renders numeric (including 0) and string badges inside tab triggers', () => {
+    renderUi(
+      <Tabs
+        items={[
+          { value: 'issues', label: 'Issues', badge: 0, content: 'No issues' },
+          { value: 'diff', label: 'Diff', badge: 'New', content: 'Diff view' },
+        ]}
+      />,
+    );
+
+    expect(screen.getByRole('tab', { name: /Issues/ })).toHaveTextContent('0');
+    expect(screen.getByRole('tab', { name: /Diff/ })).toHaveTextContent('New');
   });
 });
 

@@ -69,6 +69,12 @@
     min-height: 0;
   }
 
+  .footer {
+    margin-block-start: auto;
+    padding-block-start: var(--bound-space-3);
+    border-block-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
   @media (forced-colors: active) {
     .panel {
       /* physical: docked to JS-resolved viewport edge */
@@ -78,6 +84,10 @@
     .panel[data-side='left'] {
       /* physical: docked to JS-resolved viewport edge */
       border-right: 1px solid CanvasText;
+    }
+
+    .footer {
+      border-block-start: 1px solid CanvasText;
     }
   }
 }

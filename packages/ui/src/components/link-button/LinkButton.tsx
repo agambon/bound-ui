@@ -8,7 +8,9 @@ export interface LinkButtonProps {
   href: string;
   variant?: ButtonVariant | undefined;
   size?: ControlSize | undefined;
+  fullWidth?: boolean | undefined;
   external?: boolean | undefined;
+  ariaCurrent?: 'page' | undefined;
   children: ReactNode;
 }
 
@@ -20,16 +22,19 @@ export function LinkButton({
   href,
   variant = 'secondary',
   size = 'md',
+  fullWidth = false,
   external = false,
+  ariaCurrent,
   children,
 }: LinkButtonProps) {
   return (
     <BoundAnchor
       external={external}
       href={href}
-      className={buttonClass(variant, size)}
+      className={buttonClass(variant, size, false, fullWidth)}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
+      aria-current={ariaCurrent}
     >
       {children}
       {external ? <ExternalCue /> : null}

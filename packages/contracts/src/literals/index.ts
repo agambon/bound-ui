@@ -117,8 +117,39 @@ export type ButtonVariant = (typeof BUTTON_VARIANTS)[number];
 export const ICON_BUTTON_VARIANTS = ['secondary', 'ghost', 'destructive'] as const;
 export type IconButtonVariant = (typeof ICON_BUTTON_VARIANTS)[number];
 
+export const ALERT_DIALOG_CONFIRM_VARIANTS = ['destructive', 'primary'] as const;
+export type AlertDialogConfirmVariant = (typeof ALERT_DIALOG_CONFIRM_VARIANTS)[number];
+
 export const SIZES = ['sm', 'md', 'lg'] as const;
 export type ControlSize = (typeof SIZES)[number];
+
+export const DIALOG_SIZES = ['sm', 'md', 'lg'] as const;
+export type DialogSize = (typeof DIALOG_SIZES)[number];
+
+export const FIELDSET_VARIANTS = ['boxed', 'plain', 'inset'] as const;
+export type FieldsetVariant = (typeof FIELDSET_VARIANTS)[number];
+
+export const TOGGLE_CONTROL_LAYOUTS = ['inline', 'row'] as const;
+export type ToggleControlLayout = (typeof TOGGLE_CONTROL_LAYOUTS)[number];
+
+export const POPOVER_SIDES = ['top', 'bottom', 'left', 'right'] as const;
+export type PopoverSide = (typeof POPOVER_SIDES)[number];
+
+export const POPOVER_ALIGNS = ['start', 'center', 'end'] as const;
+export type PopoverAlign = (typeof POPOVER_ALIGNS)[number];
+
+export const INPUT_TYPES = [
+  'text',
+  'search',
+  'email',
+  'url',
+  'number',
+  'password',
+  'tel',
+  'date',
+  'time',
+] as const;
+export type InputType = (typeof INPUT_TYPES)[number];
 
 export const TONES = ['neutral', 'info', 'success', 'warning', 'danger'] as const;
 export type StatusTone = (typeof TONES)[number];

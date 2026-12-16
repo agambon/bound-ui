@@ -122,14 +122,21 @@ export function Combobox({
                   key={option.value}
                   value={option.value}
                   disabled={option.disabled}
-                  className={popup.item}
+                  className={cx(popup.item, Boolean(option.description) && popup.itemWithDesc)}
                 >
                   <span className={popup.slot}>
                     <BaseCombobox.ItemIndicator className={popup.indicator}>
                       <CheckIcon />
                     </BaseCombobox.ItemIndicator>
                   </span>
-                  <span className={popup.itemText}>{option.label}</span>
+                  {option.description ? (
+                    <span className={popup.itemStack}>
+                      <span className={popup.itemText}>{option.label}</span>
+                      <span className={popup.itemDescription}>{option.description}</span>
+                    </span>
+                  ) : (
+                    <span className={popup.itemText}>{option.label}</span>
+                  )}
                 </BaseCombobox.Item>
               )}
             </BaseCombobox.List>

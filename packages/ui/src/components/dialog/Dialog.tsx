@@ -1,9 +1,10 @@
 import { useRef, type ReactNode, type RefObject } from 'react';
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
-import type { ButtonVariant, ControlSize } from '@bound/contracts/literals';
+import type { ButtonVariant, ControlSize, DialogSize } from '@bound/contracts/literals';
 import { usePortalContainer } from '../../theme/portal-container';
 import { Button, buttonClass } from '../button/Button';
 import { CloseGlyph, closeButtonClass } from '../shared/close';
+import { cx } from '../shared/cx';
 import overlay from '../../styles/overlay.module.css';
 
 export interface ActionDescriptor {
@@ -29,6 +30,7 @@ export type DialogProps = DialogTitleProps & {
   open?: boolean | undefined;
   defaultOpen?: boolean | undefined;
   onOpenChange?: ((open: boolean) => void) | undefined;
+  size?: DialogSize | undefined;
   description?: string | undefined;
   trigger?: ReactNode | undefined;
   triggerVariant?: ButtonVariant | undefined;
@@ -39,6 +41,10 @@ export type DialogProps = DialogTitleProps & {
 
 type DialogActions = BaseDialog.Root.Actions;
 
+export interface OverlayCloseActions {
+  close: () => void;
+}
+
 function FooterAction({
   action,
   variant,
@@ -46,7 +52,7 @@ function FooterAction({
 }: {
   action: ActionDescriptor;
   variant: 'primary' | 'secondary';
-  actionsRef: RefObject<DialogActions | null>;
+  actionsRef: RefObject<OverlayCloseActions | null>;
 }) {
   return (
     <Button
@@ -70,12 +76,38 @@ function FooterAction({
   );
 }
 
+/** Shared footer action bar for Dialog and Drawer so ActionDescriptor behavior stays identical. */
+export function OverlayFooter({
+  footer,
+  actionsRef,
+  closeRender,
+  className,
+}: {
+  footer: DialogFooterProps;
+  actionsRef: RefObject<OverlayCloseActions | null>;
+  closeRender: ReactNode;
+  className?: string | undefined;
+}) {
+  return (
+    <div className={cx(overlay.footer, className)}>
+      {closeRender}
+      {footer.secondaryAction ? (
+        <FooterAction action={footer.secondaryAction} variant="secondary" actionsRef={actionsRef} />
+      ) : null}
+      {footer.primaryAction ? (
+        <FooterAction action={footer.primaryAction} variant="primary" actionsRef={actionsRef} />
+      ) : null}
+    </div>
+  );
+}
+
 export function Dialog({
   title,
   ariaLabelledBy,
   open,
   defaultOpen,
   onOpenChange,
+  size = 'md',
   description,
   trigger,
   triggerVariant = 'secondary',
@@ -102,7 +134,14 @@ export function Dialog({
       ) : null}
       <BaseDialog.Portal container={container}>
         <BaseDialog.Backdrop className={overlay.backdrop} />
-        <BaseDialog.Popup className={overlay.dialog} {...labelledBy}>
+        <BaseDialog.Popup
+          className={cx(
+            overlay.dialog,
+            size === 'sm' && overlay.dialogSm,
+            size === 'lg' && overlay.dialogLg,
+          )}
+          {...labelledBy}
+        >
           <div className={overlay.header}>
             {title !== undefined ? (
               <BaseDialog.Title className={overlay.title}>{title}</BaseDialog.Title>
@@ -118,25 +157,15 @@ export function Dialog({
           ) : null}
           <div className={overlay.body}>{children}</div>
           {footer ? (
-            <div className={overlay.footer}>
-              <BaseDialog.Close className={buttonClass('ghost')}>
-                {footer.cancelLabel ?? 'Cancel'}
-              </BaseDialog.Close>
-              {footer.secondaryAction ? (
-                <FooterAction
-                  action={footer.secondaryAction}
-                  variant="secondary"
-                  actionsRef={actionsRef}
-                />
-              ) : null}
-              {footer.primaryAction ? (
-                <FooterAction
-                  action={footer.primaryAction}
-                  variant="primary"
-                  actionsRef={actionsRef}
-                />
-              ) : null}
-            </div>
+            <OverlayFooter
+              footer={footer}
+              actionsRef={actionsRef}
+              closeRender={
+                <BaseDialog.Close className={buttonClass('ghost')}>
+                  {footer.cancelLabel ?? 'Cancel'}
+                </BaseDialog.Close>
+              }
+            />
           ) : null}
         </BaseDialog.Popup>
       </BaseDialog.Portal>

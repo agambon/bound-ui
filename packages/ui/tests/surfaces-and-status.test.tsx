@@ -343,6 +343,26 @@ describe('Card', () => {
     expect(inner).not.toHaveClass(cssClass(cardStyles.lg));
     expect(within(inner).getByText('Nested detail')).toBeInTheDocument();
   });
+
+  it('renders eyebrow and decorative leading icon without altering the region accessible name', () => {
+    renderUi(
+      <Card
+        eyebrow="Workspace"
+        icon={<svg data-testid="card-glyph" />}
+        title="Billing profile"
+        description="Invoices and tax settings."
+        headerAction={<Button size="sm">Manage</Button>}
+      >
+        Body copy
+      </Card>,
+    );
+
+    const region = screen.getByRole('region', { name: 'Billing profile' });
+    expect(within(region).getByText('Workspace')).toBeInTheDocument();
+    const glyph = within(region).getByTestId('card-glyph');
+    expect(glyph.parentElement).toHaveAttribute('aria-hidden', 'true');
+    expect(within(region).getByRole('button', { name: 'Manage' })).toBeInTheDocument();
+  });
 });
 
 describe('Separator', () => {

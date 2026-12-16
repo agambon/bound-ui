@@ -60,6 +60,8 @@ export function IconButtonSpecimen() {
   const { toast } = useToast();
   const [variant, setVariant] = useState<IconButtonVariant>('secondary');
   const [size, setSize] = useState<ControlSize>('md');
+  const [loading, setLoading] = useState(false);
+  const [pinned, setPinned] = useState(false);
   return (
     <>
       <Controls>
@@ -77,21 +79,28 @@ export function IconButtonSpecimen() {
           value={size}
           onValueChange={pick(SIZES, setSize)}
         />
+        <Switch label="Loading" checked={loading} onCheckedChange={setLoading} />
       </Controls>
       <Stage label="IconButton specimen">
         <IconButton
           label="Copy token name"
           variant={variant}
           size={size}
+          loading={loading}
           icon={<Icon name="copy" />}
           onClick={() => toast({ title: 'Copied --bound-action-primary-bg', tone: 'success' })}
         />
         <IconButton
-          label="Download DTCG JSON"
+          label={pinned ? 'Unpin token' : 'Pin token'}
           variant={variant}
           size={size}
-          icon={<Icon name="download" />}
-          onClick={() => toast({ title: 'Download started', tone: 'info' })}
+          ariaPressed={pinned}
+          icon={<Icon name="filters" />}
+          onClick={() => {
+            const next = !pinned;
+            setPinned(next);
+            toast({ title: next ? 'Token pinned' : 'Token unpinned', tone: 'info' });
+          }}
         />
       </Stage>
     </>
@@ -142,7 +151,10 @@ const ALERT_COPY: Readonly<Record<StatusTone, { title: string; body: string }>> 
 };
 
 export function AlertSpecimen() {
+  const { toast } = useToast();
   const [tone, setTone] = useState<StatusTone>('success');
+  const [dismissible, setDismissible] = useState(true);
+  const [dismissed, setDismissed] = useState(false);
   return (
     <>
       <Controls>
@@ -151,14 +163,39 @@ export function AlertSpecimen() {
           size="sm"
           options={options(TONES)}
           value={tone}
-          onValueChange={pick(TONES, setTone)}
+          onValueChange={(next) => {
+            pick(TONES, setTone)(next);
+            setDismissed(false);
+          }}
         />
+        <Switch label="Action & dismiss" checked={dismissible} onCheckedChange={setDismissible} />
       </Controls>
       <Stage label="Alert specimen">
         <div className={styles.fill}>
-          <Alert tone={tone} title={ALERT_COPY[tone].title}>
-            {ALERT_COPY[tone].body}
-          </Alert>
+          {dismissed ? (
+            <Button variant="secondary" size="sm" onClick={() => setDismissed(false)}>
+              Show alert again
+            </Button>
+          ) : (
+            <Alert
+              tone={tone}
+              title={ALERT_COPY[tone].title}
+              action={
+                dismissible ? (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => toast({ title: 'Opened release report', tone: 'info' })}
+                  >
+                    View report
+                  </Button>
+                ) : undefined
+              }
+              onDismiss={dismissible ? () => setDismissed(true) : undefined}
+            >
+              {ALERT_COPY[tone].body}
+            </Alert>
+          )}
         </div>
       </Stage>
     </>

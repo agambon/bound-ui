@@ -24,8 +24,14 @@ export interface IconButtonProps {
   label: string;
   variant?: IconButtonVariant | undefined;
   size?: ControlSize | undefined;
+  loading?: boolean | undefined;
   disabled?: boolean | undefined;
+  type?: 'button' | 'submit' | 'reset' | undefined;
+  form?: string | undefined;
   onClick?: (() => void) | undefined;
+  ariaExpanded?: boolean | undefined;
+  ariaControls?: string | undefined;
+  ariaPressed?: boolean | undefined;
   ref?: Ref<HTMLButtonElement> | undefined;
   icon: ReactNode;
 }
@@ -99,21 +105,33 @@ export function IconButton({
   label,
   variant = 'ghost',
   size = 'md',
+  loading = false,
   disabled = false,
+  type = 'button',
+  form,
   onClick,
+  ariaExpanded,
+  ariaControls,
+  ariaPressed,
   ref,
   icon,
 }: IconButtonProps) {
   return (
     <BaseButton
       ref={ref as Ref<HTMLElement> | undefined}
-      type="button"
+      type={type}
+      form={form}
       className={buttonClass(variant, size, true)}
-      disabled={disabled}
+      disabled={disabled || loading}
+      focusableWhenDisabled={loading}
+      aria-busy={loading || undefined}
       aria-label={label}
+      aria-expanded={ariaExpanded}
+      aria-controls={ariaControls}
+      aria-pressed={ariaPressed}
       onClick={onClick}
     >
-      <Glyph>{icon}</Glyph>
+      {loading ? <span className={styles.spinner} aria-hidden="true" /> : <Glyph>{icon}</Glyph>}
     </BaseButton>
   );
 }

@@ -1,3 +1,4 @@
+import { POPOVER_ALIGNS, POPOVER_SIDES } from '../../literals/index.js';
 import type { ComponentContract } from '../../schemas/index.js';
 import {
   TRIGGER_STYLE_GUARD,
@@ -7,6 +8,7 @@ import {
   req,
   triggerProp,
   triggerStyleProps,
+  union,
 } from './_helpers.js';
 
 export const popoverContract: ComponentContract = {
@@ -25,6 +27,7 @@ export const popoverContract: ComponentContract = {
   compileTimeGuards: [
     'trigger is required, so every popover has a focusable button that opens it.',
     'Setting triggerIconOnly requires triggerLabel: string at compile time so icon-only popover triggers are always named.',
+    `side accepts only ${union(POPOVER_SIDES)} and align only ${union(POPOVER_ALIGNS)}.`,
     'children is required.',
     TRIGGER_STYLE_GUARD,
   ],
@@ -43,6 +46,12 @@ export const popoverContract: ComponentContract = {
       'Accessible aria-label on the trigger button (and fallback popup name when title is omitted). Required when triggerIconOnly is true.',
     ),
     opt('title', 'string', 'Heading that names the popover.'),
+    opt(
+      'side',
+      union(POPOVER_SIDES),
+      'Preferred side relative to the trigger before collision flipping.',
+    ),
+    opt('align', union(POPOVER_ALIGNS), 'Alignment along the trigger edge.'),
     ...openStateProps('popover'),
     req('children', 'ReactNode', 'Popover content.'),
   ],

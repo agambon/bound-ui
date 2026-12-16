@@ -29,6 +29,12 @@ export const cardContract: ComponentContract = {
       'Internal spacing scale for the card body and chrome regions.',
       `'md'`,
     ),
+    opt('eyebrow', 'string', 'Quiet uppercase category label rendered above title.'),
+    opt(
+      'icon',
+      'ReactNode',
+      'Optional decorative leading icon rendered in a subtle token-backed tile beside the heading (aria-hidden).',
+    ),
     opt(
       'title',
       'string',
@@ -66,6 +72,11 @@ export const cardContract: ComponentContract = {
       doText:
         'Build danger zones with a standard Card plus a destructive AlertDialog or Button in headerAction, and style nested sub-tiles inside an elevated Card with --bound-surface-subtle.',
       dontText: 'Wrap Card in custom red danger borders or nest elevated Cards inside one another.',
+    },
+    {
+      doText:
+        'Reserve headerAction for status Badges or real interactive controls (Button, IconButton, Menu), and pass decorative icons to icon.',
+      dontText: 'Place a non-interactive decorative icon inside headerAction.',
     },
   ],
   usageExample: `import { Button, Card } from '@bound/ui';

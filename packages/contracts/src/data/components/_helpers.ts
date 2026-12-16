@@ -82,16 +82,6 @@ export const triggerStyleProps = (defaultVariant: (typeof BUTTON_VARIANTS)[numbe
 ];
 
 // Label, autofill, and validation props shared by the text controls Input and Textarea.
-export const TEXT_INPUT_TYPES = [
-  'text',
-  'search',
-  'email',
-  'url',
-  'number',
-  'password',
-  'tel',
-] as const;
-
 export const textControlLabelProps: PropSpec[] = [
   req(
     'label',
@@ -162,4 +152,4 @@ export const LISTBOX_KEYS: KeyBinding[] = [
 
 export const SELECT_OPTION_TYPE = 'readonly SelectOption[]';
 export const SELECT_OPTION_NOTE =
-  'SelectOption is { value: string; label: string; disabled?: boolean }.';
+  'SelectOption is { value: string; label: string; description?: string; disabled?: boolean }. Optional description renders a muted secondary line under the option label.';

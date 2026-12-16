@@ -11,6 +11,12 @@
     gap: var(--bound-group-gap);
   }
 
+  .twoCol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--bound-stack-gap);
+  }
+
   .toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -63,6 +69,7 @@
   }
 
   @media (width < 48rem) {
+    .twoCol,
     .metaList {
       grid-template-columns: minmax(0, 1fr);
     }

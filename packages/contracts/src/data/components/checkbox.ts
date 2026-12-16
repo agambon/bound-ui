@@ -1,5 +1,6 @@
+import { TOGGLE_CONTROL_LAYOUTS } from '../../literals/index.js';
 import type { ComponentContract } from '../../schemas/index.js';
-import { key, opt, req } from './_helpers.js';
+import { key, opt, req, union } from './_helpers.js';
 
 export const checkboxContract: ComponentContract = {
   id: 'checkbox',
@@ -16,10 +17,22 @@ export const checkboxContract: ComponentContract = {
     'Do not use for settings that apply immediately; use Switch. Do not use for one choice among many; use ToggleGroup or Select.',
   compileTimeGuards: [
     'label: string is required and is attached to the checkbox, so it never needs a Field.',
+    `layout accepts only ${union(TOGGLE_CONTROL_LAYOUTS)}.`,
     'checked is a boolean, so the in-between (indeterminate) state cannot be set by mistake.',
   ],
   props: [
     req('label', 'string', 'Visible label associated with the checkbox.'),
+    opt(
+      'description',
+      'string',
+      'Optional muted helper text linked to the checkbox via aria-describedby.',
+    ),
+    opt(
+      'layout',
+      union(TOGGLE_CONTROL_LAYOUTS),
+      'Inline places the label next to the checkbox; row renders a full-width settings row with text on inline-start and checkbox on inline-end.',
+      `'inline'`,
+    ),
     opt('checked', 'boolean', 'Controlled checked state.'),
     opt('defaultChecked', 'boolean', 'Initial checked state when uncontrolled.'),
     opt('onCheckedChange', '(checked: boolean) => void', 'Called when the state changes.'),
@@ -32,6 +45,12 @@ export const checkboxContract: ComponentContract = {
     {
       doText: 'Write the label as the condition that becomes true when checked.',
       dontText: 'Use negative labels such as "Do not email me".',
+    },
+    {
+      doText:
+        'Pair <Checkbox description="..." /> with a sibling <Collapsible> for checklist steps with expandable instructions, and use layout="row" for full-width settings rows.',
+      dontText:
+        'Nest interactive checkboxes inside a disclosure trigger button or split steps across duplicate Checkbox and Accordion lists.',
     },
   ],
   usageExample: `import { Checkbox } from '@bound/ui';

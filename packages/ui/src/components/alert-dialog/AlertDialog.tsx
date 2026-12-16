@@ -1,6 +1,10 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { AlertDialog as BaseAlertDialog } from '@base-ui/react/alert-dialog';
-import type { ButtonVariant, ControlSize } from '@bound/contracts/literals';
+import type {
+  AlertDialogConfirmVariant,
+  ButtonVariant,
+  ControlSize,
+} from '@bound/contracts/literals';
 import { usePortalContainer } from '../../theme/portal-container';
 import { Alert } from '../alert/Alert';
 import { Button, buttonClass } from '../button/Button';
@@ -13,6 +17,7 @@ export interface AlertDialogProps {
   title: string;
   description: string;
   confirmLabel: string;
+  confirmVariant?: AlertDialogConfirmVariant | undefined;
   cancelLabel: string;
   onConfirm: () => void | Promise<void>;
   trigger?: ReactNode | undefined;
@@ -43,6 +48,7 @@ export function AlertDialog({
   title,
   description,
   confirmLabel,
+  confirmVariant = 'destructive',
   cancelLabel,
   onConfirm,
   trigger,
@@ -134,7 +140,7 @@ export function AlertDialog({
             >
               {cancelLabel}
             </BaseAlertDialog.Close>
-            <Button variant="destructive" loading={pending} onClick={confirm}>
+            <Button variant={confirmVariant} loading={pending} onClick={confirm}>
               {confirmLabel}
             </Button>
           </div>

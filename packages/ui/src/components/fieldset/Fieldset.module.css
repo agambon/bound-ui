@@ -5,10 +5,77 @@
     gap: var(--bound-panel-gap);
     min-inline-size: 0;
     margin: 0;
+    padding: 0;
+    border: 0;
+    font-family: var(--bound-font-sans);
+  }
+
+  .boxed {
     padding: var(--bound-surface-pad);
     border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
     border-radius: var(--bound-radius-lg);
-    font-family: var(--bound-font-sans);
+  }
+
+  .plain + .plain {
+    padding-block-start: var(--bound-panel-gap);
+    border-block-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  /* Pure transparent border-notching avoids opaque legend masks over tinted or subtle cards. */
+  .inset {
+    gap: var(--bound-space-0);
+    padding-block-start: var(--bound-space-2);
+  }
+
+  .insetTop {
+    display: flex;
+    align-items: stretch;
+    min-inline-size: 0;
+  }
+
+  .insetTop::before,
+  .insetTop::after {
+    content: '';
+    box-sizing: border-box;
+    min-block-size: var(--bound-radius-lg);
+    border-block-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .insetTop::before {
+    flex-shrink: 0;
+    inline-size: var(--bound-space-3);
+    border-inline-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-start-start-radius: var(--bound-radius-lg);
+  }
+
+  .insetTop::after {
+    flex: 1;
+    min-inline-size: var(--bound-space-3);
+    border-inline-end: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-start-end-radius: var(--bound-radius-lg);
+  }
+
+  .insetLegend {
+    align-self: flex-start;
+    padding-inline: var(--bound-space-2);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-semibold);
+    line-height: 1;
+    letter-spacing: var(--bound-tracking-wide);
+    text-transform: uppercase;
+    color: var(--bound-text-secondary);
+    transform: translateY(-50%);
+  }
+
+  .insetBody {
+    display: grid;
+    gap: var(--bound-panel-gap);
+    min-inline-size: 0;
+    padding: var(--bound-space-1) var(--bound-surface-pad) var(--bound-surface-pad);
+    border-inline: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-block-end: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-end-start-radius: var(--bound-radius-lg);
+    border-end-end-radius: var(--bound-radius-lg);
   }
 
   .header {
@@ -21,6 +88,13 @@
     font-weight: var(--bound-weight-semibold);
     line-height: var(--bound-leading-tight);
     color: var(--bound-text-primary);
+  }
+
+  .plainLegend {
+    font-size: var(--bound-text-xs);
+    letter-spacing: var(--bound-tracking-wide);
+    text-transform: uppercase;
+    color: var(--bound-text-secondary);
   }
 
   .description {
@@ -37,20 +111,47 @@
   }
 
   .legend[data-disabled],
+  .insetLegend[data-disabled],
   .fieldset[data-disabled] .description {
     color: var(--bound-disabled-fg);
   }
 
   @media (forced-colors: active) {
-    .fieldset {
+    .boxed {
       border: 1px solid CanvasText;
     }
 
-    .fieldset[data-disabled] {
+    .plain + .plain {
+      border-block-start: 1px solid CanvasText;
+    }
+
+    .insetTop::before,
+    .insetTop::after {
+      border-block-start: 1px solid CanvasText;
+    }
+
+    .insetTop::before {
+      border-inline-start: 1px solid CanvasText;
+    }
+
+    .insetTop::after {
+      border-inline-end: 1px solid CanvasText;
+    }
+
+    .insetBody {
+      border-inline: 1px solid CanvasText;
+      border-block-end: 1px solid CanvasText;
+    }
+
+    .boxed[data-disabled],
+    .inset[data-disabled] .insetTop::before,
+    .inset[data-disabled] .insetTop::after,
+    .inset[data-disabled] .insetBody {
       border-color: GrayText;
     }
 
     .legend[data-disabled],
+    .insetLegend[data-disabled],
     .fieldset[data-disabled] .description {
       color: GrayText;
     }

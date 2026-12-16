@@ -1,7 +1,8 @@
 @layer bound.components {
   .alert {
-    display: grid;
-    gap: var(--bound-space-1);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--bound-space-3);
     padding: var(--bound-cell-pad-y) var(--bound-surface-pad);
     /* Longhands only: a border shorthand would reset the tone module's border-color. */
     border-width: var(--bound-border-width-thin);
@@ -13,6 +14,37 @@
     line-height: var(--bound-leading-normal);
   }
 
+  .icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--bound-icon-md);
+    block-size: calc(var(--bound-text-sm) * var(--bound-leading-normal));
+  }
+
+  .icon > svg {
+    inline-size: var(--bound-icon-md);
+    block-size: var(--bound-icon-md);
+  }
+
+  .main {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2) var(--bound-space-3);
+    min-inline-size: 0;
+  }
+
+  .content {
+    display: grid;
+    flex: 1 1 12rem;
+    gap: var(--bound-space-1);
+    min-inline-size: 0;
+  }
+
   .title {
     margin: 0;
     font-size: var(--bound-text-sm);
@@ -21,6 +53,18 @@
 
   .body {
     color: var(--bound-text-primary);
+  }
+
+  .action {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  .dismiss {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
   }
 
   @media (forced-colors: active) {

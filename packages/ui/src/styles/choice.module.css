@@ -12,7 +12,38 @@
     cursor: pointer;
   }
 
-  .choice:has([data-disabled]) {
+  .choiceWithDesc {
+    align-items: flex-start;
+  }
+
+  .choiceRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-4);
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+  }
+
+  .choiceText {
+    display: grid;
+    gap: var(--bound-space-1);
+    min-inline-size: 0;
+  }
+
+  .choiceLabel {
+    font-weight: var(--bound-weight-medium);
+    line-height: var(--bound-leading-tight);
+  }
+
+  .choiceDescription {
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-normal);
+    color: var(--bound-text-secondary);
+  }
+
+  .choice:has([data-disabled]),
+  .choice:has([data-disabled]) .choiceDescription {
     color: var(--bound-disabled-fg);
     cursor: not-allowed;
   }
@@ -24,7 +55,8 @@
   }
 
   @media (forced-colors: active) {
-    .choice:has([data-disabled]) {
+    .choice:has([data-disabled]),
+    .choice:has([data-disabled]) .choiceDescription {
       color: GrayText;
     }
   }

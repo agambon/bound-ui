@@ -6,12 +6,15 @@ import {
   Dialog,
   Drawer,
   Field,
+  Fieldset,
   IconButton,
   Input,
+  LinkButton,
   Menu,
   Pagination,
   Popover,
   Skeleton,
+  Switch,
   Textarea,
   ThemeProvider,
   ToggleGroup,
@@ -21,8 +24,10 @@ import {
   type DialogProps,
   type DrawerProps,
   type FieldProps,
+  type FieldsetProps,
   type IconButtonProps,
   type InputProps,
+  type LinkButtonProps,
   type MenuProps,
   type PaginationProps,
   type PopoverProps,
@@ -30,6 +35,7 @@ import {
   type SkeletonProps,
   type SkeletonShape,
   type SkeletonWidth,
+  type SwitchProps,
   type TextareaProps,
   type ThemeProviderProps,
   type ToggleGroupProps,
@@ -228,5 +234,36 @@ describe('governed prop types', () => {
     expectTypeOf<ComponentProps<typeof ToggleGroup>>().toEqualTypeOf<ToggleGroupProps>();
     expectTypeOf<ComponentProps<typeof Pagination>>().toEqualTypeOf<PaginationProps>();
     expectTypeOf<ComponentProps<typeof Skeleton>>().toEqualTypeOf<SkeletonProps>();
+    expectTypeOf<ComponentProps<typeof Fieldset>>().toEqualTypeOf<FieldsetProps>();
+    expectTypeOf<ComponentProps<typeof Switch>>().toEqualTypeOf<SwitchProps>();
+    expectTypeOf<ComponentProps<typeof LinkButton>>().toEqualTypeOf<LinkButtonProps>();
+  });
+
+  it('rejects off-enum values for newly added ergonomics props', () => {
+    // @ts-expect-error Fieldset variant accepts only boxed, plain, or inset.
+    const badFieldset: FieldsetProps = { legend: 'Group', variant: 'card', children: null };
+    void badFieldset;
+
+    // @ts-expect-error Switch layout accepts only inline or row.
+    const badSwitch: SwitchProps = { label: 'Flag', layout: 'stacked' };
+    void badSwitch;
+
+    // @ts-expect-error Dialog size accepts only sm, md, or lg.
+    const badDialog: DialogProps = { title: 'Edit', size: 'xl', children: null };
+    void badDialog;
+
+    const badAlertDialog: AlertDialogProps = {
+      title: 'Confirm',
+      description: 'Desc',
+      confirmLabel: 'OK',
+      // @ts-expect-error AlertDialog confirmVariant accepts only destructive or primary.
+      confirmVariant: 'ghost',
+      onConfirm: () => undefined,
+    };
+    void badAlertDialog;
+
+    // @ts-expect-error Popover side accepts only top, bottom, left, or right.
+    const badPopover: PopoverProps = { trigger: 'Open', side: 'inline', children: null };
+    void badPopover;
   });
 });

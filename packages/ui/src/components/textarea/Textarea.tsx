@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import { useState, type ComponentProps, type Ref } from 'react';
 import { Input as BaseInput } from '@base-ui/react/input';
 import type { AutoCompleteToken } from '@bound/contracts/literals';
 import { useFieldContext } from '../field/field-context';
@@ -17,6 +17,7 @@ export interface TextareaProps {
   rows?: number | undefined;
   autoComplete?: AutoCompleteToken | undefined;
   maxLength?: number | undefined;
+  showCount?: boolean | undefined;
   required?: boolean | undefined;
   disabled?: boolean | undefined;
   readOnly?: boolean | undefined;
@@ -39,6 +40,7 @@ export function Textarea({
   rows = 4,
   autoComplete,
   maxLength,
+  showCount,
   required,
   disabled,
   readOnly,
@@ -47,6 +49,15 @@ export function Textarea({
 }: TextareaProps) {
   const field = useFieldContext();
   const isRequired = Boolean(required) || field.required;
+  const [uncontrolledLength, setUncontrolledLength] = useState(() => defaultValue?.length ?? 0);
+  const count = value !== undefined ? value.length : uncontrolledLength;
+  const handleValueChange: ComponentProps<typeof BaseInput>['onValueChange'] =
+    showCount && maxLength !== undefined && value === undefined
+      ? (next, details) => {
+          setUncontrolledLength(next.length);
+          (onValueChange as ComponentProps<typeof BaseInput>['onValueChange'])?.(next, details);
+        }
+      : onValueChange;
 
   return (
     <LabeledControl label={label} labelHidden={labelHidden} required={isRequired}>
@@ -56,7 +67,7 @@ export function Textarea({
         className={cx(control.control, control.multiline)}
         value={value}
         defaultValue={defaultValue}
-        onValueChange={onValueChange}
+        onValueChange={handleValueChange}
         // Wrapped so callers never receive the DOM event, matching onValueChange.
         onBlur={onBlur ? () => onBlur() : undefined}
         placeholder={placeholder}
@@ -67,6 +78,11 @@ export function Textarea({
         readOnly={readOnly}
         name={name}
       />
+      {showCount && maxLength !== undefined ? (
+        <p className={control.counter} aria-live="polite">
+          {count} / {maxLength}
+        </p>
+      ) : null}
     </LabeledControl>
   );
 }

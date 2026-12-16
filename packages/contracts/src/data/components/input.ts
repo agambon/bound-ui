@@ -1,8 +1,7 @@
-import { INPUT_MODES } from '../../literals/index.js';
+import { INPUT_MODES, INPUT_TYPES } from '../../literals/index.js';
 import type { ComponentContract } from '../../schemas/index.js';
 import {
   TEXT_CONTROL_GUARDS,
-  TEXT_INPUT_TYPES,
   key,
   opt,
   textControlFormProps,
@@ -21,11 +20,11 @@ export const inputContract: ComponentContract = {
   requiresLabel: true,
   summary: 'A labeled single-line text box for short entries like names, emails, or search terms.',
   whenToUse:
-    'Use for names, emails, URLs, numbers, passwords, and search. Wrap it in a Field to add help text or an error.',
+    'Use for names, emails, URLs, numbers, passwords, search, dates, and times. Wrap it in a Field to add help text or an error.',
   whenNotToUse:
     'Do not use for multi-line text; use Textarea. Do not use for picking from a fixed list; use Select or Combobox.',
   compileTimeGuards: [
-    `type accepts only ${union(TEXT_INPUT_TYPES)}; checkbox, radio, file, and date inputs cannot be created with it.`,
+    `type accepts only ${union(INPUT_TYPES)}; checkbox, radio, and file inputs cannot be created with it.`,
     `inputMode accepts only ${union(INPUT_MODES)}.`,
     ...TEXT_CONTROL_GUARDS,
   ],
@@ -39,7 +38,17 @@ export const inputContract: ComponentContract = {
       'string',
       'Example input shown while empty. Never a substitute for a label.',
     ),
-    opt('type', union(TEXT_INPUT_TYPES), 'Native input type.', `'text'`),
+    opt('type', union(INPUT_TYPES), 'Native input type.', `'text'`),
+    opt(
+      'prefix',
+      'string',
+      'Optional static leading adornment inside the control border (such as $ or https://).',
+    ),
+    opt(
+      'suffix',
+      'string',
+      'Optional static trailing adornment inside the control border (such as % or ms).',
+    ),
     opt(
       'inputMode',
       union(INPUT_MODES),

@@ -101,6 +101,64 @@
     height: 100%;
   }
 
+  .affixGroup {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-2);
+  }
+
+  .affixGroup:focus-within {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .affixGroup:has([data-invalid], [aria-invalid='true']) {
+    border-color: var(--bound-status-danger-border);
+  }
+
+  .affixGroup:has(:disabled) {
+    background-color: var(--bound-disabled-bg);
+    color: var(--bound-disabled-fg);
+    cursor: not-allowed;
+  }
+
+  .affixGroup:has(input:read-only:not(:disabled)) {
+    background-color: var(--bound-surface-inset);
+  }
+
+  .affixInput {
+    flex: 1;
+    min-inline-size: 0;
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    outline: 0;
+  }
+
+  .affixInput::placeholder {
+    color: var(--bound-text-muted);
+    opacity: 1;
+  }
+
+  .affix {
+    flex-shrink: 0;
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    user-select: none;
+  }
+
+  .counter {
+    margin: 0;
+    font-size: var(--bound-text-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--bound-text-muted);
+    text-align: end;
+  }
+
   @media (pointer: coarse) {
     :where(.control) {
       min-height: 2.75rem;
@@ -114,12 +172,14 @@
     }
 
     :where(.control):focus-visible,
-    :where(.control)[data-popup-open] {
+    :where(.control)[data-popup-open],
+    .affixGroup:focus-within {
       outline: 2px solid Highlight;
     }
 
     :where(.control):disabled,
-    :where(.control)[data-disabled] {
+    :where(.control)[data-disabled],
+    .affixGroup:has(:disabled) {
       border-color: GrayText;
       color: GrayText;
     }

@@ -6,6 +6,8 @@ import styles from './Card.module.css';
 export interface CardProps {
   surface?: CardSurface | undefined;
   padding?: CardPadding | undefined;
+  eyebrow?: string | undefined;
+  icon?: ReactNode | undefined;
   title?: string | undefined;
   headingLevel?: HeadingLevel | undefined;
   description?: string | undefined;
@@ -17,6 +19,8 @@ export interface CardProps {
 export function Card({
   surface = 'canvas',
   padding = 'md',
+  eyebrow,
+  icon,
   title,
   headingLevel = 3,
   description,
@@ -25,10 +29,13 @@ export function Card({
   children,
 }: CardProps) {
   const titleId = useId();
+  const hasEyebrow = Boolean(eyebrow);
+  const hasIcon = icon !== undefined && icon !== null && icon !== false;
   const hasTitle = Boolean(title);
   const hasHeaderAction =
     headerAction !== undefined && headerAction !== null && headerAction !== false;
-  const hasHeader = hasTitle || Boolean(description) || hasHeaderAction;
+  const hasHeadingText = hasEyebrow || hasTitle || Boolean(description);
+  const hasHeader = hasIcon || hasHeadingText || hasHeaderAction;
   const hasFooter = footer !== undefined && footer !== null && footer !== false;
   const Heading: 'h2' | 'h3' | 'h4' = headingLevel === 2 ? 'h2' : headingLevel === 4 ? 'h4' : 'h3';
 
@@ -36,14 +43,24 @@ export function Card({
     <>
       {hasHeader ? (
         <div className={styles.header}>
-          {hasTitle || description ? (
-            <div className={styles.headingGroup}>
-              {hasTitle ? (
-                <Heading id={titleId} className={styles.title}>
-                  {title}
-                </Heading>
+          {hasIcon || hasHeadingText ? (
+            <div className={styles.headerLead}>
+              {hasIcon ? (
+                <span className={styles.icon} aria-hidden="true">
+                  {icon}
+                </span>
               ) : null}
-              {description ? <p className={styles.description}>{description}</p> : null}
+              {hasHeadingText ? (
+                <div className={styles.headingGroup}>
+                  {hasEyebrow ? <p className={styles.eyebrow}>{eyebrow}</p> : null}
+                  {hasTitle ? (
+                    <Heading id={titleId} className={styles.title}>
+                      {title}
+                    </Heading>
+                  ) : null}
+                  {description ? <p className={styles.description}>{description}</p> : null}
+                </div>
+              ) : null}
             </div>
           ) : null}
           {hasHeaderAction ? <div className={styles.headerAction}>{headerAction}</div> : null}

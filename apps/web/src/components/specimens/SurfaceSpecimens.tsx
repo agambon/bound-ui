@@ -29,6 +29,7 @@ import {
   type SkeletonShape,
   type SkeletonWidth,
 } from '@bound/contracts/literals';
+import { Icon } from '../Icon';
 import { MANIFEST, TOKENS } from '../../lib/tokens';
 import { options, pick } from './options';
 import { Controls, Stage } from './Stage';
@@ -235,6 +236,7 @@ export function CardSpecimen() {
   const { toast } = useToast();
   const [surface, setSurface] = useState<CardSurface>('elevated');
   const [padding, setPadding] = useState<CardPadding>('md');
+  const [showMeta, setShowMeta] = useState(true);
 
   return (
     <>
@@ -253,6 +255,7 @@ export function CardSpecimen() {
           value={padding}
           onValueChange={pick(CARD_PADDINGS, setPadding)}
         />
+        <Switch label="Eyebrow & icon" checked={showMeta} onCheckedChange={setShowMeta} />
       </Controls>
       <Stage label="Card specimen">
         <div className={styles.formColumn}>
@@ -260,6 +263,8 @@ export function CardSpecimen() {
             <Card
               surface={surface}
               padding={padding}
+              eyebrow={showMeta ? 'Verification' : undefined}
+              icon={showMeta ? <Icon name="swatches" /> : undefined}
               title="Token build"
               description={`${TOKENS.length} tokens verified across 4 themes.`}
               headerAction={<Badge tone="success">Passing</Badge>}

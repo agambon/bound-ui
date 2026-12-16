@@ -1,6 +1,11 @@
 import type { ReactNode } from 'react';
 import { Popover as BasePopover } from '@base-ui/react/popover';
-import type { ButtonVariant, ControlSize } from '@bound/contracts/literals';
+import type {
+  ButtonVariant,
+  ControlSize,
+  PopoverAlign,
+  PopoverSide,
+} from '@bound/contracts/literals';
 import { usePortalContainer } from '../../theme/portal-container';
 import { Glyph, buttonClass } from '../button/Button';
 import { cx } from '../shared/cx';
@@ -22,6 +27,8 @@ export type PopoverProps = PopoverTriggerModeProps & {
   triggerVariant?: ButtonVariant | undefined;
   triggerSize?: ControlSize | undefined;
   title?: string | undefined;
+  align?: PopoverAlign | undefined;
+  side?: PopoverSide | undefined;
   open?: boolean | undefined;
   defaultOpen?: boolean | undefined;
   onOpenChange?: ((open: boolean) => void) | undefined;
@@ -41,6 +48,8 @@ export function Popover({
   triggerIconOnly = false,
   triggerLabel,
   title,
+  align,
+  side,
   open,
   defaultOpen,
   onOpenChange,
@@ -63,7 +72,12 @@ export function Popover({
         {triggerIconOnly ? <Glyph>{trigger}</Glyph> : trigger}
       </BasePopover.Trigger>
       <BasePopover.Portal container={container}>
-        <BasePopover.Positioner className={popup.positioner} sideOffset={8}>
+        <BasePopover.Positioner
+          className={popup.positioner}
+          align={align}
+          side={side}
+          sideOffset={8}
+        >
           <BasePopover.Popup className={cx(popup.surface, styles.popover)} {...fallbackName}>
             {title ? <BasePopover.Title className={styles.title}>{title}</BasePopover.Title> : null}
             {children}

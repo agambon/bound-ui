@@ -10,19 +10,37 @@ import {
   Textarea,
   ToggleGroup,
 } from '@bound/ui';
-import { SIZES, type ControlSize } from '@bound/contracts/literals';
+import {
+  SIZES,
+  TOGGLE_CONTROL_LAYOUTS,
+  type ControlSize,
+  type ToggleControlLayout,
+} from '@bound/contracts/literals';
 import { options, pick } from './options';
 import { Controls, Readout, Stage } from './Stage';
 import styles from './Specimens.module.css';
 
 export const CATEGORY_OPTIONS = [
-  { value: 'color', label: 'Color' },
-  { value: 'spacing', label: 'Spacing' },
-  { value: 'typography', label: 'Typography' },
-  { value: 'radius', label: 'Radius' },
-  { value: 'elevation', label: 'Elevation' },
-  { value: 'motion', label: 'Motion' },
-  { value: 'density', label: 'Density', disabled: true },
+  {
+    value: 'color',
+    label: 'Color',
+    description: 'OKLCH surfaces, inks, borders, and status tones.',
+  },
+  { value: 'spacing', label: 'Spacing', description: '4px rhythm scale and layout gap roles.' },
+  { value: 'typography', label: 'Typography', description: 'Type scale, weights, and tracking.' },
+  { value: 'radius', label: 'Radius', description: 'Corner rounding for controls and panels.' },
+  { value: 'elevation', label: 'Elevation', description: 'Surface shadows and overlay z-index.' },
+  {
+    value: 'motion',
+    label: 'Motion',
+    description: 'Analytical CSS linear() springs and durations.',
+  },
+  {
+    value: 'density',
+    label: 'Density',
+    description: 'Comfortable and compact control metrics.',
+    disabled: true,
+  },
 ] as const;
 
 function labelOf(value: string): string {
@@ -61,11 +79,12 @@ export function FieldSpecimen() {
   );
 }
 
-const INPUT_TYPES = ['text', 'search', 'email', 'number'] as const;
-type InputType = (typeof INPUT_TYPES)[number];
+const SPECIMEN_INPUT_TYPES = ['text', 'search', 'email', 'number', 'date'] as const;
+type SpecimenInputType = (typeof SPECIMEN_INPUT_TYPES)[number];
 
 export function InputSpecimen() {
-  const [type, setType] = useState<InputType>('search');
+  const [type, setType] = useState<SpecimenInputType>('search');
+  const [affix, setAffix] = useState(false);
   const [disabled, setDisabled] = useState(false);
   const [readOnly, setReadOnly] = useState(false);
   const [value, setValue] = useState('');
@@ -75,10 +94,11 @@ export function InputSpecimen() {
         <ToggleGroup
           label="Type"
           size="sm"
-          options={options(INPUT_TYPES)}
+          options={options(SPECIMEN_INPUT_TYPES)}
           value={type}
-          onValueChange={pick(INPUT_TYPES, setType)}
+          onValueChange={pick(SPECIMEN_INPUT_TYPES, setType)}
         />
+        <Switch label="Affix" checked={affix} onCheckedChange={setAffix} />
         <Switch label="Disabled" checked={disabled} onCheckedChange={setDisabled} />
         <Switch label="Read only" checked={readOnly} onCheckedChange={setReadOnly} />
       </Controls>
@@ -90,6 +110,8 @@ export function InputSpecimen() {
             value={value}
             onValueChange={setValue}
             placeholder="action-primary"
+            prefix={affix && type !== 'number' && type !== 'date' ? '--bound-' : undefined}
+            suffix={affix && type === 'number' ? 'ms' : undefined}
             disabled={disabled}
             readOnly={readOnly}
           />
@@ -103,12 +125,14 @@ export function InputSpecimen() {
 }
 
 export function TextareaSpecimen() {
+  const [showCount, setShowCount] = useState(true);
   const [disabled, setDisabled] = useState(false);
   const [readOnly, setReadOnly] = useState(false);
   const [value, setValue] = useState('Adds compact density values for table rows and controls.');
   return (
     <>
       <Controls>
+        <Switch label="Show count" checked={showCount} onCheckedChange={setShowCount} />
         <Switch label="Disabled" checked={disabled} onCheckedChange={setDisabled} />
         <Switch label="Read only" checked={readOnly} onCheckedChange={setReadOnly} />
       </Controls>
@@ -120,6 +144,8 @@ export function TextareaSpecimen() {
               value={value}
               onValueChange={setValue}
               rows={4}
+              maxLength={140}
+              showCount={showCount}
               disabled={disabled}
               readOnly={readOnly}
             />
@@ -133,16 +159,36 @@ export function TextareaSpecimen() {
 
 export function CheckboxSpecimen() {
   const [checked, setChecked] = useState(true);
+  const [layout, setLayout] = useState<ToggleControlLayout>('inline');
+  const [showDescription, setShowDescription] = useState(true);
   const [disabled, setDisabled] = useState(false);
   return (
     <>
       <Controls>
+        <ToggleGroup
+          label="Layout"
+          size="sm"
+          options={options(TOGGLE_CONTROL_LAYOUTS)}
+          value={layout}
+          onValueChange={pick(TOGGLE_CONTROL_LAYOUTS, setLayout)}
+        />
+        <Switch
+          label="Description"
+          checked={showDescription}
+          onCheckedChange={setShowDescription}
+        />
         <Switch label="Disabled" checked={disabled} onCheckedChange={setDisabled} />
       </Controls>
       <Stage label="Checkbox specimen">
         <div className={styles.formColumn}>
           <Checkbox
             label="Include deprecated tokens in the export"
+            description={
+              showDescription
+                ? 'Keeps legacy aliases in tokens.dtcg.json during migration windows.'
+                : undefined
+            }
+            layout={layout}
             checked={checked}
             onCheckedChange={setChecked}
             disabled={disabled}
@@ -158,16 +204,36 @@ export function CheckboxSpecimen() {
 
 export function SwitchSpecimen() {
   const [checked, setChecked] = useState(false);
+  const [layout, setLayout] = useState<ToggleControlLayout>('row');
+  const [showDescription, setShowDescription] = useState(true);
   const [disabled, setDisabled] = useState(false);
   return (
     <>
       <Controls>
+        <ToggleGroup
+          label="Layout"
+          size="sm"
+          options={options(TOGGLE_CONTROL_LAYOUTS)}
+          value={layout}
+          onValueChange={pick(TOGGLE_CONTROL_LAYOUTS, setLayout)}
+        />
+        <Switch
+          label="Description"
+          checked={showDescription}
+          onCheckedChange={setShowDescription}
+        />
         <Checkbox label="Disabled" checked={disabled} onCheckedChange={setDisabled} />
       </Controls>
       <Stage label="Switch specimen">
         <div className={styles.formColumn}>
           <Switch
             label="Follow the system color scheme"
+            description={
+              showDescription
+                ? 'Syncs Light and Dark surfaces automatically with OS preferences.'
+                : undefined
+            }
+            layout={layout}
             checked={checked}
             onCheckedChange={setChecked}
             disabled={disabled}

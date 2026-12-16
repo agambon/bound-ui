@@ -9,7 +9,14 @@ import {
   Switch,
   ToggleGroup,
 } from '@bound/ui';
-import { ORIENTATIONS, THEME_META, THEME_MODES, type Orientation } from '@bound/contracts/literals';
+import {
+  FIELDSET_VARIANTS,
+  ORIENTATIONS,
+  THEME_META,
+  THEME_MODES,
+  type FieldsetVariant,
+  type Orientation,
+} from '@bound/contracts/literals';
 import { options, pick } from './options';
 import { Controls, Readout, Stage } from './Stage';
 import styles from './Specimens.module.css';
@@ -107,6 +114,7 @@ export function CheckboxGroupSpecimen() {
 }
 
 export function FieldsetSpecimen() {
+  const [variant, setVariant] = useState<FieldsetVariant>('boxed');
   const [disabled, setDisabled] = useState(false);
   const [prefix, setPrefix] = useState('--bound-');
   const [scope, setScope] = useState('acme');
@@ -114,6 +122,13 @@ export function FieldsetSpecimen() {
   return (
     <>
       <Controls>
+        <ToggleGroup
+          label="Variant"
+          size="sm"
+          options={options(FIELDSET_VARIANTS)}
+          value={variant}
+          onValueChange={pick(FIELDSET_VARIANTS, setVariant)}
+        />
         <Switch label="Disable section" checked={disabled} onCheckedChange={setDisabled} />
       </Controls>
       <Stage label="Fieldset specimen">
@@ -122,6 +137,7 @@ export function FieldsetSpecimen() {
             <Fieldset
               legend="Token prefix"
               description="Controls the CSS variable prefix generated for your fork."
+              variant={variant}
               disabled={disabled}
             >
               <Input label="CSS variable prefix" value={prefix} onValueChange={setPrefix} />

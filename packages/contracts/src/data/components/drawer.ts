@@ -25,6 +25,7 @@ export const drawerContract: ComponentContract = {
   compileTimeGuards: [
     'title: string is required and names the drawer.',
     `side accepts only ${union(DRAWER_SIDES)}.`,
+    'footer takes DialogFooterProps (ActionDescriptor objects), so a drawer has at most one primary action.',
     TRIGGER_STYLE_GUARD,
   ],
   props: [
@@ -39,6 +40,11 @@ export const drawerContract: ComponentContract = {
     opt('description', 'string', 'Supporting sentence linked with aria-describedby.'),
     triggerProp('drawer'),
     ...triggerStyleProps('secondary'),
+    opt(
+      'footer',
+      'DialogFooterProps',
+      'Optional pinned bottom action bar sharing Dialog primaryAction, secondaryAction, and cancelLabel slots.',
+    ),
     req('children', 'ReactNode', 'Panel content.'),
   ],
   keyboardMap: modalKeys('drawer'),

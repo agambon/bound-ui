@@ -33,6 +33,7 @@ export function DetailDrawerPattern({
       description={account.domain}
       open={open}
       onOpenChange={onOpenChange}
+      footer={{ cancelLabel: 'Close' }}
     >
       <div className={styles.group}>
         <div className={styles.actions}>

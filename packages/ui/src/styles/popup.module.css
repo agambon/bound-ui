@@ -75,6 +75,29 @@
     min-width: 0;
   }
 
+  .itemWithDesc {
+    align-items: flex-start;
+    padding-block: var(--bound-space-2);
+  }
+
+  .itemStack {
+    display: grid;
+    flex: 1;
+    gap: var(--bound-space-1);
+    min-inline-size: 0;
+  }
+
+  .itemDescription {
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-normal);
+    color: var(--bound-text-secondary);
+  }
+
+  /* Highlighted rows use the measured selected pair; muted text on the highlight is not proven. */
+  [data-highlighted] .itemDescription {
+    color: inherit;
+  }
+
   /* Reserves the check column so selected and unselected labels stay aligned. */
   .slot {
     display: inline-flex;

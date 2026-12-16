@@ -128,6 +128,17 @@ describe('Dialog', () => {
     expect(dialog.closest('[data-density]')).toHaveAttribute('data-density', 'compact');
     expect(addedToBody.filter((node) => node !== container)).toEqual([]);
   });
+
+  it.each(['sm', 'md', 'lg'] as const)('renders size="%s" dialogs cleanly', async (size) => {
+    renderUi(
+      <Dialog title={`Size ${size}`} size={size} defaultOpen>
+        Dialog content
+      </Dialog>,
+    );
+    const dialog = await screen.findByRole('dialog', { name: `Size ${size}` });
+    if (size === 'sm') expect(dialog.className).toContain('dialogSm');
+    if (size === 'lg') expect(dialog.className).toContain('dialogLg');
+  });
 });
 
 describe('AlertDialog', () => {
@@ -216,6 +227,23 @@ describe('AlertDialog', () => {
       'aria-disabled',
     );
   });
+
+  it('uses primary button styling when confirmVariant="primary"', async () => {
+    renderUi(
+      <AlertDialog
+        defaultOpen
+        title="Publish release?"
+        description="Consumers will receive the updated tokens."
+        confirmLabel="Publish"
+        confirmVariant="primary"
+        cancelLabel="Cancel"
+        onConfirm={vi.fn()}
+      />,
+    );
+    const dialog = await screen.findByRole('alertdialog', { name: 'Publish release?' });
+    const confirm = within(dialog).getByRole('button', { name: 'Publish' });
+    expect(confirm.className).toBe(buttonClass('primary', 'md'));
+  });
 });
 
 describe('Drawer', () => {
@@ -229,6 +257,36 @@ describe('Drawer', () => {
     const drawer = await screen.findByRole('dialog', { name: 'Filters' });
     expect(drawer).toHaveTextContent('Drawer body');
     await user.click(within(drawer).getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('renders typed footer actions and closes when closesDialog is set', async () => {
+    const onSave = vi.fn();
+    const onReset = vi.fn();
+    const { user } = renderUi(
+      <Drawer
+        title="Inspector"
+        trigger="Open inspector"
+        footer={{
+          primaryAction: { label: 'Apply', onClick: onSave, closesDialog: true },
+          secondaryAction: { label: 'Reset', onClick: onReset },
+          cancelLabel: 'Discard',
+        }}
+      >
+        Inspector fields
+      </Drawer>,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Open inspector' }));
+    const drawer = await screen.findByRole('dialog', { name: 'Inspector' });
+    expect(within(drawer).getByRole('button', { name: 'Discard' })).toBeInTheDocument();
+
+    await user.click(within(drawer).getByRole('button', { name: 'Reset' }));
+    expect(onReset).toHaveBeenCalledTimes(1);
+    expect(drawer).toBeInTheDocument();
+
+    await user.click(within(drawer).getByRole('button', { name: 'Apply' }));
+    expect(onSave).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 });
@@ -381,6 +439,25 @@ describe('Select', () => {
     expect(onValueChange).toHaveBeenCalledWith('banana');
     await waitFor(() => expect(trigger).toHaveTextContent('Banana'));
   });
+
+  it('renders secondary option descriptions and still selects by value', async () => {
+    const onValueChange = vi.fn();
+    const { user } = renderUi(
+      <Select
+        label="Plan"
+        options={[
+          { value: 'usd', label: 'USD', description: 'United States dollar' },
+          { value: 'eur', label: 'EUR', description: 'Euro' },
+        ]}
+        onValueChange={onValueChange}
+      />,
+    );
+    await user.click(screen.getByRole('combobox', { name: 'Plan' }));
+    const option = await screen.findByRole('option', { name: /USD/ });
+    expect(option).toHaveTextContent('United States dollar');
+    await user.click(option);
+    expect(onValueChange).toHaveBeenCalledWith('usd');
+  });
 });
 
 describe('Combobox', () => {
@@ -485,6 +562,26 @@ describe('Combobox', () => {
     await user.clear(input);
     expect(onValue).toHaveBeenLastCalledWith(null);
     expect(within(dialog).getByText('none')).toBeInTheDocument();
+  });
+
+  it('renders secondary option descriptions while filtering by label', async () => {
+    const onValueChange = vi.fn();
+    const { user } = renderUi(
+      <Combobox
+        label="Currency"
+        options={[
+          { value: 'usd', label: 'USD', description: 'United States dollar' },
+          { value: 'gbp', label: 'GBP', description: 'British pound' },
+        ]}
+        onValueChange={onValueChange}
+      />,
+    );
+    const input = screen.getByRole('combobox', { name: 'Currency' });
+    await user.type(input, 'gb');
+    const option = await screen.findByRole('option', { name: /GBP/ });
+    expect(option).toHaveTextContent('British pound');
+    await user.click(option);
+    expect(onValueChange).toHaveBeenCalledWith('gbp');
   });
 });
 
@@ -625,6 +722,18 @@ describe('Menu and Popover', () => {
     await user.click(screen.getByRole('button', { name: 'Filters' }));
     expect(await screen.findByRole('dialog', { name: 'Filters' })).toHaveTextContent(
       'Only failing pairs',
+    );
+  });
+
+  it('accepts side and align placement props', async () => {
+    const { user } = renderUi(
+      <Popover trigger="Placement" title="Anchored" side="top" align="end">
+        Placed content
+      </Popover>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Placement' }));
+    expect(await screen.findByRole('dialog', { name: 'Anchored' })).toHaveTextContent(
+      'Placed content',
     );
   });
 });

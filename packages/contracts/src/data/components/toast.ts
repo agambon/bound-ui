@@ -49,6 +49,10 @@ export const toastContract: ComponentContract = {
   ],
   guidance: [
     {
+      doText: 'Destructure the hook: const { toast, dismiss } = useToast();',
+      dontText: 'Call useToast() directly as a function (const toast = useToast()).',
+    },
+    {
       doText: 'Mount exactly one ToastProvider at the page root.',
       dontText: 'Mount a provider per component; announcements will repeat.',
     },

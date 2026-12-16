@@ -17,6 +17,7 @@ export const iconButtonContract: ComponentContract = {
   compileTimeGuards: [
     'label: string is required and becomes the aria-label, so an unnamed icon button does not compile.',
     `variant accepts only ${union(ICON_BUTTON_VARIANTS)}; a primary action can never be icon only.`,
+    'ARIA state is typed: ariaExpanded and ariaPressed take booleans, ariaControls takes an element id.',
     'icon is required.',
   ],
   props: [
@@ -24,8 +25,19 @@ export const iconButtonContract: ComponentContract = {
     req('icon', 'ReactNode', 'Icon element rendered inside the button. Mark it aria-hidden.'),
     opt('variant', union(ICON_BUTTON_VARIANTS), 'Visual emphasis.', `'ghost'`),
     opt('size', union(SIZES), 'Control height from the density tokens.', `'md'`),
+    opt(
+      'loading',
+      'boolean',
+      'Shows a spinner, sets aria-busy, and keeps keyboard focus while pending.',
+      'false',
+    ),
     opt('disabled', 'boolean', 'Disables the button.', 'false'),
+    opt('type', `'button' | 'submit' | 'reset'`, 'Native HTML button type.', `'button'`),
+    opt('form', 'string', 'Associates a submit button with a form id.'),
     opt('onClick', '() => void', 'Called when the button is activated.'),
+    opt('ariaExpanded', 'boolean', 'Expanded state when controlling a collapsible region.'),
+    opt('ariaControls', 'string', 'Id of the controlled region.'),
+    opt('ariaPressed', 'boolean', 'Pressed toggle state for stateful icon buttons.'),
     opt('ref', 'Ref<HTMLButtonElement>', 'Ref to the native button element for focus management.'),
   ],
   keyboardMap: BUTTON_KEYS,

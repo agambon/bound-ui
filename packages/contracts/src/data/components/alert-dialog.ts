@@ -1,11 +1,14 @@
+import { ALERT_DIALOG_CONFIRM_VARIANTS } from '../../literals/index.js';
 import type { ComponentContract } from '../../schemas/index.js';
 import {
   TRIGGER_STYLE_GUARD,
   key,
   openStateProps,
+  opt,
   req,
   triggerProp,
   triggerStyleProps,
+  union,
 } from './_helpers.js';
 
 export const alertDialogContract: ComponentContract = {
@@ -23,6 +26,7 @@ export const alertDialogContract: ComponentContract = {
     'Do not use for routine confirmations that can be undone; act immediately and offer Undo in a toast.',
   compileTimeGuards: [
     'title, description, confirmLabel, and cancelLabel are all required strings.',
+    `confirmVariant accepts only ${union(ALERT_DIALOG_CONFIRM_VARIANTS)}.`,
     'onConfirm may return a Promise; the dialog stays open and locked until it finishes.',
     TRIGGER_STYLE_GUARD,
   ],
@@ -30,10 +34,12 @@ export const alertDialogContract: ComponentContract = {
     ...openStateProps('alert dialog'),
     req('title', 'string', 'Question that names the action, such as "Delete 3 tokens?".'),
     req('description', 'string', 'Consequence of confirming.'),
-    req(
-      'confirmLabel',
-      'string',
-      'Label of the destructive button. Repeat the verb from the title.',
+    req('confirmLabel', 'string', 'Label of the confirm button. Repeat the verb from the title.'),
+    opt(
+      'confirmVariant',
+      union(ALERT_DIALOG_CONFIRM_VARIANTS),
+      'Visual tone of the confirm action: destructive for irreversible deletes or primary for high-stakes non-destructive actions.',
+      `'destructive'`,
     ),
     req('cancelLabel', 'string', 'Label of the cancel button.'),
     req(

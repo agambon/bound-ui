@@ -3,11 +3,11 @@ import { Alert, Button, Card, Checkbox, Field, Fieldset, Input, Select } from '@
 import styles from './patterns.module.css';
 
 const INVOICE_CURRENCIES = [
-  { value: 'usd', label: 'USD ($)' },
-  { value: 'eur', label: 'EUR (€)' },
-  { value: 'gbp', label: 'GBP (£)' },
-  { value: 'cad', label: 'CAD ($)' },
-  { value: 'aud', label: 'AUD ($)' },
+  { value: 'usd', label: 'USD ($)', description: 'United States dollar' },
+  { value: 'eur', label: 'EUR (€)', description: 'Euro, SEPA supported' },
+  { value: 'gbp', label: 'GBP (£)', description: 'British pound sterling' },
+  { value: 'cad', label: 'CAD ($)', description: 'Canadian dollar' },
+  { value: 'aud', label: 'AUD ($)', description: 'Australian dollar' },
 ] as const;
 
 export interface WorkspaceSettingsValues {
@@ -21,7 +21,26 @@ export interface SettingsFormPatternProps {
   readonly onSave: (values: WorkspaceSettingsValues) => Promise<void>;
 }
 
-/** Golden pattern: validated settings form inside Card with Field-owned descriptions and errors. */
+function BillingIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <line x1="2" y1="10" x2="22" y2="10" />
+    </svg>
+  );
+}
+
+/** Golden pattern: validated settings form inside Card with plain Fieldset sections and row toggles. */
 export function SettingsFormPattern({ initial, onSave }: SettingsFormPatternProps) {
   const [email, setEmail] = useState(initial.email);
   const [currency, setCurrency] = useState(initial.currency);
@@ -50,18 +69,20 @@ export function SettingsFormPattern({ initial, onSave }: SettingsFormPatternProp
 
   return (
     <Card
+      eyebrow="Workspace"
+      icon={<BillingIcon />}
       title="Billing preferences"
       description="Receipts and renewal alerts use the address saved below."
     >
       <form className={styles.group} onSubmit={handleSubmit} noValidate>
         {saved ? (
-          <Alert title="Preferences saved" tone="success">
+          <Alert title="Preferences saved" tone="success" onDismiss={() => setSaved(false)}>
             Billing updates apply on the next invoice cycle.
           </Alert>
         ) : null}
 
-        <Fieldset legend="Invoice delivery" disabled={saving}>
-          <div className={styles.stack}>
+        <Fieldset variant="plain" legend="Invoice delivery" disabled={saving}>
+          <div className={styles.twoCol}>
             <Field
               description="Receipts are sent automatically after each payment."
               error={emailError}
@@ -87,13 +108,17 @@ export function SettingsFormPattern({ initial, onSave }: SettingsFormPatternProp
                 onValueChange={setCurrency}
               />
             </Field>
-
-            <Checkbox
-              label="Send weekly usage digest"
-              checked={digestEnabled}
-              onCheckedChange={setDigestEnabled}
-            />
           </div>
+        </Fieldset>
+
+        <Fieldset variant="plain" legend="Notifications" disabled={saving}>
+          <Checkbox
+            layout="row"
+            label="Send weekly usage digest"
+            description="Weekly summary of seat usage and invoice totals."
+            checked={digestEnabled}
+            onCheckedChange={setDigestEnabled}
+          />
         </Fieldset>
 
         <div className={styles.actions}>

@@ -122,6 +122,29 @@ describe('Accordion', () => {
     expect(headings).toHaveLength(2);
     expect(headings[0]?.tagName).toBe(`H${level}`);
   });
+
+  it('renders optional summary and typed status badge on collapsed rows and still expands', async () => {
+    const { user } = renderUi(
+      <Accordion
+        items={[
+          {
+            value: 'contrast',
+            title: 'Contrast proof',
+            summary: '316 pairs across 4 themes',
+            badge: { label: 'Passing', tone: 'success' },
+            content: 'Every pair meets WCAG AA or AAA.',
+          },
+        ]}
+      />,
+    );
+
+    const trigger = screen.getByRole('button', { name: /Contrast proof/ });
+    expect(trigger).toHaveTextContent('316 pairs across 4 themes');
+    expect(trigger).toHaveTextContent('Passing');
+    await user.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText('Every pair meets WCAG AA or AAA.')).toBeVisible();
+  });
 });
 
 describe('Collapsible', () => {

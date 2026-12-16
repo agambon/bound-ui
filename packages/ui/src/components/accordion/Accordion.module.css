@@ -53,6 +53,34 @@
     cursor: not-allowed;
   }
 
+  .main {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-1) var(--bound-space-3);
+    min-inline-size: 0;
+  }
+
+  .title {
+    min-inline-size: 0;
+  }
+
+  .meta {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--bound-space-2);
+  }
+
+  .summary {
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-regular);
+    font-variant-numeric: tabular-nums;
+    color: var(--bound-text-secondary);
+  }
+
   .chevron {
     display: inline-flex;
     flex-shrink: 0;
@@ -73,7 +101,8 @@
     transform: rotate(180deg);
   }
 
-  .trigger[data-disabled] .chevron {
+  .trigger[data-disabled] .chevron,
+  .trigger[data-disabled] .summary {
     color: var(--bound-disabled-fg);
   }
 
@@ -116,7 +145,8 @@
     }
 
     .trigger[data-disabled],
-    .trigger[data-disabled] .chevron {
+    .trigger[data-disabled] .chevron,
+    .trigger[data-disabled] .summary {
       color: GrayText;
     }
   }

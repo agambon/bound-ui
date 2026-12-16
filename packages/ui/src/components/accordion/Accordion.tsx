@@ -1,12 +1,20 @@
 import { useMemo, type ReactNode } from 'react';
 import { Accordion as BaseAccordion } from '@base-ui/react/accordion';
-import type { HeadingLevel } from '@bound/contracts/literals';
+import type { HeadingLevel, StatusTone } from '@bound/contracts/literals';
+import { Badge } from '../badge/Badge';
 import { ChevronDownIcon } from '../shared/icons';
 import styles from './Accordion.module.css';
+
+export interface AccordionBadge {
+  readonly label: string;
+  readonly tone?: StatusTone | undefined;
+}
 
 export interface AccordionItem {
   readonly value: string;
   readonly title: string;
+  readonly summary?: string | undefined;
+  readonly badge?: AccordionBadge | undefined;
   readonly content: ReactNode;
   readonly disabled?: boolean | undefined;
 }
@@ -57,7 +65,15 @@ export function Accordion({
         >
           <BaseAccordion.Header className={styles.header} render={renderHeader}>
             <BaseAccordion.Trigger className={styles.trigger}>
-              <span>{item.title}</span>
+              <span className={styles.main}>
+                <span className={styles.title}>{item.title}</span>
+                {item.summary || item.badge ? (
+                  <span className={styles.meta}>
+                    {item.summary ? <span className={styles.summary}>{item.summary}</span> : null}
+                    {item.badge ? <Badge tone={item.badge.tone}>{item.badge.label}</Badge> : null}
+                  </span>
+                ) : null}
+              </span>
               <span className={styles.chevron} aria-hidden="true">
                 <ChevronDownIcon />
               </span>

@@ -253,6 +253,26 @@ describe('Fieldset', () => {
     await user.click(within(fieldset).getByRole('checkbox', { name: 'Require signature' }));
     expect(onCheckboxChange).not.toHaveBeenCalled();
   });
+
+  it.each(['boxed', 'plain', 'inset'] as const)(
+    'supports variant="%s" while keeping the legend accessible name and description wiring',
+    (variant) => {
+      renderUi(
+        <Fieldset
+          legend={`Group ${variant}`}
+          description={`Details for ${variant}.`}
+          variant={variant}
+        >
+          <Input label={`Field ${variant}`} />
+        </Fieldset>,
+      );
+
+      const group = screen.getByRole('group', { name: `Group ${variant}` });
+      expect(group.tagName).toBe('FIELDSET');
+      expect(group).toHaveAccessibleDescription(`Details for ${variant}.`);
+      expect(within(group).getByRole('textbox', { name: `Field ${variant}` })).toBeInTheDocument();
+    },
+  );
 });
 
 describe('NumberField', () => {
