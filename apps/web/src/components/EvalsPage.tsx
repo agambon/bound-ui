@@ -95,12 +95,14 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
         </p>
         <h1 className={styles.title}>Agent evaluation benchmark</h1>
         <p className={styles.lead}>
-          AI coding tools drift off a design system quickly. Left to write plain React and CSS, they
-          hardcode hex colors, guess pixel spacing, leave phone buttons too small to tap, and write
-          hundreds of lines of custom styles. We asked Claude to build the same 16 real app screens
-          under three setups, from written docs alone to <code>@bound/ui</code> components, a local{' '}
-          <code>@bound/mcp</code> docs server (so the AI looks up exact props and tokens instead of
-          guessing), and automated checks, then tested every screen in Chrome.
+          Writing rules in a style guide or <code>AGENTS.md</code> is not enough to keep AI coding
+          tools on a design system. Left to follow prose instructions, even with verified CSS tokens
+          pre-loaded, agents still emit raw HTML controls, guess spacing and motion values, leave
+          phone buttons too small to tap, and write hundreds of lines of custom styles. We asked
+          Claude to build the same 16 real app screens under three setups, from written guidelines
+          alone to <code>@bound/ui</code> components, a local <code>@bound/mcp</code> docs server
+          (so the AI checks exact props and tokens instead of guessing), and automated checks, then
+          tested every screen in Chrome.
         </p>
       </header>
 
@@ -216,16 +218,17 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
           </tbody>
         </Table>
 
-        <Alert title="Tokens alone fix colors, not controls or layout" tone="info">
+        <Alert title="Style guides and AGENTS.md are not enough" tone="info">
           <p className={styles.prosePara}>
             Setup 2 gave Claude Bound UI&apos;s own verified <code>tokens.css</code> (316
-            contrast-checked pairs across Light, Dark, and High Contrast) plus a 60-line style
-            guide. That wiped out raw hex colors and color-contrast errors, yet prose rules alone
-            still left {baseline.rawHtmlControlHits} raw HTML controls, 4 invented CSS variable
-            names, {baseline.universalLintDiagnostics} spacing and motion bugs,{' '}
+            contrast-checked pairs across Light, Dark, and High Contrast) plus a 60-line written
+            guide. That wiped out raw hex colors and color-contrast errors, yet prose instructions
+            alone still left {baseline.rawHtmlControlHits} raw HTML controls, 4 invented CSS
+            variable names, {baseline.universalLintDiagnostics} spacing and motion bugs,{' '}
             {baseline.totalSmallTouchTargets} phone buttons under 44px, and{' '}
             {baseline.totalCompileRepairs} screens needing a TypeScript compile fix while taking{' '}
-            {speedMultiple}x longer and writing 3.6x more code.
+            {speedMultiple}x longer and writing 3.6x more code. Real governance (locked components,
+            live contract lookups, and automated checks) closed the gap to zero.
           </p>
         </Alert>
       </section>
