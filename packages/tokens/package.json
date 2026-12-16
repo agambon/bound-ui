@@ -1,6 +1,6 @@
 {
   "name": "@boundui/tokens",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "OKLCH color, spacing, typography, density, and motion design tokens with WCAG/APCA contrast and spring physics build proofs.",
   "license": "MIT",
   "author": "Fort Whimsy LLC",

@@ -1,6 +1,6 @@
 {
   "name": "@boundui/lint",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "ESLint, Stylelint, baseline, and Claude Code PostToolUse hook governance plugins for Bound UI.",
   "license": "MIT",
   "author": "Fort Whimsy LLC",
@@ -71,8 +71,8 @@
   },
   "dependencies": {
     "@babel/parser": "^8.1.7",
-    "@boundui/contracts": "^0.2.1",
-    "@boundui/tokens": "^0.2.1",
+    "@boundui/contracts": "^0.2.2",
+    "@boundui/tokens": "^0.2.2",
     "postcss": "^8.5.35",
     "postcss-value-parser": "^4.2.0",
     "zod": "^4.6.7"
