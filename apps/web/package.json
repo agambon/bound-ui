@@ -1,6 +1,6 @@
 {
   "name": "@boundui/web",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,10 +12,10 @@
   "dependencies": {
     "@astrojs/react": "7.1.10",
     "@astrojs/sitemap": "3.7.8",
-    "@boundui/contracts": "^0.2.0",
-    "@boundui/lint": "^0.2.0",
-    "@boundui/tokens": "^0.2.0",
-    "@boundui/ui": "^0.2.0",
+    "@boundui/contracts": "^0.2.1",
+    "@boundui/lint": "^0.2.1",
+    "@boundui/tokens": "^0.2.1",
+    "@boundui/ui": "^0.2.1",
     "@iconify-json/ph": "1.2.2",
     "@tanstack/react-table": "9.3.1",
     "astro": "7.5.1",

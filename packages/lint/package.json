@@ -1,13 +1,13 @@
 {
   "name": "@boundui/lint",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "ESLint, Stylelint, baseline, and Claude Code PostToolUse hook governance plugins for Bound UI.",
   "license": "MIT",
   "author": "Fort Whimsy LLC",
   "homepage": "https://boundui.com/checker/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/agambon/bound-ui.git",
+    "url": "git+https://github.com/agambon/bound-ui.git",
     "directory": "packages/lint"
   },
   "publishConfig": {
@@ -24,7 +24,7 @@
     "LICENSE"
   ],
   "bin": {
-    "bound-hook": "./dist/hook-bin.js"
+    "bound-hook": "dist/hook-bin.js"
   },
   "exports": {
     "./core": {
@@ -71,8 +71,8 @@
   },
   "dependencies": {
     "@babel/parser": "^8.1.7",
-    "@boundui/contracts": "^0.2.0",
-    "@boundui/tokens": "^0.2.0",
+    "@boundui/contracts": "^0.2.1",
+    "@boundui/tokens": "^0.2.1",
     "postcss": "^8.5.35",
     "postcss-value-parser": "^4.2.0",
     "zod": "^4.6.7"

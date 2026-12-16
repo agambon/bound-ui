@@ -1,13 +1,13 @@
 {
   "name": "@boundui/contracts",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Typed component contracts, literal prop unions, and Zod config schemas for Bound UI.",
   "license": "MIT",
   "author": "Fort Whimsy LLC",
   "homepage": "https://boundui.com/components/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/agambon/bound-ui.git",
+    "url": "git+https://github.com/agambon/bound-ui.git",
     "directory": "packages/contracts"
   },
   "publishConfig": {
@@ -48,7 +48,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@boundui/tokens": "^0.2.0"
+    "@boundui/tokens": "^0.2.1"
   },
   "peerDependencies": {
     "zod": "^4.0.0"

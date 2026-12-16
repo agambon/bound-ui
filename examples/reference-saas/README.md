@@ -20,7 +20,7 @@ From the repository root, the tarball smoke suite packs all six local `@boundui/
 node scripts/tarball-consumer-smoke.mjs
 ```
 
-Once `@boundui/*` `v0.2.0` is published on npm, you can also run directly inside this folder:
+You can also install and run directly inside this folder against the published `@boundui/*` packages on npm:
 
 ```bash
 npm install

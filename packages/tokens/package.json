@@ -1,13 +1,13 @@
 {
   "name": "@boundui/tokens",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "OKLCH color, spacing, typography, density, and motion design tokens with WCAG/APCA contrast and spring physics build proofs.",
   "license": "MIT",
   "author": "Fort Whimsy LLC",
   "homepage": "https://boundui.com/tokens/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/agambon/bound-ui.git",
+    "url": "git+https://github.com/agambon/bound-ui.git",
     "directory": "packages/tokens"
   },
   "publishConfig": {
@@ -24,7 +24,7 @@
     "LICENSE"
   ],
   "bin": {
-    "bound-tokens": "./dist/build-bin.js"
+    "bound-tokens": "dist/build-bin.js"
   },
   "sideEffects": [
     "**/*.css"

@@ -1,13 +1,13 @@
 {
   "name": "@boundui/cli",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Command line tools for Bound UI: consumer token builds, safe Vite initialization, local component scaffolding, and agent lint hooks.",
   "license": "MIT",
   "author": "Fort Whimsy LLC",
   "homepage": "https://boundui.com/docs/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/agambon/bound-ui.git",
+    "url": "git+https://github.com/agambon/bound-ui.git",
     "directory": "packages/cli"
   },
   "publishConfig": {
@@ -24,7 +24,7 @@
     "LICENSE"
   ],
   "bin": {
-    "boundui": "./dist/bin.js"
+    "boundui": "dist/bin.js"
   },
   "exports": {
     ".": {
@@ -37,9 +37,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@boundui/contracts": "^0.2.0",
-    "@boundui/lint": "^0.2.0",
-    "@boundui/tokens": "^0.2.0",
+    "@boundui/contracts": "^0.2.1",
+    "@boundui/lint": "^0.2.1",
+    "@boundui/tokens": "^0.2.1",
     "colorjs.io": "^0.7.1",
     "style-dictionary": "^5.8.0",
     "zod": "^4.6.7"

@@ -62,7 +62,7 @@ Bound UI governs motion at build time with zero runtime animation JS in `@boundu
 Bound UI ships six `@boundui/*` packages (`tokens`, `contracts`, `ui`, `lint`, `mcp`, `cli`) for npm installation or monorepo forking:
 
 ```sh
-# Install into an existing Vite / React 18.3+ app (once v0.2.0 is published on npm)
+# Install into an existing Vite / React 18.3+ app
 npm install @boundui/ui @boundui/tokens
 npm install -D @boundui/lint @boundui/mcp @boundui/cli
 npx @boundui/cli init --write
