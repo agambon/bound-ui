@@ -2,24 +2,24 @@
   .page {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--bound-space-6);
+    gap: var(--bound-space-4);
     max-inline-size: var(--bound-measure-page);
     margin-inline: auto;
-    padding: 0 var(--bound-space-6) var(--bound-space-16);
+    padding: 0 var(--bound-space-6) var(--bound-space-12);
   }
 
   .pageHead {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: var(--bound-space-4) var(--bound-space-6);
-    padding: var(--bound-space-8) 0 var(--bound-space-2);
+    gap: var(--bound-space-3) var(--bound-space-6);
+    padding: var(--bound-space-5) 0 0;
   }
 
   .headIntro {
     display: grid;
-    gap: var(--bound-space-2);
+    gap: var(--bound-space-1);
     max-inline-size: var(--bound-measure-wide);
   }
 
@@ -27,7 +27,7 @@
     margin: var(--bound-space-0);
     color: var(--bound-text-primary);
     font-family: var(--bound-font-display);
-    font-size: var(--bound-type-h1-size);
+    font-size: var(--bound-type-h2-size);
     font-weight: var(--bound-weight-bold);
     line-height: var(--bound-leading-tight);
     letter-spacing: var(--bound-tracking-tight);
@@ -36,17 +36,17 @@
   .lead {
     margin: var(--bound-space-0);
     color: var(--bound-text-secondary);
-    font-size: var(--bound-text-base);
-    line-height: var(--bound-leading-relaxed);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-normal);
   }
 
   @media (width < 48rem) {
     .page {
-      padding: 0 var(--bound-space-4) var(--bound-space-12);
+      padding: 0 var(--bound-space-4) var(--bound-space-10);
     }
 
     .pageHead {
-      padding: var(--bound-space-6) 0 var(--bound-space-2);
+      padding: var(--bound-space-4) 0 0;
     }
   }
 }

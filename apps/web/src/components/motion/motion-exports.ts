@@ -9,7 +9,7 @@ import rawMotionSource from '@boundui/tokens/motion-source';
 import type { MotionStudioConfig } from './motion-presets';
 
 export const CSS_EXPORT_NOTE =
-  'Local prototype or protected token sheet excerpt (governed app CSS blocks overriding --_bound-full-*; download the W3C DTCG JSON tab into packages/tokens/src/protected/motion.tokens.json for permanent brand edits).';
+  'Local prototype or protected token sheet excerpt (governed app CSS blocks overriding --_bound-full-*; download motion.tokens.json and build via npx @boundui/cli tokens build --motion motion.tokens.json, or replace packages/tokens/src/protected/motion.tokens.json in a fork).';
 
 const OVERLAY_SPRING = BOUND_MOTION_SPRINGS.spring;
 const CONTROL_SPRING = BOUND_MOTION_SPRINGS['spring-snappy'];

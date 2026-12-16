@@ -10,6 +10,7 @@ export interface RunConsumerTokensBuildOptions {
   readonly sourcesDir?: string | undefined;
   readonly overridesFile?: string | undefined;
   readonly themeFile?: string | undefined;
+  readonly motionFile?: string | undefined;
   readonly configFile?: string | undefined;
   readonly updateConfig?: boolean | undefined;
 }
@@ -57,6 +58,12 @@ export async function runConsumerTokensBuild(
   let overrides: TokenSourceOverrides | undefined;
   let defaultDensity: DensityMode = 'comfortable';
 
+  if (options.themeFile && options.overridesFile) {
+    throw new Error(
+      'Cannot combine --theme and --overrides in one build; use --theme with --motion, or pass a single --overrides file.',
+    );
+  }
+
   if (options.themeFile) {
     const recipe = parseThemeJsonFile(
       JSON.parse(fs.readFileSync(path.resolve(cwd, options.themeFile), 'utf8')),
@@ -67,6 +74,26 @@ export async function runConsumerTokensBuild(
     overrides = JSON.parse(
       fs.readFileSync(path.resolve(cwd, options.overridesFile), 'utf8'),
     ) as TokenSourceOverrides;
+  }
+
+  if (options.motionFile) {
+    const rawMotion = JSON.parse(
+      fs.readFileSync(path.resolve(cwd, options.motionFile), 'utf8'),
+    ) as unknown;
+    if (
+      typeof rawMotion !== 'object' ||
+      rawMotion === null ||
+      Array.isArray(rawMotion) ||
+      (!('duration' in rawMotion) && !('ease' in rawMotion) && !('motion' in rawMotion))
+    ) {
+      throw new Error(
+        `Invalid --motion file "${options.motionFile}": expected a W3C DTCG motion.tokens.json object containing duration, ease, or motion groups.`,
+      );
+    }
+    overrides = {
+      ...(overrides ?? {}),
+      motion: rawMotion as NonNullable<TokenSourceOverrides['motion']>,
+    };
   }
 
   const result = await buildTokens({

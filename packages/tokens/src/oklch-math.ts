@@ -89,6 +89,46 @@ export function gamutColor(l: number, c: number, h: number): OklchColor {
   return { l: safeL, c: safeC, h: safeC === 0 ? 0 : h };
 }
 
+const HEX_3_RE = /^#?([0-9a-fA-F]{3})$/;
+const HEX_6_RE = /^#?([0-9a-fA-F]{6})$/;
+
+/** Converts a 3- or 6-digit hex color (with or without `#`) into OKLCH coordinates. */
+export function hexToOklch(hex: string): OklchColor | undefined {
+  const trimmed = hex.trim();
+  let expanded: string | undefined;
+  const m6 = HEX_6_RE.exec(trimmed);
+  if (m6) {
+    expanded = m6[1];
+  } else {
+    const m3 = HEX_3_RE.exec(trimmed);
+    if (m3) {
+      const s = m3[1]!;
+      expanded = `${s[0]}${s[0]}${s[1]}${s[1]}${s[2]}${s[2]}`;
+    }
+  }
+  if (!expanded) return undefined;
+
+  const r = srgbToLinear(Number.parseInt(expanded.slice(0, 2), 16) / 255);
+  const g = srgbToLinear(Number.parseInt(expanded.slice(2, 4), 16) / 255);
+  const b = srgbToLinear(Number.parseInt(expanded.slice(4, 6), 16) / 255);
+
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+
+  const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
+  const a = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+  const okb = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+
+  const c = Math.sqrt(a * a + okb * okb);
+  const hDeg = c < 1e-6 ? 0 : (Math.atan2(okb, a) * 180) / Math.PI;
+  return {
+    l: round3(Math.min(1, Math.max(0, L))),
+    c: round3(c),
+    h: c < 1e-6 ? 0 : normalizeHue(hDeg),
+  };
+}
+
 export function oklchToHex(color: OklchColor): string {
   const [rLin, gLin, bLin] = oklchToLinearSrgb(color.l, color.c, color.h);
   const hex = (lin: number) =>

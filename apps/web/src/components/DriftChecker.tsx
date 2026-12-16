@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LINT_RULE_IDS } from '@boundui/contracts/literals';
-import { Button, Field, Select, Textarea, ToggleGroup, useToast } from '@boundui/ui';
+import { Button, Field, Link, Select, Textarea, ToggleGroup, useToast } from '@boundui/ui';
 import { CHECKER_PRESETS, type CheckerPreset } from '../data/checker-presets';
 import { useCopyToClipboard } from '../lib/clipboard';
 import { trackEvent } from '../lib/track-event';
@@ -400,8 +400,9 @@ export function DriftChecker({ initialResult = null }: DriftCheckerProps = {}) {
           {`Paste React or CSS code to run all ${LINT_RULE_IDS.length} rules locally in your browser: hardcoded colors, off-scale spacing, arbitrary motion, layout animations, missing reduced-motion guards, plain HTML controls like `}
           <code>&lt;button&gt;</code>
           {
-            ', arbitrary z-index, raw vh, physical directions, and arbitrary breakpoints. The same rule engine behind the ESLint and Stylelint plugins and MCP server runs locally, so your code never leaves your machine.'
+            ', arbitrary z-index, raw vh, physical directions, and arbitrary breakpoints. The same rule engine behind the ESLint and Stylelint plugins and MCP server runs locally, so your code never leaves your machine. '
           }
+          <Link href="/docs/#linting">Wire these rules into ESLint, Stylelint, and CI</Link>.
         </p>
       </header>
 

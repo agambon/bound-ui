@@ -27,7 +27,7 @@ function stagesFor(facts: OverviewFacts): readonly Stage[] {
       step: '01',
       title: 'At token build time',
       pkg: '@boundui/tokens',
-      body: `Running npm run build verifies all ${facts.pairCount} contrast pairs across four themes and ${facts.motionProofCount} motion proofs for settling, damping, and reduced-motion collapse. Any failure stops the build before CSS is emitted.`,
+      body: `Building tokens (npx @boundui/cli tokens build or npm run build) verifies all ${facts.pairCount} contrast pairs across four themes and ${facts.motionProofCount} motion proofs for settling, damping, and reduced-motion collapse. Any failure stops the build before CSS is emitted.`,
     },
     {
       step: '02',

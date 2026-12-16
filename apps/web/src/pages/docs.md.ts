@@ -161,7 +161,7 @@ function buildDocsMarkdown(): string {
       '7. **Valid cubic-beziers:** Non-spring easings and spring fallbacks keep all four coordinates in `[0, 1]`.',
       `8. **Complete reduced and none mode collapse:** Every motion token defines explicit \`reduced\` and \`none\` values. In \`reduced\`, spatial travel and ambient loops collapse to zero, overlay crossfade stays at or below ${REDUCED_CROSSFADE_MAX_MS}ms (shipped ${BOUND_MOTION_DURATIONS.crossfade.reducedMs}ms), and spinners slow to at least ${REDUCED_SPINNER_MIN_MS}ms (shipped ${BOUND_MOTION_DURATIONS.spinner.reducedMs}ms). In \`none\`, every duration collapses to 0ms.`,
       '',
-      'For custom JS, WAAPI, or `motion/react` transitions, use `resolveMotionForElement` and `selectMotionTransition` from `@boundui/tokens/motion` (or `@boundui/tokens/motion-solver`).',
+      'Customize springs and durations interactively at `/motion/`, download `motion.tokens.json`, and compile via `npx @boundui/cli tokens build --motion motion.tokens.json` (optionally layered with `--theme bound.theme.json` from `/create/`), or replace `packages/tokens/src/protected/motion.tokens.json` in a fork. For custom JS, WAAPI, or `motion/react` transitions, use `resolveMotionForElement` and `selectMotionTransition` from `@boundui/tokens/motion` (or `@boundui/tokens/motion-solver`).',
     ].join('\n'),
     `## Components (${CONTRACTS.length}) and excluded Base UI primitives (${EXCLUDED_PRIMITIVES.length})`,
     [
@@ -184,7 +184,7 @@ function buildDocsMarkdown(): string {
       '- **Effortless for humans, strict for machines:** roll out incrementally with `@boundui/lint/baseline`, enable color and safe autofixes first, and use `agentStrictConfig` (`@boundui/lint/eslint`) so AI-edited files meet `error`-level rules immediately even while legacy directories stay on `warn`.',
       '- **Three action trust tiers:** (1) deterministic safe auto-fixes for exact near-matches (`eslint --fix`, `stylelint --fix`, MCP `fixedCode`), (2) suggestion-only diagnostics for distant colors, raw controls, layout, and reduced-motion decisions, and (3) protected CI approval gates (`ALLOW_PROTECTED_TOKEN_EDIT=1` / `approved-token-change` + `CODEOWNERS`) for `packages/tokens/src/protected/`.',
       '- **Suppression guards:** use `requireBoundSuppressionReasonConfig` (`examples/eslint.agent.config.example.mjs`) and `auditBoundSuppressions` (`@boundui/lint/baseline`) to block blanket disables and require explicit `-- <reason>` waivers on `bound/*` rules.',
-      '- **Static-lint boundary:** a hand-styled `<div>` card or `<span>` status pill built from valid `--bound-*` tokens passes lint and TypeScript; pair static checks with the four CI-compiled golden patterns in `examples/patterns/` and a pull-request check for duplicate primitives.',
+      '- **Static-lint boundary:** a hand-styled `<div>` card or `<span>` status pill built from valid `--bound-*` tokens passes basic CSS rules; pair `bound/no-primitive-duplication` with the CI-compiled golden patterns in `examples/patterns/` and a pull-request check for duplicate primitives.',
     ].join('\n'),
     '## Local MCP server, edit hooks, and AGENTS.md',
     [

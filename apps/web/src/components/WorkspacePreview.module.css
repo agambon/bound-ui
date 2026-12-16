@@ -6,9 +6,41 @@
     min-inline-size: 0;
   }
 
-  .stageToolbar {
+  .pageHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--bound-space-3) var(--bound-space-6);
+    padding: var(--bound-space-5) 0 0;
+  }
+
+  .headIntro {
     display: grid;
-    gap: var(--bound-space-3);
+    gap: var(--bound-space-1);
+    max-inline-size: 46rem;
+  }
+
+  .pageTitle {
+    margin: var(--bound-space-0);
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-display);
+    font-size: var(--bound-type-h2-size);
+    font-weight: var(--bound-weight-bold);
+    line-height: var(--bound-leading-tight);
+    letter-spacing: var(--bound-tracking-tight);
+  }
+
+  .pageLead {
+    margin: var(--bound-space-0);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-normal);
+  }
+
+  .presetStrip {
+    display: grid;
+    gap: var(--bound-space-2);
     min-inline-size: 0;
     padding: var(--bound-space-3) var(--bound-space-4);
     border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
@@ -16,12 +48,13 @@
     background-color: var(--bound-surface-subtle);
   }
 
-  .brandRow {
-    display: grid;
-    gap: var(--bound-space-2);
+  .presetStripTop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2) var(--bound-space-4);
     min-inline-size: 0;
-    padding-block-end: var(--bound-space-3);
-    border-block-end: var(--bound-border-width-thin) solid var(--bound-border-subtle);
   }
 
   .brandPicker {
@@ -40,61 +73,40 @@
     min-inline-size: 0;
   }
 
-  .brandMetaRow {
-    display: flex;
-    flex-wrap: wrap;
+  .chipContent {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--bound-space-2) var(--bound-space-4);
+    gap: var(--bound-space-1);
     min-inline-size: 0;
   }
 
+  .swatchDot,
+  .presetDot {
+    flex-shrink: 0;
+    inline-size: var(--bound-space-3);
+    block-size: var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-strong);
+    border-radius: var(--bound-radius-full);
+  }
+
+  [aria-pressed='true'] .swatchDot,
+  [aria-pressed='true'] .presetDot {
+    border-color: var(--bound-action-primary-fg);
+  }
+
+  .swatchDot {
+    background-color: var(--swatch-bg);
+  }
+
+  .presetDot {
+    background-image: linear-gradient(135deg, var(--swatch-bg) 50%, var(--swatch-accent) 50%);
+  }
+
   .brandNote {
-    flex: 1 1 28rem;
     margin: var(--bound-space-0);
     color: var(--bound-text-secondary);
     font-size: var(--bound-text-xs);
     line-height: var(--bound-leading-normal);
-  }
-
-  .brandProofCluster {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--bound-space-2) var(--bound-space-3);
-    min-inline-size: 0;
-  }
-
-  .proofText {
-    color: var(--bound-text-muted);
-    font-family: var(--bound-font-mono);
-    font-size: var(--bound-text-xs);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .axesRow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--bound-space-3);
-    min-inline-size: 0;
-  }
-
-  .toolbarGroup {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--bound-space-3) var(--bound-space-5);
-    min-inline-size: 0;
-  }
-
-  .toolbarItem {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--bound-space-2);
-    min-inline-size: 0;
   }
 
   .toolbarLabel {
@@ -103,31 +115,160 @@
     font-weight: var(--bound-weight-medium);
   }
 
-  .toolbarNote {
-    margin: var(--bound-space-0);
-    color: var(--bound-text-muted);
-    font-size: var(--bound-text-xs);
-    line-height: var(--bound-leading-normal);
-  }
-
-  .presetHeaderRow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--bound-space-3);
-  }
-
-  .recipeCardHeading {
-    display: flex;
+  .workbenchActionRow {
+    display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: var(--bound-space-2);
   }
 
   .mobileAxesToggle {
     display: none;
+  }
+
+  /* Two-column desktop split workbench: sticky left inspector rail beside live canvas. */
+  .workbenchGrid {
+    display: grid;
+    grid-template-columns: 20rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--bound-space-5);
+    min-inline-size: 0;
+  }
+
+  .inspectorRail {
+    position: sticky;
+    inset-block-start: var(--bound-space-16);
+    display: grid;
+    gap: var(--bound-space-4);
+    min-inline-size: 0;
+    padding: var(--bound-space-4);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-lg);
+    background-color: var(--bound-surface-subtle);
+  }
+
+  .railSection {
+    display: grid;
+    gap: var(--bound-space-2);
+    min-inline-size: 0;
+  }
+
+  .railSection + .railSection {
+    padding-block-start: var(--bound-space-3);
+    border-block-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .axisHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+  }
+
+  .axisTitle {
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .axisMeta {
+    color: var(--bound-text-muted);
+    font-size: var(--bound-text-xs);
+  }
+
+  .neutralGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--bound-space-1);
+    min-inline-size: 0;
+  }
+
+  .accentGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--bound-space-1);
+    min-inline-size: 0;
+  }
+
+  .hexRow {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--bound-space-2);
+    min-inline-size: 0;
+  }
+
+  .hexPreviewSwatch {
+    flex-shrink: 0;
+    inline-size: var(--bound-control-height-md);
+    block-size: var(--bound-control-height-md);
+    border: var(--bound-border-width-thin) solid var(--bound-border-strong);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--swatch-bg);
+  }
+
+  .hexInputWrap {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .railSliders {
+    display: grid;
+    gap: var(--bound-space-3);
+    padding-block-start: var(--bound-space-1);
+  }
+
+  .monoHint {
+    margin: var(--bound-space-0);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-normal);
+  }
+
+  .proofBlock {
+    display: grid;
+    gap: var(--bound-space-2);
+    padding-block-start: var(--bound-space-1);
+  }
+
+  .proofHeaderRow {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .proofGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--bound-space-1);
+  }
+
+  .proofChip {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--bound-space-1);
+    padding-block: var(--bound-space-1);
+    padding-inline: var(--bound-space-2);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-surface-elevated);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .motionSelectCol {
+    display: grid;
+    gap: var(--bound-space-1);
+    min-inline-size: 0;
+  }
+
+  .axisHelper {
+    margin: var(--bound-space-0);
+    color: var(--bound-text-muted);
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-normal);
   }
 
   .stackedToggle {
@@ -145,6 +286,7 @@
   }
 
   .previewShell {
+    container-type: inline-size;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     min-inline-size: 0;
@@ -154,100 +296,34 @@
     overflow: hidden;
   }
 
-  .previewOptionsBar {
-    display: grid;
-    gap: var(--bound-space-2);
-    padding: var(--bound-space-3) var(--bound-space-4);
+  .previewFrameBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2) var(--bound-space-3);
+    padding: var(--bound-space-2) var(--bound-space-4);
     border-block-end: var(--bound-border-width-thin) solid var(--bound-border-subtle);
     background-color: var(--bound-surface-elevated);
   }
 
-  .workbenchActionRow {
-    display: inline-flex;
+  .previewTabsWrap {
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bound-space-2);
+    min-inline-size: 0;
   }
 
-  .recipeGrid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--bound-space-4);
-    padding-block-start: var(--bound-space-3);
-    border-block-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
-  }
-
-  .recipeSection {
-    display: grid;
+  .previewAxesGroup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: var(--bound-space-2);
     min-inline-size: 0;
   }
 
-  .axisHeader {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--bound-space-2);
-  }
-
-  .axisTitle {
-    color: var(--bound-text-primary);
-    font-size: var(--bound-text-xs);
-    font-weight: var(--bound-weight-semibold);
-  }
-
-  .axisMeta {
-    color: var(--bound-text-muted);
-    font-size: var(--bound-text-xs);
-  }
-
-  .chipRow {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--bound-space-2);
-  }
-
-  .sliderPair {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    gap: var(--bound-space-4);
-    padding-block-start: var(--bound-space-2);
-  }
-
-  .monoHint {
-    margin: var(--bound-space-0);
-    color: var(--bound-text-secondary);
-    font-size: var(--bound-text-xs);
-    line-height: var(--bound-leading-normal);
-  }
-
-  .proofStrip {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--bound-space-2);
-    padding-block-start: var(--bound-space-1);
-  }
-
-  .proofChip {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--bound-space-1);
-    padding-block: var(--bound-space-1);
-    padding-inline: var(--bound-space-2);
-    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
-    border-radius: var(--bound-radius-sm);
-    background-color: var(--bound-surface-elevated);
-    color: var(--bound-text-secondary);
-    font-size: var(--bound-text-xs);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .selectRow {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    align-items: end;
-    gap: var(--bound-space-3);
+  .previewThemeSelect {
+    min-inline-size: 7rem;
   }
 
   @media (width < 64rem) {
@@ -255,7 +331,15 @@
       display: inline-flex;
     }
 
-    .recipeGrid[data-mobile-open='false'] {
+    .workbenchGrid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .inspectorRail {
+      position: static;
+    }
+
+    .inspectorRail[data-mobile-open='false'] {
       display: none;
     }
   }
@@ -333,6 +417,163 @@
     min-inline-size: 0;
     padding: var(--bound-panel-pad);
     background-color: var(--bound-surface-canvas);
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-sans);
+  }
+
+  .showcaseGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--bound-panel-gap);
+    min-inline-size: 0;
+  }
+
+  .showcaseAside {
+    display: grid;
+    gap: var(--bound-panel-gap);
+    min-inline-size: 0;
+  }
+
+  .showcaseStack {
+    display: grid;
+    gap: var(--bound-space-3);
+    min-inline-size: 0;
+  }
+
+  .showcaseHeader {
+    display: grid;
+    gap: var(--bound-space-1);
+  }
+
+  .showcaseSubheading {
+    margin: var(--bound-space-0);
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-display);
+    font-size: var(--bound-text-base);
+    font-weight: var(--bound-weight-semibold);
+    line-height: var(--bound-leading-tight);
+  }
+
+  .showcaseBody {
+    margin: var(--bound-space-0);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-normal);
+  }
+
+  .formColumns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--bound-space-3);
+    min-inline-size: 0;
+  }
+
+  .nowrapCode {
+    white-space: nowrap;
+  }
+
+  .showcaseActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-2);
+    padding-block-start: var(--bound-space-2);
+  }
+
+  .chartFigure {
+    display: grid;
+    gap: var(--bound-space-3);
+    margin: var(--bound-space-0);
+  }
+
+  .chartCaption {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+    line-height: var(--bound-leading-normal);
+  }
+
+  .chartRows {
+    display: grid;
+    gap: var(--bound-space-2);
+  }
+
+  .chartRow {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr) 2.75rem;
+    align-items: center;
+    gap: var(--bound-space-3);
+  }
+
+  .chartLabel {
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-medium);
+  }
+
+  .chartTrack {
+    block-size: var(--bound-space-3);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-surface-inset);
+    overflow: hidden;
+  }
+
+  .chartBar {
+    inline-size: var(--bar-pct);
+    block-size: 100%;
+    border-radius: var(--bound-radius-sm);
+  }
+
+  .chartBar1 {
+    background-color: var(--bound-chart-1);
+  }
+
+  .chartBar2 {
+    background-color: var(--bound-chart-2);
+  }
+
+  .chartBar3 {
+    background-color: var(--bound-chart-3);
+  }
+
+  .chartBar4 {
+    background-color: var(--bound-chart-4);
+  }
+
+  .chartBar5 {
+    background-color: var(--bound-chart-5);
+  }
+
+  .chartBar6 {
+    background-color: var(--bound-chart-6);
+  }
+
+  .chartValue {
+    color: var(--bound-text-secondary);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .badgeStrip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-2);
+  }
+
+  .loadingRow {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-4);
+    min-inline-size: 0;
+  }
+
+  .skeletonCol {
+    flex: 1 1 auto;
+    min-inline-size: 0;
   }
 
   .shellGrid {
@@ -859,6 +1100,52 @@
     border-block-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
   }
 
+  @container (width < 56rem) {
+    .shellGrid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .railInner {
+      gap: var(--bound-space-3);
+    }
+
+    .railHeader {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding-block-end: var(--bound-space-2);
+    }
+
+    .railNav {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .railFooter {
+      display: none;
+    }
+  }
+
+  @container (width < 46rem) {
+    .showcaseGrid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .formColumns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @container (width < 40rem) {
+    .railNav {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kpiGrid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
   @media (width < 64rem) {
     .shellGrid {
       grid-template-columns: minmax(0, 1fr);
@@ -919,8 +1206,13 @@
   }
 
   @media (width < 40rem) {
-    .stageToolbar {
+    .presetStrip,
+    .inspectorRail {
       padding: var(--bound-space-3);
+    }
+
+    .previewFrameBar {
+      padding: var(--bound-space-2) var(--bound-space-3);
     }
 
     .toolbarLabel {
@@ -964,7 +1256,8 @@
   }
 
   @media (forced-colors: active) {
-    .stageToolbar,
+    .presetStrip,
+    .inspectorRail,
     .appFrame,
     .tokenCode,
     .emptyState,

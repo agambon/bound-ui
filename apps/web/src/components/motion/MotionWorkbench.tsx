@@ -172,7 +172,9 @@ export function MotionWorkbench() {
           <p className={styles.lead}>
             Pick a whole-system preset or tune all four motion tiers live on real components.
             Springs compile into native CSS <code>linear()</code> curves, and every change verifies
-            against build-time guardrails. <Link href="/docs/#motion">Read the motion rules</Link>.
+            against build-time guardrails.{' '}
+            <Link href="/create/">Combine with colors and type in Create</Link> or{' '}
+            <Link href="/docs/#motion">read the motion rules</Link>.
           </p>
         </div>
         <div className={styles.headActions}>

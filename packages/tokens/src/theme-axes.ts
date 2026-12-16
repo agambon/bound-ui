@@ -1,11 +1,18 @@
 import type { DensityMode } from './index.js';
 import type { SpringParams } from './motion-solver.js';
+import { hexToOklch, normalizeHue, round3 } from './oklch-math.js';
 import type { AccentRecipe, NeutralBaseId } from './theme-palettes.js';
 
 export const RADIUS_PRESET_IDS = ['sharp', 'crisp', 'balanced', 'soft', 'pill'] as const;
 export type RadiusPresetId = (typeof RADIUS_PRESET_IDS)[number];
 
-export const TYPOGRAPHY_PRESET_IDS = ['sans', 'editorial', 'technical', 'geometric'] as const;
+export const TYPOGRAPHY_PRESET_IDS = [
+  'sans',
+  'system',
+  'editorial',
+  'technical',
+  'geometric',
+] as const;
 export type TypographyPresetId = (typeof TYPOGRAPHY_PRESET_IDS)[number];
 
 export const MOTION_FEEL_IDS = [
@@ -133,49 +140,90 @@ export interface TypographyPresetSpec {
   readonly label: string;
   readonly displayStack: readonly string[];
   readonly displayCss: string;
+  readonly bodyStack: readonly string[];
+  readonly bodyCss: string;
   readonly weightBold: number;
   readonly weightSemibold: number;
   readonly trackingTightRem: number;
 }
 
+const SYSTEM_UI_STACK = [
+  'system-ui',
+  '-apple-system',
+  'BlinkMacSystemFont',
+  'Segoe UI',
+  'sans-serif',
+] as const;
+const SYSTEM_UI_CSS = "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+
 export const TYPOGRAPHY_PRESETS: readonly TypographyPresetSpec[] = [
   {
     id: 'sans',
-    label: 'Sans',
+    label: 'Sans (Overused Grotesk)',
     displayStack: ['Overused Grotesk', 'system-ui', '-apple-system', 'sans-serif'],
     displayCss: "'Overused Grotesk', system-ui, -apple-system, sans-serif",
+    bodyStack: ['Overused Grotesk', 'system-ui', '-apple-system', 'sans-serif'],
+    bodyCss: "'Overused Grotesk', system-ui, -apple-system, sans-serif",
+    weightBold: 700,
+    weightSemibold: 600,
+    trackingTightRem: -0.02,
+  },
+  {
+    id: 'system',
+    label: 'System UI (zero web fonts)',
+    displayStack: [...SYSTEM_UI_STACK],
+    displayCss: SYSTEM_UI_CSS,
+    bodyStack: [...SYSTEM_UI_STACK],
+    bodyCss: SYSTEM_UI_CSS,
     weightBold: 700,
     weightSemibold: 600,
     trackingTightRem: -0.02,
   },
   {
     id: 'editorial',
-    label: 'Editorial',
+    label: 'Editorial (Newsreader + UI Sans)',
     displayStack: ['Newsreader', 'Georgia', 'Iowan Old Style', 'Palatino Linotype', 'serif'],
     displayCss: "'Newsreader', Georgia, 'Iowan Old Style', 'Palatino Linotype', serif",
+    bodyStack: [...SYSTEM_UI_STACK],
+    bodyCss: SYSTEM_UI_CSS,
     weightBold: 600,
     weightSemibold: 600,
     trackingTightRem: -0.02,
   },
   {
     id: 'technical',
-    label: 'Technical',
+    label: 'Technical (Mono + UI Sans)',
     displayStack: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
     displayCss: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+    bodyStack: [...SYSTEM_UI_STACK],
+    bodyCss: SYSTEM_UI_CSS,
     weightBold: 600,
     weightSemibold: 600,
     trackingTightRem: -0.03,
   },
   {
     id: 'geometric',
-    label: 'Geometric',
+    label: 'Geometric (Light display)',
     displayStack: ['Overused Grotesk', 'system-ui', '-apple-system', 'sans-serif'],
     displayCss: "'Overused Grotesk', system-ui, -apple-system, sans-serif",
+    bodyStack: ['Overused Grotesk', 'system-ui', '-apple-system', 'sans-serif'],
+    bodyCss: "'Overused Grotesk', system-ui, -apple-system, sans-serif",
     weightBold: 500,
     weightSemibold: 500,
     trackingTightRem: -0.025,
   },
 ];
+
+/** Converts a brand `#hex` color into an OKLCH AccentRecipe (achromatic colors map to `mono`). */
+export function hexToAccentRecipe(hex: string): AccentRecipe | undefined {
+  const oklch = hexToOklch(hex);
+  if (!oklch) return undefined;
+  if (oklch.c < 0.025) return { mode: 'mono' };
+  const chroma = round3(
+    Math.min(ACCENT_CHROMA_RANGE.max, Math.max(ACCENT_CHROMA_RANGE.min, oklch.c)),
+  );
+  return { mode: 'color', hue: normalizeHue(oklch.h), chroma };
+}
 
 export interface MotionFeelSpec {
   readonly id: MotionFeelId;
@@ -198,17 +246,17 @@ export const MOTION_FEELS: readonly MotionFeelSpec[] = [
   {
     id: 'crisp',
     label: 'Crisp (default)',
-    shortLabel: 'Crisp 280ms',
-    overlays: { stiffness: 380, damping: 28, mass: 1 },
-    controls: { stiffness: 520, damping: 32, mass: 1 },
+    shortLabel: 'Crisp 330ms',
+    overlays: { stiffness: 380, damping: 26, mass: 1 },
+    controls: { stiffness: 520, damping: 30, mass: 1 },
     fastMs: 120,
     baseMs: 200,
     slowMs: 320,
     staggerMs: 40,
     distanceSmPx: 4,
     distanceMdPx: 12,
-    spinnerMs: 750,
-    ambientMs: 1500,
+    spinnerMs: 700,
+    ambientMs: 1400,
   },
   {
     id: 'snappy',

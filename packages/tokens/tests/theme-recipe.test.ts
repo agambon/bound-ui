@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { buildTokens } from '../src/build/build-tokens.js';
+import { runConsumerTokensBuild } from '../src/build/run-consumer-build.js';
 import {
   ACCENT_STOPS,
   MOTION_FEEL_IDS,
@@ -13,6 +14,9 @@ import {
   compileThemeRecipe,
   decodeThemePreset,
   encodeThemePreset,
+  getMotionFeel,
+  hexToAccentRecipe,
+  hexToOklch,
   parseThemeJsonFile,
   recipesEqual,
 } from '../src/theme-recipe.js';
@@ -90,7 +94,7 @@ describe('composable 6-axis OKLCH theme recipe engine', () => {
     expect(NEUTRAL_BASE_IDS).toHaveLength(6);
     expect(ACCENT_STOPS).toHaveLength(10);
     expect(RADIUS_PRESET_IDS).toHaveLength(5);
-    expect(TYPOGRAPHY_PRESET_IDS).toHaveLength(4);
+    expect(TYPOGRAPHY_PRESET_IDS).toHaveLength(5);
     expect(MOTION_FEEL_IDS).toHaveLength(6);
   });
 
@@ -141,5 +145,106 @@ describe('composable 6-axis OKLCH theme recipe engine', () => {
         overrides: { Light: {} } as unknown as Parameters<typeof buildTokens>[0]['overrides'],
       }),
     ).rejects.toThrow(/Unknown overrides key "Light"/);
+  });
+
+  it('keeps the crisp motion feel synced with shipped motion.tokens.json', () => {
+    const rawMotion = JSON.parse(
+      fs.readFileSync(
+        path.resolve(import.meta.dirname, '../src/protected/motion.tokens.json'),
+        'utf8',
+      ),
+    ) as {
+      duration: Record<string, { $value: { value: number } }>;
+      ease: Record<
+        string,
+        { $extensions: { 'bound.spring': { stiffness: number; damping: number; mass: number } } }
+      >;
+      motion: Record<string, { $value: { value: number } }>;
+    };
+    const crisp = getMotionFeel('crisp');
+    expect(crisp.overlays).toEqual(rawMotion.ease['spring']!.$extensions['bound.spring']);
+    expect(crisp.controls).toEqual(rawMotion.ease['spring-snappy']!.$extensions['bound.spring']);
+    expect(crisp.fastMs).toBe(rawMotion.duration['fast']!.$value.value);
+    expect(crisp.baseMs).toBe(rawMotion.duration['base']!.$value.value);
+    expect(crisp.slowMs).toBe(rawMotion.duration['slow']!.$value.value);
+    expect(crisp.staggerMs).toBe(rawMotion.duration['stagger']!.$value.value);
+    expect(crisp.spinnerMs).toBe(rawMotion.duration['spinner']!.$value.value);
+    expect(crisp.ambientMs).toBe(rawMotion.duration['ambient']!.$value.value);
+    expect(crisp.distanceSmPx).toBe(rawMotion.motion['distance-sm']!.$value.value);
+    expect(crisp.distanceMdPx).toBe(rawMotion.motion['distance-md']!.$value.value);
+  });
+
+  it('layers --motion motion.tokens.json over --theme bound.theme.json and rejects invalid motion files', async () => {
+    const cwd = makeTempDir('bound-theme-motion-');
+    const compiled = compileThemeRecipe(THEME_PRESETS[1]!.recipe);
+    fs.writeFileSync(
+      path.join(cwd, 'bound.theme.json'),
+      JSON.stringify(compiled.themeJson, null, 2),
+      'utf8',
+    );
+    const customMotion = JSON.parse(
+      fs.readFileSync(
+        path.resolve(import.meta.dirname, '../src/protected/motion.tokens.json'),
+        'utf8',
+      ),
+    ) as { duration: { fast: { $value: { value: number; unit: string } } } };
+    customMotion.duration.fast.$value = { value: 90, unit: 'ms' };
+    fs.writeFileSync(
+      path.join(cwd, 'motion.tokens.json'),
+      JSON.stringify(customMotion, null, 2),
+      'utf8',
+    );
+
+    const built = await runConsumerTokensBuild({
+      cwd,
+      themeFile: 'bound.theme.json',
+      motionFile: 'motion.tokens.json',
+      outDir: 'out',
+      updateConfig: false,
+    });
+    expect(built.motionProofResult.proofs.every((proof) => proof.passed)).toBe(true);
+    const css = fs.readFileSync(path.join(cwd, 'out', 'tokens.css'), 'utf8');
+    expect(css).toContain('--_bound-full-duration-fast: 90ms;');
+
+    fs.writeFileSync(path.join(cwd, 'bad-motion.json'), JSON.stringify({ hello: 'world' }), 'utf8');
+    await expect(
+      runConsumerTokensBuild({
+        cwd,
+        motionFile: 'bad-motion.json',
+        outDir: 'out-bad',
+        updateConfig: false,
+      }),
+    ).rejects.toThrow(/Invalid --motion file/);
+
+    await expect(
+      runConsumerTokensBuild({
+        cwd,
+        themeFile: 'bound.theme.json',
+        overridesFile: 'bad-motion.json',
+        outDir: 'out-conflict',
+        updateConfig: false,
+      }),
+    ).rejects.toThrow(/Cannot combine --theme and --overrides/);
+  });
+
+  it('converts hex colors to OKLCH AccentRecipe and emits paired --bound-font-sans stacks', () => {
+    expect(hexToOklch('not-a-color')).toBeUndefined();
+    const cobalt = hexToOklch('#2563eb');
+    expect(cobalt).toBeDefined();
+    expect(cobalt!.h).toBeGreaterThan(245);
+    expect(cobalt!.h).toBeLessThan(275);
+
+    const accent = hexToAccentRecipe('#6E56CF');
+    expect(accent?.mode).toBe('color');
+    expect(hexToAccentRecipe('#18181b')).toEqual({ mode: 'mono' });
+    expect(hexToAccentRecipe('#fff')).toEqual({ mode: 'mono' });
+
+    const compiled = compileThemeRecipe({
+      ...THEME_PRESETS[0]!.recipe,
+      typography: 'system',
+    });
+    expect(compiled.geometryVars['--bound-font-sans']).toContain('system-ui');
+    expect(compiled.geometryVars['--bound-font-display']).toContain('system-ui');
+    expect(compiled.cssText).toContain('--bound-font-sans:');
   });
 });

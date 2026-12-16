@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Badge, Button, Dialog, Tabs, useToast } from '@boundui/ui';
+import { Badge, Button, Dialog, Link, Tabs, useToast } from '@boundui/ui';
 import { THEME_META, THEME_MODES } from '@boundui/contracts/literals';
 import { useCopyToClipboard } from '../lib/clipboard';
 import { downloadTextFile } from '../lib/download';
 import { MANIFEST } from '../lib/tokens';
+import { trackEvent } from '../lib/track-event';
 import {
   encodeThemePreset,
   getMotionFeel,
@@ -32,7 +33,11 @@ const TAILWIND_AND_FIGMA_SNIPPET = `/* 1. App entry CSS (Tailwind v4 + Bound UI)
 /* 2. Compile bound.theme.json with all ${CONTRAST_PAIR_COUNT} contrast pairs and ${MOTION_PROOF_COUNT} motion proofs */
 npx @boundui/cli tokens build --theme bound.theme.json --out src/styles/bound-tokens
 
-/* 3. Figma Variables / Tokens Studio sync */
+/* 3. Optional custom brand fonts (--bound-font-sans and --bound-font-display) */
+/* Swap typography stacks in bound.theme.json (or primitives.tokens.json in a fork), */
+/* then re-run tokens build so every component inherits your display and UI body fonts. */
+
+/* 4. Figma Variables / Tokens Studio sync */
 /* Import the generated tokens.dtcg.json (or bound.theme.json) via Tokens Studio */
 /* or Figma's native W3C DTCG Variables importer. A Figma component kit is not included yet. */`;
 
@@ -53,7 +58,8 @@ export function BrandTokensDialog({ open, onOpenChange, label, compiled }: Brand
     setCopiedKey(null);
   }, [presetCode, open]);
 
-  const handleCopy = async (key: string, text: string, title: string) => {
+  const handleCopy = async (key: 'json' | 'css' | 'bridge', text: string, title: string) => {
+    trackEvent('brand_accent_export', { format: key, action: 'copy' });
     const ok = await copy(text, {
       successTitle: title,
       successDescription: `Preset ${presetCode} copied to clipboard.`,
@@ -64,7 +70,8 @@ export function BrandTokensDialog({ open, onOpenChange, label, compiled }: Brand
     }
   };
 
-  const handleDownload = (filename: string, text: string) => {
+  const handleDownload = (format: 'json' | 'css', filename: string, text: string) => {
+    trackEvent('brand_accent_export', { format, action: 'download' });
     downloadTextFile(filename, text);
     toast({
       title: `Downloaded ${filename}`,
@@ -102,7 +109,10 @@ export function BrandTokensDialog({ open, onOpenChange, label, compiled }: Brand
         </div>
         <p className={styles.tokenDialogNote}>
           Preset ID: <code>{presetCode}</code>. Full {CONTRAST_PAIR_COUNT}-pair WCAG and{' '}
-          {MOTION_PROOF_COUNT}-proof motion verification runs during the CLI build.
+          {MOTION_PROOF_COUNT}-proof motion verification runs during the CLI build. Need custom
+          spring physics beyond the 6 presets?{' '}
+          <Link href={`/motion/?preset=${compiled.recipe.motionFeel}`}>Tune in Motion</Link> and
+          pass <code>--motion motion.tokens.json</code>.
         </p>
 
         <Tabs
@@ -120,7 +130,7 @@ export function BrandTokensDialog({ open, onOpenChange, label, compiled }: Brand
                     <Button
                       variant="primary"
                       size="sm"
-                      onClick={() => handleDownload('bound.theme.json', themeJsonText)}
+                      onClick={() => handleDownload('json', 'bound.theme.json', themeJsonText)}
                     >
                       Download bound.theme.json
                     </Button>
@@ -158,7 +168,7 @@ export function BrandTokensDialog({ open, onOpenChange, label, compiled }: Brand
                     <Button
                       variant="primary"
                       size="sm"
-                      onClick={() => handleDownload('tokens.css', compiled.cssText)}
+                      onClick={() => handleDownload('css', 'tokens.css', compiled.cssText)}
                     >
                       Download tokens.css
                     </Button>

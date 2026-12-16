@@ -1,5 +1,15 @@
-import { useState } from 'react';
-import { Badge, Button, Select, Slider, ToggleGroup, type ToggleGroupOption } from '@boundui/ui';
+import { useEffect, useState, type CSSProperties } from 'react';
+import {
+  Badge,
+  Button,
+  Field,
+  Input,
+  Link,
+  Select,
+  Slider,
+  ToggleGroup,
+  type ToggleGroupOption,
+} from '@boundui/ui';
 import {
   DENSITY_MODES,
   DIRECTIONS,
@@ -9,6 +19,7 @@ import {
   type DensityMode,
   type Direction,
   type MotionMode,
+  type ThemeMode,
 } from '@boundui/contracts/literals';
 import { DENSITY_OPTIONS, DIRECTION_OPTIONS, MOTION_OPTIONS } from '../lib/stage-controls';
 import { pick } from './specimens/options';
@@ -21,92 +32,151 @@ import {
   RADIUS_PRESETS,
   THEME_PRESETS,
   TYPOGRAPHY_PRESETS,
+  compileThemeRecipe,
+  hexToAccentRecipe,
+  oklchToHex,
   type CompiledThemeRecipe,
-  type DemoLayoutOptions,
   type MotionFeelId,
   type NeutralBaseId,
   type RadiusPresetId,
+  type ThemePresetId,
   type ThemePresetSpec,
   type ThemeRecipe,
   type TypographyPresetId,
-  type WorkspaceRailStyle,
 } from './workspace-brand-skins';
 import styles from './WorkspacePreview.module.css';
 
-const RAIL_OPTIONS: readonly ToggleGroupOption[] = [
-  { value: 'panel', label: 'Panel' },
-  { value: 'floating', label: 'Floating' },
-  { value: 'inverted', label: 'Inverted' },
+export type PreviewCanvasTab = 'workspace' | 'forms' | 'charts';
+
+const CANVAS_TAB_OPTIONS: readonly ToggleGroupOption[] = [
+  { value: 'workspace', label: 'Workspace' },
+  { value: 'forms', label: 'Forms & Controls' },
+  { value: 'charts', label: 'Charts & Alerts' },
 ];
 
-const QUOTA_CARD_OPTIONS: readonly ToggleGroupOption[] = [
-  { value: 'standard', label: 'Standard' },
-  { value: 'inverted', label: 'Inverted card' },
-];
+const PREVIEW_THEME_OPTIONS = THEME_MODES.map((mode) => ({
+  value: mode,
+  label: THEME_META[mode].shortLabel,
+}));
 
 const RADIUS_SELECT_OPTIONS = RADIUS_PRESETS.map((r) => ({ value: r.id, label: r.label }));
 const TYPOGRAPHY_SELECT_OPTIONS = TYPOGRAPHY_PRESETS.map((t) => ({ value: t.id, label: t.label }));
 const MOTION_FEEL_SELECT_OPTIONS = MOTION_FEELS.map((m) => ({ value: m.id, label: m.label }));
 
-function StageToggle({
-  label,
-  options,
-  value,
-  onChange,
-  stacked = false,
-}: {
-  label: string;
-  options: readonly ToggleGroupOption[];
-  value: string;
-  onChange: (next: string) => void;
-  stacked?: boolean;
-}) {
+const PRESET_SWATCHES: Readonly<Record<ThemePresetId, { neutralHex: string; accentHex: string }>> =
+  Object.fromEntries(
+    THEME_PRESETS.map((preset) => {
+      const compiled = compileThemeRecipe(preset.recipe);
+      const neutralHex = oklchToHex(compiled.surfaces.light.subtle);
+      const accentHex = oklchToHex(compiled.accents.light.tokens['--bound-action-primary-bg']);
+      return [preset.id, { neutralHex, accentHex }];
+    }),
+  ) as Readonly<Record<ThemePresetId, { neutralHex: string; accentHex: string }>>;
+
+interface CreatePresetStripProps {
+  readonly matchedPreset: ThemePresetSpec | undefined;
+  readonly onSelectPreset: (preset: ThemePresetSpec) => void;
+}
+
+/** Compact single-row starter preset ribbon with dual-tone swatches. */
+export function CreatePresetStrip({ matchedPreset, onSelectPreset }: CreatePresetStripProps) {
   return (
-    <div className={stacked ? styles.stackedToggle : styles.toolbarItem}>
-      <span
-        className={stacked ? styles.stackedToggleLabel : styles.toolbarLabel}
-        aria-hidden="true"
-      >
-        {label}
-      </span>
-      <ToggleGroup
-        label={label}
-        size="sm"
-        options={options}
-        value={value}
-        onValueChange={onChange}
-      />
+    <div className={styles.presetStrip} role="region" aria-label="Starter presets">
+      <div className={styles.presetStripTop}>
+        <div className={styles.brandPicker}>
+          <span className={styles.toolbarLabel} id="create-preset-label">
+            Starter presets
+          </span>
+          <div className={styles.brandButtons} role="group" aria-labelledby="create-preset-label">
+            {THEME_PRESETS.map((entry) => {
+              const isSelected = matchedPreset?.id === entry.id;
+              const swatch = PRESET_SWATCHES[entry.id];
+              return (
+                <Button
+                  key={entry.id}
+                  variant={isSelected ? 'primary' : 'secondary'}
+                  size="sm"
+                  ariaPressed={isSelected}
+                  onClick={() => onSelectPreset(entry)}
+                >
+                  <span className={styles.chipContent}>
+                    <span
+                      className={styles.presetDot}
+                      style={
+                        {
+                          '--swatch-bg': swatch.neutralHex,
+                          '--swatch-accent': swatch.accentHex,
+                        } as CSSProperties
+                      }
+                      aria-hidden="true"
+                    />
+                    <span>{entry.label}</span>
+                  </span>
+                </Button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <p className={styles.brandNote}>
+        {matchedPreset
+          ? matchedPreset.description
+          : 'Custom theme. Every combination checks WCAG contrast across all four themes and follows the motion guardrails.'}
+      </p>
     </div>
   );
 }
 
-interface WorkspaceStageToolbarProps {
+interface CreateInspectorRailProps {
   readonly recipe: ThemeRecipe;
   readonly compiled: CompiledThemeRecipe;
-  readonly matchedPreset: ThemePresetSpec | undefined;
-  readonly isDefaultRecipe: boolean;
-  readonly onSelectPreset: (preset: ThemePresetSpec) => void;
+  readonly previewTheme: ThemeMode;
+  readonly mobileAxesOpen: boolean;
   readonly onChangeRecipe: (patch: Partial<ThemeRecipe>) => void;
-  readonly onReset: () => void;
-  readonly onCopyLink: () => void;
-  readonly onExportTokens: () => void;
 }
 
-export function WorkspaceStageToolbar({
+/** Sticky desktop inspector rail exposing all 6 exported token axes with swatches and brand hex input. */
+export function CreateInspectorRail({
   recipe,
   compiled,
-  matchedPreset,
-  isDefaultRecipe,
-  onSelectPreset,
+  previewTheme,
+  mobileAxesOpen,
   onChangeRecipe,
-  onReset,
-  onCopyLink,
-  onExportTokens,
-}: WorkspaceStageToolbarProps) {
-  const [mobileAxesOpen, setMobileAxesOpen] = useState(false);
+}: CreateInspectorRailProps) {
   const isMono = recipe.accent.mode === 'mono';
   const currentHue = recipe.accent.mode === 'color' ? recipe.accent.hue : 224;
   const currentChroma = recipe.accent.mode === 'color' ? recipe.accent.chroma : 0.14;
+  const solvedAccentHex = oklchToHex(
+    compiled.accents[previewTheme].tokens['--bound-action-primary-bg'],
+  );
+
+  const [hexDraft, setHexDraft] = useState(solvedAccentHex);
+  const [hexError, setHexError] = useState<string | undefined>(undefined);
+  const [hexFocused, setHexFocused] = useState(false);
+
+  useEffect(() => {
+    if (!hexFocused) {
+      setHexDraft(solvedAccentHex);
+      setHexError(undefined);
+    }
+  }, [solvedAccentHex, hexFocused]);
+
+  const applyHexValue = (raw: string, commit: boolean) => {
+    setHexDraft(raw);
+    const trimmed = raw.trim();
+    const parsed = hexToAccentRecipe(trimmed);
+    if (parsed) {
+      setHexError(undefined);
+      onChangeRecipe({ accent: parsed });
+      return;
+    }
+    if (commit && trimmed.length > 0) {
+      setHexError('Enter a 3- or 6-digit hex color, like #2563eb.');
+    } else if (trimmed.length === 0) {
+      setHexError(undefined);
+    }
+  };
 
   const isStopSelected = (stop: (typeof ACCENT_STOPS)[number]): boolean => {
     if (stop.accent.mode === 'mono') return recipe.accent.mode === 'mono';
@@ -118,253 +188,263 @@ export function WorkspaceStageToolbar({
   };
 
   return (
-    <div className={styles.stageToolbar} role="region" aria-label="Theme recipe controls">
-      <div className={styles.brandRow}>
-        <div className={styles.recipeCardHeading}>
-          <span className={styles.axisTitle}>
-            Theme recipe (exported to <code>bound.theme.json</code>)
-          </span>
-          <div className={styles.mobileAxesToggle}>
-            <Button
-              variant="secondary"
-              size="sm"
-              ariaPressed={mobileAxesOpen}
-              onClick={() => setMobileAxesOpen((open) => !open)}
-            >
-              {mobileAxesOpen ? 'Hide token controls' : 'Customize tokens'}
-            </Button>
-          </div>
+    <aside
+      className={styles.inspectorRail}
+      data-mobile-open={mobileAxesOpen ? 'true' : 'false'}
+      aria-label="Theme recipe controls"
+    >
+      <div className={styles.railSection}>
+        <div className={styles.axisHeader}>
+          <span className={styles.axisTitle}>1. Neutral base</span>
+          <span className={styles.axisMeta}>4-theme surfaces</span>
         </div>
-        <div className={styles.presetHeaderRow}>
-          <div className={styles.brandPicker}>
-            <span className={styles.toolbarLabel} id="create-preset-label">
-              Starter presets
-            </span>
-            <div className={styles.brandButtons} role="group" aria-labelledby="create-preset-label">
-              {THEME_PRESETS.map((entry) => {
-                const isSelected = matchedPreset?.id === entry.id;
-                return (
-                  <Button
-                    key={entry.id}
-                    variant={isSelected ? 'primary' : 'secondary'}
-                    size="sm"
-                    ariaPressed={isSelected}
-                    onClick={() => onSelectPreset(entry)}
-                  >
-                    {entry.label}
-                  </Button>
-                );
-              })}
-            </div>
-          </div>
-          <div className={styles.workbenchActionRow}>
-            {!isDefaultRecipe ? (
-              <Button variant="ghost" size="sm" onClick={onReset}>
-                Reset
+        <div className={styles.neutralGrid} role="group" aria-label="Neutral base palette">
+          {NEUTRAL_BASES.map((base) => {
+            const selected = recipe.neutral === base.id;
+            return (
+              <Button
+                key={base.id}
+                variant={selected ? 'primary' : 'secondary'}
+                size="sm"
+                fullWidth
+                ariaPressed={selected}
+                onClick={() => onChangeRecipe({ neutral: base.id as NeutralBaseId })}
+              >
+                <span className={styles.chipContent}>
+                  <span
+                    className={styles.swatchDot}
+                    style={{ '--swatch-bg': base.swatchHex } as CSSProperties}
+                    aria-hidden="true"
+                  />
+                  <span>{base.label}</span>
+                </span>
               </Button>
-            ) : null}
-            <Button variant="secondary" size="sm" onClick={onCopyLink}>
-              Copy preset link
-            </Button>
-            <Button variant="primary" size="sm" onClick={onExportTokens}>
-              Export theme
-            </Button>
-          </div>
+            );
+          })}
         </div>
-        <p className={styles.brandNote}>
-          {matchedPreset
-            ? matchedPreset.description
-            : 'Custom theme. Every combination checks WCAG contrast across all four themes and follows the motion guardrails.'}
-        </p>
       </div>
 
-      <div
-        className={styles.recipeGrid}
-        data-mobile-open={mobileAxesOpen ? 'true' : 'false'}
-        role="region"
-        aria-label="Theme recipe axes (tokens)"
-      >
-        <div className={styles.recipeSection}>
-          <div className={styles.axisHeader}>
-            <span className={styles.axisTitle}>1. Neutral base</span>
-            <span className={styles.axisMeta}>Surfaces, borders, and text across 4 themes</span>
-          </div>
-          <div className={styles.chipRow} role="group" aria-label="Neutral base palette">
-            {NEUTRAL_BASES.map((base) => {
-              const selected = recipe.neutral === base.id;
-              return (
-                <Button
-                  key={base.id}
-                  variant={selected ? 'primary' : 'secondary'}
-                  size="sm"
-                  ariaPressed={selected}
-                  onClick={() => onChangeRecipe({ neutral: base.id as NeutralBaseId })}
-                >
-                  {base.label}
-                </Button>
-              );
-            })}
+      <div className={styles.railSection}>
+        <div className={styles.axisHeader}>
+          <span className={styles.axisTitle}>2. Brand accent</span>
+          <span className={styles.axisMeta}>Auto-solved WCAG</span>
+        </div>
+
+        <div className={styles.hexRow}>
+          <span
+            className={styles.hexPreviewSwatch}
+            style={{ '--swatch-bg': solvedAccentHex } as CSSProperties}
+            aria-hidden="true"
+          />
+          <div
+            className={styles.hexInputWrap}
+            onFocus={() => setHexFocused(true)}
+            onBlur={() => {
+              setHexFocused(false);
+              if (hexDraft.trim() === '') {
+                setHexDraft(solvedAccentHex);
+                setHexError(undefined);
+              } else {
+                applyHexValue(hexDraft, true);
+              }
+            }}
+          >
+            <Field error={hexError}>
+              <Input
+                label="Brand hex"
+                labelHidden
+                placeholder="#2563eb"
+                value={hexDraft}
+                onValueChange={(value) => applyHexValue(value, false)}
+              />
+            </Field>
           </div>
         </div>
 
-        <div className={styles.recipeSection}>
-          <div className={styles.axisHeader}>
-            <span className={styles.axisTitle}>2. Brand accent</span>
-            <span className={styles.axisMeta}>
-              10 curated stops or continuous OKLCH sliders (auto-solved for WCAG AA/AAA)
-            </span>
+        <div className={styles.accentGrid} role="group" aria-label="Curated accent stops">
+          {ACCENT_STOPS.map((stop) => {
+            const selected = isStopSelected(stop);
+            return (
+              <Button
+                key={stop.id}
+                variant={selected ? 'primary' : 'secondary'}
+                size="sm"
+                fullWidth
+                ariaPressed={selected}
+                onClick={() => onChangeRecipe({ accent: stop.accent })}
+              >
+                <span className={styles.chipContent}>
+                  <span
+                    className={styles.swatchDot}
+                    style={{ '--swatch-bg': stop.swatchHex } as CSSProperties}
+                    aria-hidden="true"
+                  />
+                  <span>{stop.label}</span>
+                </span>
+              </Button>
+            );
+          })}
+        </div>
+
+        {!isMono ? (
+          <div className={styles.railSliders}>
+            <Slider
+              label="Accent hue"
+              min={ACCENT_HUE_RANGE.min}
+              max={ACCENT_HUE_RANGE.max}
+              step={ACCENT_HUE_RANGE.step}
+              value={currentHue}
+              formatValue={(v) => `${Math.round(v)}°`}
+              onValueChange={(hue) =>
+                onChangeRecipe({ accent: { mode: 'color', hue, chroma: currentChroma } })
+              }
+            />
+            <Slider
+              label="Accent chroma"
+              min={ACCENT_CHROMA_RANGE.min}
+              max={ACCENT_CHROMA_RANGE.max}
+              step={ACCENT_CHROMA_RANGE.step}
+              value={currentChroma}
+              formatValue={(v) => v.toFixed(3)}
+              onValueChange={(chroma) =>
+                onChangeRecipe({ accent: { mode: 'color', hue: currentHue, chroma } })
+              }
+            />
           </div>
-          <div className={styles.chipRow} role="group" aria-label="Curated accent stops">
-            {ACCENT_STOPS.map((stop) => {
-              const selected = isStopSelected(stop);
-              return (
-                <Button
-                  key={stop.id}
-                  variant={selected ? 'primary' : 'secondary'}
-                  size="sm"
-                  ariaPressed={selected}
-                  onClick={() => onChangeRecipe({ accent: stop.accent })}
-                >
-                  {stop.label}
-                </Button>
-              );
-            })}
-          </div>
-          {!isMono ? (
-            <div className={styles.sliderPair}>
-              <Slider
-                label="Accent hue"
-                min={ACCENT_HUE_RANGE.min}
-                max={ACCENT_HUE_RANGE.max}
-                step={ACCENT_HUE_RANGE.step}
-                value={currentHue}
-                formatValue={(v) => `${Math.round(v)}°`}
-                onValueChange={(hue) =>
-                  onChangeRecipe({ accent: { mode: 'color', hue, chroma: currentChroma } })
-                }
-              />
-              <Slider
-                label="Accent chroma"
-                min={ACCENT_CHROMA_RANGE.min}
-                max={ACCENT_CHROMA_RANGE.max}
-                step={ACCENT_CHROMA_RANGE.step}
-                value={currentChroma}
-                formatValue={(v) => v.toFixed(3)}
-                onValueChange={(chroma) =>
-                  onChangeRecipe({ accent: { mode: 'color', hue: currentHue, chroma } })
-                }
-              />
-            </div>
-          ) : (
-            <p className={styles.monoHint}>
-              Monochrome accent active: dark primary buttons on light surfaces and light primary
-              buttons on dark surfaces. Pick any color stop above to return to hue and chroma
-              sliders.
-            </p>
-          )}
-          <div className={styles.proofStrip} aria-label="Four-theme WCAG contrast proof status">
+        ) : (
+          <p className={styles.monoHint}>
+            Monochrome CTA active. Pick a color stop or paste a #hex color above for hue and chroma
+            sliders.
+          </p>
+        )}
+
+        <div className={styles.proofBlock} aria-label="Four-theme WCAG contrast proof status">
+          <div className={styles.proofHeaderRow}>
             <Badge tone={compiled.allThemesPassContrast ? 'success' : 'danger'}>
               {compiled.allThemesPassContrast ? 'All 4 themes pass WCAG' : 'Contrast warning'}
             </Badge>
+          </div>
+          <div className={styles.proofGrid}>
             {THEME_MODES.map((mode) => {
               const solved = compiled.accents[mode];
               return (
                 <span key={mode} className={styles.proofChip}>
-                  <strong>{THEME_META[mode].shortLabel}</strong> {solved.primaryContrast.toFixed(1)}
-                  :1 ({solved.primaryGrade})
+                  <strong>{THEME_META[mode].shortLabel}</strong>
+                  <span>
+                    {solved.primaryContrast.toFixed(1)}:1 ({solved.primaryGrade})
+                  </span>
                 </span>
               );
             })}
           </div>
         </div>
+      </div>
 
-        <div className={styles.selectRow}>
-          <Select
-            label="3. Corner radius"
-            options={RADIUS_SELECT_OPTIONS}
-            value={recipe.radius}
-            onValueChange={(value) => onChangeRecipe({ radius: value as RadiusPresetId })}
-          />
-          <Select
-            label="4. Typography"
-            options={TYPOGRAPHY_SELECT_OPTIONS}
-            value={recipe.typography}
-            onValueChange={(value) => onChangeRecipe({ typography: value as TypographyPresetId })}
-          />
+      <div className={styles.railSection}>
+        <Select
+          label="3. Corner radius"
+          options={RADIUS_SELECT_OPTIONS}
+          value={recipe.radius}
+          onValueChange={(value) => onChangeRecipe({ radius: value as RadiusPresetId })}
+        />
+        <Select
+          label="4. Typography"
+          options={TYPOGRAPHY_SELECT_OPTIONS}
+          value={recipe.typography}
+          onValueChange={(value) => onChangeRecipe({ typography: value as TypographyPresetId })}
+        />
+        <div className={styles.motionSelectCol}>
           <Select
             label="5. Motion feel"
             options={MOTION_FEEL_SELECT_OPTIONS}
             value={recipe.motionFeel}
             onValueChange={(value) => onChangeRecipe({ motionFeel: value as MotionFeelId })}
           />
-          <StageToggle
+          <p className={styles.axisHelper}>
+            Need custom springs?{' '}
+            <Link href={`/motion/?preset=${recipe.motionFeel}`}>Tune in Motion</Link>
+          </p>
+        </div>
+        <div className={styles.stackedToggle}>
+          <span className={styles.stackedToggleLabel} aria-hidden="true">
+            6. Density
+          </span>
+          <ToggleGroup
             label="6. Density"
-            stacked
+            size="sm"
             options={DENSITY_OPTIONS}
             value={recipe.density}
-            onChange={pick(DENSITY_MODES, (density: DensityMode) => onChangeRecipe({ density }))}
+            onValueChange={pick(DENSITY_MODES, (density: DensityMode) =>
+              onChangeRecipe({ density }),
+            )}
           />
         </div>
       </div>
-    </div>
+    </aside>
   );
 }
 
-interface WorkspacePreviewOptionsBarProps {
-  readonly layout: DemoLayoutOptions;
+interface WorkspacePreviewFrameBarProps {
+  readonly activeTab: PreviewCanvasTab;
+  readonly previewTheme: ThemeMode;
   readonly dir: Direction;
   readonly motion: MotionMode;
-  readonly onChangeLayout: (patch: Partial<DemoLayoutOptions>) => void;
-  readonly onSelectDir: (next: Direction) => void;
-  readonly onSelectMotion: (next: MotionMode) => void;
+  readonly onSelectTab: (tab: PreviewCanvasTab) => void;
+  readonly onSelectTheme: (theme: ThemeMode) => void;
+  readonly onSelectDir: (dir: Direction) => void;
+  readonly onSelectMotion: (motion: MotionMode) => void;
 }
 
-/** Docked above the live workspace frame to separate preview-only options from exported theme tokens. */
-export function WorkspacePreviewOptionsBar({
-  layout,
+/** Preview-window chrome bar switching live canvas views and ThemeProvider runtime axes. */
+export function WorkspacePreviewFrameBar({
+  activeTab,
+  previewTheme,
   dir,
   motion,
-  onChangeLayout,
+  onSelectTab,
+  onSelectTheme,
   onSelectDir,
   onSelectMotion,
-}: WorkspacePreviewOptionsBarProps) {
+}: WorkspacePreviewFrameBarProps) {
   return (
-    <div
-      className={styles.previewOptionsBar}
-      role="region"
-      aria-label="Preview options (not exported)"
-    >
-      <div className={styles.layoutHeader}>
-        <span className={styles.axisTitle}>Preview options (not exported)</span>
-        <span className={styles.toolbarNote}>
-          Preview how your theme behaves with different layouts, RTL, and reduced motion. These
-          options stay in your app code.
-        </span>
+    <div className={styles.previewFrameBar} role="region" aria-label="Preview canvas controls">
+      <div className={styles.previewTabsWrap}>
+        <ToggleGroup
+          label="Preview view"
+          size="sm"
+          options={CANVAS_TAB_OPTIONS}
+          value={activeTab}
+          onValueChange={(value) => {
+            if (value === 'workspace' || value === 'forms' || value === 'charts') {
+              onSelectTab(value);
+            }
+          }}
+        />
       </div>
-      <div className={styles.toolbarGroup}>
-        <StageToggle
-          label="Sidebar"
-          options={RAIL_OPTIONS}
-          value={layout.railStyle}
-          onChange={(next) => onChangeLayout({ railStyle: next as WorkspaceRailStyle })}
-        />
-        <StageToggle
-          label="Quota card"
-          options={QUOTA_CARD_OPTIONS}
-          value={layout.hybridAccentCard ? 'inverted' : 'standard'}
-          onChange={(next) => onChangeLayout({ hybridAccentCard: next === 'inverted' })}
-        />
-        <StageToggle
+
+      <div className={styles.previewAxesGroup}>
+        <div className={styles.previewThemeSelect}>
+          <Select
+            label="Preview theme"
+            labelHidden
+            options={PREVIEW_THEME_OPTIONS}
+            value={previewTheme}
+            onValueChange={pick(THEME_MODES, onSelectTheme)}
+          />
+        </div>
+        <ToggleGroup
           label="Direction"
+          size="sm"
           options={DIRECTION_OPTIONS}
           value={dir}
-          onChange={pick(DIRECTIONS, onSelectDir)}
+          onValueChange={pick(DIRECTIONS, onSelectDir)}
         />
-        <StageToggle
+        <ToggleGroup
           label="Motion mode"
+          size="sm"
           options={MOTION_OPTIONS}
           value={motion}
-          onChange={pick(MOTION_MODES, onSelectMotion)}
+          onValueChange={pick(MOTION_MODES, onSelectMotion)}
         />
       </div>
     </div>

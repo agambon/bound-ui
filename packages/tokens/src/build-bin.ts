@@ -8,6 +8,7 @@ interface ParsedArgs {
   readonly sourcesDir?: string | undefined;
   readonly overridesFile?: string | undefined;
   readonly themeFile?: string | undefined;
+  readonly motionFile?: string | undefined;
   readonly configFile?: string | undefined;
   readonly updateConfig: boolean;
 }
@@ -26,6 +27,7 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
   let sourcesDir: string | undefined;
   let overridesFile: string | undefined;
   let themeFile: string | undefined;
+  let motionFile: string | undefined;
   let configFile: string | undefined;
   let updateConfig = true;
 
@@ -45,6 +47,9 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
     } else if (arg === '--theme') {
       themeFile = readFlagValue(argv, i, arg);
       i += 1;
+    } else if (arg === '--motion') {
+      motionFile = readFlagValue(argv, i, arg);
+      i += 1;
     } else if (arg === '--config') {
       configFile = readFlagValue(argv, i, arg);
       i += 1;
@@ -57,6 +62,7 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
           '',
           'Options:',
           '  --theme <file>        Path to bound.theme.json exported from /create/ (6-axis theme recipe)',
+          '  --motion <file>       Path to motion.tokens.json exported from /motion/ (layers over --theme)',
           '  --out <dir>           Output directory for tokens.css, tokens.tailwind.css, and manifests',
           '  --sources <dir>       Custom DTCG source directory (defaults to @boundui/tokens bundled sources)',
           '  --overrides <file>    JSON file with per-source DTCG override trees',
@@ -71,7 +77,16 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
     }
   }
 
-  return { packageBuild, outDir, sourcesDir, overridesFile, themeFile, configFile, updateConfig };
+  return {
+    packageBuild,
+    outDir,
+    sourcesDir,
+    overridesFile,
+    themeFile,
+    motionFile,
+    configFile,
+    updateConfig,
+  };
 }
 
 async function loadBuildModule(): Promise<typeof import('./build/index.js')> {
@@ -114,6 +129,7 @@ async function main(): Promise<void> {
     sourcesDir: args.sourcesDir,
     overridesFile: args.overridesFile,
     themeFile: args.themeFile,
+    motionFile: args.motionFile,
     configFile: args.configFile,
     updateConfig: args.updateConfig,
   });

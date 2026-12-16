@@ -21,7 +21,7 @@ function printHelp(): void {
       'Commands:',
       '  init [--write] [--force] [--local-dir <dir>]',
       '      Initialize a Vite project for Bound UI (previews planned changes by default; --write applies).',
-      '  tokens build [--theme <bound.theme.json>] [--out <dir>] [--sources <dir>] [--overrides <file>] [--no-config-update]',
+      '  tokens build [--theme <bound.theme.json>] [--motion <motion.tokens.json>] [--out <dir>] [--sources <dir>] [--overrides <file>] [--no-config-update]',
       '      Compile contrast- and motion-verified tokens.css, tokens.tailwind.css, and manifests.',
       '  scaffold <ComponentName> [--dir <dir>] [--base-ui <entry>] [--force]',
       '      Create a local governed component (.tsx, .module.css, .contract.json, .test.tsx).',
@@ -90,6 +90,7 @@ async function main(): Promise<void> {
     let sourcesDir: string | undefined;
     let overridesFile: string | undefined;
     let themeFile: string | undefined;
+    let motionFile: string | undefined;
     let configFile: string | undefined;
     let updateConfig = true;
     for (let i = 0; i < args.length; i += 1) {
@@ -106,6 +107,9 @@ async function main(): Promise<void> {
       } else if (arg === '--theme') {
         themeFile = readFlagValue(args, i, arg);
         i += 1;
+      } else if (arg === '--motion') {
+        motionFile = readFlagValue(args, i, arg);
+        i += 1;
       } else if (arg === '--config') {
         configFile = readFlagValue(args, i, arg);
         i += 1;
@@ -121,6 +125,7 @@ async function main(): Promise<void> {
       sourcesDir,
       overridesFile,
       themeFile,
+      motionFile,
       configFile,
       updateConfig,
     });

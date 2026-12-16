@@ -8,6 +8,7 @@ import {
   type SpringParams,
 } from '@boundui/tokens/motion';
 import rawMotionSource from '@boundui/tokens/motion-source';
+import { MOTION_FEELS, type MotionFeelId } from '@boundui/tokens/theme-recipe';
 
 export type SliderRange = NumericGridRange;
 
@@ -73,104 +74,60 @@ export const DEFAULT_MOTION_CONFIG: MotionStudioConfig = {
   ambientMs: BOUND_MOTION_DURATIONS.ambient.fullMs,
 };
 
-export const MOTION_FEEL_PROFILES: readonly MotionFeelProfile[] = [
-  {
-    id: 'crisp',
+const FEEL_DESCRIPTIONS: Readonly<Record<MotionFeelId, { label: string; description: string }>> = {
+  crisp: {
     label: 'Crisp (Bound default)',
     description:
       'Light 6% spring bounce on overlays and switches, with 120ms hovers, 200ms accordions, and 320ms drawers.',
-    config: DEFAULT_MOTION_CONFIG,
   },
-  {
-    id: 'snappy',
+  snappy: {
     label: 'Snappy',
     description:
       'Fastest critically damped 0% bounce curves (170ms) and tight panels for keyboard-first power tools.',
-    config: {
-      overlays: { stiffness: 800, damping: 40, mass: 0.5 },
-      controls: { stiffness: 800, damping: 40, mass: 0.5 },
-      fastMs: 80,
-      baseMs: 140,
-      slowMs: 200,
-      staggerMs: 15,
-      distanceSmPx: 2,
-      distanceMdPx: 6,
-      spinnerMs: 450,
-      ambientMs: 900,
-    },
   },
-  {
-    id: 'calm',
+  calm: {
     label: 'Calm',
     description:
       'Calm critically damped 0% bounce curves and tighter panels for dense productivity apps.',
-    config: {
-      overlays: { stiffness: 480, damping: 44, mass: 1 },
-      controls: { stiffness: 700, damping: 53, mass: 1 },
-      fastMs: 100,
-      baseMs: 180,
-      slowMs: 280,
-      staggerMs: 30,
-      distanceSmPx: 2,
-      distanceMdPx: 8,
-      spinnerMs: 650,
-      ambientMs: 1200,
-    },
   },
-  {
-    id: 'lively',
+  lively: {
     label: 'Lively',
     description:
       'Steady 0% bounce overlays paired with punchy 8% bounce switches, tabs, and segmented controls.',
-    config: {
-      overlays: { stiffness: 480, damping: 44, mass: 1 },
-      controls: { stiffness: 620, damping: 31, mass: 1 },
-      fastMs: 110,
-      baseMs: 190,
-      slowMs: 300,
-      staggerMs: 35,
-      distanceSmPx: 4,
-      distanceMdPx: 10,
-      spinnerMs: 700,
-      ambientMs: 1400,
-    },
   },
-  {
-    id: 'editorial',
+  editorial: {
     label: 'Editorial',
     description:
       'Heavier mass and unhurried 0% bounce deceleration for reading and content-led surfaces.',
-    config: {
-      overlays: { stiffness: 260, damping: 38, mass: 1.4 },
-      controls: { stiffness: 360, damping: 42, mass: 1.2 },
-      fastMs: 140,
-      baseMs: 240,
-      slowMs: 380,
-      staggerMs: 30,
-      distanceSmPx: 4,
-      distanceMdPx: 14,
-      spinnerMs: 900,
-      ambientMs: 1800,
-    },
   },
-  {
-    id: 'expressive',
+  expressive: {
     label: 'Expressive',
     description:
       'Livelier 8 to 9% spring settle (still inside the 9.48% guardrail) with slightly longer travel.',
-    config: {
-      overlays: { stiffness: 320, damping: 22, mass: 1 },
-      controls: { stiffness: 460, damping: 26, mass: 1 },
-      fastMs: 120,
-      baseMs: 220,
-      slowMs: 360,
-      staggerMs: 45,
-      distanceSmPx: 6,
-      distanceMdPx: 16,
-      spinnerMs: 750,
-      ambientMs: 1600,
-    },
   },
+};
+
+export const MOTION_FEEL_PROFILES: readonly MotionFeelProfile[] = [
+  ...MOTION_FEELS.map((feel) => ({
+    id: feel.id,
+    label: FEEL_DESCRIPTIONS[feel.id].label,
+    description: FEEL_DESCRIPTIONS[feel.id].description,
+    config:
+      feel.id === 'crisp'
+        ? DEFAULT_MOTION_CONFIG
+        : {
+            overlays: feel.overlays,
+            controls: feel.controls,
+            fastMs: feel.fastMs,
+            baseMs: feel.baseMs,
+            slowMs: feel.slowMs,
+            staggerMs: feel.staggerMs,
+            distanceSmPx: feel.distanceSmPx,
+            distanceMdPx: feel.distanceMdPx,
+            spinnerMs: feel.spinnerMs,
+            ambientMs: feel.ambientMs,
+          },
+  })),
   {
     id: 'bouncy',
     label: 'Too bouncy (fails checks)',
@@ -260,9 +217,13 @@ function parseFiniteParam(params: URLSearchParams, key: string): number | undefi
   return Number.isFinite(num) ? num : undefined;
 }
 
-/** Parses full 4-tier shareable query parameters (backward-compatible with ?k=&c=&m=&stagger=). */
+/** Parses shareable query params (?preset=<feel> and/or numeric 4-tier overrides). */
 export function readMotionConfigFromSearch(search: string): MotionStudioConfig | null {
   const query = new URLSearchParams(search);
+  const presetParam = query.get('preset')?.trim().toLowerCase();
+  const presetMatch = presetParam
+    ? MOTION_FEEL_PROFILES.find((profile) => profile.id === presetParam)
+    : undefined;
   const keys = [
     'k',
     'c',
@@ -279,9 +240,11 @@ export function readMotionConfigFromSearch(search: string): MotionStudioConfig |
     'spinner',
     'ambient',
   ];
-  if (!keys.some((key) => parseFiniteParam(query, key) !== undefined)) return null;
+  const hasNumericParams = keys.some((key) => parseFiniteParam(query, key) !== undefined);
+  if (!presetMatch && !hasNumericParams) return null;
 
-  const base = DEFAULT_MOTION_CONFIG;
+  const base = presetMatch ? presetMatch.config : DEFAULT_MOTION_CONFIG;
+  if (!hasNumericParams) return base;
   const pick = (key: string, fallback: number, min: number, max: number, step = 1) => {
     const raw = parseFiniteParam(query, key);
     return raw === undefined ? fallback : roundToStep(clamp(raw, min, max), step);

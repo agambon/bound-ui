@@ -275,8 +275,12 @@ const maxOvershootPct = (
     Use the interactive <a href="/motion/">Motion workbench</a> to switch system presets or tune
     overlays, switches, panels, and loaders live on real portaled{' '}
     <code>@boundui/ui</code> components, verify guardrails (with one-click automatic fixes), toggle
-    Show tokens overlays, and download a complete {MOTION_TOKEN_COUNT}-token drop-in{' '}
-    <code>motion.tokens.json</code> or copy CSS and JS/WAAPI configs. For custom JavaScript
+    Show tokens overlays, and download a complete {MOTION_TOKEN_COUNT}-token{' '}
+    <code>motion.tokens.json</code> (compile via{' '}
+    <code>npx @boundui/cli tokens build --motion motion.tokens.json</code>, optionally paired with{' '}
+    <code>--theme bound.theme.json</code> from <a href="/create/">/create/</a>, or drop into{' '}
+    <code>packages/tokens/src/protected/motion.tokens.json</code> in a fork) or copy CSS and
+    JS/WAAPI configs. For custom JavaScript
     animations, <code>@boundui/tokens/motion</code> (and the pure solver subpath{' '}
     <code>@boundui/tokens/motion-solver</code>) exports <code>BOUND_MOTION_SPRINGS</code>,{' '}
     <code>BOUND_MOTION_DURATIONS</code>, <code>BOUND_MOTION_EASINGS</code>,{' '}

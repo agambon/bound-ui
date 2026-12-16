@@ -1,7 +1,14 @@
 import { BRAND_ACCENT_TOKEN_SPECS } from './brand-accent.js';
 import { CSS_LAYER_ORDER, type ThemeMode } from './index.js';
 import { solveSpring } from './motion-solver.js';
-import { formatOklch, normalizeHue, round3, type OklchColor } from './oklch-math.js';
+import {
+  formatOklch,
+  hexToOklch,
+  normalizeHue,
+  oklchToHex,
+  round3,
+  type OklchColor,
+} from './oklch-math.js';
 import {
   buildNeutralSurfaces,
   solveAccentForTheme,
@@ -45,6 +52,7 @@ export {
   getMotionFeel,
   getRadiusPreset,
   getTypographyPreset,
+  hexToAccentRecipe,
   type AccentStopSpec,
   type MotionFeelId,
   type MotionFeelSpec,
@@ -54,6 +62,8 @@ export {
   type TypographyPresetId,
   type TypographyPresetSpec,
 } from './theme-axes.js';
+
+export { hexToOklch, oklchToHex };
 
 export {
   DEFAULT_THEME_RECIPE,
@@ -98,6 +108,7 @@ export const RECIPE_VAR_NAMES: readonly string[] = [
   '--bound-action-secondary-fg',
   ...BRAND_ACCENT_TOKEN_SPECS.map((spec) => spec.name),
   '--bound-font-display',
+  '--bound-font-sans',
   '--bound-weight-bold',
   '--bound-weight-semibold',
   '--bound-tracking-tight',
@@ -192,6 +203,7 @@ export function compileThemeRecipe(recipe: ThemeRecipe): CompiledThemeRecipe {
 
   const geometryVars: Record<string, string> = {
     '--bound-font-display': typo.displayCss,
+    '--bound-font-sans': typo.bodyCss,
     '--bound-weight-bold': String(typo.weightBold),
     '--bound-weight-semibold': String(typo.weightSemibold),
     '--bound-tracking-tight': `${typo.trackingTightRem}rem`,
@@ -256,6 +268,7 @@ export function compileThemeRecipe(recipe: ThemeRecipe): CompiledThemeRecipe {
 
   const primitivesOverrides: JsonObject = {};
   setNested(primitivesOverrides, ['font', 'display'], { $value: [...typo.displayStack] });
+  setNested(primitivesOverrides, ['font', 'sans'], { $value: [...typo.bodyStack] });
   setNested(primitivesOverrides, ['weight', 'bold'], { $value: typo.weightBold });
   setNested(primitivesOverrides, ['weight', 'semibold'], { $value: typo.weightSemibold });
   setNested(primitivesOverrides, ['tracking', 'tight'], {
@@ -352,6 +365,10 @@ export function compileThemeRecipe(recipe: ThemeRecipe): CompiledThemeRecipe {
           },
         },
       },
+    },
+    typography: {
+      display: { $type: 'fontFamily', $value: [...typo.displayStack] },
+      sans: { $type: 'fontFamily', $value: [...typo.bodyStack] },
     },
     radius: {
       sm: { $type: 'dimension', $value: CSS_REM(radius.smRem) },

@@ -39,11 +39,13 @@ import {
   DISTANCE_SM_RANGE,
   FAST_RANGE,
   MASS_RANGE,
+  MOTION_FEEL_PROFILES,
   SLOW_RANGE,
   SPINNER_RANGE,
   STAGGER_RANGE,
   STIFFNESS_RANGE,
   configsEqual,
+  readMotionConfigFromSearch,
   type MotionStudioConfig,
   type SliderRange,
 } from '../src/components/motion/motion-presets';
@@ -404,10 +406,21 @@ describe('WorkspacePreview interactive member flows', () => {
     await user.click(within(presetGroup).getByRole('button', { name: 'Editorial' }));
     expect(scope).toHaveAttribute('data-brand-example', 'editorial');
     expect(scope.style.getPropertyValue('--bound-font-display')).toContain('Newsreader');
+    expect(scope.style.getPropertyValue('--bound-font-sans')).toContain('system-ui');
+    expect(screen.getByRole('link', { name: 'Tune in Motion' })).toHaveAttribute(
+      'href',
+      '/motion/?preset=calm',
+    );
+    const livelyProfile = MOTION_FEEL_PROFILES.find((p) => p.id === 'lively')!;
+    expect(readMotionConfigFromSearch('?preset=lively')).toEqual(livelyProfile.config);
 
     await user.click(screen.getByRole('button', { name: 'Export theme' }));
     const tokenDialog = screen.getByRole('dialog', { name: 'Export Editorial theme' });
     expect(tokenDialog).toBeInTheDocument();
+    expect(within(tokenDialog).getByRole('link', { name: 'Tune in Motion' })).toHaveAttribute(
+      'href',
+      '/motion/?preset=calm',
+    );
     expect(
       within(tokenDialog).getByRole('button', { name: 'Download bound.theme.json' }),
     ).toBeInTheDocument();
@@ -437,7 +450,22 @@ describe('WorkspacePreview interactive member flows', () => {
     expect(scope).toHaveAttribute('data-brand-example', 'violet');
     expect(scope.style.getPropertyValue('--bound-radius-lg')).toBe('0.875rem');
 
-    // Customizing a single axis creates a custom recipe and Reset restores Bound default cleanly.
+    // Customizing via #hex brand input, switching canvas showcase tabs, and Reset work cleanly.
+    const hexInput = screen.getByRole('textbox', { name: 'Brand hex' });
+    await user.clear(hexInput);
+    await user.type(hexInput, '#6E56CF');
+    expect(scope).toHaveAttribute('data-brand-example', 'custom');
+
+    const viewGroup = screen.getByRole('group', { name: 'Preview view' });
+    await user.click(within(viewGroup).getByRole('button', { name: 'Forms & Controls' }));
+    expect(screen.getByRole('heading', { name: 'Release configuration' })).toBeInTheDocument();
+
+    await user.click(within(viewGroup).getByRole('button', { name: 'Charts & Alerts' }));
+    expect(screen.getByRole('heading', { name: 'Governed chart palette' })).toBeInTheDocument();
+
+    await user.click(within(viewGroup).getByRole('button', { name: 'Workspace' }));
+    expect(screen.getByRole('heading', { name: 'Workspace members' })).toBeInTheDocument();
+
     const neutralGroup = screen.getByRole('group', { name: 'Neutral base palette' });
     await user.click(within(neutralGroup).getByRole('button', { name: 'Stone' }));
     expect(scope).toHaveAttribute('data-brand-example', 'custom');
