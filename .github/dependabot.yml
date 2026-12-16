@@ -1,0 +1,23 @@
+version: 2
+updates:
+  # Open a single PR whenever @base-ui/react ships a new release so CI runs
+  # full unit, tarball, and Playwright E2E checks against the update automatically.
+  - package-ecosystem: 'npm'
+    directories:
+      - '/'
+      - '/packages/ui'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+      time: '09:00'
+      timezone: 'America/New_York'
+    versioning-strategy: 'increase-if-necessary'
+    allow:
+      - dependency-name: '@base-ui/react'
+    groups:
+      base-ui:
+        patterns:
+          - '@base-ui/react'
+    open-pull-requests-limit: 2
+    labels:
+      - 'dependencies'

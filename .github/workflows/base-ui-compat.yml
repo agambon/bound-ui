@@ -1,0 +1,165 @@
+name: Base UI upstream compatibility
+
+on:
+  schedule:
+    # Mondays at 14:00 UTC (9:00 AM EST / 10:00 AM EDT).
+    - cron: '0 14 * * 1'
+  workflow_dispatch:
+    inputs:
+      base_ui_version:
+        description: 'Optional @base-ui/react version or dist-tag (defaults to latest in-range release)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: base-ui-compat
+  cancel-in-progress: true
+
+jobs:
+  compat:
+    name: Verify against latest @base-ui/react
+    if: github.repository == 'agambon/bound-ui'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Check locked vs upstream @base-ui/react versions
+        id: check
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REQUESTED_VERSION: ${{ inputs.base_ui_version }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const { execFileSync } = require("node:child_process");
+
+            const uiPkg = JSON.parse(fs.readFileSync("packages/ui/package.json", "utf8"));
+            const declaredRange = uiPkg.dependencies?.["@base-ui/react"];
+            if (!declaredRange) {
+              throw new Error("Could not find @base-ui/react in packages/ui/package.json.");
+            }
+
+            const lock = JSON.parse(fs.readFileSync("package-lock.json", "utf8"));
+            const locked = lock.packages?.["node_modules/@base-ui/react"]?.version;
+            if (!locked) {
+              throw new Error("Could not find locked @base-ui/react version in package-lock.json.");
+            }
+
+            const resolveLatestVersion = (spec) => {
+              const raw = execFileSync("npm", ["view", spec, "version", "--json"], {
+                encoding: "utf8",
+              }).trim();
+              const parsed = JSON.parse(raw);
+              const list = Array.isArray(parsed) ? parsed : [parsed];
+              if (list.length === 0) {
+                throw new Error(`No matching version found for ${spec}.`);
+              }
+              return list[list.length - 1];
+            };
+
+            const latestInRange = resolveLatestVersion(`@base-ui/react@${declaredRange}`);
+            const latestOverall = resolveLatestVersion("@base-ui/react@latest");
+
+            const requested = (process.env.REQUESTED_VERSION || "").trim();
+            if (requested && !/^[a-zA-Z0-9._-]+$/.test(requested)) {
+              throw new Error(`Invalid base_ui_version input: "${requested}".`);
+            }
+            const target = requested
+              ? resolveLatestVersion(`@base-ui/react@${requested}`)
+              : latestInRange;
+
+            const isManual = process.env.EVENT_NAME === "workflow_dispatch";
+            const shouldTest = isManual || target !== locked;
+            const outsideRange = latestOverall !== latestInRange;
+
+            const out = process.env.GITHUB_OUTPUT;
+            if (out) {
+              fs.appendFileSync(out, `locked=${locked}\n`);
+              fs.appendFileSync(out, `declared_range=${declaredRange}\n`);
+              fs.appendFileSync(out, `latest_in_range=${latestInRange}\n`);
+              fs.appendFileSync(out, `latest_overall=${latestOverall}\n`);
+              fs.appendFileSync(out, `target=${target}\n`);
+              fs.appendFileSync(out, `should_test=${shouldTest ? "true" : "false"}\n`);
+            }
+
+            const lines = [
+              "### @base-ui/react upstream check",
+              "",
+              `- Declared range in \`packages/ui/package.json\`: \`${declaredRange}\``,
+              `- Locked in \`package-lock.json\`: \`${locked}\``,
+              `- Latest in range on npm: \`${latestInRange}\``,
+              `- Latest overall on npm: \`${latestOverall}\``,
+              `- Target for this run: \`${target}\``,
+            ];
+            if (outsideRange) {
+              lines.push(
+                "",
+                `> **Notice:** A newer release (\`${latestOverall}\`) is published on npm outside the current \`${declaredRange}\` range.`,
+              );
+            }
+            if (!shouldTest) {
+              lines.push(
+                "",
+                `Repo lockfile already matches the latest in-range release (\`${latestInRange}\`). Skipping full test run.`,
+              );
+            }
+
+            const summary = `${lines.join("\n")}\n`;
+            console.log(summary);
+            if (process.env.GITHUB_STEP_SUMMARY) {
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+            }
+          '
+
+      - name: Install baseline dependencies
+        if: steps.check.outputs.should_test == 'true'
+        run: npm ci
+
+      - name: Switch @base-ui/react to upstream target version
+        if: steps.check.outputs.should_test == 'true'
+        env:
+          TARGET_VERSION: ${{ steps.check.outputs.target }}
+        run: |
+          npm install --workspace=@boundui/ui --no-audit --no-fund "@base-ui/react@${TARGET_VERSION}"
+          git checkout -- packages/ui/package.json
+          node -e '
+            const installed = require("./node_modules/@base-ui/react/package.json").version;
+            if (installed !== process.env.TARGET_VERSION) {
+              throw new Error(`Expected @base-ui/react@${process.env.TARGET_VERSION}, found ${installed}.`);
+            }
+            console.log(`Verified installed @base-ui/react@${installed}`);
+          '
+
+      - name: Build and run full CI verification
+        if: steps.check.outputs.should_test == 'true'
+        run: |
+          npm run build
+          npm run ci:check
+          node scripts/tarball-consumer-smoke.mjs
+        env:
+          REQUIRE_DIST: '1'
+
+      - name: Install Playwright Chromium
+        if: steps.check.outputs.should_test == 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E suite (Chromium)
+        if: steps.check.outputs.should_test == 'true'
+        run: npx playwright test --project=chromium
+
+      - name: Upload Playwright report on failure
+        if: failure() && steps.check.outputs.should_test == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: base-ui-compat-playwright-report
+          path: playwright-report/
+          retention-days: 14
