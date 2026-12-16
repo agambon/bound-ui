@@ -25,7 +25,7 @@ const TAILWIND_AND_FIGMA_SNIPPET = `/* 1. App entry CSS (Tailwind v4 + Bound UI)
 @import '@boundui/ui/base.css';
 @import '@boundui/ui/styles.css';
 
-/* 2. Compile your downloaded bound.theme.json with full 316-pair + 8-motion proofs */
+/* 2. Compile your downloaded bound.theme.json with full 388-pair + 8-motion proofs */
 npx @boundui/cli tokens build --theme bound.theme.json --out src/styles/bound-tokens
 
 /* 3. Figma Variables / Tokens Studio sync */
@@ -64,7 +64,7 @@ export function BrandTokensDialog({ open, onOpenChange, label, compiled }: Brand
     downloadTextFile(filename, text);
     toast({
       title: `Downloaded ${filename}`,
-      description: `Run npx @boundui/cli tokens build --theme ${filename} to compile and verify all 316 contrast pairs.`,
+      description: `Run npx @boundui/cli tokens build --theme ${filename} to compile and verify all 388 contrast pairs.`,
       tone: 'success',
     });
   };

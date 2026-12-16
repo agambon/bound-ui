@@ -31,7 +31,7 @@ const ACCORDION_ITEMS = [
   {
     value: 'protected',
     title: 'Which tokens are protected from brand overrides?',
-    summary: '153 tokens',
+    summary: '159 tokens',
     badge: { label: 'Locked', tone: 'info' as const },
     content: (
       <p>
@@ -43,7 +43,7 @@ const ACCORDION_ITEMS = [
   {
     value: 'closed-props',
     title: 'Why do components reject className and style props?',
-    summary: '39 components',
+    summary: '43 components',
     badge: { label: 'Enforced', tone: 'success' as const },
     content: (
       <p>
@@ -55,7 +55,7 @@ const ACCORDION_ITEMS = [
   {
     value: 'contrast',
     title: 'How are WCAG and APCA contrast pairs checked?',
-    summary: '316 pairs',
+    summary: '388 pairs',
     badge: { label: 'Passing', tone: 'success' as const },
     content: (
       <p>

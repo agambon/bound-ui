@@ -206,7 +206,7 @@ describe('CalibrationStudio non-color preview parity', () => {
   });
 });
 
-describe('cssSnippetFor parity across all 191 tokens', () => {
+describe('cssSnippetFor parity across all 197 tokens', () => {
   it('maps hover, padding, drawer width, motion, and icon size snippets to the right CSS properties', () => {
     expect(cssPropertyFor(findToken('--bound-comp-table-row-hover')!)).toBe('background-color');
     expect(cssPropertyFor(findToken('--bound-text-link-hover')!)).toBe('color');
@@ -227,7 +227,7 @@ describe('cssSnippetFor parity across all 191 tokens', () => {
   });
 
   it('passes @boundui/lint CSS rules with zero diagnostics for every registered token', () => {
-    expect(TOKENS).toHaveLength(191);
+    expect(TOKENS).toHaveLength(197);
     for (const token of TOKENS) {
       const snippet = cssSnippetFor(token);
       const result = runChecker(snippet, 'css');

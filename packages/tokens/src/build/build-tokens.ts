@@ -244,7 +244,7 @@ function assertCoverage(emitted: readonly string[], expected: readonly string[],
 
 /**
  * Compiles Bound UI DTCG sources (with optional consumer overrides) through Style Dictionary,
- * runs all 316 WCAG/APCA contrast checks across 4 themes and all 8 motion proofs, and writes
+ * runs all 388 WCAG/APCA contrast checks across 4 themes and all 8 motion proofs, and writes
  * verified CSS, Tailwind bridge, manifest, and DTCG outputs into `outDir`.
  */
 export async function buildTokens(options: BuildTokensOptions): Promise<BuildTokensResult> {

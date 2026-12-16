@@ -829,5 +829,79 @@
         "bound.tier": "protected"
       }
     }
+  },
+  "chart": {
+    "1": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.84, 0.095, 204],
+        "alpha": 1
+      },
+      "$description": "Categorical chart series 1 (primary ocean teal). Verified >= 4.5:1 in dark high contrast.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.85, 0.115, 72],
+        "alpha": 1
+      },
+      "$description": "Categorical chart series 2 (warm ochre). Verified >= 4.5:1 in dark high contrast.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "3": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.81, 0.095, 262],
+        "alpha": 1
+      },
+      "$description": "Categorical chart series 3 (cobalt indigo). Verified >= 4.5:1 in dark high contrast.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "4": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.84, 0.11, 155],
+        "alpha": 1
+      },
+      "$description": "Categorical chart series 4 (emerald). Verified >= 4.5:1 in dark high contrast.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "5": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.8, 0.095, 20],
+        "alpha": 1
+      },
+      "$description": "Categorical chart series 5 (coral crimson). Verified >= 4.5:1 in dark high contrast.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "6": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.82, 0.1, 305],
+        "alpha": 1
+      },
+      "$description": "Categorical chart series 6 (plum violet). Verified >= 4.5:1 in dark high contrast.",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    }
   }
 }

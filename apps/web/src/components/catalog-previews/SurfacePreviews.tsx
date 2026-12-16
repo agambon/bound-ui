@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { ComponentId } from '@boundui/contracts/literals';
-import { Avatar, Badge, Card, Separator, Table } from '@boundui/ui';
+import { Avatar, Badge, Button, Card, EmptyState, Separator, Table } from '@boundui/ui';
 import styles from '../CatalogPreviews.module.css';
 
 const TABLE_ROWS = [
@@ -16,6 +16,21 @@ export const SURFACE_PREVIEWS = {
       <Badge tone="success">Published</Badge>
       <Badge tone="warning">Deprecated</Badge>
       <Badge tone="danger">Removed</Badge>
+    </div>
+  ),
+
+  'empty-state': () => (
+    <div className={styles.fill}>
+      <EmptyState
+        compact
+        title="No matching rows"
+        description="Reset filters to view all items."
+        action={
+          <Button variant="secondary" size="sm">
+            Reset
+          </Button>
+        }
+      />
     </div>
   ),
 

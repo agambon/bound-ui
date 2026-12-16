@@ -1,0 +1,166 @@
+@layer bound.components {
+  .popover {
+    display: grid;
+    gap: var(--bound-space-3);
+    padding: var(--bound-space-3);
+    inline-size: max-content;
+    font-family: var(--bound-font-sans);
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+  }
+
+  .monthLabel {
+    margin: 0;
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-semibold);
+    color: var(--bound-text-primary);
+  }
+
+  .navButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--bound-control-height-sm);
+    block-size: var(--bound-control-height-sm);
+    margin: 0;
+    padding: 0;
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-sm);
+    background-color: var(--bound-surface-elevated);
+    color: var(--bound-text-primary);
+    cursor: pointer;
+  }
+
+  .navButton:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .grid {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  .weekday {
+    padding-block-end: var(--bound-space-1);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-medium);
+    color: var(--bound-text-muted);
+    text-align: center;
+  }
+
+  .cell {
+    padding: var(--bound-space-0);
+    text-align: center;
+  }
+
+  .day {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--bound-control-height-sm);
+    block-size: var(--bound-control-height-sm);
+    margin: 0;
+    padding: 0;
+    border: var(--bound-border-width-thin) solid transparent;
+    border-radius: var(--bound-radius-sm);
+    background-color: transparent;
+    color: var(--bound-text-primary);
+    font-family: var(--bound-font-sans);
+    font-size: var(--bound-text-sm);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+
+  .day[data-outside='true'] {
+    color: var(--bound-text-muted);
+  }
+
+  .day[data-today='true'] {
+    border-color: var(--bound-border-strong);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .day[data-selected='true'] {
+    border-color: transparent;
+    background-color: var(--bound-action-primary-bg);
+    color: var(--bound-action-primary-fg);
+    font-weight: var(--bound-weight-semibold);
+  }
+
+  .day:disabled {
+    color: var(--bound-disabled-fg);
+    opacity: var(--bound-opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  .day:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+    padding-block-start: var(--bound-space-2);
+    border-block-start: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .footerAction {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--bound-control-height-sm);
+    padding-inline: var(--bound-space-2);
+    border: 0;
+    border-radius: var(--bound-radius-sm);
+    background-color: transparent;
+    color: var(--bound-text-link);
+    font-family: var(--bound-font-sans);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-medium);
+    cursor: pointer;
+  }
+
+  .footerAction:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .navButton:hover,
+    .day:hover:not(:disabled, [data-selected='true']),
+    .footerAction:hover {
+      background-color: var(--bound-action-ghost-hover);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .navButton,
+    .day,
+    .footerAction {
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .day[data-selected='true'] {
+      background-color: Highlight;
+      color: HighlightText;
+    }
+
+    .navButton:focus-visible,
+    .day:focus-visible,
+    .footerAction:focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+}

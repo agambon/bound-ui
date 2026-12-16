@@ -256,12 +256,13 @@ export const COMPONENT_GROUP_META: Readonly<Record<ComponentGroupId, ComponentGr
   'data-display': { label: 'Data Display & Surfaces', shortLabel: 'Data' },
 };
 
-// The 39 governed components exported by @boundui/ui.
+// The 43 governed components exported by @boundui/ui (42 core + 1 optional subpath).
 export const COMPONENT_IDS = [
   'button',
   'icon-button',
   'badge',
   'alert',
+  'empty-state',
   'field',
   'input',
   'textarea',
@@ -269,6 +270,9 @@ export const COMPONENT_IDS = [
   'switch',
   'select',
   'combobox',
+  'multi-select',
+  'file-upload',
+  'date-picker',
   'toggle-group',
   'dialog',
   'alert-dialog',
@@ -306,6 +310,7 @@ export const LINT_RULE_IDS = [
   'bound/no-unknown-token',
   'bound/no-protected-token-override',
   'bound/no-raw-html-controls',
+  'bound/no-primitive-duplication',
   'bound/no-inline-style-drift',
   'bound/no-arbitrary-z-index',
   'bound/no-raw-vh',
@@ -322,6 +327,7 @@ export type LintRuleId = (typeof LINT_RULE_IDS)[number];
 /** TSX and JSX-only lint rules enforced in ESLint without a CSS Stylelint equivalent. */
 export const ESLINT_ONLY_RULE_IDS = [
   'bound/no-raw-html-controls',
+  'bound/no-primitive-duplication',
   'bound/no-inline-style-drift',
 ] as const satisfies readonly LintRuleId[];
 export type EslintOnlyRuleId = (typeof ESLINT_ONLY_RULE_IDS)[number];

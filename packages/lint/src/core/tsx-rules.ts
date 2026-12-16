@@ -20,6 +20,7 @@ import {
 import { collectClassHelperCallSpans, collectStringSpans } from './tsx-class-spans.js';
 import { checkClassSpan, checkSvgColor } from './tsx-classes.js';
 import { checkRawControl } from './tsx-controls.js';
+import { checkPrimitiveDuplication } from './tsx-duplication.js';
 import { checkMotionCallExpression, checkMotionJsxOpeningElement } from './tsx-motion.js';
 import { checkInlineStyle } from './tsx-styles.js';
 import type { EvaluateOptions, LintFinding } from './types.js';
@@ -60,6 +61,7 @@ export function evaluateTsxAst(
     switch (node.type) {
       case 'JSXElement':
         checkRawControl(run, node);
+        checkPrimitiveDuplication(run, node);
         break;
       case 'JSXOpeningElement':
         checkAttributes(run, node, seenClassNodes);

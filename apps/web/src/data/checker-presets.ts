@@ -55,6 +55,7 @@ export function MetricsGrid({ compact }: { compact?: boolean }) {
     >
       <div className="relative z-[99] transition-all font-[450]">
         <h3>Monthly active seats</h3>
+        <span className="inline-flex rounded-full px-2 text-xs bg-surface-subtle">Active</span>
         <button type="button">Export report</button>
       </div>
     </section>

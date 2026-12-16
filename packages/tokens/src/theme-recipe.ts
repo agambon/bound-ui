@@ -175,7 +175,7 @@ export function compileThemeRecipe(recipe: ThemeRecipe): CompiledThemeRecipe {
     '--bound-motion-distance-md': `${feel.distanceMdPx}px`,
   };
 
-  // Build deep DTCG TokenSourceOverrides so `buildTokens({ overrides })` proves all 316 pairs & 8 motion proofs.
+  // Build deep DTCG TokenSourceOverrides so `buildTokens({ overrides })` proves all 388 pairs & 8 motion proofs.
   const semanticOverrides: Record<ThemeMode, JsonObject> = {
     light: {},
     dark: {},
@@ -330,7 +330,7 @@ export function compileThemeRecipe(recipe: ThemeRecipe): CompiledThemeRecipe {
   const cssText =
     [
       `/* Bound UI theme preset: ${encodeThemePreset(recipe)} */`,
-      `/* For full 316-pair build verification, save bound.theme.json and run: npx @boundui/cli tokens build --theme bound.theme.json */`,
+      `/* For full 388-pair build verification, save bound.theme.json and run: npx @boundui/cli tokens build --theme bound.theme.json */`,
       formatBlock(':root, [data-theme="light"]', {
         ...surfaces.light.cssVars,
         ...accents.light.cssVars,

@@ -31,6 +31,12 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./date-picker": {
+      "types": "./dist/date-picker.d.ts",
+      "default": "./dist/date-picker.js"
+    },
+    "./date-picker/styles.css": "./dist/date-picker.css",
+    "./date-picker/styles.unlayered.css": "./dist/date-picker.unlayered.css",
     "./theme": {
       "types": "./dist/theme.d.ts",
       "default": "./dist/theme.js"

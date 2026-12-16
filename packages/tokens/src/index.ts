@@ -111,6 +111,13 @@ export const PROTECTED_TOKEN_NAMES = [
   '--bound-status-info-fg',
   '--bound-status-info-bg',
   '--bound-status-info-border',
+  // Categorical chart series (6 contrast-verified OKLCH hues for data visualization)
+  '--bound-chart-1',
+  '--bound-chart-2',
+  '--bound-chart-3',
+  '--bound-chart-4',
+  '--bound-chart-5',
+  '--bound-chart-6',
   // Code syntax & diff highlighting (consumed by Shiki CSS-variables theme)
   '--bound-syntax-keyword',
   '--bound-syntax-string',

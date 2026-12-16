@@ -404,6 +404,54 @@ async function main() {
     const r18Out = run(process.execPath, ['check-react18.mjs'], react18App);
     process.stdout.write(r18Out);
 
+    // --- Scenario D: Standalone Multi-Page Reference SaaS App from packed tarballs ---
+    console.log('5. Verifying standalone Reference SaaS app from packed tarballs...');
+    const saasDir = path.join(scratch, 'reference-saas');
+    fs.cpSync(path.join(ROOT, 'examples/reference-saas'), saasDir, {
+      recursive: true,
+      filter: (src) => !src.includes('node_modules') && !src.includes(`${path.sep}dist`),
+    });
+    const saasPkgPath = path.join(saasDir, 'package.json');
+    const saasPkg = JSON.parse(fs.readFileSync(saasPkgPath, 'utf8'));
+    saasPkg.dependencies['@boundui/tokens'] = `file:${tarballs.tokens}`;
+    saasPkg.dependencies['@boundui/ui'] = `file:${tarballs.ui}`;
+    saasPkg.devDependencies['@boundui/cli'] = `file:${tarballs.cli}`;
+    saasPkg.devDependencies['@boundui/contracts'] = `file:${tarballs.contracts}`;
+    saasPkg.devDependencies['@boundui/lint'] = `file:${tarballs.lint}`;
+    saasPkg.overrides = {
+      '@boundui/tokens': `file:${tarballs.tokens}`,
+      '@boundui/contracts': `file:${tarballs.contracts}`,
+      '@boundui/ui': `file:${tarballs.ui}`,
+      '@boundui/lint': `file:${tarballs.lint}`,
+      '@boundui/mcp': `file:${tarballs.mcp}`,
+      '@boundui/cli': `file:${tarballs.cli}`,
+    };
+    fs.writeFileSync(saasPkgPath, `${JSON.stringify(saasPkg, null, 2)}\n`, 'utf8');
+    run(npmCmd, ['install', '--no-audit', '--no-fund'], saasDir);
+    run(npmCmd, ['run', 'typecheck'], saasDir);
+    run(npmCmd, ['run', 'lint'], saasDir);
+    run(npmCmd, ['run', 'build'], saasDir);
+
+    const saasAssetsDir = path.join(saasDir, 'dist/assets');
+    const saasFiles = fs.readdirSync(saasAssetsDir);
+    const saasJsGzip = saasFiles
+      .filter((f) => f.endsWith('.js'))
+      .reduce(
+        (sum, f) =>
+          sum + gzipSync(fs.readFileSync(path.join(saasAssetsDir, f)), { level: 9 }).length,
+        0,
+      );
+    const saasCssGzip = saasFiles
+      .filter((f) => f.endsWith('.css'))
+      .reduce(
+        (sum, f) =>
+          sum + gzipSync(fs.readFileSync(path.join(saasAssetsDir, f)), { level: 9 }).length,
+        0,
+      );
+    console.log(
+      `   Reference SaaS passed tsc + ESLint + Stylelint + Vite build: shipped JS gzip = ${saasJsGzip} B (incl. React + Base UI + RHF + Zod + DatePicker), CSS gzip = ${saasCssGzip} B.`,
+    );
+
     console.log('\nAll tarball consumer smoke tests PASSED.');
   } finally {
     fs.rmSync(scratch, { recursive: true, force: true });

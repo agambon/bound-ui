@@ -6,7 +6,9 @@ import {
   Combobox,
   Field,
   Fieldset,
+  FileUpload,
   Input,
+  MultiSelect,
   NumberField,
   RadioGroup,
   Select,
@@ -15,6 +17,8 @@ import {
   Textarea,
   ToggleGroup,
 } from '@boundui/ui';
+import { DatePicker } from '@boundui/ui/date-picker';
+import '@boundui/ui/date-picker/styles.css';
 import styles from '../CatalogPreviews.module.css';
 
 const NOOP = () => {};
@@ -119,6 +123,29 @@ export const FORM_PREVIEWS = {
   combobox: () => (
     <div className={styles.fill}>
       <Combobox label="Token group" placeholder="Type to filter" options={CATEGORY_OPTIONS} />
+    </div>
+  ),
+
+  'multi-select': () => (
+    <div className={styles.fill}>
+      <MultiSelect
+        label="Tags"
+        defaultValue={['color', 'spacing']}
+        options={CATEGORY_OPTIONS}
+        maxVisibleTags={2}
+      />
+    </div>
+  ),
+
+  'file-upload': () => (
+    <div className={styles.fill}>
+      <FileUpload label="Receipt" accept=".pdf,.png" maxSizeBytes={5 * 1024 * 1024} />
+    </div>
+  ),
+
+  'date-picker': () => (
+    <div className={styles.fill}>
+      <DatePicker label="Due date" defaultValue="2026-06-15" />
     </div>
   ),
 

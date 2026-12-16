@@ -10,6 +10,7 @@ export const DEFAULT_RULE_LEVELS: Readonly<Record<LintRuleId, LintRuleLevel>> = 
   'bound/no-unknown-token': 'error',
   'bound/no-protected-token-override': 'error',
   'bound/no-raw-html-controls': 'error',
+  'bound/no-primitive-duplication': 'warn',
   'bound/no-inline-style-drift': 'error',
   'bound/no-arbitrary-z-index': 'error',
   'bound/no-raw-vh': 'error',

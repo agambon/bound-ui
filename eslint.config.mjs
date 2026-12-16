@@ -126,6 +126,8 @@ export default tseslint.config(
       'coverage/**',
       'benchmarks/agent-evals/outputs/**',
       'benchmarks/agent-evals/harness/**',
+      // Standalone consumer reference app linted with its own eslint.config.mjs in tarball-consumer-smoke.
+      'examples/reference-saas/**',
       // Verbatim SHA-256-synced minified engagement snippet; never rewritten by ESLint.
       'apps/web/src/components/static/EmailEngage.astro',
     ],

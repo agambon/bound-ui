@@ -67,6 +67,8 @@ const RULE_SUMMARIES: Readonly<Record<LintRuleId, string>> = {
     'Prevents redefining locked protected tokens or private --_bound-full-* variables outside protectedTokenGlobs.',
   'bound/no-raw-html-controls':
     'Flags raw HTML controls that have a governed @boundui/ui replacement (button, input, textarea, select, dialog, fieldset, details, hr, progress, table).',
+  'bound/no-primitive-duplication':
+    'Warns by default (and errors in agentStrictConfig) when raw HTML elements duplicate governed widgets via ARIA roles (dialog, button, alert, tablist, checkbox, switch, progressbar) or pill status spans duplicating Badge.',
   'bound/no-inline-style-drift':
     'Catches hardcoded colors and off-scale lengths inside JSX style objects and inline style strings.',
   'bound/no-arbitrary-z-index':
@@ -130,7 +132,7 @@ function buildDocsMarkdown(): string {
       '',
       'Protected-token edits require `ALLOW_PROTECTED_TOKEN_EDIT=1` locally (or the `approved-token-change` PR label in CI). Update `.github/CODEOWNERS` and `PRODUCTION_HOST` in `site.config.ts` before deploying.',
       '',
-      '**Using Bound UI without React:** Only `@boundui/ui` (the 39 components) and the JSX rules in `@boundui/lint/eslint` require React 19. `@boundui/tokens` (CSS variables, contrast and motion proofs, W3C DTCG JSON, and DOM helpers in `@boundui/tokens/motion`), `@boundui/lint/stylelint` (all 13 PostCSS rules and autofix across `.css`, `.astro`, `.vue`, and `.svelte`), `THEME_INIT_SCRIPT`, `base.css`, and `@boundui/mcp` token and CSS validation have zero React dependency. Astro sites can mix static CSS governance with `@boundui/ui` islands, while Vue, Svelte, PHP, and vanilla HTML apps can keep `@boundui/tokens`, Stylelint, and `bound-guard.config.json` with their own primitives.',
+      '**Using Bound UI without React:** Only `@boundui/ui` (the 43 components) and the JSX rules in `@boundui/lint/eslint` require React 18.3 or 19. `@boundui/tokens` (CSS variables, contrast and motion proofs, W3C DTCG JSON, and DOM helpers in `@boundui/tokens/motion`), `@boundui/lint/stylelint` (all 13 PostCSS rules and autofix across `.css`, `.astro`, `.vue`, and `.svelte`), `THEME_INIT_SCRIPT`, `base.css`, and `@boundui/mcp` token and CSS validation have zero React dependency. Astro sites can mix static CSS governance with `@boundui/ui` islands, while Vue, Svelte, PHP, and vanilla HTML apps can keep `@boundui/tokens`, Stylelint, and `bound-guard.config.json` with their own primitives.',
     ].join('\n'),
     '## App integration',
     [

@@ -1,0 +1,145 @@
+@layer bound.components {
+  .control {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-1);
+    min-block-size: var(--bound-control-height-md);
+    padding-block: var(--bound-space-1);
+    padding-inline-start: var(--bound-space-2);
+    padding-inline-end: var(--bound-space-1);
+  }
+
+  .control:focus-within {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .chips {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-space-1);
+    min-inline-size: 0;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bound-space-1);
+    max-inline-size: 100%;
+    padding-block: var(--bound-space-0);
+    padding-inline-start: var(--bound-space-2);
+    padding-inline-end: var(--bound-space-1);
+    border: var(--bound-border-width-thin) solid var(--bound-selected-border);
+    border-radius: var(--bound-comp-badge-radius);
+    background-color: var(--bound-selected-bg);
+    color: var(--bound-selected-fg);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-medium);
+    line-height: var(--bound-leading-normal);
+  }
+
+  .overflowChip {
+    padding-inline: var(--bound-space-2);
+    border-color: var(--bound-border-subtle);
+    background-color: var(--bound-surface-subtle);
+    color: var(--bound-text-secondary);
+  }
+
+  .chipRemove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--bound-icon-md);
+    block-size: var(--bound-icon-md);
+    padding: 0;
+    border: 0;
+    border-radius: var(--bound-radius-full);
+    background-color: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .chipRemove > svg {
+    inline-size: var(--bound-icon-sm);
+    block-size: var(--bound-icon-sm);
+  }
+
+  .chipRemove:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .input {
+    flex: 1;
+    min-inline-size: var(--bound-space-16);
+    margin: 0;
+    padding-block: var(--bound-space-1);
+    padding-inline: var(--bound-space-1);
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    outline: 0;
+  }
+
+  .input::placeholder {
+    color: var(--bound-text-muted);
+    opacity: 1;
+  }
+
+  .trigger {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--bound-control-height-sm);
+    block-size: var(--bound-control-height-sm);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--bound-radius-sm);
+    background-color: transparent;
+    color: var(--bound-text-secondary);
+    cursor: pointer;
+  }
+
+  .trigger:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .chipRemove:hover,
+    .trigger:hover {
+      background-color: var(--bound-action-ghost-hover);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .trigger {
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+    }
+
+    .chipRemove {
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+      margin-block: calc(var(--bound-space-2) * -1);
+      margin-inline-end: calc(var(--bound-space-1) * -1);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .control:focus-within,
+    .trigger:focus-visible,
+    .chipRemove:focus-visible {
+      outline: 2px solid Highlight;
+    }
+
+    .chip {
+      border-color: CanvasText;
+    }
+  }
+}

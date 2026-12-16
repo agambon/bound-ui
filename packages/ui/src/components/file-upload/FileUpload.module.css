@@ -1,0 +1,131 @@
+@layer bound.components {
+  .root {
+    display: grid;
+    gap: var(--bound-space-2);
+    font-family: var(--bound-font-sans);
+  }
+
+  .dropzone {
+    display: grid;
+    justify-items: center;
+    gap: var(--bound-space-2);
+    padding: var(--bound-space-5) var(--bound-space-4);
+    border: var(--bound-border-width-thin) dashed var(--bound-border-default);
+    border-radius: var(--bound-comp-card-radius);
+    background-color: var(--bound-surface-subtle);
+    color: var(--bound-text-primary);
+    text-align: center;
+    transition:
+      border-color var(--bound-duration-fast) var(--bound-ease-standard),
+      background-color var(--bound-duration-fast) var(--bound-ease-standard);
+  }
+
+  .dropzone[data-dragging='true'] {
+    border-color: var(--bound-selected-border);
+    background-color: var(--bound-selected-bg);
+  }
+
+  .dropzone[data-invalid='true'] {
+    border-color: var(--bound-status-danger-border);
+  }
+
+  .dropzone[data-disabled='true'] {
+    background-color: var(--bound-disabled-bg);
+    color: var(--bound-disabled-fg);
+    opacity: var(--bound-opacity-disabled);
+  }
+
+  .dropIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--bound-control-height-md);
+    block-size: var(--bound-control-height-md);
+    border-radius: var(--bound-radius-full);
+    background-color: var(--bound-surface-elevated);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    color: var(--bound-text-secondary);
+  }
+
+  .dropPrompt {
+    margin: 0;
+    font-size: var(--bound-text-sm);
+    color: var(--bound-text-primary);
+  }
+
+  .dropHint {
+    margin: 0;
+    font-size: var(--bound-text-xs);
+    color: var(--bound-text-secondary);
+  }
+
+  .errorList {
+    margin: 0;
+    padding: var(--bound-space-2) var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-status-danger-border);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-status-danger-bg);
+    color: var(--bound-status-danger-fg);
+    font-size: var(--bound-text-xs);
+    list-style-position: inside;
+  }
+
+  .fileList {
+    display: grid;
+    gap: var(--bound-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fileRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--bound-space-2);
+    padding: var(--bound-space-2) var(--bound-space-3);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+    background-color: var(--bound-surface-elevated);
+  }
+
+  .fileMeta {
+    display: grid;
+    gap: var(--bound-space-1);
+    min-inline-size: 0;
+  }
+
+  .fileHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--bound-space-2);
+  }
+
+  .fileName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+    color: var(--bound-text-primary);
+  }
+
+  .fileSize {
+    font-size: var(--bound-text-xs);
+    color: var(--bound-text-secondary);
+  }
+
+  .fileError {
+    margin: 0;
+    font-size: var(--bound-text-xs);
+    color: var(--bound-status-danger-fg);
+  }
+
+  @media (forced-colors: active) {
+    .dropzone,
+    .fileRow {
+      border-color: CanvasText;
+    }
+  }
+}

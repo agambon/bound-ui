@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/@boundui/contracts/dist/bound-guard.schema.json",
+  "schemaVersion": 1,
+  "tokenPrefix": "--bound-",
+  "tokensManifest": "@boundui/tokens/manifest",
+  "contractsManifest": "@boundui/contracts/contracts.json",
+  "protectedTokenGlobs": ["node_modules/@boundui/tokens/dist/tokens.css"],
+  "governedAppGlobs": ["src/**/*.{ts,tsx,css}"],
+  "componentMap": {},
+  "localComponentsDir": "src/components/local",
+  "localContractsDir": "src/components/local",
+  "enforceTailwindPaletteBan": true,
+  "rules": {
+    "bound/no-primitive-duplication": "error"
+  }
+}

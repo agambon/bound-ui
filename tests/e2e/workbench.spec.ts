@@ -647,7 +647,7 @@ test.describe('drift checker', () => {
     await expect(alert).toBeHidden();
   });
 
-  test('layout, responsive, and motion presets exercise all 15 rules in the browser worker', async ({
+  test('layout, responsive, and motion presets exercise all 16 rules in the browser worker', async ({
     page,
   }) => {
     await gotoHydrated(page, '/checker/');
@@ -689,10 +689,11 @@ test.describe('drift checker', () => {
     await language.getByRole('button', { name: 'React (TSX)' }).click();
     await page.getByRole('combobox', { name: 'Example' }).click();
     await page.getByRole('option', { name: 'Responsive card with layout drift' }).click();
-    await expect(page.getByRole('status').filter({ hasText: '8 issues' })).toBeVisible();
-    const tsxPanel = page.getByRole('tabpanel', { name: 'Issues (8)' });
+    await expect(page.getByRole('status').filter({ hasText: '9 issues' })).toBeVisible();
+    const tsxPanel = page.getByRole('tabpanel', { name: 'Issues (9)' });
     await expect(tsxPanel).toContainText('bound/no-arbitrary-breakpoint');
     await expect(tsxPanel).toContainText('bound/no-physical-direction');
+    await expect(tsxPanel).toContainText('bound/no-primitive-duplication');
 
     await page.getByRole('combobox', { name: 'Example' }).click();
     await page.getByRole('option', { name: 'Motion drift' }).click();

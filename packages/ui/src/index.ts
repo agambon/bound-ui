@@ -54,6 +54,7 @@ export { Alert, type AlertProps } from './components/alert/Alert';
 export { Progress, type ProgressProps } from './components/progress/Progress';
 export { Spinner, type SpinnerProps } from './components/spinner/Spinner';
 export { Skeleton, type SkeletonProps } from './components/skeleton/Skeleton';
+export { EmptyState, type EmptyStateProps } from './components/empty-state/EmptyState';
 export type {
   AlertDialogConfirmVariant,
   DialogSize,
@@ -94,6 +95,14 @@ export {
 export { Switch, type SwitchProps } from './components/switch/Switch';
 export { Select, type SelectOption, type SelectProps } from './components/select/Select';
 export { Combobox, type ComboboxProps } from './components/combobox/Combobox';
+export { MultiSelect, type MultiSelectProps } from './components/multi-select/MultiSelect';
+export {
+  FileUpload,
+  type FileUploadItem,
+  type FileUploadProps,
+  type FileUploadRejection,
+  type FileUploadStatus,
+} from './components/file-upload/FileUpload';
 export { Slider, type SliderProps } from './components/slider/Slider';
 export {
   ToggleGroup,

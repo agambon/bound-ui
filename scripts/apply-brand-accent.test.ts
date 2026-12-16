@@ -343,10 +343,10 @@ describe('scripts/apply-brand-accent.mjs end-to-end write path', () => {
         alpha: 1,
       });
 
-      // All 316 contrast pairs (79 x 4 themes) pass WCAG, APCA, and sRGB gamut via contrast-proof.ts.
+      // All 388 contrast pairs (97 x 4 themes) pass WCAG, APCA, and sRGB gamut via contrast-proof.ts.
       const { total, failures } = await measureAll316Pairs(protectedDir);
       expect(total).toBe(CONTRAST_PAIRS.length * THEME_MODES.length);
-      expect(total).toBe(316);
+      expect(total).toBe(388);
       expect(failures, `${fixture.id} contrast-proof failures`).toEqual([]);
     }
   });

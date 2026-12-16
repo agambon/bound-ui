@@ -18,7 +18,7 @@ export const checkboxContract: ComponentContract = {
   compileTimeGuards: [
     'label: string is required and is attached to the checkbox, so it never needs a Field.',
     `layout accepts only ${union(TOGGLE_CONTROL_LAYOUTS)}.`,
-    'checked is a boolean, so the in-between (indeterminate) state cannot be set by mistake.',
+    'checked is a boolean; mixed/indeterminate state requires passing the explicit indeterminate prop (for select-all table headers).',
   ],
   props: [
     req('label', 'string', 'Visible label associated with the checkbox.'),
@@ -34,6 +34,7 @@ export const checkboxContract: ComponentContract = {
       `'inline'`,
     ),
     opt('checked', 'boolean', 'Controlled checked state.'),
+    opt('indeterminate', 'boolean', 'Explicit mixed state for select-all table or group headers.'),
     opt('defaultChecked', 'boolean', 'Initial checked state when uncontrolled.'),
     opt('onCheckedChange', '(checked: boolean) => void', 'Called when the state changes.'),
     opt('disabled', 'boolean', 'Disables the checkbox.'),

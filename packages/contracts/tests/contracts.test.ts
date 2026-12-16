@@ -55,9 +55,9 @@ const PROSE_SPACED_HYPHEN = /(?<=[\p{L}.,;:!?)]) - (?=[\p{L}])/u;
 const stripCode = (text: string) => text.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`]+`/g, ' ');
 
 describe('contracts manifest', () => {
-  it('lists all 39 component ids in order and passes ContractsManifestSchema', () => {
+  it('lists all 43 component ids in order and passes ContractsManifestSchema', () => {
     expect(contracts.components.map((c) => c.id)).toEqual([...COMPONENT_IDS]);
-    expect(COMPONENT_IDS).toHaveLength(39);
+    expect(COMPONENT_IDS).toHaveLength(43);
     const uiPkg = JSON.parse(readFile(path.join(REPO_DIR, 'packages', 'ui', 'package.json'))) as {
       dependencies: Record<string, string>;
     };
@@ -69,7 +69,7 @@ describe('contracts manifest', () => {
       expect(contract.props.length, contract.id).toBeGreaterThan(0);
       expect(contract.compileTimeGuards.length, contract.id).toBeGreaterThan(0);
       expect(contract.guidance.length, contract.id).toBeGreaterThan(0);
-      expect(contract.usageExample, contract.id).toContain("from '@boundui/ui'");
+      expect(contract.usageExample, contract.id).toContain(`from '${contract.importPath}'`);
     }
   });
 
@@ -128,6 +128,9 @@ describe('contracts manifest', () => {
       'switch',
       'select',
       'combobox',
+      'multi-select',
+      'file-upload',
+      'date-picker',
       'toggle-group',
       'radio-group',
       'checkbox-group',
@@ -227,6 +230,7 @@ describe('contract props match the public @boundui/ui interfaces', () => {
     'icon-button': ['IconButtonProps'],
     badge: ['BadgeProps'],
     alert: ['AlertProps'],
+    'empty-state': ['EmptyStateProps'],
     field: ['FieldProps'],
     input: ['InputProps'],
     textarea: ['TextareaProps'],
@@ -234,6 +238,9 @@ describe('contract props match the public @boundui/ui interfaces', () => {
     switch: ['SwitchProps'],
     select: ['SelectProps'],
     combobox: ['ComboboxProps'],
+    'multi-select': ['MultiSelectProps'],
+    'file-upload': ['FileUploadProps'],
+    'date-picker': ['DatePickerProps'],
     'toggle-group': ['ToggleGroupProps'],
     dialog: ['DialogProps'],
     'alert-dialog': ['AlertDialogProps'],
@@ -265,8 +272,7 @@ describe('contract props match the public @boundui/ui interfaces', () => {
   };
 
   const uiSrcDir = path.join(REPO_DIR, 'packages', 'ui', 'src');
-  const uiIndexPath = path.join(uiSrcDir, 'index.ts');
-  const uiSource = ts.createSourceFile('index.ts', readFile(uiIndexPath), ts.ScriptTarget.Latest);
+  const uiEntryFiles = ['index.ts', 'date-picker.ts'];
   const declarations = new Map<string, ts.Node>();
   const collectDeclarations = (sourceFile: ts.SourceFile) => {
     sourceFile.forEachChild((node) => {
@@ -275,25 +281,32 @@ describe('contract props match the public @boundui/ui interfaces', () => {
       }
     });
   };
-  collectDeclarations(uiSource);
-  uiSource.forEachChild((node) => {
-    if (
-      !ts.isExportDeclaration(node) ||
-      !node.moduleSpecifier ||
-      !ts.isStringLiteral(node.moduleSpecifier)
-    ) {
-      return;
-    }
-    const spec = node.moduleSpecifier.text;
-    if (!spec.startsWith('./')) return;
-    const base = path.resolve(uiSrcDir, spec);
-    const target = [`${base}.tsx`, `${base}.ts`].find((candidate) => fs.existsSync(candidate));
-    if (target) {
-      collectDeclarations(
-        ts.createSourceFile(path.basename(target), readFile(target), ts.ScriptTarget.Latest),
-      );
-    }
-  });
+  for (const entryName of uiEntryFiles) {
+    const entrySource = ts.createSourceFile(
+      entryName,
+      readFile(path.join(uiSrcDir, entryName)),
+      ts.ScriptTarget.Latest,
+    );
+    collectDeclarations(entrySource);
+    entrySource.forEachChild((node) => {
+      if (
+        !ts.isExportDeclaration(node) ||
+        !node.moduleSpecifier ||
+        !ts.isStringLiteral(node.moduleSpecifier)
+      ) {
+        return;
+      }
+      const spec = node.moduleSpecifier.text;
+      if (!spec.startsWith('./')) return;
+      const base = path.resolve(uiSrcDir, spec);
+      const target = [`${base}.tsx`, `${base}.ts`].find((candidate) => fs.existsSync(candidate));
+      if (target) {
+        collectDeclarations(
+          ts.createSourceFile(path.basename(target), readFile(target), ts.ScriptTarget.Latest),
+        );
+      }
+    });
+  }
 
   /** Flattens members to name -> required. Members of union arms are never individually required. */
   function members(node: ts.Node, inUnion = false, out = new Map<string, boolean>()) {
@@ -507,9 +520,9 @@ describe('bound-guard config schema', () => {
     expect(BREAKPOINT_REM_VALUES).toEqual({ sm: 40, md: 48, lg: 64, xl: 75 });
     expect(MOTION_MODES).toEqual(['full', 'reduced', 'none']);
     expect(MOTION_PREFERENCES).toEqual(['system', 'full', 'reduced']);
-    expect(LINT_RULE_IDS).toHaveLength(15);
+    expect(LINT_RULE_IDS).toHaveLength(16);
     expect(STYLELINT_RULE_IDS).toHaveLength(13);
-    expect(ESLINT_ONLY_RULE_IDS).toHaveLength(2);
+    expect(ESLINT_ONLY_RULE_IDS).toHaveLength(3);
     expect(FIXABLE_STYLELINT_RULE_IDS).toHaveLength(5);
     expect([...STYLELINT_RULE_IDS, ...ESLINT_ONLY_RULE_IDS].sort()).toEqual(
       [...LINT_RULE_IDS].sort(),

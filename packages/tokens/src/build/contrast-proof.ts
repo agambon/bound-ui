@@ -32,6 +32,7 @@ const SURFACES = [
 const [CANVAS, SUBTLE, ELEVATED, INSET] = SURFACES;
 const READING_SURFACES = [CANVAS, SUBTLE, ELEVATED];
 const STATUSES = ['success', 'warning', 'danger', 'info'] as const;
+const CHART_SERIES = ['1', '2', '3', '4', '5', '6'] as const;
 const SYNTAX = ['keyword', 'string', 'number', 'comment', 'punct', 'fn'] as const;
 
 function pairs(role: ContrastRole, fg: TokenName, bgs: readonly TokenName[]): PairSpec[] {
@@ -88,6 +89,7 @@ export const CONTRAST_PAIRS: readonly PairSpec[] = [
     '--bound-comp-slider-track-bg',
     ...READING_SURFACES,
   ]),
+  ...CHART_SERIES.flatMap((n) => pairs('ui', `--bound-chart-${n}`, READING_SURFACES)),
   ...pairs('focus', '--bound-focus-ring', SURFACES),
 ];
 

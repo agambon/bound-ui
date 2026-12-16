@@ -82,7 +82,10 @@ describe('contract usage examples', () => {
   const options: ts.CompilerOptions = {
     ...config?.options,
     noEmit: true,
-    paths: { '@boundui/ui': [path.join(UI_DIR, 'src', 'index.ts')] },
+    paths: {
+      '@boundui/ui': [path.join(UI_DIR, 'src', 'index.ts')],
+      '@boundui/ui/date-picker': [path.join(UI_DIR, 'src', 'date-picker.ts')],
+    },
   };
   const host = ts.createCompilerHost(options);
   const { fileExists, readFile, getSourceFile, directoryExists } = host;

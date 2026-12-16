@@ -1,0 +1,40 @@
+{
+  "id": "metric-banner",
+  "displayName": "MetricBanner",
+  "group": "data-display",
+  "importPath": "./components/local/MetricBanner",
+  "requiresLabel": false,
+  "summary": "Local governed KPI card with tabular figures, status delta badge, and context note.",
+  "whenToUse": "Use on workspace overview pages to summarize headline billing and reliability metrics.",
+  "whenNotToUse": "Do not use for error alerts; use Alert.",
+  "compileTimeGuards": [
+    "label, value, delta, and detail are required strings so KPI banners never render half-empty.",
+    "tone accepts only semantic Badge tones."
+  ],
+  "props": [
+    { "name": "label", "type": "string", "required": true, "description": "Metric heading." },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "Formatted headline figure."
+    },
+    { "name": "delta", "type": "string", "required": true, "description": "Badge trend label." },
+    {
+      "name": "tone",
+      "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
+      "required": false,
+      "defaultValue": "'success'",
+      "description": "Badge semantic tone."
+    },
+    { "name": "detail", "type": "string", "required": true, "description": "Supporting caption." }
+  ],
+  "keyboardMap": [],
+  "guidance": [
+    {
+      "doText": "Format numeric KPIs with tabular figures and a brief supporting caption.",
+      "dontText": "Stack more than four MetricBanners in one row without wrapping."
+    }
+  ],
+  "usageExample": "<MetricBanner label=\"Net ARR\" value=\"$482,400\" delta=\"+14.2%\" detail=\"38 active enterprise teams\" />"
+}

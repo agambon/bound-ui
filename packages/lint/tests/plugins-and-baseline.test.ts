@@ -165,7 +165,7 @@ const sortComparable = (list: Comparable[]) =>
   );
 
 describe('ESLint 10 plugin', () => {
-  it('exposes a flat config plugin with all 15 JS rules', () => {
+  it('exposes a flat config plugin with all 16 JS rules', () => {
     expect(boundEslintPlugin.meta?.name).toBe('@boundui/lint');
     expect(Object.keys(createBoundEslintPlugin().rules ?? {}).sort()).toEqual([
       'no-arbitrary-breakpoint',
@@ -177,6 +177,7 @@ describe('ESLint 10 plugin', () => {
       'no-off-scale-font-weight',
       'no-off-scale-spacing',
       'no-physical-direction',
+      'no-primitive-duplication',
       'no-protected-token-override',
       'no-raw-html-controls',
       'no-raw-vh',
@@ -323,7 +324,7 @@ describe('ESLint 10 plugin', () => {
     expect(messages).toEqual([]);
   });
 
-  it('recommendedConfig enables all 15 rules at default levels and bans direct @base-ui/react imports', () => {
+  it('recommendedConfig enables all 16 rules at default levels and bans direct @base-ui/react imports', () => {
     const config = recommendedConfig(ruleOptions);
     expect(config.settings).toEqual({ bound: ruleOptions });
     expect(config.plugins?.['bound']).toBe(boundEslintPlugin);
@@ -834,7 +835,7 @@ describe('Stylelint 18 plugin', () => {
 });
 
 describe('rule ID parity', () => {
-  it('covers all 15 core rules across ESLint and Stylelint with the shared IDs', () => {
+  it('covers all 16 core rules across ESLint and Stylelint with the shared IDs', () => {
     const eslintIds = Object.values(BOUND_ESLINT_RULE_IDS);
     const covered = new Set<string>([...eslintIds, ...BOUND_STYLELINT_RULE_IDS]);
     expect([...covered].sort()).toEqual([...LINT_RULE_IDS].sort());

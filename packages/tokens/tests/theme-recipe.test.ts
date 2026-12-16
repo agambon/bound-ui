@@ -70,7 +70,7 @@ describe('composable 6-axis OKLCH theme recipe engine', () => {
   });
 
   it.each(THEME_PRESETS.map((p) => [p.id, p] as const))(
-    'compiles preset "%s" through full buildTokens() with all 316 contrast pairs and 8 motion proofs passing',
+    'compiles preset "%s" through full buildTokens() with all 388 contrast pairs and 8 motion proofs passing',
     async (_id, preset) => {
       const outDir = makeTempDir(`boundui-preset-${preset.id}-`);
       const compiled = compileThemeRecipe(preset.recipe);
@@ -78,8 +78,8 @@ describe('composable 6-axis OKLCH theme recipe engine', () => {
         outDir,
         overrides: compiled.tokenOverrides,
       });
-      expect(built.manifest.tokens).toHaveLength(191);
-      expect(built.manifest.contrastPairs).toHaveLength(316);
+      expect(built.manifest.tokens).toHaveLength(197);
+      expect(built.manifest.contrastPairs).toHaveLength(388);
       expect(built.manifest.contrastPairs.every((p) => p.passesWcag && p.passesApca)).toBe(true);
       expect(built.motionProofResult.proofs.every((p) => p.passed)).toBe(true);
       expect(fs.existsSync(path.join(outDir, 'tokens.tailwind.css'))).toBe(true);

@@ -1,13 +1,26 @@
 import { useMemo, useState } from 'react';
-import { Alert, Badge, Button, Card, Input, Menu, Skeleton, Table, ToggleGroup } from '@boundui/ui';
+import {
+  Badge,
+  Button,
+  Checkbox,
+  EmptyState,
+  Input,
+  Menu,
+  Skeleton,
+  Table,
+  ToggleGroup,
+} from '@boundui/ui';
 import styles from './patterns.module.css';
 
 export type OrderStatus = 'paid' | 'pending' | 'failed';
+export type SortField = 'id' | 'customer' | 'amountCents';
+export type SortDirection = 'ascending' | 'descending';
 
 export interface OrderRecord {
   readonly id: string;
   readonly customer: string;
   readonly total: string;
+  readonly amountCents?: number;
   readonly status: OrderStatus;
 }
 
@@ -40,33 +53,80 @@ function MoreDotsIcon() {
   );
 }
 
+function parseCents(order: OrderRecord): number {
+  if (order.amountCents !== undefined) return order.amountCents;
+  const digits = order.total.replace(/[^0-9.]/g, '');
+  return Math.round(Number(digits || '0') * 100);
+}
+
 export interface FilterableTablePatternProps {
   readonly orders: readonly OrderRecord[];
   readonly loading?: boolean;
   readonly onInspect: (order: OrderRecord) => void;
   readonly onRefund: (order: OrderRecord) => void;
+  readonly onBulkExport?: (selectedIds: readonly string[]) => void;
 }
 
-/** Golden pattern: searchable Table with Badge status pills, row Menu, loading Skeleton, and Card empty state. */
+/**
+ * Golden pattern: sortable, searchable Table with aria-sort column headers, select-all and
+ * indeterminate checkboxes, Badge status pills, row Menu, Skeleton loading rows, and EmptyState
+ * zero-results recovery. Keeps table state logic in app code (or TanStack Table) without coupling
+ * a third-party table library into @boundui/ui.
+ */
 export function FilterableTablePattern({
   orders,
   loading = false,
   onInspect,
   onRefund,
+  onBulkExport,
 }: FilterableTablePatternProps) {
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('all');
+  const [sortField, setSortField] = useState<SortField>('id');
+  const [sortDir, setSortDir] = useState<SortDirection>('ascending');
+  const [selectedIds, setSelectedIds] = useState<readonly string[]>([]);
 
   const visibleOrders = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return orders.filter((order) => {
+    const filtered = orders.filter((order) => {
       if (status !== 'all' && order.status !== status) return false;
       if (!needle) return true;
       return (
         order.customer.toLowerCase().includes(needle) || order.id.toLowerCase().includes(needle)
       );
     });
-  }, [orders, query, status]);
+    const factor = sortDir === 'ascending' ? 1 : -1;
+    return [...filtered].sort((a, b) => {
+      if (sortField === 'amountCents') return (parseCents(a) - parseCents(b)) * factor;
+      return a[sortField].localeCompare(b[sortField]) * factor;
+    });
+  }, [orders, query, sortDir, sortField, status]);
+
+  const toggleSort = (field: SortField) => {
+    if (sortField === field) {
+      setSortDir((prev) => (prev === 'ascending' ? 'descending' : 'ascending'));
+    } else {
+      setSortField(field);
+      setSortDir('ascending');
+    }
+  };
+
+  const visibleIds = visibleOrders.map((order) => order.id);
+  const selectedVisibleCount = visibleIds.filter((id) => selectedIds.includes(id)).length;
+  const allSelected = visibleIds.length > 0 && selectedVisibleCount === visibleIds.length;
+  const someSelected = selectedVisibleCount > 0 && !allSelected;
+
+  const toggleAll = (checked: boolean) => {
+    if (checked) {
+      setSelectedIds(Array.from(new Set([...selectedIds, ...visibleIds])));
+    } else {
+      setSelectedIds(selectedIds.filter((id) => !visibleIds.includes(id)));
+    }
+  };
+
+  const toggleRow = (id: string, checked: boolean) => {
+    setSelectedIds((prev) => (checked ? [...prev, id] : prev.filter((item) => item !== id)));
+  };
 
   return (
     <div className={styles.group}>
@@ -81,13 +141,20 @@ export function FilterableTablePattern({
             onValueChange={setQuery}
           />
         </div>
-        <ToggleGroup
-          label="Order status"
-          size="sm"
-          options={STATUS_FILTERS}
-          value={status}
-          onValueChange={setStatus}
-        />
+        <div className={styles.actions}>
+          {selectedIds.length > 0 && onBulkExport ? (
+            <Button variant="secondary" size="sm" onClick={() => onBulkExport(selectedIds)}>
+              {`Export selected (${selectedIds.length})`}
+            </Button>
+          ) : null}
+          <ToggleGroup
+            label="Order status"
+            size="sm"
+            options={STATUS_FILTERS}
+            value={status}
+            onValueChange={setStatus}
+          />
+        </div>
       </div>
 
       {loading ? (
@@ -95,74 +162,103 @@ export function FilterableTablePattern({
           <Skeleton lines={4} label="Loading orders" />
         </div>
       ) : visibleOrders.length === 0 ? (
-        <Card surface="subtle" padding="lg">
-          <div className={styles.stack}>
-            <Alert title="No matching orders" tone="info">
-              Clear the active search or status filter to view all orders.
-            </Alert>
-            <div className={styles.actions}>
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => {
-                  setQuery('');
-                  setStatus('all');
-                }}
-              >
-                Clear filters
-              </Button>
-            </div>
-          </div>
-        </Card>
+        <EmptyState
+          title="No matching orders"
+          description="Clear the active search or status filter to view all orders."
+          action={
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                setQuery('');
+                setStatus('all');
+              }}
+            >
+              Clear filters
+            </Button>
+          }
+        />
       ) : (
         <Table caption="Recent orders" stickyHeader>
           <thead>
             <tr>
-              <th scope="col">Order</th>
-              <th scope="col">Customer</th>
+              <th scope="col">
+                <Checkbox
+                  label="Select all visible orders"
+                  checked={allSelected}
+                  indeterminate={someSelected}
+                  onCheckedChange={toggleAll}
+                />
+              </th>
+              <th scope="col" aria-sort={sortField === 'id' ? sortDir : 'none'}>
+                <Button variant="ghost" size="sm" onClick={() => toggleSort('id')}>
+                  Order
+                </Button>
+              </th>
+              <th scope="col" aria-sort={sortField === 'customer' ? sortDir : 'none'}>
+                <Button variant="ghost" size="sm" onClick={() => toggleSort('customer')}>
+                  Customer
+                </Button>
+              </th>
               <th scope="col">Status</th>
-              <th scope="col" className={styles.numericCell}>
-                Total
+              <th
+                scope="col"
+                className={styles.numericCell}
+                aria-sort={sortField === 'amountCents' ? sortDir : 'none'}
+              >
+                <Button variant="ghost" size="sm" onClick={() => toggleSort('amountCents')}>
+                  Total
+                </Button>
               </th>
               <th scope="col">Actions</th>
             </tr>
           </thead>
           <tbody>
-            {visibleOrders.map((order) => (
-              <tr key={order.id}>
-                <td>{order.id}</td>
-                <td>{order.customer}</td>
-                <td>
-                  <Badge tone={STATUS_TONE[order.status]}>{STATUS_LABEL[order.status]}</Badge>
-                </td>
-                <td className={styles.numericCell}>{order.total}</td>
-                <td>
-                  <Menu
-                    trigger={<MoreDotsIcon />}
-                    triggerIconOnly
-                    triggerLabel={`Actions for order ${order.id}`}
-                    triggerVariant="ghost"
-                    triggerSize="sm"
-                    align="end"
-                    items={[
-                      {
-                        id: 'inspect',
-                        label: 'View details',
-                        onSelect: () => onInspect(order),
-                      },
-                      {
-                        id: 'refund',
-                        label: 'Issue refund',
-                        tone: 'danger',
-                        separatorBefore: true,
-                        disabled: order.status !== 'paid',
-                        onSelect: () => onRefund(order),
-                      },
-                    ]}
-                  />
-                </td>
-              </tr>
-            ))}
+            {visibleOrders.map((order) => {
+              const checked = selectedIds.includes(order.id);
+              return (
+                <tr key={order.id}>
+                  <td>
+                    <Checkbox
+                      label={`Select order ${order.id}`}
+                      checked={checked}
+                      onCheckedChange={(next) => toggleRow(order.id, next)}
+                    />
+                  </td>
+                  <td>{order.id}</td>
+                  <td>{order.customer}</td>
+                  <td>
+                    <Badge tone={STATUS_TONE[order.status]}>{STATUS_LABEL[order.status]}</Badge>
+                  </td>
+                  <td className={styles.numericCell}>{order.total}</td>
+                  <td>
+                    <Menu
+                      trigger={<MoreDotsIcon />}
+                      triggerIconOnly
+                      triggerLabel={`Actions for order ${order.id}`}
+                      triggerVariant="ghost"
+                      triggerSize="sm"
+                      align="end"
+                      items={[
+                        {
+                          id: 'inspect',
+                          label: 'View details',
+                          onSelect: () => onInspect(order),
+                        },
+                        {
+                          id: 'refund',
+                          label: 'Issue refund',
+                          tone: 'danger',
+                          separatorBefore: true,
+                          disabled: order.status !== 'paid',
+                          onSelect: () => onRefund(order),
+                        },
+                      ]}
+                    />
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </Table>
       )}

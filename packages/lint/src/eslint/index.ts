@@ -30,6 +30,7 @@ export const BOUND_ESLINT_RULE_IDS = {
   'no-off-scale-spacing': 'bound/no-off-scale-spacing',
   'no-unknown-token': 'bound/no-unknown-token',
   'no-raw-html-controls': 'bound/no-raw-html-controls',
+  'no-primitive-duplication': 'bound/no-primitive-duplication',
   'no-inline-style-drift': 'bound/no-inline-style-drift',
   'no-protected-token-override': 'bound/no-protected-token-override',
   'no-arbitrary-z-index': 'bound/no-arbitrary-z-index',
@@ -51,6 +52,8 @@ const DESCRIPTIONS: Record<BoundEslintRuleName, string> = {
   'no-off-scale-spacing': 'Disallow raw spacing and radius lengths that bypass the spacing scale.',
   'no-unknown-token': 'Disallow var() references to tokens missing from the registry.',
   'no-raw-html-controls': 'Require governed components instead of raw form and dialog elements.',
+  'no-primitive-duplication':
+    'Warn when raw HTML wrappers duplicate governed widgets via ARIA roles or pill status spans.',
   'no-inline-style-drift': 'Disallow raw colors and lengths in style objects and style strings.',
   'no-protected-token-override':
     'Disallow declaring protected tokens in inline styles outside protected token sources.',
@@ -331,6 +334,7 @@ export function agentStrictConfig(
   rules?: Partial<Record<LintRuleId, LintRuleLevel>> | undefined,
 ): Linter.Config {
   const merged: Partial<Record<LintRuleId, LintRuleLevel>> = {
+    ...DEFAULT_RULE_LEVELS,
     ...options.ruleLevels,
     ...rules,
   };

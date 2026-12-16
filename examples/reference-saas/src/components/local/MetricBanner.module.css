@@ -1,0 +1,41 @@
+@layer bound.app {
+  .banner {
+    display: grid;
+    gap: var(--bound-space-2);
+    padding: var(--bound-space-4);
+    border: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-radius: var(--bound-comp-card-radius);
+    background-color: var(--bound-surface-elevated);
+    box-shadow: var(--bound-shadow-sm);
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-2);
+  }
+
+  .label {
+    margin: 0;
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-medium);
+    color: var(--bound-text-secondary);
+  }
+
+  .value {
+    margin: 0;
+    font-family: var(--bound-font-display);
+    font-size: var(--bound-text-2xl);
+    font-weight: var(--bound-weight-bold);
+    letter-spacing: var(--bound-tracking-tight);
+    font-variant-numeric: tabular-nums;
+    color: var(--bound-text-primary);
+  }
+
+  .detail {
+    margin: 0;
+    font-size: var(--bound-text-xs);
+    color: var(--bound-text-muted);
+  }
+}

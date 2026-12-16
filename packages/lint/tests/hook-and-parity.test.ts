@@ -9,6 +9,7 @@ import {
   suggestFix,
   type MinimalTokenManifest,
 } from '../src/core/index.js';
+import { agentStrictConfig, recommendedConfig } from '../src/eslint/index.js';
 import { runPostEditHook } from '../src/hook.js';
 import rawManifest from '@boundui/tokens/manifest' with { type: 'json' };
 
@@ -152,5 +153,36 @@ describe('runPostEditHook cross-platform behavior', () => {
       cwd: dir,
     });
     expect(clean).toEqual({ exitCode: 0, stderr: '' });
+  });
+});
+
+describe('bound/no-primitive-duplication rule', () => {
+  it('warns by default on ARIA widget wrappers and pill status spans, and escalates to error in agentStrictConfig', () => {
+    const context = createLintContext(manifest, {});
+    const bad = [
+      'export function Bad() {',
+      '  return (',
+      '    <div>',
+      '      <div role="dialog">Modal</div>',
+      '      <div role="button">Click</div>',
+      '      <div role="alert">Failed</div>',
+      '      <span className="inline-flex rounded-full px-2 text-xs bg-surface-subtle">Active</span>',
+      '      <span aria-hidden="true" className="inline-flex rounded-full bg-surface-subtle" />',
+      '    </div>',
+      '  );',
+      '}',
+    ].join('\n');
+
+    const findings = lintSource(bad, context, { syntax: 'tsx' }).filter(
+      (f) => f.ruleId === 'bound/no-primitive-duplication',
+    );
+    expect(findings).toHaveLength(4);
+    expect(findings.every((f) => f.severity === 'warning')).toBe(true);
+
+    const rec = recommendedConfig({ tokensManifest: manifest });
+    expect(rec.rules?.['bound/no-primitive-duplication']).toBe('warn');
+
+    const strict = agentStrictConfig({ tokensManifest: manifest });
+    expect(strict.rules?.['bound/no-primitive-duplication']).toBe('error');
   });
 });

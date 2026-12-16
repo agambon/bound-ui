@@ -60,7 +60,10 @@ const maxOvershootPct = (
     protected motion tokens live in <code>packages/tokens/src/protected/motion.tokens.json</code>{' '}
     and compile to native CSS timing functions and custom properties with{' '}
     <strong>zero runtime animation JavaScript</strong> in <code>@boundui/ui</code>, keeping the
-    combined wrapper JS and CSS bundle within its 25,600 B gzip budget.
+    42-component core wrapper JS and CSS bundle within its 30 KB gzip budget (with optional{' '}
+    <code>@boundui/ui/date-picker</code> isolated in its own subpath; measured real Vite shipped JS
+    including React and Base UI is 71.7 KB gzip for a Button route and 121.4 KB gzip for a
+    10-component form and overlay route).
   </p>
 
   <h3>Tiered directional choreography</h3>

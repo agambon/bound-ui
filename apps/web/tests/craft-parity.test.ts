@@ -177,7 +177,12 @@ describe('Composable 6-axis Theme Recipe parity and 360-degree OKLCH sweep', () 
 
     const brandSet = new Set<string>(BRAND_TOKEN_NAMES);
     const uncoveredBrandTokens = MANIFEST.tokens
-      .filter((t) => t.category === 'color-semantic' && !t.name.includes('-status-'))
+      .filter(
+        (t) =>
+          t.category === 'color-semantic' &&
+          !t.name.includes('-status-') &&
+          !t.name.includes('-chart-'),
+      )
       .filter((t) => {
         const match = /oklch\(\s*[\d.]+\s+([\d.]+)\s+([\d.]+)\s*\)/.exec(t.values.light);
         if (!match) return false;

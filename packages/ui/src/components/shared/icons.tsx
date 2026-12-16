@@ -22,9 +22,18 @@ export function StrokeGlyph({ d }: { readonly d: string }) {
 
 export const CheckIcon = () => <StrokeGlyph d="m3 8.5 3.5 3.5L13 4.5" />;
 export const ChevronDownIcon = () => <StrokeGlyph d="m4 6 4 4 4-4" />;
+export const ChevronLeftIcon = () => <StrokeGlyph d="m10 4-4 4 4 4" />;
+export const ChevronRightIcon = () => <StrokeGlyph d="m6 4 4 4-4 4" />;
 export const CloseIcon = () => <StrokeGlyph d="m4 4 8 8M12 4l-8 8" />;
 export const MinusIcon = () => <StrokeGlyph d="M3.5 8h9" />;
 export const PlusIcon = () => <StrokeGlyph d="M8 3.5v9M3.5 8h9" />;
+export const UploadIcon = () => <StrokeGlyph d="M8 11V3.5M5 6.5 8 3.5l3 3M2.5 11.5v1.5h11v-1.5" />;
+export const CalendarIcon = () => (
+  <svg {...glyphProps}>
+    <rect x="2.5" y="3.5" width="11" height="10" rx="1.5" />
+    <path d="M5.5 2v3M10.5 2v3M2.5 7h11" />
+  </svg>
+);
 
 export function RadioDotIcon() {
   return (

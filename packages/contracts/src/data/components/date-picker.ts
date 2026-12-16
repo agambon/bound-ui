@@ -1,0 +1,96 @@
+import type { ComponentContract } from '../../schemas/index.js';
+import { key, opt, req } from './_helpers.js';
+
+export const datePickerContract: ComponentContract = {
+  id: 'date-picker',
+  displayName: 'DatePicker',
+  group: 'form-controls',
+  importPath: '@boundui/ui/date-picker',
+  baseUiPrimitive: '@base-ui/react/popover',
+  backing: { kind: 'base-ui', entries: ['popover'] },
+  requiresLabel: true,
+  summary:
+    'An optional subpath single-date calendar popover using ISO YYYY-MM-DD strings, RTL-aware grid keyboard navigation, and 44px touch cells. Ships at @boundui/ui/date-picker with @boundui/ui/date-picker/styles.css so apps without calendars pay zero bytes.',
+  whenToUse:
+    'Use for scheduling dates, billing cutoffs, and deadlines where visual calendar navigation helps pick the right day of week.',
+  whenNotToUse:
+    'Do not use for distant birth dates where typing a year is faster; use Input type="date" or structured inputs. Do not import into core bundles if a page does not render a calendar.',
+  compileTimeGuards: [
+    'Imported from @boundui/ui/date-picker (plus @boundui/ui/date-picker/styles.css) to isolate calendar JS and CSS from core @boundui/ui.',
+    'value, defaultValue, min, and max use timezone-safe ISO YYYY-MM-DD strings.',
+    'label: string is required; labelHidden keeps screen-reader naming intact.',
+  ],
+  props: [
+    req('label', 'string', 'Accessible and visible field label.'),
+    opt('labelHidden', 'boolean', 'Visually hides the label.', 'false'),
+    opt('value', 'string | null', 'Controlled ISO date string (YYYY-MM-DD) or null.'),
+    opt('defaultValue', 'string | null', 'Initial ISO date string when uncontrolled.'),
+    opt(
+      'onValueChange',
+      '(value: string | null) => void',
+      'Called with the selected ISO date string or null when cleared.',
+    ),
+    opt('min', 'string', 'Earliest selectable ISO date (YYYY-MM-DD).'),
+    opt('max', 'string', 'Latest selectable ISO date (YYYY-MM-DD).'),
+    opt(
+      'placeholder',
+      'string',
+      'Placeholder label shown when no date is chosen.',
+      `'Select date'`,
+    ),
+    opt(
+      'locale',
+      'string',
+      'BCP 47 locale tag used for month, weekday, and display formatting.',
+      `'en-US'`,
+    ),
+    opt(
+      'clearable',
+      'boolean',
+      'Shows a Clear action in the calendar footer when a date is selected.',
+      'true',
+    ),
+    opt(
+      'required',
+      'boolean',
+      'Marks the field required. An enclosing Field with required sets it too.',
+      'false',
+    ),
+    opt('disabled', 'boolean', 'Disables opening the calendar popover.', 'false'),
+    opt('name', 'string', 'Form field name submitted via a hidden ISO date input.'),
+  ],
+  keyboardMap: [
+    key('Enter / Space', 'Opens the calendar popover from the trigger or selects the focused day.'),
+    key('ArrowLeft / ArrowRight', 'Moves focus by one day (automatically mirrors in RTL).'),
+    key('ArrowUp / ArrowDown', 'Moves focus by one week.'),
+    key('Home / End', 'Moves focus to the start or end of the current week.'),
+    key('PageUp / PageDown', 'Moves by one month (hold Shift to move by one year).'),
+    key('Escape', 'Closes the calendar popover and returns focus to the trigger.'),
+  ],
+  guidance: [
+    {
+      doText:
+        'Import @boundui/ui/date-picker/styles.css alongside @boundui/ui/styles.css on routes using DatePicker.',
+      dontText:
+        'Store local Date objects with timezone offsets when a calendar date string (YYYY-MM-DD) is what the API expects.',
+    },
+  ],
+  usageExample: `import { DatePicker } from '@boundui/ui/date-picker';
+
+export function DueDateField({
+  value,
+  onChange,
+}: {
+  value: string | null;
+  onChange: (next: string | null) => void;
+}) {
+  return (
+    <DatePicker
+      label="Invoice due date"
+      value={value}
+      onValueChange={onChange}
+      min="2026-01-01"
+    />
+  );
+}`,
+};

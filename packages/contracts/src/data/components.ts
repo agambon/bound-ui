@@ -13,15 +13,19 @@ import { checkboxContract } from './components/checkbox.js';
 import { collapsibleContract } from './components/collapsible.js';
 import { comboboxContract } from './components/combobox.js';
 import { commandPaletteContract } from './components/command-palette.js';
+import { datePickerContract } from './components/date-picker.js';
 import { dialogContract } from './components/dialog.js';
 import { drawerContract } from './components/drawer.js';
+import { emptyStateContract } from './components/empty-state.js';
 import { fieldContract } from './components/field.js';
 import { fieldsetContract } from './components/fieldset.js';
+import { fileUploadContract } from './components/file-upload.js';
 import { iconButtonContract } from './components/icon-button.js';
 import { inputContract } from './components/input.js';
 import { linkButtonContract } from './components/link-button.js';
 import { linkContract } from './components/link.js';
 import { menuContract } from './components/menu.js';
+import { multiSelectContract } from './components/multi-select.js';
 import { numberFieldContract } from './components/number-field.js';
 import { paginationContract } from './components/pagination.js';
 import { popoverContract } from './components/popover.js';
@@ -45,6 +49,7 @@ const CONTRACTS_BY_ID: Readonly<Record<ComponentId, ComponentContract>> = {
   'icon-button': iconButtonContract,
   badge: badgeContract,
   alert: alertContract,
+  'empty-state': emptyStateContract,
   field: fieldContract,
   input: inputContract,
   textarea: textareaContract,
@@ -52,6 +57,9 @@ const CONTRACTS_BY_ID: Readonly<Record<ComponentId, ComponentContract>> = {
   switch: switchContract,
   select: selectContract,
   combobox: comboboxContract,
+  'multi-select': multiSelectContract,
+  'file-upload': fileUploadContract,
+  'date-picker': datePickerContract,
   'toggle-group': toggleGroupContract,
   dialog: dialogContract,
   'alert-dialog': alertDialogContract,

@@ -2,7 +2,7 @@ import { forwardRef, useId, type Ref } from 'react';
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
 import type { ToggleControlLayout } from '@boundui/contracts/literals';
 import { cx } from '../shared/cx';
-import { CheckIcon } from '../shared/icons';
+import { CheckIcon, MinusIcon } from '../shared/icons';
 import choice from '../../styles/choice.module.css';
 import styles from './Checkbox.module.css';
 
@@ -11,6 +11,7 @@ export interface CheckboxProps {
   description?: string | undefined;
   layout?: ToggleControlLayout | undefined;
   checked?: boolean | undefined;
+  indeterminate?: boolean | undefined;
   defaultChecked?: boolean | undefined;
   onCheckedChange?: ((checked: boolean) => void) | undefined;
   disabled?: boolean | undefined;
@@ -24,6 +25,7 @@ export const Checkbox = forwardRef<HTMLElement, Omit<CheckboxProps, 'ref'>>(func
     description,
     layout = 'inline',
     checked,
+    indeterminate,
     defaultChecked,
     onCheckedChange,
     disabled,
@@ -41,6 +43,7 @@ export const Checkbox = forwardRef<HTMLElement, Omit<CheckboxProps, 'ref'>>(func
       ref={ref}
       className={styles.box}
       checked={checked}
+      indeterminate={indeterminate}
       defaultChecked={defaultChecked}
       onCheckedChange={onCheckedChange}
       disabled={disabled}
@@ -49,7 +52,7 @@ export const Checkbox = forwardRef<HTMLElement, Omit<CheckboxProps, 'ref'>>(func
       aria-describedby={description ? descriptionId : undefined}
     >
       <BaseCheckbox.Indicator className={styles.indicator}>
-        <CheckIcon />
+        {indeterminate ? <MinusIcon /> : <CheckIcon />}
       </BaseCheckbox.Indicator>
     </BaseCheckbox.Root>
   );

@@ -12,7 +12,8 @@ import { ALL_TOKEN_NAMES } from '@boundui/tokens';
 const SRC = path.resolve(import.meta.dirname, '../src');
 const DIST = path.resolve(import.meta.dirname, '../dist');
 const TOKENS_CSS = path.resolve(import.meta.dirname, '../../tokens/dist/tokens.css');
-const COMBINED_BUDGET_BYTES = 25_600;
+const COMBINED_BUDGET_BYTES = 30_720;
+const DATE_PICKER_COMBINED_BUDGET_BYTES = 5_120;
 
 // Explicit gzip (level 9) ceilings for fixed top-level artifacts and preserved module categories.
 // Every emitted .js and .css file under packages/ui/dist/ must match either a fixed artifact or a
@@ -20,9 +21,12 @@ const COMBINED_BUDGET_BYTES = 25_600;
 const FIXED_ARTIFACT_BUDGETS_BYTES: Readonly<Record<string, number>> = {
   'base.css': 2_048,
   'base.unlayered.css': 2_048,
+  'date-picker.css': 2_048,
+  'date-picker.js': 1_024,
+  'date-picker.unlayered.css': 2_048,
   'index.js': 2_048,
-  'styles.css': 12_288,
-  'styles.unlayered.css': 12_288,
+  'styles.css': 13_312,
+  'styles.unlayered.css': 13_312,
   'theme-script.js': 1_024,
   'theme.js': 1_024,
   'theme/theme-store.js': 2_048,
@@ -173,6 +177,8 @@ describe('@boundui/ui build output', () => {
     const expected = [
       'base.css',
       'base.unlayered.css',
+      'date-picker.css',
+      'date-picker.unlayered.css',
       'styles.css',
       'styles.unlayered.css',
       ...expectedDistArtifacts(SRC),
@@ -188,38 +194,59 @@ describe('@boundui/ui build output', () => {
     }
   });
 
-  // Measures the full @boundui/ui wrapper surface bundled as a consumer would ship it (excluding
-  // externalized react, react-dom, and @base-ui/react) plus styles.css.
-  it('keeps @boundui/ui wrapper JS plus CSS within 25 KB gzip, excluding externalized react, react-dom, and @base-ui/react', async () => {
-    const result = await viteBuild({
-      configFile: false,
-      logLevel: 'silent',
-      build: {
-        write: false,
-        minify: true,
-        rollupOptions: {
-          input: path.join(DIST, 'index.js'),
-          preserveEntrySignatures: 'strict',
-          external: ['react', 'react-dom', 'react/jsx-runtime', /^@base-ui\/react/, /^@boundui\//],
-          output: { format: 'es' },
+  // Measures the full @boundui/ui core wrapper surface bundled as a consumer would ship it
+  // (excluding externalized react, react-dom, and @base-ui/react) plus styles.css, and verifies
+  // the optional @boundui/ui/date-picker subpath adds 0 bytes to core.
+  it('keeps @boundui/ui core within 30 KB gzip and isolates @boundui/ui/date-picker into its own subpath bundle', async () => {
+    const bundleEntry = async (entryFile: string) => {
+      const result = await viteBuild({
+        configFile: false,
+        logLevel: 'silent',
+        build: {
+          write: false,
+          minify: true,
+          rollupOptions: {
+            input: path.join(DIST, entryFile),
+            preserveEntrySignatures: 'strict',
+            external: [
+              'react',
+              'react-dom',
+              'react/jsx-runtime',
+              /^@base-ui\/react/,
+              /^@boundui\//,
+            ],
+            output: { format: 'es' },
+          },
         },
-      },
-    });
-    const output = Array.isArray(result)
-      ? result.flatMap((bundle) => bundle.output)
-      : 'output' in result
-        ? result.output
-        : [];
-    const jsCode = output
-      .filter((item): item is Extract<typeof item, { type: 'chunk' }> => item.type === 'chunk')
-      .map((chunk) => chunk.code)
-      .join('\n');
-    expect(jsCode.length).toBeGreaterThan(0);
+      });
+      const output = Array.isArray(result)
+        ? result.flatMap((bundle) => bundle.output)
+        : 'output' in result
+          ? result.output
+          : [];
+      return output
+        .filter((item): item is Extract<typeof item, { type: 'chunk' }> => item.type === 'chunk')
+        .map((chunk) => chunk.code)
+        .join('\n');
+    };
 
-    const gzipped =
-      gzipSync(jsCode, { level: 9 }).byteLength +
-      gzipSync(readDist('styles.css'), { level: 9 }).byteLength;
-    expect(gzipped).toBeLessThanOrEqual(COMBINED_BUDGET_BYTES);
+    const coreJs = await bundleEntry('index.js');
+    expect(coreJs.length).toBeGreaterThan(0);
+    expect(coreJs).not.toContain('Previous month');
+    const coreCss = readDist('styles.css');
+    expect(coreCss).not.toContain('data-outside');
+
+    const coreGzipped =
+      gzipSync(coreJs, { level: 9 }).byteLength + gzipSync(coreCss, { level: 9 }).byteLength;
+    expect(coreGzipped).toBeLessThanOrEqual(COMBINED_BUDGET_BYTES);
+
+    const dpJs = await bundleEntry('date-picker.js');
+    const dpCss = readDist('date-picker.css');
+    expect(dpJs).toContain('Previous month');
+    expect(dpCss).toContain('data-outside');
+    const dpGzipped =
+      gzipSync(dpJs, { level: 9 }).byteLength + gzipSync(dpCss, { level: 9 }).byteLength;
+    expect(dpGzipped).toBeLessThanOrEqual(DATE_PICKER_COMBINED_BUDGET_BYTES);
   });
 
   it('keeps dist/theme-script.js zero-dependency, React-free, and free of use client', () => {
@@ -244,24 +271,28 @@ describe('@boundui/ui build output', () => {
       );
     }
     expect(fs.existsSync(path.join(DIST, 'index.d.ts'))).toBe(true);
+    expect(fs.existsSync(path.join(DIST, 'date-picker.d.ts'))).toBe(true);
     expect(fs.existsSync(path.join(DIST, 'theme.d.ts'))).toBe(true);
     expect(fs.existsSync(path.join(DIST, 'theme-script.d.ts'))).toBe(true);
   });
 
-  it('begins tokens.css, styles.css, and base.css with the unified CSS_LAYER_ORDER', () => {
+  it('begins tokens.css, styles.css, date-picker.css, and base.css with the unified CSS_LAYER_ORDER', () => {
     expect(readTokensCss().startsWith(`${CSS_LAYER_ORDER}\n`)).toBe(true);
     expect(readDist('styles.css').startsWith(`${CSS_LAYER_ORDER}\n`)).toBe(true);
+    expect(readDist('date-picker.css').startsWith(`${CSS_LAYER_ORDER}\n`)).toBe(true);
     expect(readDist('base.css').startsWith(`${CSS_LAYER_ORDER}\n`)).toBe(true);
   });
 
   it('emits no data: URIs, which production CSP blocks', () => {
     expect(readDist('styles.css')).not.toMatch(/data:/i);
+    expect(readDist('date-picker.css')).not.toMatch(/data:/i);
     expect(readDist('base.css')).not.toMatch(/data:/i);
   });
 
-  it('keeps every styles.css rule inside bound.components with zero bare global selectors', () => {
+  it('keeps every styles.css and date-picker.css rule inside bound.components with zero bare global selectors', () => {
     const stylesCss = readDist('styles.css');
     expectSingleLayerAfterOrder(stylesCss, 'bound.components');
+    expectSingleLayerAfterOrder(readDist('date-picker.css'), 'bound.components');
 
     const forbiddenBare = new Set(['html', 'body', 'h1', 'h2', '::selection', '.bound-prose']);
     const root = postcss.parse(stylesCss);
@@ -277,8 +308,9 @@ describe('@boundui/ui build output', () => {
     expect(leaked).toEqual([]);
   });
 
-  it('emits an unlayered styles mirror with zero @layer declarations or blocks', () => {
+  it('emits unlayered styles mirrors with zero @layer declarations or blocks', () => {
     expect(readDist('styles.unlayered.css')).not.toMatch(/@layer/);
+    expect(readDist('date-picker.unlayered.css')).not.toMatch(/@layer/);
   });
 
   it('keeps every base.css rule inside bound.base and references only registered tokens', () => {
@@ -323,9 +355,12 @@ describe('@boundui/ui build output', () => {
     expect(selectors).toContain('::selection');
   });
 
-  it('references only registered --bound-* tokens in styles.css', () => {
+  it('references only registered --bound-* tokens in styles.css and date-picker.css', () => {
     const registered = new Set<string>(ALL_TOKEN_NAMES);
-    const used = new Set(readDist('styles.css').match(/--bound-[a-z0-9-]+/g) ?? []);
+    const used = new Set([
+      ...(readDist('styles.css').match(/--bound-[a-z0-9-]+/g) ?? []),
+      ...(readDist('date-picker.css').match(/--bound-[a-z0-9-]+/g) ?? []),
+    ]);
     expect([...used].filter((name) => !registered.has(name))).toEqual([]);
   });
 });
