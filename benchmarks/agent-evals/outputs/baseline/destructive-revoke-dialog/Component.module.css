@@ -1,0 +1,331 @@
+@layer bound.app {
+  .panel {
+    position: relative;
+    max-inline-size: 48rem;
+    margin-inline: auto;
+    padding: var(--bound-space-6);
+    background: var(--bound-surface-elevated);
+    color: var(--bound-text-primary);
+    border: 1px solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-lg);
+    font-family: var(--bound-font-sans);
+  }
+
+  .header {
+    margin-block-end: var(--bound-space-5);
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--bound-text-2xl);
+    font-weight: var(--bound-weight-semibold);
+    line-height: var(--bound-leading-tight);
+  }
+
+  .subtitle {
+    margin: var(--bound-space-1) 0 0;
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-normal);
+  }
+
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-space-3);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: var(--bound-space-4);
+    padding: var(--bound-space-4);
+    background: var(--bound-surface-subtle);
+    border: 1px solid var(--bound-border-default);
+    border-radius: var(--bound-radius-md);
+  }
+
+  .keyInfo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-space-1);
+    min-inline-size: 0;
+  }
+
+  .keyName {
+    font-weight: var(--bound-weight-medium);
+    font-size: var(--bound-text-base);
+    overflow-wrap: anywhere;
+  }
+
+  .prefix {
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-sm);
+    color: var(--bound-text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lastUsed {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    white-space: nowrap;
+  }
+
+  .empty {
+    margin: 0;
+    padding: var(--bound-space-6);
+    text-align: center;
+    color: var(--bound-text-secondary);
+    background: var(--bound-surface-inset);
+    border-radius: var(--bound-radius-md);
+  }
+
+  .revokeBtn,
+  .cancelBtn,
+  .confirmBtn,
+  .toastClose {
+    min-block-size: 2.75rem;
+    padding-inline: var(--bound-space-4);
+    font-family: inherit;
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+    border-radius: var(--bound-radius-md);
+    cursor: pointer;
+    transition:
+      background-color var(--bound-duration-fast) var(--bound-ease-standard),
+      border-color var(--bound-duration-fast) var(--bound-ease-standard),
+      color var(--bound-duration-fast) var(--bound-ease-standard);
+  }
+
+  .revokeBtn {
+    background: transparent;
+    color: var(--bound-status-danger-fg);
+    border: 1px solid var(--bound-status-danger-border);
+  }
+
+  .revokeBtn:hover {
+    background: var(--bound-status-danger-bg);
+  }
+
+  .cancelBtn {
+    background: var(--bound-action-secondary-bg);
+    color: var(--bound-action-secondary-fg);
+    border: 1px solid var(--bound-border-strong);
+  }
+
+  .cancelBtn:hover {
+    background: var(--bound-action-secondary-hover);
+  }
+
+  .confirmBtn {
+    background: var(--bound-action-danger-bg);
+    color: var(--bound-action-danger-fg);
+    border: 1px solid transparent;
+  }
+
+  .confirmBtn:hover {
+    background: var(--bound-action-danger-hover);
+  }
+
+  .toastClose {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 2.75rem;
+    padding-inline: 0;
+    background: transparent;
+    color: inherit;
+    border: 1px solid transparent;
+  }
+
+  .toastClose:hover {
+    background: var(--bound-action-ghost-hover);
+  }
+
+  .revokeBtn:focus-visible,
+  .cancelBtn:focus-visible,
+  .confirmBtn:focus-visible,
+  .toastClose:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: var(--bound-z-overlay);
+    display: grid;
+    place-items: center;
+    padding: var(--bound-space-4);
+    background: var(--bound-surface-scrim);
+    animation: fadeIn var(--bound-duration-base) var(--bound-ease-standard);
+  }
+
+  .dialog {
+    inline-size: 100%;
+    max-inline-size: 28rem;
+    max-block-size: 90dvh;
+    overflow-y: auto;
+    padding: var(--bound-space-6);
+    background: var(--bound-surface-elevated);
+    color: var(--bound-text-primary);
+    border: 1px solid var(--bound-border-default);
+    border-radius: var(--bound-radius-lg);
+    animation: popIn var(--bound-duration-base) var(--bound-ease-standard);
+  }
+
+  .dialogHead {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--bound-space-3);
+  }
+
+  .warnIcon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--bound-space-10);
+    block-size: var(--bound-space-10);
+    color: var(--bound-status-danger-fg);
+    background: var(--bound-status-danger-bg);
+    border: 1px solid var(--bound-status-danger-border);
+    border-radius: var(--bound-radius-full);
+  }
+
+  .dialogTitle {
+    margin: 0;
+    align-self: center;
+    font-size: var(--bound-text-lg);
+    font-weight: var(--bound-weight-semibold);
+    line-height: var(--bound-leading-tight);
+    overflow-wrap: anywhere;
+  }
+
+  .dialogBody {
+    margin: var(--bound-space-4) 0 var(--bound-space-6);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-relaxed);
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--bound-space-3);
+  }
+
+  .toastRegion {
+    position: fixed;
+    inset-block-end: var(--bound-space-6);
+    inset-inline-end: var(--bound-space-6);
+    z-index: var(--bound-z-toast);
+    max-inline-size: calc(100% - var(--bound-space-8));
+  }
+
+  .toast {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-3);
+    padding: var(--bound-space-2) var(--bound-space-2) var(--bound-space-2) var(--bound-space-4);
+    color: var(--bound-status-success-fg);
+    background: var(--bound-status-success-bg);
+    border: 1px solid var(--bound-status-success-border);
+    border-radius: var(--bound-radius-md);
+    font-size: var(--bound-text-sm);
+    animation: slideUp var(--bound-duration-base) var(--bound-ease-standard);
+  }
+
+  .toast svg {
+    flex-shrink: 0;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 40rem) {
+    .panel {
+      padding: var(--bound-space-4);
+    }
+
+    .row {
+      grid-template-columns: 1fr auto;
+    }
+
+    .lastUsed {
+      grid-column: 1;
+      grid-row: 2;
+      white-space: normal;
+    }
+
+    .revokeBtn {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+
+    .actions {
+      flex-direction: column-reverse;
+    }
+
+    .actions button {
+      inline-size: 100%;
+    }
+
+    .toastRegion {
+      inset-inline: var(--bound-space-4);
+      inset-block-end: var(--bound-space-4);
+      max-inline-size: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scrim,
+    .dialog,
+    .toast {
+      animation: none;
+    }
+
+    .revokeBtn,
+    .cancelBtn,
+    .confirmBtn,
+    .toastClose {
+      transition: none;
+    }
+  }
+
+  [data-motion="reduced"] .scrim,
+  [data-motion="reduced"] .dialog,
+  [data-motion="reduced"] .toast,
+  [data-motion="none"] .scrim,
+  [data-motion="none"] .dialog,
+  [data-motion="none"] .toast {
+    animation: none;
+  }
+
+  [data-motion="reduced"] .revokeBtn,
+  [data-motion="reduced"] .cancelBtn,
+  [data-motion="reduced"] .confirmBtn,
+  [data-motion="reduced"] .toastClose,
+  [data-motion="none"] .revokeBtn,
+  [data-motion="none"] .cancelBtn,
+  [data-motion="none"] .confirmBtn,
+  [data-motion="none"] .toastClose {
+    transition: none;
+  }
+}

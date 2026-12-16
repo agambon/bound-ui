@@ -1,0 +1,21 @@
+{
+  "arm": "bound-governed",
+  "taskId": "ops-alert-table",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:03:13.095Z",
+  "elapsedMs": 59596,
+  "repairElapsedMs": 34190,
+  "numTurns": 17,
+  "repairPasses": 1,
+  "mcpCalls": {
+    "mcp__bound__list_components": 1,
+    "mcp__bound__get_component_contract": 10,
+    "mcp__bound__search_tokens": 2,
+    "mcp__bound__validate_snippet": 2
+  },
+  "initialTsErrors": 3,
+  "initialLintErrors": 0,
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 0
+}

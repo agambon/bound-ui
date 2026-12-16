@@ -1,0 +1,71 @@
+@layer bound.app {
+  .root {
+    inline-size: 100%;
+    max-inline-size: var(--bound-measure-prose);
+    margin-inline: auto;
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-group-gap);
+  }
+
+  .rollout {
+    display: grid;
+    gap: var(--bound-stack-gap);
+    align-items: end;
+  }
+
+  .numeric {
+    max-inline-size: 12rem;
+  }
+
+  .rules {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-inline-gap);
+  }
+
+  .rulesHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-inline-gap);
+    font-size: var(--bound-text-sm);
+    font-weight: 600;
+    color: var(--bound-text-secondary);
+  }
+
+  .ruleBody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-inline-gap);
+  }
+
+  .ruleText,
+  .ruleMeta,
+  .dangerText {
+    margin: 0;
+  }
+
+  .ruleMeta {
+    font-size: var(--bound-text-sm);
+    color: var(--bound-text-secondary);
+  }
+
+  .danger {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-stack-gap);
+    padding-block-start: var(--bound-stack-gap);
+    border-block-start: 1px solid var(--bound-border-subtle);
+  }
+
+  .dangerText {
+    flex: 1 1 16rem;
+    font-size: var(--bound-text-sm);
+    color: var(--bound-text-secondary);
+  }
+}

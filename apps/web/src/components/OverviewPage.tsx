@@ -129,6 +129,7 @@ const ADOPT_PATHS = [
 ] as const;
 
 const FOOT_LINKS = [
+  { href: '/evals/', text: 'Read the 16-task AI agent evaluation benchmark' },
   { href: '/docs/#why-not-base-ui', text: 'Compare Bound UI vs. Base UI alone' },
   { href: '/docs/#accessibility', text: 'See what is tested automatically vs. manually' },
 ] as const;

@@ -44,7 +44,7 @@ Run `npm run test:e2e` after `npm run build` for Playwright across Chromium, Fir
 - **Theming, RTL, and mobile ergonomics:** opt-in `@bound/ui/base.css`, pre-paint theme and motion bootstrapping across independent `data-theme`, `data-contrast`, `data-density`, and `data-motion` axes, scoped portal propagation, router `linkComponent` support, RTL mirroring, `44px` coarse touch targets, and `16px` mobile inputs.
 - **191 OKLCH and motion tokens, 316 contrast pairs, and 8 motion proofs:** `153` protected tokens (including `19` motion tokens) and `38` customizable scoped tokens compiled by Style Dictionary 5 with automatic WCAG 2, APCA, sRGB gamut, and motion proof gates.
 - **15 lint rules and local AI tooling:** one browser-safe engine powers ESLint 10, Stylelint 18 (`13` CSS rules with safe token autofix), a legacy baseline ratchet, the local stdio MCP server, and the browser Code Checker.
-- **48 static pages:** Overview, OKLCH token workbench with Brand Accent Playground, `/motion/` studio, Code Checker, Component catalog and `39` component pages, dedicated `/demo/` workspace (demonstrating nine token-only example brands), docs, privacy, 404, and machine-readable `/contracts/<id>.md`, `/llms.txt`, and `/agents.md`.
+- **49 static pages:** Overview, OKLCH token workbench with Brand Accent Playground, `/motion/` studio, Code Checker, Component catalog and `39` component pages, dedicated `/demo/` workspace (demonstrating nine token-only example brands), `/evals/` agent benchmark results, docs, privacy, 404, and machine-readable `/contracts/<id>.md`, `/llms.txt`, and `/agents.md`.
 
 [`DESIGN.md`](DESIGN.md) holds the full visual, token, spring solver, cascade, RTL, theming, and accessibility contract.
 
@@ -145,6 +145,17 @@ On Windows, write the paths with forward slashes, such as `C:/projects/bound-ui/
 
 [`AGENTS.md`](AGENTS.md) guides agents working in this repository, and [`examples/AGENTS.md`](examples/AGENTS.md) (also served at [boundui.com/agents.md](https://boundui.com/agents.md)) is a compact starter pointing to four CI-verified golden patterns under [`examples/patterns/`](examples/patterns/). Pair it with [`examples/eslint.agent.config.example.mjs`](examples/eslint.agent.config.example.mjs) (strict agent rules plus suppression-reason enforcement) and [`examples/claude-hooks.json`](examples/claude-hooks.json) (a `PostToolUse` hook that lints edited files in the agent's immediate loop). The full agent index is [boundui.com/llms.txt](https://boundui.com/llms.txt).
 
+## Agent evaluation benchmark
+
+A controlled four-arm benchmark across `16` enterprise B2B UI tasks (`64` rendered screens on `claude-sonnet-5-5`, `--effort low`) measures how coding agents behave under four conditions: plain React and CSS guidelines, pre-loaded Bound UI `tokens.css` plus written prose, locked `@bound/ui` primitives with read-only `@bound/mcp` contracts (Pass 1), and the full governed loop with TypeScript and `@bound/lint` repair (`<= 1` repair pass). Full results and methodology are published at [boundui.com/evals/](https://boundui.com/evals/) and reproducible from [`benchmarks/agent-evals/`](benchmarks/agent-evals/README.md).
+
+| Condition (16 B2B UI tasks each)              | Mounted | Universal drift | All 15 lint rules | axe-core (3 themes) | Mobile `< 44px` taps | Avg lines (CSS) | Avg time |
+| --------------------------------------------- | ------: | --------------: | ----------------: | ------------------: | -------------------: | --------------: | -------: |
+| Plain React + CSS (`unprimed`)                | `16/16` |         `2,493` |           `2,610` |                 `5` |                  `6` |   `871` (`541`) |  `80.4s` |
+| Tokens + prose guide (`baseline`)             | `16/16` |            `20` |             `121` |                 `0` |                 `14` |   `763` (`445`) |  `72.3s` |
+| Bound UI + MCP Pass 1 (`bound-pass1`)         | `15/16` |             `1` |               `1` |                 `0` |                  `0` |    `213` (`60`) |  `21.7s` |
+| Bound UI + MCP + Lint gate (`bound-governed`) | `16/16` |             `0` |               `0` |                 `0` |                  `0` |    `213` (`60`) |  `29.6s` |
+
 ## Rolling out to a team
 
 Adopt incrementally without turning the design system into a human bottleneck:
@@ -172,7 +183,7 @@ node scripts/codemods/migrate-v2.mjs --write src    # applies the edits
 | `packages/ui`        | `@bound/ui`        | 39 locked components (`29` Base UI 1.9.0, `10` native HTML) with CSS Modules, tiered motion choreography with zero runtime animation JS, standalone `@bound/ui/base.css`, pre-paint theming and motion, RTL, touch ergonomics, and router links                                 |
 | `packages/lint`      | `@bound/lint`      | Shared 15-rule browser-safe core plus `/eslint`, `/stylelint` (`13` CSS rules, `5` with safe autofix), `/baseline`, and `/config` entry points                                                                                                                                  |
 | `packages/mcp`       | `@bound/mcp`       | Local stdio MCP server exposing component contracts, token manifest, canonical breakpoints, motion guardrails, and the 15-rule lint engine                                                                                                                                      |
-| `apps/web`           | `@bound/web`       | Static Astro 7 and React 19 workbench (`48` pages including `/motion/` and `/demo/`) served with a generated hash-based Content Security Policy                                                                                                                                 |
+| `apps/web`           | `@bound/web`       | Static Astro 7 and React 19 workbench (`49` pages including `/motion/`, `/demo/`, and `/evals/`) served with a generated hash-based Content Security Policy                                                                                                                     |
 
 ## Repository scripts
 

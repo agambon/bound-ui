@@ -1,0 +1,352 @@
+@layer bound.app {
+  .panel {
+    position: relative;
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 32rem;
+    margin-inline: auto;
+    padding: var(--bound-space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-space-6);
+    background: var(--bound-surface-elevated);
+    color: var(--bound-text-primary);
+    border: 1px solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-lg);
+    font-family: var(--bound-font-sans);
+    font-size: var(--bound-text-sm);
+    line-height: var(--bound-leading-normal);
+  }
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-space-1);
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--bound-text-xl);
+    font-weight: var(--bound-weight-semibold);
+    line-height: var(--bound-leading-tight);
+  }
+
+  .subtitle {
+    margin: 0;
+    color: var(--bound-text-secondary);
+  }
+
+  .fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-space-2);
+  }
+
+  .legend {
+    padding: 0;
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-semibold);
+    color: var(--bound-text-primary);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-space-2);
+  }
+
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--bound-border-default);
+    border-radius: var(--bound-radius-md);
+    background: var(--bound-surface-subtle);
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-4);
+    min-block-size: 2.75rem;
+    padding: var(--bound-space-3) var(--bound-space-4);
+  }
+
+  .row + .row {
+    border-block-start: 1px solid var(--bound-border-subtle);
+  }
+
+  .rowText {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .rowLabel {
+    font-weight: var(--bound-weight-medium);
+    color: var(--bound-text-primary);
+  }
+
+  .hint {
+    font-size: var(--bound-text-xs);
+    color: var(--bound-text-secondary);
+  }
+
+  .switch {
+    position: relative;
+    flex-shrink: 0;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    border-radius: var(--bound-radius-full);
+  }
+
+  .switch::before {
+    content: "";
+    position: absolute;
+    inset-block: 50%;
+    inset-inline: 0;
+    block-size: 1.5rem;
+    transform: translateY(-50%);
+    border-radius: var(--bound-radius-full);
+    background: var(--bound-surface-inset);
+    border: 1px solid var(--bound-border-strong);
+    transition:
+      background-color var(--bound-duration-base) var(--bound-ease-standard),
+      border-color var(--bound-duration-base) var(--bound-ease-standard);
+  }
+
+  .switch[aria-checked="true"]::before {
+    background: var(--bound-selected-bg);
+    border-color: var(--bound-selected-border);
+  }
+
+  .thumb {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: var(--bound-space-1);
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin-block-start: -0.5rem;
+    border-radius: var(--bound-radius-full);
+    background: var(--bound-text-secondary);
+    transition:
+      transform var(--bound-duration-base) var(--bound-ease-spring),
+      background-color var(--bound-duration-base) var(--bound-ease-standard);
+  }
+
+  .switch[aria-checked="true"] .thumb {
+    transform: translateX(1.125rem);
+    background: var(--bound-selected-fg);
+  }
+
+  .switch:dir(rtl)[aria-checked="true"] .thumb {
+    transform: translateX(-1.125rem);
+  }
+
+  .switch:focus-visible,
+  .radioInput:focus-visible,
+  .select:focus-visible,
+  .save:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .radios {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-space-2);
+  }
+
+  .radio {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-3);
+    min-block-size: 2.75rem;
+    padding-inline: var(--bound-space-3);
+    border: 1px solid var(--bound-border-default);
+    border-radius: var(--bound-radius-md);
+    background: var(--bound-surface-subtle);
+    color: var(--bound-text-primary);
+    cursor: pointer;
+    transition:
+      background-color var(--bound-duration-fast) var(--bound-ease-standard),
+      border-color var(--bound-duration-fast) var(--bound-ease-standard);
+  }
+
+  .radio:has(.radioInput:checked) {
+    background: var(--bound-selected-bg);
+    color: var(--bound-selected-fg);
+    border-color: var(--bound-selected-border);
+  }
+
+  .radioInput {
+    margin: 0;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    accent-color: var(--bound-action-primary-bg);
+    flex-shrink: 0;
+  }
+
+  .radioText {
+    font-weight: var(--bound-weight-medium);
+  }
+
+  .selectWrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .select {
+    appearance: none;
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding-block: var(--bound-space-2);
+    padding-inline: var(--bound-space-3) var(--bound-space-10);
+    font: inherit;
+    color: var(--bound-text-primary);
+    background: var(--bound-surface-subtle);
+    border: 1px solid var(--bound-border-strong);
+    border-radius: var(--bound-radius-md);
+    cursor: pointer;
+  }
+
+  .chevron {
+    position: absolute;
+    inset-inline-end: var(--bound-space-3);
+    pointer-events: none;
+    color: var(--bound-text-secondary);
+  }
+
+  .separator {
+    margin: 0;
+    border: 0;
+    block-size: 1px;
+    background: var(--bound-border-default);
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--bound-space-3);
+  }
+
+  .summary {
+    color: var(--bound-text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .save {
+    min-block-size: 2.75rem;
+    padding-inline: var(--bound-space-5);
+    font: inherit;
+    font-weight: var(--bound-weight-semibold);
+    color: var(--bound-action-primary-fg);
+    background: var(--bound-action-primary-bg);
+    border: 1px solid transparent;
+    border-radius: var(--bound-radius-md);
+    cursor: pointer;
+    transition: background-color var(--bound-duration-fast) var(--bound-ease-standard);
+  }
+
+  .save:hover:not(:disabled) {
+    background: var(--bound-action-primary-hover);
+  }
+
+  .save:disabled {
+    background: var(--bound-disabled-bg);
+    color: var(--bound-disabled-fg);
+    cursor: not-allowed;
+  }
+
+  .toastRegion {
+    position: fixed;
+    inset-inline-end: var(--bound-space-4);
+    inset-block-end: var(--bound-space-4);
+    inset-inline-start: var(--bound-space-4);
+    display: flex;
+    justify-content: flex-end;
+    pointer-events: none;
+    z-index: var(--bound-z-toast);
+  }
+
+  .toast {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-2);
+    max-inline-size: 100%;
+    padding: var(--bound-space-3) var(--bound-space-4);
+    color: var(--bound-status-success-fg);
+    background: var(--bound-status-success-bg);
+    border: 1px solid var(--bound-status-success-border);
+    border-radius: var(--bound-radius-md);
+    font-weight: var(--bound-weight-medium);
+    animation: toastIn var(--bound-duration-base) var(--bound-ease-standard);
+  }
+
+  .toast svg {
+    flex-shrink: 0;
+  }
+
+  @keyframes toastIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .panel {
+      padding: var(--bound-space-8);
+    }
+
+    .radios {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .switch::before,
+    .thumb,
+    .radio,
+    .save {
+      transition: none;
+    }
+
+    .toast {
+      animation: none;
+    }
+  }
+
+  [data-motion="reduced"] .switch::before,
+  [data-motion="reduced"] .thumb,
+  [data-motion="reduced"] .radio,
+  [data-motion="reduced"] .save,
+  [data-motion="none"] .switch::before,
+  [data-motion="none"] .thumb,
+  [data-motion="none"] .radio,
+  [data-motion="none"] .save {
+    transition: none;
+  }
+
+  [data-motion="reduced"] .toast,
+  [data-motion="none"] .toast {
+    animation: none;
+  }
+}

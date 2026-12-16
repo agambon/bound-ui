@@ -1,0 +1,16 @@
+{
+  "arm": "bound-pass1",
+  "taskId": "notification-preferences",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:02:28.880Z",
+  "elapsedMs": 13359,
+  "numTurns": 11,
+  "mcpCalls": {
+    "mcp__bound__list_components": 1,
+    "mcp__bound__get_component_contract": 8,
+    "mcp__bound__search_tokens": 1
+  },
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 0
+}

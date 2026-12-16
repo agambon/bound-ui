@@ -1,0 +1,41 @@
+@layer bound.app {
+  .root {
+    inline-size: 100%;
+    max-inline-size: var(--bound-measure-prose);
+    margin-inline: auto;
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-group-gap);
+  }
+
+  .secretRow {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--bound-inline-gap);
+  }
+
+  .secretField {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .copy {
+    flex: 0 0 auto;
+    padding-block-start: var(--bound-space-6);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-inline-gap);
+  }
+
+  .status {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+  }
+}

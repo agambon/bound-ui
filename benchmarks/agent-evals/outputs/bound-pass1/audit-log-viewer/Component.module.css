@@ -1,0 +1,65 @@
+@layer bound.app {
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-stack-gap);
+    max-inline-size: var(--bound-measure-page);
+    margin-inline: auto;
+    padding-inline: var(--bound-stack-gap);
+    padding-block: var(--bound-group-gap);
+    min-inline-size: 0;
+    box-sizing: border-box;
+  }
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-inline-gap);
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--bound-type-h1-size);
+    color: var(--bound-text-primary);
+  }
+
+  .lead {
+    margin: 0;
+    max-inline-size: var(--bound-measure-prose);
+    color: var(--bound-text-secondary);
+  }
+
+  .search {
+    max-inline-size: var(--bound-measure-narrow);
+  }
+
+  .actor {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bound-inline-gap);
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .meta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--bound-inline-gap) var(--bound-stack-gap);
+    margin: 0;
+  }
+
+  .meta dt {
+    color: var(--bound-text-secondary);
+  }
+
+  .meta dd {
+    margin: 0;
+  }
+
+  .mono {
+    font-family: var(--bound-font-mono);
+    overflow-wrap: anywhere;
+  }
+}

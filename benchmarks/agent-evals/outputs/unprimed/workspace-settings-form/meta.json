@@ -1,0 +1,13 @@
+{
+  "arm": "unprimed",
+  "taskId": "workspace-settings-form",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:10:57.950Z",
+  "elapsedMs": 56766,
+  "numTurns": 1,
+  "compileRepairs": 0,
+  "mcpCalls": {},
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 164
+}

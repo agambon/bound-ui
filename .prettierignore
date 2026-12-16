@@ -6,3 +6,5 @@ playwright-report
 test-results
 package-lock.json
 *.astro
+benchmarks/agent-evals/outputs
+benchmarks/agent-evals/results.json

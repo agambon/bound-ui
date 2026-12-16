@@ -4,7 +4,7 @@ The design contract for this repository: what the system looks like, how its CSS
 
 ## Site map
 
-The build ships `48` static pages (`9` core routes): the Overview at `/`, the token workbench at `/tokens/`, the Motion Choreography Workbench at `/motion/`, the Code Checker at `/checker/`, a component index plus one page per component (`39`), the composed Demo workspace at `/demo/` (with nine token-only example brands), docs, privacy, and a 404 page. The top bar carries six tabs (Tokens, Motion, Code Checker, Components, Demo, Docs); the brand link returns to the Overview, and the Menu drawer and command palette list Overview first (with global color scheme and contrast controls). Legacy `/?token=<name>` links redirect to `/tokens/?token=<name>` and `/components/?view=workspace` forwards to `/demo/`.
+The build ships `49` static pages (`10` core routes): the Overview at `/`, the token workbench at `/tokens/`, the Motion Choreography Workbench at `/motion/`, the Code Checker at `/checker/`, a component index plus one page per component (`39`), the composed Demo workspace at `/demo/` (with nine token-only example brands), the Agent Evaluation Benchmark at `/evals/`, docs, privacy, and a 404 page. The top bar carries seven tabs (Tokens, Motion, Code Checker, Components, Demo, Evals, Docs); the brand link returns to the Overview, and the Menu drawer and command palette list Overview first (with global color scheme and contrast controls). Legacy `/?token=<name>` links redirect to `/tokens/?token=<name>` and `/components/?view=workspace` forwards to `/demo/`.
 
 ## Overview front door (`/`)
 

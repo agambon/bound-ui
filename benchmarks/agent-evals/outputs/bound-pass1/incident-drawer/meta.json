@@ -1,0 +1,16 @@
+{
+  "arm": "bound-pass1",
+  "taskId": "incident-drawer",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:01:33.912Z",
+  "elapsedMs": 26182,
+  "numTurns": 16,
+  "mcpCalls": {
+    "mcp__bound__list_components": 1,
+    "mcp__bound__get_component_contract": 7,
+    "mcp__bound__search_tokens": 7
+  },
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 0
+}

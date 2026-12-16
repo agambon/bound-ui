@@ -1,0 +1,20 @@
+{
+  "arm": "bound-governed",
+  "taskId": "billing-ledger-filter",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:02:42.752Z",
+  "elapsedMs": 26415,
+  "repairElapsedMs": 772,
+  "numTurns": 12,
+  "repairPasses": 0,
+  "mcpCalls": {
+    "mcp__bound__list_components": 1,
+    "mcp__bound__get_component_contract": 8,
+    "mcp__bound__search_tokens": 2
+  },
+  "initialTsErrors": 0,
+  "initialLintErrors": 0,
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 0
+}

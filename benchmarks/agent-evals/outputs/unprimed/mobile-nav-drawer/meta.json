@@ -1,0 +1,13 @@
+{
+  "arm": "unprimed",
+  "taskId": "mobile-nav-drawer",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:15:33.495Z",
+  "elapsedMs": 116863,
+  "numTurns": 2,
+  "compileRepairs": 1,
+  "mcpCalls": {},
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 154
+}

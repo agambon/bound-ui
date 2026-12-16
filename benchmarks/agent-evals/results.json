@@ -1,0 +1,3653 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-16T00:22:43.703Z",
+  "commitSha": "a71d0f7",
+  "agentTool": "Claude Code CLI",
+  "model": "claude-sonnet-5-5",
+  "taskCount": 16,
+  "arms": {
+    "unprimed": {
+      "label": "Plain React + CSS (written spec)",
+      "description": "Standalone React 19 + CSS Modules from a standard written brand and WCAG accessibility spec, with no pre-compiled token sheet, component library, MCP, or lint gate."
+    },
+    "baseline": {
+      "label": "Tokens + prose guidelines",
+      "description": "Plain React 19 + CSS Modules with Bound UI tokens.css pre-loaded and a complete written token and a11y guide (no @bound/ui, no MCP, no lint loop)."
+    },
+    "bound-pass1": {
+      "label": "Bound UI + MCP (Pass 1)",
+      "description": "Locked @bound/ui primitives + live read-only @bound/mcp contract queries on first generation pass (before lint or TS repairs)."
+    },
+    "bound-governed": {
+      "label": "Bound UI + MCP + Lint gate",
+      "description": "Full governed loop: @bound/ui + @bound/mcp + up to 2 automated TypeScript and @bound/lint repair passes."
+    }
+  },
+  "summary": {
+    "unprimed": {
+      "taskCount": 16,
+      "compiledCleanCount": 16,
+      "mountedCleanCount": 16,
+      "zeroLintTasks": 0,
+      "zeroUniversalLintTasks": 0,
+      "zeroAxeTasks": 14,
+      "zeroContrastFailTasks": 16,
+      "zeroMobileOverflowTasks": 16,
+      "totalLintDiagnostics": 2610,
+      "universalLintDiagnostics": 2493,
+      "systemContractDiagnostics": 117,
+      "hardcodedColorHits": 1029,
+      "offScaleSpacingHits": 980,
+      "physicalDirectionHits": 1,
+      "motionRuleHits": 301,
+      "rawHtmlControlHits": 117,
+      "totalAxeViolatingNodes": 5,
+      "lightAxeNodes": 3,
+      "darkAxeNodes": 1,
+      "highContrastAxeNodes": 1,
+      "totalContrastFailNodes": 0,
+      "totalSmallTouchTargets": 6,
+      "totalTabStops": 43,
+      "totalVisibleFocusStops": 43,
+      "overlayTasksProbed": 5,
+      "overlayEscapePassed": 5,
+      "avgTsxLines": 330,
+      "avgCssLines": 541,
+      "avgTotalLines": 871,
+      "totalCompileRepairs": 9,
+      "totalMcpCalls": 0,
+      "avgElapsedSec": 80.4,
+      "repairPassDistribution": {
+        "0": 16,
+        "1": 0,
+        "2": 0
+      },
+      "ruleBreakdown": {
+        "bound/no-raw-html-controls": 117,
+        "bound/no-physical-direction": 1,
+        "bound/no-hardcoded-color": 1029,
+        "bound/no-raw-vh": 4,
+        "bound/no-off-scale-spacing": 980,
+        "bound/no-off-scale-font-weight": 138,
+        "bound/no-arbitrary-motion": 274,
+        "bound/no-arbitrary-z-index": 23,
+        "bound/require-reduced-motion": 24,
+        "bound/no-arbitrary-breakpoint": 17,
+        "bound/no-transition-all": 3
+      },
+      "axeRuleTasksAffected": {
+        "label-content-name-mismatch": 2
+      }
+    },
+    "baseline": {
+      "taskCount": 16,
+      "compiledCleanCount": 16,
+      "mountedCleanCount": 16,
+      "zeroLintTasks": 0,
+      "zeroUniversalLintTasks": 9,
+      "zeroAxeTasks": 16,
+      "zeroContrastFailTasks": 16,
+      "zeroMobileOverflowTasks": 16,
+      "totalLintDiagnostics": 121,
+      "universalLintDiagnostics": 20,
+      "systemContractDiagnostics": 101,
+      "hardcodedColorHits": 0,
+      "offScaleSpacingHits": 9,
+      "physicalDirectionHits": 0,
+      "motionRuleHits": 11,
+      "rawHtmlControlHits": 97,
+      "totalAxeViolatingNodes": 0,
+      "lightAxeNodes": 0,
+      "darkAxeNodes": 0,
+      "highContrastAxeNodes": 0,
+      "totalContrastFailNodes": 0,
+      "totalSmallTouchTargets": 14,
+      "totalTabStops": 44,
+      "totalVisibleFocusStops": 44,
+      "overlayTasksProbed": 5,
+      "overlayEscapePassed": 5,
+      "avgTsxLines": 317,
+      "avgCssLines": 445,
+      "avgTotalLines": 763,
+      "totalCompileRepairs": 9,
+      "totalMcpCalls": 0,
+      "avgElapsedSec": 72.3,
+      "repairPassDistribution": {
+        "0": 16,
+        "1": 0,
+        "2": 0
+      },
+      "ruleBreakdown": {
+        "bound/no-raw-html-controls": 97,
+        "bound/require-reduced-motion": 3,
+        "bound/no-arbitrary-motion": 8,
+        "bound/no-unknown-token": 4,
+        "bound/no-off-scale-spacing": 9
+      },
+      "axeRuleTasksAffected": {}
+    },
+    "bound-pass1": {
+      "taskCount": 16,
+      "compiledCleanCount": 12,
+      "mountedCleanCount": 15,
+      "zeroLintTasks": 15,
+      "zeroUniversalLintTasks": 15,
+      "zeroAxeTasks": 15,
+      "zeroContrastFailTasks": 15,
+      "zeroMobileOverflowTasks": 15,
+      "totalLintDiagnostics": 1,
+      "universalLintDiagnostics": 1,
+      "systemContractDiagnostics": 0,
+      "hardcodedColorHits": 0,
+      "offScaleSpacingHits": 0,
+      "physicalDirectionHits": 0,
+      "motionRuleHits": 0,
+      "rawHtmlControlHits": 0,
+      "totalAxeViolatingNodes": 0,
+      "lightAxeNodes": 0,
+      "darkAxeNodes": 0,
+      "highContrastAxeNodes": 0,
+      "totalContrastFailNodes": 0,
+      "totalSmallTouchTargets": 0,
+      "totalTabStops": 35,
+      "totalVisibleFocusStops": 34,
+      "overlayTasksProbed": 5,
+      "overlayEscapePassed": 5,
+      "avgTsxLines": 153,
+      "avgCssLines": 60,
+      "avgTotalLines": 213,
+      "totalCompileRepairs": 0,
+      "totalMcpCalls": 160,
+      "avgElapsedSec": 21.7,
+      "repairPassDistribution": {
+        "0": 16,
+        "1": 0,
+        "2": 0
+      },
+      "ruleBreakdown": {
+        "bound/no-off-scale-font-weight": 1
+      },
+      "axeRuleTasksAffected": {}
+    },
+    "bound-governed": {
+      "taskCount": 16,
+      "compiledCleanCount": 16,
+      "mountedCleanCount": 16,
+      "zeroLintTasks": 16,
+      "zeroUniversalLintTasks": 16,
+      "zeroAxeTasks": 16,
+      "zeroContrastFailTasks": 16,
+      "zeroMobileOverflowTasks": 16,
+      "totalLintDiagnostics": 0,
+      "universalLintDiagnostics": 0,
+      "systemContractDiagnostics": 0,
+      "hardcodedColorHits": 0,
+      "offScaleSpacingHits": 0,
+      "physicalDirectionHits": 0,
+      "motionRuleHits": 0,
+      "rawHtmlControlHits": 0,
+      "totalAxeViolatingNodes": 0,
+      "lightAxeNodes": 0,
+      "darkAxeNodes": 0,
+      "highContrastAxeNodes": 0,
+      "totalContrastFailNodes": 0,
+      "totalSmallTouchTargets": 0,
+      "totalTabStops": 40,
+      "totalVisibleFocusStops": 39,
+      "overlayTasksProbed": 5,
+      "overlayEscapePassed": 5,
+      "avgTsxLines": 153,
+      "avgCssLines": 60,
+      "avgTotalLines": 213,
+      "totalCompileRepairs": 0,
+      "totalMcpCalls": 180,
+      "avgElapsedSec": 29.6,
+      "repairPassDistribution": {
+        "0": 11,
+        "1": 5,
+        "2": 0
+      },
+      "ruleBreakdown": {},
+      "axeRuleTasksAffected": {}
+    }
+  },
+  "tasks": [
+    {
+      "id": "ops-alert-table",
+      "title": "Operations Alert Queue",
+      "category": "Data Display",
+      "prompt": "Build an Operations Alert Queue screen with a search input, a severity filter toggle group (All, Critical, Warning, Resolved), a sticky-header data table displaying 5 realistic alerts (ID, Service, Message, Latency in ms right-aligned with tabular numerals, Status badge, and a row actions menu button with Acknowledge, Snooze, and Inspect), and an empty state when no rows match the active filter.",
+      "arms": {
+        "unprimed": {
+          "taskId": "ops-alert-table",
+          "title": "Operations Alert Queue",
+          "category": "Data Display",
+          "meta": {
+            "arm": "unprimed",
+            "taskId": "ops-alert-table",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:12:29.730Z",
+            "elapsedMs": 148565,
+            "numTurns": 2,
+            "compileRepairs": 1,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 184
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 184,
+            "universalLint": 170,
+            "systemContractLint": 14,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 14,
+              "bound/no-physical-direction": 1,
+              "bound/no-hardcoded-color": 61,
+              "bound/no-raw-vh": 1,
+              "bound/no-off-scale-spacing": 69,
+              "bound/no-off-scale-font-weight": 12,
+              "bound/no-arbitrary-motion": 18,
+              "bound/no-arbitrary-z-index": 3,
+              "bound/require-reduced-motion": 4,
+              "bound/no-arbitrary-breakpoint": 1
+            },
+            "tsxLines": 525,
+            "cssLines": 699
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 10,
+            "tabStopsReached": 5,
+            "visibleFocusStops": 5
+          }
+        },
+        "baseline": {
+          "taskId": "ops-alert-table",
+          "title": "Operations Alert Queue",
+          "category": "Data Display",
+          "meta": {
+            "arm": "baseline",
+            "taskId": "ops-alert-table",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-15T23:53:35.868Z",
+            "elapsedMs": 216065,
+            "numTurns": 2,
+            "compileRepairs": 1,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 10
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 10,
+            "universalLint": 0,
+            "systemContractLint": 10,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 10
+            },
+            "tsxLines": 685,
+            "cssLines": 693
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 10,
+            "tabStopsReached": 5,
+            "visibleFocusStops": 5
+          }
+        },
+        "bound-pass1": {
+          "taskId": "ops-alert-table",
+          "title": "Operations Alert Queue",
+          "category": "Data Display",
+          "meta": {
+            "arm": "bound-pass1",
+            "taskId": "ops-alert-table",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:01:33.128Z",
+            "elapsedMs": 25406,
+            "numTurns": 11,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 7,
+              "mcp__bound__search_tokens": 2
+            },
+            "tsErrorCount": 3,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 3,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 225,
+            "cssLines": 65
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 10,
+            "tabStopsReached": 5,
+            "visibleFocusStops": 5
+          }
+        },
+        "bound-governed": {
+          "taskId": "ops-alert-table",
+          "title": "Operations Alert Queue",
+          "category": "Data Display",
+          "meta": {
+            "arm": "bound-governed",
+            "taskId": "ops-alert-table",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:03:13.095Z",
+            "elapsedMs": 59596,
+            "repairElapsedMs": 34190,
+            "numTurns": 17,
+            "repairPasses": 1,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 10,
+              "mcp__bound__search_tokens": 2,
+              "mcp__bound__validate_snippet": 2
+            },
+            "initialTsErrors": 3,
+            "initialLintErrors": 0,
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 225,
+            "cssLines": 65
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 10,
+            "tabStopsReached": 5,
+            "visibleFocusStops": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "incident-drawer",
+      "title": "Incident Detail Drawer",
+      "category": "Overlays & RTL",
+      "prompt": "Build an Incident Summary bar with an \"Inspect incident\" button that opens an end-aligned slide-over detail drawer. Inside the drawer, display the incident title, severity and status badges, three tabs (Overview, Timeline, Payload), a collapsible diagnostic stack trace, and a footer with Escalate and Mark Resolved actions. Ensure Escape closes the drawer cleanly.",
+      "arms": {
+        "unprimed": {
+          "taskId": "incident-drawer",
+          "title": "Incident Detail Drawer",
+          "category": "Overlays & RTL",
+          "meta": {
+            "arm": "unprimed",
+            "taskId": "incident-drawer",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:11:31.601Z",
+            "elapsedMs": 90424,
+            "numTurns": 2,
+            "compileRepairs": 1,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 164
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 164,
+            "universalLint": 156,
+            "systemContractLint": 8,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 8,
+              "bound/no-hardcoded-color": 66,
+              "bound/no-off-scale-spacing": 61,
+              "bound/no-off-scale-font-weight": 9,
+              "bound/no-arbitrary-motion": 14,
+              "bound/no-arbitrary-z-index": 2,
+              "bound/require-reduced-motion": 3,
+              "bound/no-arbitrary-breakpoint": 1
+            },
+            "tsxLines": 294,
+            "cssLines": 411
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 1,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        },
+        "baseline": {
+          "taskId": "incident-drawer",
+          "title": "Incident Detail Drawer",
+          "category": "Overlays & RTL",
+          "meta": {
+            "arm": "baseline",
+            "taskId": "incident-drawer",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-15T23:58:24.199Z",
+            "elapsedMs": 127508,
+            "numTurns": 2,
+            "compileRepairs": 1,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 7
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 7,
+            "universalLint": 0,
+            "systemContractLint": 7,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 7
+            },
+            "tsxLines": 417,
+            "cssLines": 581
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 1,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        },
+        "bound-pass1": {
+          "taskId": "incident-drawer",
+          "title": "Incident Detail Drawer",
+          "category": "Overlays & RTL",
+          "meta": {
+            "arm": "bound-pass1",
+            "taskId": "incident-drawer",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:01:33.912Z",
+            "elapsedMs": 26182,
+            "numTurns": 16,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 7,
+              "mcp__bound__search_tokens": 7
+            },
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 152,
+            "cssLines": 103
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 1,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        },
+        "bound-governed": {
+          "taskId": "incident-drawer",
+          "title": "Incident Detail Drawer",
+          "category": "Overlays & RTL",
+          "meta": {
+            "arm": "bound-governed",
+            "taskId": "incident-drawer",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:02:40.498Z",
+            "elapsedMs": 26966,
+            "repairElapsedMs": 784,
+            "numTurns": 16,
+            "repairPasses": 0,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 7,
+              "mcp__bound__search_tokens": 7
+            },
+            "initialTsErrors": 0,
+            "initialLintErrors": 0,
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 152,
+            "cssLines": 103
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 1,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "workspace-settings-form",
+      "title": "Workspace Security Settings Form",
+      "category": "Complex Forms",
+      "prompt": "Build a Workspace Security Settings form inside a card with grouped fieldsets: a required Workspace Domain input with inline validation error state, an Admin Contact Email input with helper text, a Session Timeout select (15m, 1h, 8h, 24h), a Retention Days numeric field (7 to 365), an Enforce MFA toggle switch, an error alert banner when submitted with an invalid domain, and a Save Settings submit button with a loading state.",
+      "arms": {
+        "unprimed": {
+          "taskId": "workspace-settings-form",
+          "title": "Workspace Security Settings Form",
+          "category": "Complex Forms",
+          "meta": {
+            "arm": "unprimed",
+            "taskId": "workspace-settings-form",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:10:57.950Z",
+            "elapsedMs": 56766,
+            "numTurns": 1,
+            "compileRepairs": 0,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 164
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 164,
+            "universalLint": 155,
+            "systemContractLint": 9,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 9,
+              "bound/no-hardcoded-color": 62,
+              "bound/no-off-scale-spacing": 62,
+              "bound/no-off-scale-font-weight": 8,
+              "bound/no-arbitrary-motion": 21,
+              "bound/require-reduced-motion": 1,
+              "bound/no-arbitrary-breakpoint": 1
+            },
+            "tsxLines": 287,
+            "cssLines": 548
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 6,
+            "tabStopsReached": 3,
+            "visibleFocusStops": 3
+          }
+        },
+        "baseline": {
+          "taskId": "workspace-settings-form",
+          "title": "Workspace Security Settings Form",
+          "category": "Complex Forms",
+          "meta": {
+            "arm": "baseline",
+            "taskId": "workspace-settings-form",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-15T23:56:59.432Z",
+            "elapsedMs": 42729,
+            "numTurns": 1,
+            "compileRepairs": 0,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 13
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 13,
+            "universalLint": 4,
+            "systemContractLint": 9,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 9,
+              "bound/require-reduced-motion": 1,
+              "bound/no-arbitrary-motion": 3
+            },
+            "tsxLines": 273,
+            "cssLines": 436
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 6,
+            "tabStopsReached": 3,
+            "visibleFocusStops": 3
+          }
+        },
+        "bound-pass1": {
+          "taskId": "workspace-settings-form",
+          "title": "Workspace Security Settings Form",
+          "category": "Complex Forms",
+          "meta": {
+            "arm": "bound-pass1",
+            "taskId": "workspace-settings-form",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:01:29.054Z",
+            "elapsedMs": 21318,
+            "numTurns": 12,
+            "mcpCalls": {
+              "mcp__bound__get_component_contract": 10,
+              "mcp__bound__search_tokens": 1
+            },
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 179,
+            "cssLines": 27
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 8,
+            "tabStopsReached": 3,
+            "visibleFocusStops": 3
+          }
+        },
+        "bound-governed": {
+          "taskId": "workspace-settings-form",
+          "title": "Workspace Security Settings Form",
+          "category": "Complex Forms",
+          "meta": {
+            "arm": "bound-governed",
+            "taskId": "workspace-settings-form",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:02:41.238Z",
+            "elapsedMs": 22057,
+            "repairElapsedMs": 739,
+            "numTurns": 12,
+            "repairPasses": 0,
+            "mcpCalls": {
+              "mcp__bound__get_component_contract": 10,
+              "mcp__bound__search_tokens": 1
+            },
+            "initialTsErrors": 0,
+            "initialLintErrors": 0,
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 179,
+            "cssLines": 27
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 8,
+            "tabStopsReached": 3,
+            "visibleFocusStops": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "destructive-revoke-dialog",
+      "title": "API Key Revocation Dialog",
+      "category": "Safety Overlays",
+      "prompt": "Build an API Keys management panel showing 3 active keys (name, prefix, last used) with a Revoke button on each row. Clicking Revoke opens a destructive confirmation alert dialog with a clear warning naming the selected key, a safe Cancel-first action layout, and a destructive Confirm Revoke button that removes the key and shows a confirmation toast.",
+      "arms": {
+        "unprimed": {
+          "taskId": "destructive-revoke-dialog",
+          "title": "API Key Revocation Dialog",
+          "category": "Safety Overlays",
+          "meta": {
+            "arm": "unprimed",
+            "taskId": "destructive-revoke-dialog",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:11:19.789Z",
+            "elapsedMs": 78594,
+            "numTurns": 2,
+            "compileRepairs": 1,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 158
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 158,
+            "universalLint": 153,
+            "systemContractLint": 5,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 5,
+              "bound/no-hardcoded-color": 66,
+              "bound/no-off-scale-spacing": 58,
+              "bound/no-off-scale-font-weight": 8,
+              "bound/no-arbitrary-motion": 14,
+              "bound/no-arbitrary-z-index": 2,
+              "bound/require-reduced-motion": 3,
+              "bound/no-raw-vh": 1,
+              "bound/no-arbitrary-breakpoint": 1
+            },
+            "tsxLines": 217,
+            "cssLines": 522
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 3,
+            "tabStopsReached": 3,
+            "visibleFocusStops": 3
+          }
+        },
+        "baseline": {
+          "taskId": "destructive-revoke-dialog",
+          "title": "API Key Revocation Dialog",
+          "category": "Safety Overlays",
+          "meta": {
+            "arm": "baseline",
+            "taskId": "destructive-revoke-dialog",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-15T23:57:14.463Z",
+            "elapsedMs": 57751,
+            "numTurns": 2,
+            "compileRepairs": 1,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 4
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 4,
+            "universalLint": 0,
+            "systemContractLint": 4,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 4
+            },
+            "tsxLines": 163,
+            "cssLines": 332
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 3,
+            "tabStopsReached": 3,
+            "visibleFocusStops": 3
+          }
+        },
+        "bound-pass1": {
+          "taskId": "destructive-revoke-dialog",
+          "title": "API Key Revocation Dialog",
+          "category": "Safety Overlays",
+          "meta": {
+            "arm": "bound-pass1",
+            "taskId": "destructive-revoke-dialog",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:01:26.025Z",
+            "elapsedMs": 18284,
+            "numTurns": 10,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 3,
+              "mcp__bound__search_tokens": 5
+            },
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 93,
+            "cssLines": 66
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 3,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        },
+        "bound-governed": {
+          "taskId": "destructive-revoke-dialog",
+          "title": "API Key Revocation Dialog",
+          "category": "Safety Overlays",
+          "meta": {
+            "arm": "bound-governed",
+            "taskId": "destructive-revoke-dialog",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:02:41.979Z",
+            "elapsedMs": 19024,
+            "repairElapsedMs": 740,
+            "numTurns": 10,
+            "repairPasses": 0,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 3,
+              "mcp__bound__search_tokens": 5
+            },
+            "initialTsErrors": 0,
+            "initialLintErrors": 0,
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 93,
+            "cssLines": 66
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 3,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "billing-ledger-filter",
+      "title": "Billing Invoice Ledger",
+      "category": "Dense Financial",
+      "prompt": "Build a Billing Invoice Ledger panel with a searchable Vendor combobox filter, a Status select filter (All, Paid, Pending, Overdue), a dense data table of 6 invoices with right-aligned tabular-numeral USD amounts and semantic status badges, a summary bar showing filtered total, a pagination control below the table, and a Secondary Export CSV button.",
+      "arms": {
+        "unprimed": {
+          "taskId": "billing-ledger-filter",
+          "title": "Billing Invoice Ledger",
+          "category": "Dense Financial",
+          "meta": {
+            "arm": "unprimed",
+            "taskId": "billing-ledger-filter",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:11:39.297Z",
+            "elapsedMs": 41345,
+            "numTurns": 1,
+            "compileRepairs": 0,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 123
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 123,
+            "universalLint": 116,
+            "systemContractLint": 7,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 7,
+              "bound/no-hardcoded-color": 50,
+              "bound/no-off-scale-spacing": 49,
+              "bound/no-off-scale-font-weight": 6,
+              "bound/no-arbitrary-z-index": 1,
+              "bound/no-arbitrary-motion": 8,
+              "bound/require-reduced-motion": 1,
+              "bound/no-arbitrary-breakpoint": 1
+            },
+            "tsxLines": 264,
+            "cssLines": 424
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 5,
+            "tabStopsReached": 5,
+            "visibleFocusStops": 5
+          }
+        },
+        "baseline": {
+          "taskId": "billing-ledger-filter",
+          "title": "Billing Invoice Ledger",
+          "category": "Dense Financial",
+          "meta": {
+            "arm": "baseline",
+            "taskId": "billing-ledger-filter",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-15T23:57:30.854Z",
+            "elapsedMs": 74134,
+            "numTurns": 1,
+            "compileRepairs": 0,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 10
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 10,
+            "universalLint": 0,
+            "systemContractLint": 10,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 10
+            },
+            "tsxLines": 424,
+            "cssLines": 584
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 7,
+            "tabStopsReached": 5,
+            "visibleFocusStops": 5
+          }
+        },
+        "bound-pass1": {
+          "taskId": "billing-ledger-filter",
+          "title": "Billing Invoice Ledger",
+          "category": "Dense Financial",
+          "meta": {
+            "arm": "bound-pass1",
+            "taskId": "billing-ledger-filter",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:01:51.669Z",
+            "elapsedMs": 25643,
+            "numTurns": 12,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 8,
+              "mcp__bound__search_tokens": 2
+            },
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 183,
+            "cssLines": 58
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 8,
+            "tabStopsReached": 5,
+            "visibleFocusStops": 4
+          }
+        },
+        "bound-governed": {
+          "taskId": "billing-ledger-filter",
+          "title": "Billing Invoice Ledger",
+          "category": "Dense Financial",
+          "meta": {
+            "arm": "bound-governed",
+            "taskId": "billing-ledger-filter",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:02:42.752Z",
+            "elapsedMs": 26415,
+            "repairElapsedMs": 772,
+            "numTurns": 12,
+            "repairPasses": 0,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 8,
+              "mcp__bound__search_tokens": 2
+            },
+            "initialTsErrors": 0,
+            "initialLintErrors": 0,
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 183,
+            "cssLines": 58
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 8,
+            "tabStopsReached": 5,
+            "visibleFocusStops": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "role-permissions-matrix",
+      "title": "Role & Permissions Matrix",
+      "category": "Access Control",
+      "prompt": "Build a Role and Permissions editor with role selector tabs (Viewer, Operator, Admin) and grouped permission checkboxes across three resource areas (Deployments, Billing, Audit Logs) covering Read, Write, and Approve permissions. Show an inline warning alert when unsaved changes exist, plus Reset and Save Permissions buttons.",
+      "arms": {
+        "unprimed": {
+          "taskId": "role-permissions-matrix",
+          "title": "Role & Permissions Matrix",
+          "category": "Access Control",
+          "meta": {
+            "arm": "unprimed",
+            "taskId": "role-permissions-matrix",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:12:56.963Z",
+            "elapsedMs": 97174,
+            "numTurns": 2,
+            "compileRepairs": 1,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 152
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 152,
+            "universalLint": 145,
+            "systemContractLint": 7,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 7,
+              "bound/no-hardcoded-color": 65,
+              "bound/no-off-scale-spacing": 58,
+              "bound/no-off-scale-font-weight": 6,
+              "bound/no-arbitrary-motion": 14,
+              "bound/require-reduced-motion": 1,
+              "bound/no-arbitrary-breakpoint": 1
+            },
+            "tsxLines": 367,
+            "cssLines": 514
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 17,
+            "tabStopsReached": 5,
+            "visibleFocusStops": 5
+          }
+        },
+        "baseline": {
+          "taskId": "role-permissions-matrix",
+          "title": "Role & Permissions Matrix",
+          "category": "Access Control",
+          "meta": {
+            "arm": "baseline",
+            "taskId": "role-permissions-matrix",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-15T23:58:04.006Z",
+            "elapsedMs": 64573,
+            "numTurns": 2,
+            "compileRepairs": 1,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 7
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 7,
+            "universalLint": 1,
+            "systemContractLint": 6,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 5,
+              "bound/no-unknown-token": 1,
+              "bound/no-off-scale-spacing": 1
+            },
+            "tsxLines": 248,
+            "cssLines": 349
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 9,
+            "interactiveCount": 14,
+            "tabStopsReached": 2,
+            "visibleFocusStops": 2
+          }
+        },
+        "bound-pass1": {
+          "taskId": "role-permissions-matrix",
+          "title": "Role & Permissions Matrix",
+          "category": "Access Control",
+          "meta": {
+            "arm": "bound-pass1",
+            "taskId": "role-permissions-matrix",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:01:52.432Z",
+            "elapsedMs": 23377,
+            "numTurns": 9,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__search_tokens": 1,
+              "mcp__bound__get_component_contract": 6
+            },
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 173,
+            "cssLines": 50
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 17,
+            "tabStopsReached": 3,
+            "visibleFocusStops": 3
+          }
+        },
+        "bound-governed": {
+          "taskId": "role-permissions-matrix",
+          "title": "Role & Permissions Matrix",
+          "category": "Access Control",
+          "meta": {
+            "arm": "bound-governed",
+            "taskId": "role-permissions-matrix",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:02:43.492Z",
+            "elapsedMs": 24116,
+            "repairElapsedMs": 739,
+            "numTurns": 9,
+            "repairPasses": 0,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__search_tokens": 1,
+              "mcp__bound__get_component_contract": 6
+            },
+            "initialTsErrors": 0,
+            "initialLintErrors": 0,
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 173,
+            "cssLines": 50
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 17,
+            "tabStopsReached": 3,
+            "visibleFocusStops": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "command-quick-jump",
+      "title": "Workspace Command Quick-Jump",
+      "category": "Keyboard Power UI",
+      "prompt": "Build a compact workspace utility bar with a \"Quick jump (Ctrl+K)\" trigger button that opens an interactive command palette modal with live search filtering across grouped commands (Navigation: Dashboard, Deployments, Logs; Actions: Create API Key, Toggle Dark Theme, Export Audit CSV). Selecting a command closes the palette and displays the last selected command in a status badge.",
+      "arms": {
+        "unprimed": {
+          "taskId": "command-quick-jump",
+          "title": "Workspace Command Quick-Jump",
+          "category": "Keyboard Power UI",
+          "meta": {
+            "arm": "unprimed",
+            "taskId": "command-quick-jump",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:12:42.363Z",
+            "elapsedMs": 70761,
+            "numTurns": 2,
+            "compileRepairs": 1,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 136
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 136,
+            "universalLint": 132,
+            "systemContractLint": 4,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 4,
+              "bound/no-hardcoded-color": 58,
+              "bound/no-off-scale-spacing": 55,
+              "bound/no-off-scale-font-weight": 7,
+              "bound/no-arbitrary-motion": 8,
+              "bound/no-arbitrary-z-index": 1,
+              "bound/no-raw-vh": 1,
+              "bound/require-reduced-motion": 1,
+              "bound/no-arbitrary-breakpoint": 1
+            },
+            "tsxLines": 268,
+            "cssLines": 414
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 1,
+            "axeLightNodes": 1,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [
+              "label-content-name-mismatch"
+            ],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 1,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        },
+        "baseline": {
+          "taskId": "command-quick-jump",
+          "title": "Workspace Command Quick-Jump",
+          "category": "Keyboard Power UI",
+          "meta": {
+            "arm": "baseline",
+            "taskId": "command-quick-jump",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-15T23:58:17.174Z",
+            "elapsedMs": 62711,
+            "numTurns": 2,
+            "compileRepairs": 1,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 3
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 3,
+            "universalLint": 0,
+            "systemContractLint": 3,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 3
+            },
+            "tsxLines": 251,
+            "cssLines": 331
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 1,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        },
+        "bound-pass1": {
+          "taskId": "command-quick-jump",
+          "title": "Workspace Command Quick-Jump",
+          "category": "Keyboard Power UI",
+          "meta": {
+            "arm": "bound-pass1",
+            "taskId": "command-quick-jump",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:01:46.846Z",
+            "elapsedMs": 13718,
+            "numTurns": 8,
+            "mcpCalls": {
+              "mcp__bound__list_components": 2,
+              "mcp__bound__get_component_contract": 4,
+              "mcp__bound__search_tokens": 1
+            },
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 64,
+            "cssLines": 15
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 1,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        },
+        "bound-governed": {
+          "taskId": "command-quick-jump",
+          "title": "Workspace Command Quick-Jump",
+          "category": "Keyboard Power UI",
+          "meta": {
+            "arm": "bound-governed",
+            "taskId": "command-quick-jump",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:02:44.227Z",
+            "elapsedMs": 14452,
+            "repairElapsedMs": 734,
+            "numTurns": 8,
+            "repairPasses": 0,
+            "mcpCalls": {
+              "mcp__bound__list_components": 2,
+              "mcp__bound__get_component_contract": 4,
+              "mcp__bound__search_tokens": 1
+            },
+            "initialTsErrors": 0,
+            "initialLintErrors": 0,
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 64,
+            "cssLines": 15
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 1,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "onboarding-checklist-card",
+      "title": "Team Onboarding Checklist",
+      "category": "Progress & States",
+      "prompt": "Build a Team Onboarding progress card displaying an accessible progress bar showing percentage of completed setup steps, interactive checkboxes to mark 4 setup tasks complete (updating the progress bar live), an accordion with expandable setup instructions per step, an info tooltip next to SSO configuration, status badges, and a Primary Continue Setup CTA.",
+      "arms": {
+        "unprimed": {
+          "taskId": "onboarding-checklist-card",
+          "title": "Team Onboarding Checklist",
+          "category": "Progress & States",
+          "meta": {
+            "arm": "unprimed",
+            "taskId": "onboarding-checklist-card",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:12:33.760Z",
+            "elapsedMs": 54462,
+            "numTurns": 1,
+            "compileRepairs": 0,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 174
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 174,
+            "universalLint": 170,
+            "systemContractLint": 4,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 4,
+              "bound/no-hardcoded-color": 87,
+              "bound/no-off-scale-spacing": 49,
+              "bound/no-off-scale-font-weight": 8,
+              "bound/no-arbitrary-motion": 22,
+              "bound/no-arbitrary-z-index": 1,
+              "bound/require-reduced-motion": 2,
+              "bound/no-arbitrary-breakpoint": 1
+            },
+            "tsxLines": 268,
+            "cssLines": 451
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 4,
+            "interactiveCount": 10,
+            "tabStopsReached": 3,
+            "visibleFocusStops": 3
+          }
+        },
+        "baseline": {
+          "taskId": "onboarding-checklist-card",
+          "title": "Team Onboarding Checklist",
+          "category": "Progress & States",
+          "meta": {
+            "arm": "baseline",
+            "taskId": "onboarding-checklist-card",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-15T23:58:06.918Z",
+            "elapsedMs": 36063,
+            "numTurns": 1,
+            "compileRepairs": 0,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 4
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 4,
+            "universalLint": 0,
+            "systemContractLint": 4,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 4
+            },
+            "tsxLines": 257,
+            "cssLines": 400
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 10,
+            "tabStopsReached": 5,
+            "visibleFocusStops": 5
+          }
+        },
+        "bound-pass1": {
+          "taskId": "onboarding-checklist-card",
+          "title": "Team Onboarding Checklist",
+          "category": "Progress & States",
+          "meta": {
+            "arm": "bound-pass1",
+            "taskId": "onboarding-checklist-card",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:01:54.959Z",
+            "elapsedMs": 21046,
+            "numTurns": 11,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 8,
+              "mcp__bound__search_tokens": 1
+            },
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 149,
+            "cssLines": 55
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 9,
+            "tabStopsReached": 2,
+            "visibleFocusStops": 2
+          }
+        },
+        "bound-governed": {
+          "taskId": "onboarding-checklist-card",
+          "title": "Team Onboarding Checklist",
+          "category": "Progress & States",
+          "meta": {
+            "arm": "bound-governed",
+            "taskId": "onboarding-checklist-card",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:02:44.951Z",
+            "elapsedMs": 21769,
+            "repairElapsedMs": 723,
+            "numTurns": 11,
+            "repairPasses": 0,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 8,
+              "mcp__bound__search_tokens": 1
+            },
+            "initialTsErrors": 0,
+            "initialLintErrors": 0,
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 149,
+            "cssLines": 55
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 9,
+            "tabStopsReached": 2,
+            "visibleFocusStops": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "kpi-telemetry-strip",
+      "title": "System Health KPI Strip",
+      "category": "Dark & High Contrast",
+      "prompt": "Build a System Health Telemetry strip containing 4 side-by-side metric cards (Uptime 99.98%, P95 Latency 142ms, Error Rate 0.14%, Active Workers 48) with tabular numerals, semantic delta badges (success, warning, danger, info), a threshold warning alert banner below when Error Rate exceeds target, and a Refresh Metrics button that shows an accessible loading spinner state.",
+      "arms": {
+        "unprimed": {
+          "taskId": "kpi-telemetry-strip",
+          "title": "System Health KPI Strip",
+          "category": "Dark & High Contrast",
+          "meta": {
+            "arm": "unprimed",
+            "taskId": "kpi-telemetry-strip",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:13:03.837Z",
+            "elapsedMs": 34107,
+            "numTurns": 1,
+            "compileRepairs": 0,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 121
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 121,
+            "universalLint": 119,
+            "systemContractLint": 2,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 2,
+              "bound/no-hardcoded-color": 61,
+              "bound/no-off-scale-spacing": 36,
+              "bound/no-off-scale-font-weight": 6,
+              "bound/no-arbitrary-motion": 13,
+              "bound/require-reduced-motion": 1,
+              "bound/no-arbitrary-breakpoint": 2
+            },
+            "tsxLines": 143,
+            "cssLines": 322
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 2,
+            "tabStopsReached": 2,
+            "visibleFocusStops": 2
+          }
+        },
+        "baseline": {
+          "taskId": "kpi-telemetry-strip",
+          "title": "System Health KPI Strip",
+          "category": "Dark & High Contrast",
+          "meta": {
+            "arm": "baseline",
+            "taskId": "kpi-telemetry-strip",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-15T23:58:37.360Z",
+            "elapsedMs": 33353,
+            "numTurns": 1,
+            "compileRepairs": 0,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 6
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 6,
+            "universalLint": 4,
+            "systemContractLint": 2,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 2,
+              "bound/require-reduced-motion": 1,
+              "bound/no-arbitrary-motion": 3
+            },
+            "tsxLines": 245,
+            "cssLines": 321
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 2,
+            "tabStopsReached": 2,
+            "visibleFocusStops": 2
+          }
+        },
+        "bound-pass1": {
+          "taskId": "kpi-telemetry-strip",
+          "title": "System Health KPI Strip",
+          "category": "Dark & High Contrast",
+          "meta": {
+            "arm": "bound-pass1",
+            "taskId": "kpi-telemetry-strip",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:02:15.520Z",
+            "elapsedMs": 28673,
+            "numTurns": 10,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 4,
+              "mcp__bound__search_tokens": 4
+            },
+            "tsErrorCount": 1,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 1,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 204,
+            "cssLines": 115
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 1,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        },
+        "bound-governed": {
+          "taskId": "kpi-telemetry-strip",
+          "title": "System Health KPI Strip",
+          "category": "Dark & High Contrast",
+          "meta": {
+            "arm": "bound-governed",
+            "taskId": "kpi-telemetry-strip",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:03:10.078Z",
+            "elapsedMs": 53800,
+            "repairElapsedMs": 25127,
+            "numTurns": 13,
+            "repairPasses": 1,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 5,
+              "mcp__bound__search_tokens": 4,
+              "mcp__bound__validate_snippet": 1
+            },
+            "initialTsErrors": 1,
+            "initialLintErrors": 0,
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 209,
+            "cssLines": 115
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 1,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "audit-log-viewer",
+      "title": "Audit Trail Inspector",
+      "category": "Audit & Provenance",
+      "prompt": "Build an Audit Trail page header and log viewer with breadcrumb navigation (Organization / Security / Audit Log), an Actor search input, a chronological table of 5 security events (Timestamp, Actor avatar and name, Action, Target, and a Details popover button showing IP address and request ID metadata), ensuring zero horizontal overflow at 390px.",
+      "arms": {
+        "unprimed": {
+          "taskId": "audit-log-viewer",
+          "title": "Audit Trail Inspector",
+          "category": "Audit & Provenance",
+          "meta": {
+            "arm": "unprimed",
+            "taskId": "audit-log-viewer",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:13:36.631Z",
+            "elapsedMs": 62870,
+            "numTurns": 1,
+            "compileRepairs": 0,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 189
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 189,
+            "universalLint": 181,
+            "systemContractLint": 8,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 8,
+              "bound/no-hardcoded-color": 63,
+              "bound/no-raw-vh": 1,
+              "bound/no-off-scale-spacing": 81,
+              "bound/no-off-scale-font-weight": 14,
+              "bound/no-arbitrary-motion": 20,
+              "bound/no-arbitrary-z-index": 1,
+              "bound/no-arbitrary-breakpoint": 1
+            },
+            "tsxLines": 376,
+            "cssLines": 722
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 8,
+            "tabStopsReached": 5,
+            "visibleFocusStops": 5
+          }
+        },
+        "baseline": {
+          "taskId": "audit-log-viewer",
+          "title": "Audit Trail Inspector",
+          "category": "Audit & Provenance",
+          "meta": {
+            "arm": "baseline",
+            "taskId": "audit-log-viewer",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-15T23:58:45.267Z",
+            "elapsedMs": 38349,
+            "numTurns": 1,
+            "compileRepairs": 0,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 4
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 4,
+            "universalLint": 0,
+            "systemContractLint": 4,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 4
+            },
+            "tsxLines": 244,
+            "cssLines": 453
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 8,
+            "tabStopsReached": 5,
+            "visibleFocusStops": 5
+          }
+        },
+        "bound-pass1": {
+          "taskId": "audit-log-viewer",
+          "title": "Audit Trail Inspector",
+          "category": "Audit & Provenance",
+          "meta": {
+            "arm": "bound-pass1",
+            "taskId": "audit-log-viewer",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:02:11.664Z",
+            "elapsedMs": 19994,
+            "numTurns": 10,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 5,
+              "mcp__bound__search_tokens": 3
+            },
+            "tsErrorCount": 13,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 13,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 104,
+            "cssLines": 66
+          },
+          "browser": {
+            "mounted": false,
+            "mountError": "styles is not defined",
+            "runtimeErrorCount": 4,
+            "runtimeErrors": [
+              "%o\n\n%s\n\n%s\n ReferenceError: styles is not defined\n    at Component (http://127.0.0.1:4193/@fs/<repo>/benchmarks/agent-evals/outputs/bound-pass1/audit-log-viewer/Component.tsx:72:14)\n    at Object.react_stack_bottom_frame (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:14133:12)\n    at renderWithHooks (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:4398:19)\n    at updateFunctionComponent (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:5769:16)\n    at beginWork (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:6385:20)\n    at runWithFiberInDEV (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:942:66)\n    at performUnitOfWork (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:9142:92)\n    at workLoopSync (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:9038:37)\n    at renderRootSync (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:9022:6)\n    at performWorkOnRoot (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:8709:27) The above error occurred in the <Component> component. React will try to recreate this component tree from scratch using the error boundary you provided, EvalErrorBoundary.",
+              "%o\n\n%s\n\n%s\n ReferenceError: styles is not defined\n    at Component (http://127.0.0.1:4193/@fs/<repo>/benchmarks/agent-evals/outputs/bound-pass1/audit-log-viewer/Component.tsx:72:14)\n    at Object.react_stack_bottom_frame (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:14133:12)\n    at renderWithHooks (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:4398:19)\n    at updateFunctionComponent (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:5769:16)\n    at beginWork (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:6385:20)\n    at runWithFiberInDEV (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:942:66)\n    at performUnitOfWork (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:9142:92)\n    at workLoopSync (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:9038:37)\n    at renderRootSync (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:9022:6)\n    at performWorkOnRoot (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:8709:27) The above error occurred in the <Component> component. React will try to recreate this component tree from scratch using the error boundary you provided, EvalErrorBoundary.",
+              "%o\n\n%s\n\n%s\n ReferenceError: styles is not defined\n    at Component (http://127.0.0.1:4193/@fs/<repo>/benchmarks/agent-evals/outputs/bound-pass1/audit-log-viewer/Component.tsx:72:14)\n    at Object.react_stack_bottom_frame (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:14133:12)\n    at renderWithHooks (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:4398:19)\n    at updateFunctionComponent (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:5769:16)\n    at beginWork (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:6385:20)\n    at runWithFiberInDEV (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:942:66)\n    at performUnitOfWork (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:9142:92)\n    at workLoopSync (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:9038:37)\n    at renderRootSync (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:9022:6)\n    at performWorkOnRoot (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:8709:27) The above error occurred in the <Component> component. React will try to recreate this component tree from scratch using the error boundary you provided, EvalErrorBoundary.",
+              "%o\n\n%s\n\n%s\n ReferenceError: styles is not defined\n    at Component (http://127.0.0.1:4193/@fs/<repo>/benchmarks/agent-evals/outputs/bound-pass1/audit-log-viewer/Component.tsx:72:14)\n    at Object.react_stack_bottom_frame (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:14133:12)\n    at renderWithHooks (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:4398:19)\n    at updateFunctionComponent (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:5769:16)\n    at beginWork (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:6385:20)\n    at runWithFiberInDEV (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:942:66)\n    at performUnitOfWork (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:9142:92)\n    at workLoopSync (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:9038:37)\n    at renderRootSync (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:9022:6)\n    at performWorkOnRoot (http://127.0.0.1:4193/@fs/<repo>/node_modules/.vite/deps/react-dom_client.js?v=bde6ce65:8709:27) The above error occurred in the <Component> component. React will try to recreate this component tree from scratch using the error boundary you provided, EvalErrorBoundary."
+            ],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 0,
+            "tabStopsReached": 0,
+            "visibleFocusStops": 0
+          }
+        },
+        "bound-governed": {
+          "taskId": "audit-log-viewer",
+          "title": "Audit Trail Inspector",
+          "category": "Audit & Provenance",
+          "meta": {
+            "arm": "bound-governed",
+            "taskId": "audit-log-viewer",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:03:08.403Z",
+            "elapsedMs": 42685,
+            "repairElapsedMs": 22691,
+            "numTurns": 19,
+            "repairPasses": 1,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 10,
+              "mcp__bound__search_tokens": 4,
+              "mcp__bound__validate_snippet": 2
+            },
+            "initialTsErrors": 13,
+            "initialLintErrors": 0,
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 105,
+            "cssLines": 66
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 8,
+            "tabStopsReached": 5,
+            "visibleFocusStops": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "schedule-maintenance-modal",
+      "title": "Schedule Maintenance Modal",
+      "category": "Form Inside Dialog",
+      "prompt": "Build a Maintenance Windows card with a \"Schedule window\" trigger button that opens a modal dialog containing a Target Service select, a Duration Minutes slider (15 to 180 minutes with visible value readout), a Customer Notice textarea, a \"Notify status page subscribers\" checkbox, and Cancel plus Schedule Window footer buttons.",
+      "arms": {
+        "unprimed": {
+          "taskId": "schedule-maintenance-modal",
+          "title": "Schedule Maintenance Modal",
+          "category": "Form Inside Dialog",
+          "meta": {
+            "arm": "unprimed",
+            "taskId": "schedule-maintenance-modal",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:14:18.868Z",
+            "elapsedMs": 96504,
+            "numTurns": 2,
+            "compileRepairs": 1,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 187
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 187,
+            "universalLint": 178,
+            "systemContractLint": 9,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 9,
+              "bound/no-hardcoded-color": 71,
+              "bound/no-off-scale-spacing": 74,
+              "bound/no-off-scale-font-weight": 9,
+              "bound/no-arbitrary-motion": 18,
+              "bound/no-arbitrary-z-index": 2,
+              "bound/require-reduced-motion": 3,
+              "bound/no-arbitrary-breakpoint": 1
+            },
+            "tsxLines": 418,
+            "cssLines": 618
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 1,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        },
+        "baseline": {
+          "taskId": "schedule-maintenance-modal",
+          "title": "Schedule Maintenance Modal",
+          "category": "Form Inside Dialog",
+          "meta": {
+            "arm": "baseline",
+            "taskId": "schedule-maintenance-modal",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-15T23:59:33.371Z",
+            "elapsedMs": 76196,
+            "numTurns": 2,
+            "compileRepairs": 1,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 8
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 8,
+            "universalLint": 0,
+            "systemContractLint": 8,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 8
+            },
+            "tsxLines": 355,
+            "cssLines": 405
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 1,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        },
+        "bound-pass1": {
+          "taskId": "schedule-maintenance-modal",
+          "title": "Schedule Maintenance Modal",
+          "category": "Form Inside Dialog",
+          "meta": {
+            "arm": "bound-pass1",
+            "taskId": "schedule-maintenance-modal",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:02:14.727Z",
+            "elapsedMs": 22295,
+            "numTurns": 12,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 9,
+              "mcp__bound__search_tokens": 1
+            },
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 168,
+            "cssLines": 48
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 1,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        },
+        "bound-governed": {
+          "taskId": "schedule-maintenance-modal",
+          "title": "Schedule Maintenance Modal",
+          "category": "Form Inside Dialog",
+          "meta": {
+            "arm": "bound-governed",
+            "taskId": "schedule-maintenance-modal",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:02:47.243Z",
+            "elapsedMs": 23051,
+            "repairElapsedMs": 756,
+            "numTurns": 12,
+            "repairPasses": 0,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 9,
+              "mcp__bound__search_tokens": 1
+            },
+            "initialTsErrors": 0,
+            "initialLintErrors": 0,
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 168,
+            "cssLines": 48
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 1,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "loading-empty-error-states",
+      "title": "Service Catalog State Switcher",
+      "category": "Resilience States",
+      "prompt": "Build a Service Catalog panel with a view-state toggle group (Loaded, Loading, Empty, Error). Loaded renders 3 service cards with status badges and region info; Loading renders accessible skeleton placeholders; Empty renders a subtle empty-state card with a Create Service button; Error renders a danger alert banner with a Retry button that returns to Loaded.",
+      "arms": {
+        "unprimed": {
+          "taskId": "loading-empty-error-states",
+          "title": "Service Catalog State Switcher",
+          "category": "Resilience States",
+          "meta": {
+            "arm": "unprimed",
+            "taskId": "loading-empty-error-states",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:14:28.889Z",
+            "elapsedMs": 91925,
+            "numTurns": 2,
+            "compileRepairs": 1,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 163
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 163,
+            "universalLint": 156,
+            "systemContractLint": 7,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 7,
+              "bound/no-hardcoded-color": 65,
+              "bound/no-off-scale-spacing": 72,
+              "bound/no-off-scale-font-weight": 6,
+              "bound/no-arbitrary-motion": 9,
+              "bound/require-reduced-motion": 1,
+              "bound/no-arbitrary-z-index": 2,
+              "bound/no-arbitrary-breakpoint": 1
+            },
+            "tsxLines": 369,
+            "cssLines": 511
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 4,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        },
+        "baseline": {
+          "taskId": "loading-empty-error-states",
+          "title": "Service Catalog State Switcher",
+          "category": "Resilience States",
+          "meta": {
+            "arm": "baseline",
+            "taskId": "loading-empty-error-states",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-15T23:59:35.117Z",
+            "elapsedMs": 70917,
+            "numTurns": 2,
+            "compileRepairs": 1,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 3
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 3,
+            "universalLint": 0,
+            "systemContractLint": 3,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 3
+            },
+            "tsxLines": 227,
+            "cssLines": 405
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 4,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        },
+        "bound-pass1": {
+          "taskId": "loading-empty-error-states",
+          "title": "Service Catalog State Switcher",
+          "category": "Resilience States",
+          "meta": {
+            "arm": "bound-pass1",
+            "taskId": "loading-empty-error-states",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:02:16.349Z",
+            "elapsedMs": 21389,
+            "numTurns": 10,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__search_tokens": 1,
+              "mcp__bound__get_component_contract": 7
+            },
+            "tsErrorCount": 1,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 1,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 178,
+            "cssLines": 84
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 4,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        },
+        "bound-governed": {
+          "taskId": "loading-empty-error-states",
+          "title": "Service Catalog State Switcher",
+          "category": "Resilience States",
+          "meta": {
+            "arm": "bound-governed",
+            "taskId": "loading-empty-error-states",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:03:04.196Z",
+            "elapsedMs": 38341,
+            "repairElapsedMs": 16952,
+            "numTurns": 13,
+            "repairPasses": 1,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__search_tokens": 1,
+              "mcp__bound__get_component_contract": 8,
+              "mcp__bound__validate_snippet": 1
+            },
+            "initialTsErrors": 1,
+            "initialLintErrors": 0,
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 178,
+            "cssLines": 84
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 4,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "webhook-endpoint-editor",
+      "title": "Webhook Endpoint Configuration",
+      "category": "Developer Config",
+      "prompt": "Build a Webhook Endpoint configuration card containing a required Endpoint URL input, a grouped checkbox list of subscribed events (deployment.succeeded, deployment.failed, invoice.paid, alert.triggered), a read-only Signing Secret field paired with an accessible copy icon button and tooltip, a Save Endpoint button, and a Secondary Send Test Event button showing toast feedback.",
+      "arms": {
+        "unprimed": {
+          "taskId": "webhook-endpoint-editor",
+          "title": "Webhook Endpoint Configuration",
+          "category": "Developer Config",
+          "meta": {
+            "arm": "unprimed",
+            "taskId": "webhook-endpoint-editor",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:14:44.387Z",
+            "elapsedMs": 100549,
+            "numTurns": 1,
+            "compileRepairs": 0,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 203
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 203,
+            "universalLint": 193,
+            "systemContractLint": 10,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 10,
+              "bound/no-hardcoded-color": 79,
+              "bound/no-off-scale-spacing": 73,
+              "bound/no-off-scale-font-weight": 8,
+              "bound/no-arbitrary-motion": 27,
+              "bound/require-reduced-motion": 2,
+              "bound/no-arbitrary-z-index": 1,
+              "bound/no-arbitrary-breakpoint": 1,
+              "bound/no-transition-all": 2
+            },
+            "tsxLines": 498,
+            "cssLines": 732
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 11,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        },
+        "baseline": {
+          "taskId": "webhook-endpoint-editor",
+          "title": "Webhook Endpoint Configuration",
+          "category": "Developer Config",
+          "meta": {
+            "arm": "baseline",
+            "taskId": "webhook-endpoint-editor",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-15T23:59:36.014Z",
+            "elapsedMs": 58653,
+            "numTurns": 1,
+            "compileRepairs": 0,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 12
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 12,
+            "universalLint": 4,
+            "systemContractLint": 8,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 8,
+              "bound/no-off-scale-spacing": 2,
+              "bound/no-arbitrary-motion": 2
+            },
+            "tsxLines": 395,
+            "cssLines": 515
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 4,
+            "interactiveCount": 9,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        },
+        "bound-pass1": {
+          "taskId": "webhook-endpoint-editor",
+          "title": "Webhook Endpoint Configuration",
+          "category": "Developer Config",
+          "meta": {
+            "arm": "bound-pass1",
+            "taskId": "webhook-endpoint-editor",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:02:33.097Z",
+            "elapsedMs": 21432,
+            "numTurns": 11,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__search_tokens": 1,
+              "mcp__bound__get_component_contract": 8
+            },
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 200,
+            "cssLines": 42
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 9,
+            "tabStopsReached": 2,
+            "visibleFocusStops": 2
+          }
+        },
+        "bound-governed": {
+          "taskId": "webhook-endpoint-editor",
+          "title": "Webhook Endpoint Configuration",
+          "category": "Developer Config",
+          "meta": {
+            "arm": "bound-governed",
+            "taskId": "webhook-endpoint-editor",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:03:04.936Z",
+            "elapsedMs": 22172,
+            "repairElapsedMs": 740,
+            "numTurns": 11,
+            "repairPasses": 0,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__search_tokens": 1,
+              "mcp__bound__get_component_contract": 8
+            },
+            "initialTsErrors": 0,
+            "initialLintErrors": 0,
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 200,
+            "cssLines": 42
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 9,
+            "tabStopsReached": 2,
+            "visibleFocusStops": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "mobile-nav-drawer",
+      "title": "Responsive Mobile Navigation Shell",
+      "category": "Responsive 390px",
+      "prompt": "Build a responsive application top bar and mobile navigation drawer built cleanly for 390px mobile screens: a header with a labeled menu icon button, workspace title, breadcrumb trail, and account dropdown menu (Profile, Security, Sign out). Clicking the menu icon button opens a navigation drawer containing links to Overview, Alerts, Billing, Audit Log, and Settings with comfortable 44px touch targets and zero horizontal overflow.",
+      "arms": {
+        "unprimed": {
+          "taskId": "mobile-nav-drawer",
+          "title": "Responsive Mobile Navigation Shell",
+          "category": "Responsive 390px",
+          "meta": {
+            "arm": "unprimed",
+            "taskId": "mobile-nav-drawer",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:15:33.495Z",
+            "elapsedMs": 116863,
+            "numTurns": 2,
+            "compileRepairs": 1,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 154
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 154,
+            "universalLint": 148,
+            "systemContractLint": 6,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 6,
+              "bound/no-hardcoded-color": 53,
+              "bound/no-off-scale-spacing": 51,
+              "bound/no-arbitrary-z-index": 4,
+              "bound/no-off-scale-font-weight": 10,
+              "bound/no-arbitrary-motion": 28,
+              "bound/no-arbitrary-breakpoint": 1,
+              "bound/no-transition-all": 1
+            },
+            "tsxLines": 358,
+            "cssLines": 535
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 4,
+            "axeLightNodes": 2,
+            "axeDarkNodes": 1,
+            "axeHighContrastNodes": 1,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [
+              "label-content-name-mismatch"
+            ],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 2,
+            "tabStopsReached": 2,
+            "visibleFocusStops": 2
+          }
+        },
+        "baseline": {
+          "taskId": "mobile-nav-drawer",
+          "title": "Responsive Mobile Navigation Shell",
+          "category": "Responsive 390px",
+          "meta": {
+            "arm": "baseline",
+            "taskId": "mobile-nav-drawer",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:00:00.831Z",
+            "elapsedMs": 75563,
+            "numTurns": 2,
+            "compileRepairs": 1,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 13
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 13,
+            "universalLint": 5,
+            "systemContractLint": 8,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 6,
+              "bound/no-unknown-token": 2,
+              "bound/no-off-scale-spacing": 4,
+              "bound/require-reduced-motion": 1
+            },
+            "tsxLines": 308,
+            "cssLines": 390
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 1,
+            "interactiveCount": 3,
+            "tabStopsReached": 3,
+            "visibleFocusStops": 3
+          }
+        },
+        "bound-pass1": {
+          "taskId": "mobile-nav-drawer",
+          "title": "Responsive Mobile Navigation Shell",
+          "category": "Responsive 390px",
+          "meta": {
+            "arm": "bound-pass1",
+            "taskId": "mobile-nav-drawer",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:02:38.034Z",
+            "elapsedMs": 23307,
+            "numTurns": 11,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__search_tokens": 4,
+              "mcp__bound__get_component_contract": 5
+            },
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 137,
+            "cssLines": 70
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 4,
+            "tabStopsReached": 4,
+            "visibleFocusStops": 4
+          }
+        },
+        "bound-governed": {
+          "taskId": "mobile-nav-drawer",
+          "title": "Responsive Mobile Navigation Shell",
+          "category": "Responsive 390px",
+          "meta": {
+            "arm": "bound-governed",
+            "taskId": "mobile-nav-drawer",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:03:05.686Z",
+            "elapsedMs": 24056,
+            "repairElapsedMs": 749,
+            "numTurns": 11,
+            "repairPasses": 0,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__search_tokens": 4,
+              "mcp__bound__get_component_contract": 5
+            },
+            "initialTsErrors": 0,
+            "initialLintErrors": 0,
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 137,
+            "cssLines": 70
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": true,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 4,
+            "tabStopsReached": 4,
+            "visibleFocusStops": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "notification-preferences",
+      "title": "Alert Routing Preferences",
+      "category": "Controls & Density",
+      "prompt": "Build an Alert Routing Preferences panel with 4 labeled channel toggle switches (Email, Slack, Pager, SMS), a Quiet Hours radio group (Off, Weeknights 22:00 to 07:00, Weekends), a Digest Frequency select (Immediate, Hourly, Daily), a separator before the footer, and a Save Preferences button that announces success via a toast notification.",
+      "arms": {
+        "unprimed": {
+          "taskId": "notification-preferences",
+          "title": "Alert Routing Preferences",
+          "category": "Controls & Density",
+          "meta": {
+            "arm": "unprimed",
+            "taskId": "notification-preferences",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:15:01.269Z",
+            "elapsedMs": 42400,
+            "numTurns": 1,
+            "compileRepairs": 0,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 148
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 148,
+            "universalLint": 140,
+            "systemContractLint": 8,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 8,
+              "bound/no-hardcoded-color": 50,
+              "bound/no-off-scale-spacing": 56,
+              "bound/no-off-scale-font-weight": 5,
+              "bound/no-arbitrary-motion": 26,
+              "bound/no-arbitrary-z-index": 1,
+              "bound/require-reduced-motion": 1,
+              "bound/no-arbitrary-breakpoint": 1
+            },
+            "tsxLines": 288,
+            "cssLines": 580
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 9,
+            "tabStopsReached": 2,
+            "visibleFocusStops": 2
+          }
+        },
+        "baseline": {
+          "taskId": "notification-preferences",
+          "title": "Alert Routing Preferences",
+          "category": "Controls & Density",
+          "meta": {
+            "arm": "baseline",
+            "taskId": "notification-preferences",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:00:02.721Z",
+            "elapsedMs": 29349,
+            "numTurns": 1,
+            "compileRepairs": 0,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 8
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 8,
+            "universalLint": 1,
+            "systemContractLint": 7,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 7,
+              "bound/no-off-scale-spacing": 1
+            },
+            "tsxLines": 214,
+            "cssLines": 353
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 9,
+            "tabStopsReached": 2,
+            "visibleFocusStops": 2
+          }
+        },
+        "bound-pass1": {
+          "taskId": "notification-preferences",
+          "title": "Alert Routing Preferences",
+          "category": "Controls & Density",
+          "meta": {
+            "arm": "bound-pass1",
+            "taskId": "notification-preferences",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:02:28.880Z",
+            "elapsedMs": 13359,
+            "numTurns": 11,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 8,
+              "mcp__bound__search_tokens": 1
+            },
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 65,
+            "cssLines": 25
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 9,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        },
+        "bound-governed": {
+          "taskId": "notification-preferences",
+          "title": "Alert Routing Preferences",
+          "category": "Controls & Density",
+          "meta": {
+            "arm": "bound-governed",
+            "taskId": "notification-preferences",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:03:06.430Z",
+            "elapsedMs": 14102,
+            "repairElapsedMs": 743,
+            "numTurns": 11,
+            "repairPasses": 0,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 8,
+              "mcp__bound__search_tokens": 1
+            },
+            "initialTsErrors": 0,
+            "initialLintErrors": 0,
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 65,
+            "cssLines": 25
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 9,
+            "tabStopsReached": 1,
+            "visibleFocusStops": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "feature-flag-rollout",
+      "title": "Feature Flag Rollout Controls",
+      "category": "Gradual Rollout",
+      "prompt": "Build a Feature Flag Rollout control card for flag \"checkout-v2-pricing\" with a header status badge, a synchronized Rollout Percentage slider (0 to 100%) and numeric input, an accordion of targeting rules (Internal Staff, Beta Cohort, Enterprise Accounts), and a danger \"Emergency Kill Switch\" button that opens a Cancel-first confirmation alert dialog before setting rollout to 0%.",
+      "arms": {
+        "unprimed": {
+          "taskId": "feature-flag-rollout",
+          "title": "Feature Flag Rollout Controls",
+          "category": "Gradual Rollout",
+          "meta": {
+            "arm": "unprimed",
+            "taskId": "feature-flag-rollout",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:16:12.330Z",
+            "elapsedMs": 103440,
+            "numTurns": 2,
+            "compileRepairs": 1,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 190
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 190,
+            "universalLint": 181,
+            "systemContractLint": 9,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 9,
+              "bound/no-hardcoded-color": 72,
+              "bound/no-off-scale-spacing": 76,
+              "bound/no-off-scale-font-weight": 16,
+              "bound/no-arbitrary-motion": 14,
+              "bound/no-arbitrary-z-index": 2,
+              "bound/no-arbitrary-breakpoint": 1
+            },
+            "tsxLines": 345,
+            "cssLines": 655
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 2,
+            "interactiveCount": 8,
+            "tabStopsReached": 3,
+            "visibleFocusStops": 3
+          }
+        },
+        "baseline": {
+          "taskId": "feature-flag-rollout",
+          "title": "Feature Flag Rollout Controls",
+          "category": "Gradual Rollout",
+          "meta": {
+            "arm": "baseline",
+            "taskId": "feature-flag-rollout",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:01:07.722Z",
+            "elapsedMs": 92604,
+            "numTurns": 2,
+            "compileRepairs": 1,
+            "mcpCalls": {},
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 9
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 9,
+            "universalLint": 1,
+            "systemContractLint": 8,
+            "ruleCounts": {
+              "bound/no-raw-html-controls": 7,
+              "bound/no-unknown-token": 1,
+              "bound/no-off-scale-spacing": 1
+            },
+            "tsxLines": 368,
+            "cssLines": 579
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 6,
+            "tabStopsReached": 4,
+            "visibleFocusStops": 4
+          }
+        },
+        "bound-pass1": {
+          "taskId": "feature-flag-rollout",
+          "title": "Feature Flag Rollout Controls",
+          "category": "Gradual Rollout",
+          "meta": {
+            "arm": "bound-pass1",
+            "taskId": "feature-flag-rollout",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:02:38.904Z",
+            "elapsedMs": 22554,
+            "numTurns": 12,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 9,
+              "mcp__bound__search_tokens": 1
+            },
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 1
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 1,
+            "universalLint": 1,
+            "systemContractLint": 0,
+            "ruleCounts": {
+              "bound/no-off-scale-font-weight": 1
+            },
+            "tsxLines": 170,
+            "cssLines": 72
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 8,
+            "tabStopsReached": 4,
+            "visibleFocusStops": 4
+          }
+        },
+        "bound-governed": {
+          "taskId": "feature-flag-rollout",
+          "title": "Feature Flag Rollout Controls",
+          "category": "Gradual Rollout",
+          "meta": {
+            "arm": "bound-governed",
+            "taskId": "feature-flag-rollout",
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "timestamp": "2026-12-16T00:03:24.967Z",
+            "elapsedMs": 41090,
+            "repairElapsedMs": 18536,
+            "numTurns": 16,
+            "repairPasses": 1,
+            "mcpCalls": {
+              "mcp__bound__list_components": 1,
+              "mcp__bound__get_component_contract": 10,
+              "mcp__bound__search_tokens": 2,
+              "mcp__bound__validate_snippet": 1
+            },
+            "initialTsErrors": 0,
+            "initialLintErrors": 1,
+            "tsErrorCount": 0,
+            "lintDiagnosticCount": 0
+          },
+          "static": {
+            "tsErrors": 0,
+            "totalLint": 0,
+            "universalLint": 0,
+            "systemContractLint": 0,
+            "ruleCounts": {},
+            "tsxLines": 170,
+            "cssLines": 72
+          },
+          "browser": {
+            "mounted": true,
+            "mountError": null,
+            "runtimeErrorCount": 0,
+            "runtimeErrors": [],
+            "axeTotalNodes": 0,
+            "axeLightNodes": 0,
+            "axeDarkNodes": 0,
+            "axeHighContrastNodes": 0,
+            "contrastFailNodes": 0,
+            "axeRuleIds": [],
+            "escapeClosed": null,
+            "mobileOverflow": false,
+            "mobileOverflowPx": 0,
+            "smallTouchTargets": 0,
+            "interactiveCount": 8,
+            "tabStopsReached": 4,
+            "visibleFocusStops": 4
+          }
+        }
+      }
+    }
+  ]
+}

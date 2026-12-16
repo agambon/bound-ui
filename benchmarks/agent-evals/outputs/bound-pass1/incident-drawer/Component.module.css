@@ -1,0 +1,102 @@
+@layer bound.app {
+  .page {
+    padding: var(--bound-group-gap);
+  }
+
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-stack-gap);
+    padding: var(--bound-stack-gap);
+    background: var(--bound-surface-subtle);
+    border: 1px solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-lg);
+  }
+
+  .summaryInfo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bound-inline-gap);
+  }
+
+  .summaryTitle {
+    font-size: var(--bound-text-sm);
+    color: var(--bound-text-primary);
+  }
+
+  .drawerBody,
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-stack-gap);
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bound-inline-gap);
+  }
+
+  .text {
+    margin: 0;
+    font-size: var(--bound-text-sm);
+    color: var(--bound-text-secondary);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--bound-inline-gap) var(--bound-stack-gap);
+    margin: 0;
+    font-size: var(--bound-text-sm);
+    color: var(--bound-text-secondary);
+  }
+
+  .facts dd {
+    margin: 0;
+    color: var(--bound-text-primary);
+  }
+
+  .code {
+    margin: 0;
+    padding: var(--bound-stack-gap);
+    overflow-x: auto;
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    color: var(--bound-text-primary);
+    background: var(--bound-surface-subtle);
+    border: 1px solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-md);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-stack-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .timelineItem {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: var(--bound-inline-gap);
+  }
+
+  .time {
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+    color: var(--bound-text-muted);
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--bound-inline-gap);
+  }
+}

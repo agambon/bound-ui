@@ -1,0 +1,13 @@
+{
+  "arm": "unprimed",
+  "taskId": "onboarding-checklist-card",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:12:33.760Z",
+  "elapsedMs": 54462,
+  "numTurns": 1,
+  "compileRepairs": 0,
+  "mcpCalls": {},
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 174
+}

@@ -1,0 +1,21 @@
+{
+  "arm": "bound-governed",
+  "taskId": "kpi-telemetry-strip",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:03:10.078Z",
+  "elapsedMs": 53800,
+  "repairElapsedMs": 25127,
+  "numTurns": 13,
+  "repairPasses": 1,
+  "mcpCalls": {
+    "mcp__bound__list_components": 1,
+    "mcp__bound__get_component_contract": 5,
+    "mcp__bound__search_tokens": 4,
+    "mcp__bound__validate_snippet": 1
+  },
+  "initialTsErrors": 1,
+  "initialLintErrors": 0,
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 0
+}

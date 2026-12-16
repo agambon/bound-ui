@@ -1,0 +1,13 @@
+{
+  "arm": "baseline",
+  "taskId": "loading-empty-error-states",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-15T23:59:35.117Z",
+  "elapsedMs": 70917,
+  "numTurns": 2,
+  "compileRepairs": 1,
+  "mcpCalls": {},
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 3
+}

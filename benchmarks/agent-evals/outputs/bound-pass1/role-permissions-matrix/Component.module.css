@@ -1,0 +1,49 @@
+@layer bound.app {
+  .root {
+    max-inline-size: var(--bound-measure-page);
+    margin-inline: auto;
+    padding: var(--bound-group-gap);
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-group-gap);
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-stack-gap);
+    padding-block-start: var(--bound-stack-gap);
+  }
+
+  .summary {
+    margin: 0;
+    color: var(--bound-text-muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--bound-stack-gap);
+  }
+
+  @media (min-width: 64rem) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--bound-inline-gap);
+  }
+
+  .icon {
+    display: inline-flex;
+    color: var(--bound-text-muted);
+  }
+}

@@ -11,6 +11,7 @@ export const CORE_ROUTES = [
   '/components/',
   '/components/dialog/',
   '/demo/',
+  '/evals/',
   '/docs/',
   '/privacy/',
 ] as const;

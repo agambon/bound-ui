@@ -1,0 +1,330 @@
+@layer bound.app {
+  .root {
+    font-family: var(--bound-font-sans);
+    color: var(--bound-text-primary);
+    inline-size: 100%;
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-group-gap);
+    padding: var(--bound-space-3) var(--bound-space-4);
+    background: var(--bound-surface-subtle);
+    border: 1px solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-lg);
+  }
+
+  .trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bound-space-2);
+    min-block-size: 2.75rem;
+    padding-inline: var(--bound-space-4);
+    background: var(--bound-action-secondary-bg);
+    color: var(--bound-action-secondary-fg);
+    border: 1px solid var(--bound-border-default);
+    border-radius: var(--bound-radius-md);
+    font-family: inherit;
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+    cursor: pointer;
+    transition:
+      background-color var(--bound-duration-fast) var(--bound-ease-standard),
+      border-color var(--bound-duration-fast) var(--bound-ease-standard);
+  }
+
+  .trigger:hover {
+    background: var(--bound-action-secondary-hover);
+    border-color: var(--bound-border-strong);
+  }
+
+  .trigger:focus-visible,
+  .input:focus-visible,
+  .closeBtn:focus-visible {
+    outline: var(--bound-focus-ring-width) solid var(--bound-focus-ring);
+    outline-offset: var(--bound-focus-ring-offset);
+  }
+
+  .triggerLabel {
+    white-space: nowrap;
+  }
+
+  .icon {
+    flex-shrink: 0;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bound-space-2);
+    font-size: var(--bound-text-sm);
+  }
+
+  .statusKey {
+    color: var(--bound-text-secondary);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--bound-space-1) var(--bound-space-3);
+    background: var(--bound-status-info-bg);
+    color: var(--bound-status-info-fg);
+    border: 1px solid var(--bound-status-info-border);
+    border-radius: var(--bound-radius-full);
+    font-weight: var(--bound-weight-semibold);
+    font-size: var(--bound-text-xs);
+  }
+
+  .badgeEmpty {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--bound-space-1) var(--bound-space-3);
+    background: var(--bound-surface-inset);
+    color: var(--bound-text-secondary);
+    border: 1px solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-full);
+    font-size: var(--bound-text-xs);
+  }
+
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: var(--bound-z-overlay);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: var(--bound-space-16) var(--bound-space-4) var(--bound-space-4);
+    background: var(--bound-surface-scrim);
+    animation: fadeIn var(--bound-duration-base) var(--bound-ease-standard);
+  }
+
+  .dialog {
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    max-inline-size: 36rem;
+    max-block-size: calc(100dvh - var(--bound-space-16) - var(--bound-space-4));
+    background: var(--bound-surface-elevated);
+    color: var(--bound-text-primary);
+    border: 1px solid var(--bound-border-default);
+    border-radius: var(--bound-radius-lg);
+    overflow: hidden;
+    animation: riseIn var(--bound-duration-base) var(--bound-ease-standard);
+  }
+
+  .title {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    margin: 0;
+  }
+
+  .srOnly {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .searchRow {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-3);
+    padding-inline: var(--bound-space-4);
+    border-block-end: 1px solid var(--bound-border-subtle);
+    color: var(--bound-text-secondary);
+  }
+
+  .input {
+    flex: 1;
+    min-inline-size: 0;
+    min-block-size: 3rem;
+    background: transparent;
+    color: var(--bound-text-primary);
+    border: 0;
+    border-radius: var(--bound-radius-sm);
+    font-family: inherit;
+    font-size: var(--bound-text-base);
+  }
+
+  .input::placeholder {
+    color: var(--bound-text-muted);
+  }
+
+  .list {
+    overflow-y: auto;
+    padding: var(--bound-space-2);
+    overscroll-behavior: contain;
+  }
+
+  .group + .group {
+    margin-block-start: var(--bound-space-2);
+  }
+
+  .groupLabel {
+    padding: var(--bound-space-2) var(--bound-space-3);
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+    font-weight: var(--bound-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-space-3);
+    min-block-size: 2.75rem;
+    padding-inline: var(--bound-space-3);
+    border-radius: var(--bound-radius-md);
+    border: 1px solid transparent;
+    color: var(--bound-text-primary);
+    font-size: var(--bound-text-sm);
+    cursor: pointer;
+    transition: background-color var(--bound-duration-fast) var(--bound-ease-standard);
+  }
+
+  .optionActive {
+    background: var(--bound-selected-bg);
+    color: var(--bound-selected-fg);
+    border-color: var(--bound-selected-border);
+  }
+
+  .optionLabel {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .kbd {
+    padding: var(--bound-space-1) var(--bound-space-2);
+    background: var(--bound-surface-inset);
+    color: var(--bound-text-secondary);
+    border: 1px solid var(--bound-border-subtle);
+    border-radius: var(--bound-radius-sm);
+    font-family: var(--bound-font-mono);
+    font-size: var(--bound-text-xs);
+  }
+
+  .empty {
+    margin: 0;
+    padding: var(--bound-space-6) var(--bound-space-4);
+    text-align: center;
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-space-3);
+    padding: var(--bound-space-2) var(--bound-space-3);
+    background: var(--bound-surface-subtle);
+    border-block-start: 1px solid var(--bound-border-subtle);
+  }
+
+  .footerHint {
+    color: var(--bound-text-secondary);
+    font-size: var(--bound-text-xs);
+  }
+
+  .closeBtn {
+    min-block-size: 2.75rem;
+    padding-inline: var(--bound-space-4);
+    background: var(--bound-action-secondary-bg);
+    color: var(--bound-action-secondary-fg);
+    border: 1px solid var(--bound-border-default);
+    border-radius: var(--bound-radius-md);
+    font-family: inherit;
+    font-size: var(--bound-text-sm);
+    font-weight: var(--bound-weight-medium);
+    cursor: pointer;
+    transition: background-color var(--bound-duration-fast) var(--bound-ease-standard);
+  }
+
+  .closeBtn:hover {
+    background: var(--bound-action-secondary-hover);
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes riseIn {
+    from {
+      opacity: 0;
+      transform: translateY(var(--bound-space-2));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .bar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .trigger {
+      justify-content: center;
+    }
+
+    .status {
+      justify-content: space-between;
+    }
+
+    .footerHint {
+      display: none;
+    }
+
+    .scrim {
+      padding-block-start: var(--bound-space-4);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trigger,
+    .option,
+    .closeBtn {
+      transition: none;
+    }
+
+    .scrim,
+    .dialog {
+      animation: none;
+    }
+  }
+
+  [data-motion="reduced"] .trigger,
+  [data-motion="none"] .trigger,
+  [data-motion="reduced"] .option,
+  [data-motion="none"] .option,
+  [data-motion="reduced"] .closeBtn,
+  [data-motion="none"] .closeBtn {
+    transition: none;
+  }
+
+  [data-motion="reduced"] .scrim,
+  [data-motion="none"] .scrim,
+  [data-motion="reduced"] .dialog,
+  [data-motion="none"] .dialog {
+    animation: none;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "arm": "baseline",
+  "taskId": "kpi-telemetry-strip",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-15T23:58:37.360Z",
+  "elapsedMs": 33353,
+  "numTurns": 1,
+  "compileRepairs": 0,
+  "mcpCalls": {},
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 6
+}

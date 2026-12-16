@@ -1,0 +1,13 @@
+{
+  "arm": "baseline",
+  "taskId": "incident-drawer",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-15T23:58:24.199Z",
+  "elapsedMs": 127508,
+  "numTurns": 2,
+  "compileRepairs": 1,
+  "mcpCalls": {},
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 7
+}

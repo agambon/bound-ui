@@ -11,6 +11,7 @@ export type RouteKey =
   | 'checker'
   | 'components'
   | 'demo'
+  | 'evals'
   | 'docs'
   | 'privacy'
   | 'not-found';
@@ -36,6 +37,7 @@ export const NAV_ROUTES: readonly NavRoute[] = [
   { key: 'checker', href: '/checker/', label: 'Code Checker', icon: 'diff' },
   { key: 'components', href: '/components/', label: 'Components', icon: 'components' },
   { key: 'demo', href: '/demo/', label: 'Demo', icon: 'demo' },
+  { key: 'evals', href: '/evals/', label: 'Evals', icon: 'xray' },
   { key: 'docs', href: '/docs/', label: 'Docs', icon: 'docs' },
 ];
 

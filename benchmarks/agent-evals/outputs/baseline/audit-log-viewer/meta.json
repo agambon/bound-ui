@@ -1,0 +1,13 @@
+{
+  "arm": "baseline",
+  "taskId": "audit-log-viewer",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-15T23:58:45.267Z",
+  "elapsedMs": 38349,
+  "numTurns": 1,
+  "compileRepairs": 0,
+  "mcpCalls": {},
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 4
+}

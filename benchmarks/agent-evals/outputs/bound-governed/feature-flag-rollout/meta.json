@@ -1,0 +1,21 @@
+{
+  "arm": "bound-governed",
+  "taskId": "feature-flag-rollout",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:03:24.967Z",
+  "elapsedMs": 41090,
+  "repairElapsedMs": 18536,
+  "numTurns": 16,
+  "repairPasses": 1,
+  "mcpCalls": {
+    "mcp__bound__list_components": 1,
+    "mcp__bound__get_component_contract": 10,
+    "mcp__bound__search_tokens": 2,
+    "mcp__bound__validate_snippet": 1
+  },
+  "initialTsErrors": 0,
+  "initialLintErrors": 1,
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 0
+}

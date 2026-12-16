@@ -114,6 +114,8 @@ export default tseslint.config(
       'playwright-report/**',
       'test-results/**',
       'coverage/**',
+      'benchmarks/agent-evals/outputs/**',
+      'benchmarks/agent-evals/harness/**',
       // Verbatim SHA-256-synced minified engagement snippet; never rewritten by ESLint.
       'apps/web/src/components/static/EmailEngage.astro',
     ],
@@ -198,6 +200,27 @@ export default tseslint.config(
         fetch: 'readonly',
         process: 'readonly',
         URL: 'readonly',
+      },
+    },
+    rules: {
+      'no-console': 'off',
+    },
+  },
+  {
+    files: ['benchmarks/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        AbortSignal: 'readonly',
+        Buffer: 'readonly',
+        clearTimeout: 'readonly',
+        console: 'readonly',
+        document: 'readonly',
+        fetch: 'readonly',
+        getComputedStyle: 'readonly',
+        process: 'readonly',
+        setTimeout: 'readonly',
+        URL: 'readonly',
+        window: 'readonly',
       },
     },
     rules: {

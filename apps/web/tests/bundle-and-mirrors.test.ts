@@ -201,7 +201,7 @@ describe.skipIf(!HAS_DIST)('apps/web static build', () => {
     const titles = new Map<string, string>();
     const descriptions = new Map<string, string>();
     const pages = htmlPages();
-    expect(pages).toHaveLength(COMPONENT_IDS.length + 9);
+    expect(pages).toHaveLength(COMPONENT_IDS.length + 10);
     for (const page of pages) {
       const where = path.relative(DIST, page).replaceAll('\\', '/');
       const html = fs.readFileSync(page, 'utf8');
@@ -229,7 +229,7 @@ describe.skipIf(!HAS_DIST)('apps/web static build', () => {
 
   it('builds one page per component plus the site routes, with no repeated element id', () => {
     const pages = htmlPages();
-    expect(pages).toHaveLength(COMPONENT_IDS.length + 9);
+    expect(pages).toHaveLength(COMPONENT_IDS.length + 10);
     for (const page of pages) {
       const html = fs.readFileSync(page, 'utf8');
       const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);

@@ -1,0 +1,16 @@
+{
+  "arm": "bound-pass1",
+  "taskId": "command-quick-jump",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:01:46.846Z",
+  "elapsedMs": 13718,
+  "numTurns": 8,
+  "mcpCalls": {
+    "mcp__bound__list_components": 2,
+    "mcp__bound__get_component_contract": 4,
+    "mcp__bound__search_tokens": 1
+  },
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 0
+}

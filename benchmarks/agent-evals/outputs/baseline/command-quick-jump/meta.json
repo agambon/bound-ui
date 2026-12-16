@@ -1,0 +1,13 @@
+{
+  "arm": "baseline",
+  "taskId": "command-quick-jump",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-15T23:58:17.174Z",
+  "elapsedMs": 62711,
+  "numTurns": 2,
+  "compileRepairs": 1,
+  "mcpCalls": {},
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 3
+}

@@ -1,0 +1,21 @@
+{
+  "arm": "bound-governed",
+  "taskId": "loading-empty-error-states",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:03:04.196Z",
+  "elapsedMs": 38341,
+  "repairElapsedMs": 16952,
+  "numTurns": 13,
+  "repairPasses": 1,
+  "mcpCalls": {
+    "mcp__bound__list_components": 1,
+    "mcp__bound__search_tokens": 1,
+    "mcp__bound__get_component_contract": 8,
+    "mcp__bound__validate_snippet": 1
+  },
+  "initialTsErrors": 1,
+  "initialLintErrors": 0,
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 0
+}

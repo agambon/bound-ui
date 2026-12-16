@@ -1,0 +1,83 @@
+@layer bound.app {
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-group-gap);
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-stack-gap);
+  }
+
+  .heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-inline-gap);
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--bound-type-h2-size);
+  }
+
+  .subtitle {
+    margin: 0;
+    font-size: var(--bound-text-sm);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--bound-stack-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    display: block;
+  }
+
+  .region {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-inline-gap);
+    margin: 0;
+    font-size: var(--bound-text-sm);
+  }
+
+  .skeletonStack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-inline-gap);
+  }
+
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--bound-stack-gap);
+  }
+
+  .emptyText {
+    margin: 0;
+  }
+
+  .errorBody {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bound-stack-gap);
+  }
+
+  @media (min-width: 48rem) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}

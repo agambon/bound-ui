@@ -1,0 +1,43 @@
+---
+import WorkbenchLayout from '../layouts/WorkbenchLayout.astro';
+import EvalsRoute from '../islands/EvalsRoute';
+import {
+  breadcrumbJsonLd,
+  buildShellData,
+  gitModifiedDate,
+  SITE_CONFIG,
+  techArticleJsonLd,
+} from '../lib/site';
+
+const shell = buildShellData('evals');
+const title = 'Agent Evaluation Benchmark';
+const description =
+  'Benchmark of 16 React screens (64 runs) comparing plain CSS, pre-loaded design tokens, Bound UI with local MCP docs, and automated lint checks.';
+const dateModified = gitModifiedDate([
+  'apps/web/src/pages/evals.astro',
+  'apps/web/src/components/EvalsPage.tsx',
+  'apps/web/src/data/agent-eval-results.json',
+]);
+---
+
+<WorkbenchLayout
+  title={title}
+  description={description}
+  path="/evals/"
+  ogType="article"
+  dateModified={dateModified}
+  ogImage="/og-checker.png"
+  ogImageAlt="Bound UI Agent Evaluation Benchmark comparing plain React and CSS against locked components, local MCP contracts, and automated lint gates across 16 tasks"
+  jsonLd={[
+    techArticleJsonLd(
+      `${SITE_CONFIG.displayName} ${title}`,
+      description,
+      '/evals/',
+      dateModified,
+      '/og-checker.png',
+    ),
+    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Evals', path: '/evals/' }]),
+  ]}
+>
+  <EvalsRoute client:load shell={shell} />
+</WorkbenchLayout>

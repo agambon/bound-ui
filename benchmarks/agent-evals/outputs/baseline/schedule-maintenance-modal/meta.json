@@ -1,0 +1,13 @@
+{
+  "arm": "baseline",
+  "taskId": "schedule-maintenance-modal",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-15T23:59:33.371Z",
+  "elapsedMs": 76196,
+  "numTurns": 2,
+  "compileRepairs": 1,
+  "mcpCalls": {},
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 8
+}

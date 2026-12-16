@@ -1,0 +1,21 @@
+{
+  "arm": "bound-governed",
+  "taskId": "audit-log-viewer",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:03:08.403Z",
+  "elapsedMs": 42685,
+  "repairElapsedMs": 22691,
+  "numTurns": 19,
+  "repairPasses": 1,
+  "mcpCalls": {
+    "mcp__bound__list_components": 1,
+    "mcp__bound__get_component_contract": 10,
+    "mcp__bound__search_tokens": 4,
+    "mcp__bound__validate_snippet": 2
+  },
+  "initialTsErrors": 13,
+  "initialLintErrors": 0,
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 0
+}

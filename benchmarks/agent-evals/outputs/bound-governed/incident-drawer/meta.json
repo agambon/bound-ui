@@ -1,0 +1,20 @@
+{
+  "arm": "bound-governed",
+  "taskId": "incident-drawer",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:02:40.498Z",
+  "elapsedMs": 26966,
+  "repairElapsedMs": 784,
+  "numTurns": 16,
+  "repairPasses": 0,
+  "mcpCalls": {
+    "mcp__bound__list_components": 1,
+    "mcp__bound__get_component_contract": 7,
+    "mcp__bound__search_tokens": 7
+  },
+  "initialTsErrors": 0,
+  "initialLintErrors": 0,
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 0
+}

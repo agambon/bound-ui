@@ -1,0 +1,16 @@
+{
+  "arm": "bound-pass1",
+  "taskId": "ops-alert-table",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:01:33.128Z",
+  "elapsedMs": 25406,
+  "numTurns": 11,
+  "mcpCalls": {
+    "mcp__bound__list_components": 1,
+    "mcp__bound__get_component_contract": 7,
+    "mcp__bound__search_tokens": 2
+  },
+  "tsErrorCount": 3,
+  "lintDiagnosticCount": 0
+}

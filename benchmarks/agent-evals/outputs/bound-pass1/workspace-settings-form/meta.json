@@ -1,0 +1,15 @@
+{
+  "arm": "bound-pass1",
+  "taskId": "workspace-settings-form",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:01:29.054Z",
+  "elapsedMs": 21318,
+  "numTurns": 12,
+  "mcpCalls": {
+    "mcp__bound__get_component_contract": 10,
+    "mcp__bound__search_tokens": 1
+  },
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 0
+}

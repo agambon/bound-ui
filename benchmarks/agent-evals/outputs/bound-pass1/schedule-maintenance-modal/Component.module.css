@@ -1,0 +1,47 @@
+@layer bound.app {
+  .root {
+    max-inline-size: var(--bound-measure-prose);
+    margin-inline: auto;
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-stack-gap);
+  }
+
+  .empty {
+    margin: 0;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-stack-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--bound-inline-gap);
+  }
+
+  .icon {
+    display: inline-flex;
+    padding-block-start: var(--bound-space-1);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-space-1);
+    min-inline-size: 0;
+  }
+
+  .meta {
+    font-size: var(--bound-text-sm);
+  }
+}

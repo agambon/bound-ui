@@ -1,0 +1,16 @@
+{
+  "arm": "bound-pass1",
+  "taskId": "kpi-telemetry-strip",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:02:15.520Z",
+  "elapsedMs": 28673,
+  "numTurns": 10,
+  "mcpCalls": {
+    "mcp__bound__list_components": 1,
+    "mcp__bound__get_component_contract": 4,
+    "mcp__bound__search_tokens": 4
+  },
+  "tsErrorCount": 1,
+  "lintDiagnosticCount": 0
+}

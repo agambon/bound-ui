@@ -1,0 +1,69 @@
+@layer bound.app {
+  .shell {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: clip;
+    background: var(--bound-surface-canvas);
+    color: var(--bound-text-primary);
+  }
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-inline-gap);
+    padding-block: var(--bound-inline-gap);
+    padding-inline: var(--bound-stack-gap);
+    background: var(--bound-surface-subtle);
+    border-block-end: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+  }
+
+  .topRow {
+    display: flex;
+    align-items: center;
+    gap: var(--bound-inline-gap);
+    min-inline-size: 0;
+  }
+
+  .title {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    margin: 0;
+    font-size: var(--bound-type-h5-size);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .crumbs {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .navList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .navList a {
+    display: flex;
+    align-items: center;
+    min-block-size: calc(var(--bound-space-10) + var(--bound-space-1));
+    padding-inline: var(--bound-inline-gap);
+    inline-size: 100%;
+    box-sizing: border-box;
+  }
+
+  .main {
+    padding: var(--bound-stack-gap);
+    min-inline-size: 0;
+  }
+
+  .pageTitle {
+    margin-block: 0 var(--bound-inline-gap);
+    font-size: var(--bound-type-h3-size);
+  }
+}

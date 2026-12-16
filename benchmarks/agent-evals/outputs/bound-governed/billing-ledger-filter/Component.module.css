@@ -1,0 +1,57 @@
+@layer bound.app {
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bound-stack-gap);
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--bound-stack-gap);
+  }
+
+  @media (min-width: 40rem) {
+    .filters {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--bound-inline-gap);
+    padding-block: var(--bound-inline-gap);
+    padding-inline: var(--bound-stack-gap);
+    background: var(--bound-selected-bg);
+    color: var(--bound-selected-fg);
+  }
+
+  .summaryLabel {
+    color: var(--bound-text-secondary);
+  }
+
+  .amount {
+    font-variant-numeric: tabular-nums;
+    color: var(--bound-text-primary);
+  }
+
+  .numeric {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .pager {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .buttonContent {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bound-inline-gap);
+  }
+}

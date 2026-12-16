@@ -1,0 +1,13 @@
+{
+  "arm": "unprimed",
+  "taskId": "command-quick-jump",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:12:42.363Z",
+  "elapsedMs": 70761,
+  "numTurns": 2,
+  "compileRepairs": 1,
+  "mcpCalls": {},
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 136
+}

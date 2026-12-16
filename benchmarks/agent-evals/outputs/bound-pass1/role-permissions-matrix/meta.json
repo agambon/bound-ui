@@ -1,0 +1,16 @@
+{
+  "arm": "bound-pass1",
+  "taskId": "role-permissions-matrix",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:01:52.432Z",
+  "elapsedMs": 23377,
+  "numTurns": 9,
+  "mcpCalls": {
+    "mcp__bound__list_components": 1,
+    "mcp__bound__search_tokens": 1,
+    "mcp__bound__get_component_contract": 6
+  },
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 0
+}

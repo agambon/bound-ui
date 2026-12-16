@@ -1,0 +1,13 @@
+{
+  "arm": "baseline",
+  "taskId": "role-permissions-matrix",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-15T23:58:04.006Z",
+  "elapsedMs": 64573,
+  "numTurns": 2,
+  "compileRepairs": 1,
+  "mcpCalls": {},
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 7
+}

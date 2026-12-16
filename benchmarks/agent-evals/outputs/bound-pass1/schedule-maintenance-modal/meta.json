@@ -1,0 +1,16 @@
+{
+  "arm": "bound-pass1",
+  "taskId": "schedule-maintenance-modal",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "timestamp": "2026-12-16T00:02:14.727Z",
+  "elapsedMs": 22295,
+  "numTurns": 12,
+  "mcpCalls": {
+    "mcp__bound__list_components": 1,
+    "mcp__bound__get_component_contract": 9,
+    "mcp__bound__search_tokens": 1
+  },
+  "tsErrorCount": 0,
+  "lintDiagnosticCount": 0
+}
