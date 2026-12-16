@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import { forwardRef, type Ref } from 'react';
 import { Select as BaseSelect } from '@base-ui/react/select';
 import { usePortalContainer } from '../../theme/portal-container';
 import { useFieldContext } from '../field/field-context';
@@ -30,19 +30,21 @@ export interface SelectProps {
   ref?: Ref<HTMLButtonElement> | undefined;
 }
 
-export function Select({
-  label,
-  labelHidden,
-  options,
-  value,
-  defaultValue,
-  onValueChange,
-  placeholder,
-  required,
-  disabled,
-  name,
+export const Select = forwardRef<HTMLButtonElement, Omit<SelectProps, 'ref'>>(function Select(
+  {
+    label,
+    labelHidden,
+    options,
+    value,
+    defaultValue,
+    onValueChange,
+    placeholder,
+    required,
+    disabled,
+    name,
+  },
   ref,
-}: SelectProps) {
+) {
   const container = usePortalContainer();
   const field = useFieldContext();
   const isRequired = Boolean(required || field.required);
@@ -115,4 +117,4 @@ export function Select({
       </BaseSelect.Portal>
     </BaseSelect.Root>
   );
-}
+});

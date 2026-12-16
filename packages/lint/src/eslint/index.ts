@@ -301,6 +301,28 @@ export function recommendedConfig(
 }
 
 /**
+ * ESLint flat config for consumer-owned `localComponentsDir` primitives.
+ * Lifts the `@base-ui/react` import restriction inside that directory while keeping every
+ * `bound/*` token, motion, and accessibility rule active.
+ */
+export function localComponentsConfig(
+  options: BoundLintRuleOptions,
+  files: readonly string[],
+  rules?: Partial<Record<LintRuleId, LintRuleLevel>> | undefined,
+): Linter.Config {
+  const base = recommendedConfig(options, rules);
+  return {
+    ...base,
+    name: `${BOUND_ESLINT_NAMESPACE}/local-components`,
+    files: [...files],
+    rules: {
+      ...base.rules,
+      'no-restricted-imports': 'off',
+    },
+  };
+}
+
+/**
  * Brownfield strict config for AI coding agents and staged checks: escalates any 'warn' rule
  * override in `bound-guard.config.json` to 'error' while keeping intentional 'off' opt-outs.
  */

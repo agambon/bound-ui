@@ -60,6 +60,12 @@ export const inputContract: ComponentContract = {
   guidance: [
     {
       doText:
+        'Use Controller from react-hook-form (mapping field.onChange to onValueChange and field.onBlur to onBlur) or native name + FormData for server actions.',
+      dontText:
+        'Spread {...register("field")} directly onto Input, which expects onValueChange(value) instead of a DOM event.',
+    },
+    {
+      doText:
         'Set autoComplete on personal data fields so browsers and password managers fill them.',
       dontText: 'Turn autofill off on login and address forms.',
     },

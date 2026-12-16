@@ -1,5 +1,5 @@
-import { CSS_LAYER_ORDER, type ThemeMode, type TokenName } from '../src/index.js';
-import type { SolvedSpringToken } from '../src/motion-proof.js';
+import { CSS_LAYER_ORDER, type ThemeMode, type TokenName } from '../index.js';
+import type { SolvedSpringToken } from '../motion-proof.js';
 
 export interface CssTokenDeclaration {
   readonly name: TokenName;

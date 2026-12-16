@@ -1,6 +1,6 @@
 import Color from 'colorjs.io';
-import { WCAG_CONTRAST_FLOORS } from '../src/brand-accent.js';
-import type { ContrastPairMeasurement, ContrastRole, ThemeMode, TokenName } from '../src/index.js';
+import { WCAG_CONTRAST_FLOORS } from '../brand-accent.js';
+import type { ContrastPairMeasurement, ContrastRole, ThemeMode, TokenName } from '../index.js';
 
 // WCAG 2.1 minimums per theme and role. High contrast modes raise every floor one tier.
 const WCAG_MIN: Record<ThemeMode, Readonly<Record<ContrastRole, number>>> = {

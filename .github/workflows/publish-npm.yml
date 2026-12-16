@@ -1,0 +1,59 @@
+name: Publish @boundui packages to npm
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run npm publish --dry-run without uploading packages'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Verify and publish @boundui/* packages
+    if: github.repository == 'agambon/bound-ui'
+    runs-on: ubuntu-latest
+    # Requires manual reviewer approval in GitHub Environments before OIDC tokens can publish.
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: '.nvmrc'
+          registry-url: 'https://registry.npmjs.org'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - run: npm run build:packages
+
+      - run: npm run ci:check
+
+      - run: node scripts/tarball-consumer-smoke.mjs
+
+      - name: Publish packages in dependency order
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+        run: |
+          FLAGS="--access public --provenance"
+          if [ "$DRY_RUN" = "true" ]; then
+            FLAGS="$FLAGS --dry-run"
+          fi
+          for pkg in packages/tokens packages/contracts packages/ui packages/lint packages/mcp packages/cli; do
+            echo "Publishing $pkg ($FLAGS)"
+            npm publish --workspace="./$pkg" $FLAGS
+          done

@@ -137,6 +137,18 @@ describe('documented defaults match the implementation', () => {
     if (!entry.endsWith('.tsx')) continue;
     const file = path.join(componentsDir, entry);
     const source = ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest);
+    const recordDefaults = (iface: string, param: ts.ParameterDeclaration) => {
+      seen.add(iface);
+      if (ts.isObjectBindingPattern(param.name)) {
+        const found = defaults.get(iface) ?? new Map<string, string>();
+        for (const element of param.name.elements) {
+          if (element.initializer === undefined) continue;
+          const name = (element.propertyName ?? element.name).getText(source);
+          found.set(name, element.initializer.getText(source));
+        }
+        defaults.set(iface, found);
+      }
+    };
     const visit = (node: ts.Node) => {
       if (
         ts.isParameter(node) &&
@@ -144,16 +156,37 @@ describe('documented defaults match the implementation', () => {
         ts.isTypeReferenceNode(node.type) &&
         ts.isIdentifier(node.type.typeName)
       ) {
-        const iface = node.type.typeName.text;
-        seen.add(iface);
-        if (ts.isObjectBindingPattern(node.name)) {
-          const found = defaults.get(iface) ?? new Map<string, string>();
-          for (const element of node.name.elements) {
-            if (element.initializer === undefined) continue;
-            const name = (element.propertyName ?? element.name).getText(source);
-            found.set(name, element.initializer.getText(source));
+        recordDefaults(node.type.typeName.text, node);
+      } else if (
+        ts.isCallExpression(node) &&
+        ts.isIdentifier(node.expression) &&
+        node.expression.text === 'forwardRef' &&
+        node.typeArguments &&
+        node.typeArguments.length >= 2 &&
+        node.arguments.length >= 1
+      ) {
+        const propsArg = node.typeArguments[1];
+        const renderFn = node.arguments[0];
+        let iface: string | undefined;
+        if (propsArg && ts.isTypeReferenceNode(propsArg) && ts.isIdentifier(propsArg.typeName)) {
+          if (
+            propsArg.typeName.text === 'Omit' &&
+            propsArg.typeArguments?.[0] &&
+            ts.isTypeReferenceNode(propsArg.typeArguments[0]) &&
+            ts.isIdentifier(propsArg.typeArguments[0].typeName)
+          ) {
+            iface = propsArg.typeArguments[0].typeName.text;
+          } else {
+            iface = propsArg.typeName.text;
           }
-          defaults.set(iface, found);
+        }
+        if (
+          iface &&
+          renderFn &&
+          (ts.isFunctionExpression(renderFn) || ts.isArrowFunction(renderFn)) &&
+          renderFn.parameters[0]
+        ) {
+          recordDefaults(iface, renderFn.parameters[0]);
         }
       }
       ts.forEachChild(node, visit);

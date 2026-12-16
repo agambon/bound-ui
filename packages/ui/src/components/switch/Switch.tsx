@@ -1,4 +1,4 @@
-import { useId, type Ref } from 'react';
+import { forwardRef, useId, type Ref } from 'react';
 import { Switch as BaseSwitch } from '@base-ui/react/switch';
 import type { ToggleControlLayout } from '@boundui/contracts/literals';
 import { cx } from '../shared/cx';
@@ -17,17 +17,19 @@ export interface SwitchProps {
   ref?: Ref<HTMLElement> | undefined;
 }
 
-export function Switch({
-  label,
-  description,
-  layout = 'inline',
-  checked,
-  defaultChecked,
-  onCheckedChange,
-  disabled,
-  name,
+export const Switch = forwardRef<HTMLElement, Omit<SwitchProps, 'ref'>>(function Switch(
+  {
+    label,
+    description,
+    layout = 'inline',
+    checked,
+    defaultChecked,
+    onCheckedChange,
+    disabled,
+    name,
+  },
   ref,
-}: SwitchProps) {
+) {
   const baseId = useId();
   const labelId = `${baseId}-label`;
   const descriptionId = `${baseId}-description`;
@@ -83,4 +85,4 @@ export function Switch({
       )}
     </label>
   );
-}
+});

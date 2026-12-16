@@ -8,8 +8,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { THEME_MODES } from '@boundui/contracts/literals';
 import type { ThemeMode, TokenName } from '@boundui/tokens';
 import { BRAND_ACCENT_TOKEN_SPECS, BRAND_THEME_FILES } from '@boundui/tokens/brand-accent';
-import { CONTRAST_PAIRS, measurePair } from '../packages/tokens/scripts/contrast-proof';
-import { dtcgValueToCss } from '../packages/tokens/scripts/dtcg-css';
+import { CONTRAST_PAIRS, dtcgValueToCss, measurePair } from '@boundui/tokens/build';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SCRIPT_PATH = path.join(ROOT, 'scripts', 'apply-brand-accent.mjs');

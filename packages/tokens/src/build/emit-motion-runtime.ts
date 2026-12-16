@@ -1,5 +1,5 @@
-import type { TokenName } from '../src/index.js';
-import type { SolvedSpringToken } from '../src/motion-proof.js';
+import type { TokenName } from '../index.js';
+import type { SolvedSpringToken } from '../motion-proof.js';
 
 export interface MotionRuntimeToken {
   readonly name: TokenName;

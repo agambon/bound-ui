@@ -54,6 +54,12 @@ export const fieldContract: ComponentContract = {
       doText: 'Put the label on the control and the help text on the Field.',
       dontText: 'Use placeholder text as the only description of the expected format.',
     },
+    {
+      doText:
+        'Wire React Hook Form with Controller (value, onValueChange, onBlur, ref) and pass fieldState.error?.message to Field error; or use native name props with FormData and useActionState for server actions.',
+      dontText:
+        'Spread {...register("email")} directly onto @boundui/ui controls (controls emit value-only onValueChange and zero-arg onBlur rather than DOM ChangeEvents).',
+    },
   ],
   usageExample: `import { Field, Input } from '@boundui/ui';
 

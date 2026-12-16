@@ -12,6 +12,7 @@ export default defineConfig({
             'packages/contracts/tests/**/*.test.ts',
             'packages/lint/tests/**/*.test.ts',
             'packages/mcp/tests/**/*.test.ts',
+            'packages/cli/tests/**/*.test.ts',
             'scripts/**/*.test.ts',
           ],
         },

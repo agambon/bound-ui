@@ -1,9 +1,9 @@
 import { z } from 'zod';
 import { BREAKPOINT_NAMES, THEME_MODES } from '@boundui/contracts/literals';
 import {
-  ComponentContractSchema,
   ExcludedPrimitiveSchema,
   LintDiagnosticSchema,
+  LocalComponentContractSchema,
   MotionTokenMetadataSchema,
   TokenCategorySchema,
   TokenTierSchema,
@@ -114,7 +114,7 @@ export const TOOL_OUTPUT_SCHEMAS = {
   list_components: z.object({
     count: z.number().int(),
     components: z.array(
-      ComponentContractSchema.pick({
+      LocalComponentContractSchema.pick({
         id: true,
         displayName: true,
         group: true,
@@ -128,7 +128,7 @@ export const TOOL_OUTPUT_SCHEMAS = {
         'Base UI primitives deliberately excluded from @boundui/ui and what to use instead.',
       ),
   }),
-  get_component_contract: ComponentContractSchema,
+  get_component_contract: LocalComponentContractSchema,
   search_tokens: z.object({
     total: z.number().int().describe('Matches before the limit was applied.'),
     returned: z.number().int(),

@@ -11,6 +11,7 @@ import {
   TokenManifestSchema,
   type BoundGuardConfig,
   type ComponentReplacement,
+  type LocalComponentContract,
 } from '@boundui/contracts/schemas';
 import {
   DEFAULT_COMPONENT_MAP,
@@ -19,6 +20,25 @@ import {
   type BoundLintRuleOptions,
   type ComponentMapOverride,
 } from '../core/index.js';
+import {
+  componentMapOverridesFromContracts,
+  isAllowlistedManifestSpecifier,
+  loadLocalComponentContracts,
+  resolveConfinedPath,
+  resolveManifestPath,
+  resolveWorkspaceRoot,
+  type ResolvedManifestLocation,
+} from './resolve-manifest.js';
+
+export {
+  componentMapOverridesFromContracts,
+  isAllowlistedManifestSpecifier,
+  loadLocalComponentContracts,
+  resolveConfinedPath,
+  resolveManifestPath,
+  resolveWorkspaceRoot,
+  type ResolvedManifestLocation,
+};
 
 export const BOUND_GUARD_CONFIG_FILE = 'bound-guard.config.json';
 
@@ -53,6 +73,10 @@ export interface LoadBoundGuardConfigOptions {
 
 export interface LoadedBoundGuardConfig {
   readonly config: BoundGuardConfig;
+  /** Consumer-authored local component contracts discovered from `localContractsDir` / `localComponentsDir`. */
+  readonly localContracts: readonly LocalComponentContract[];
+  /** Glob targeting `localComponentsDir` where `@base-ui/react` imports are allowed under Bound lint rules. */
+  readonly localComponentsGlobs: readonly string[];
   /** Optional per-rule enforcement overrides from `bound-guard.config.json`. */
   readonly rules?: Partial<Record<LintRuleId, LintRuleLevel>> | undefined;
   /** Options for the ESLint plugin, as rule options or `settings.bound`. */
@@ -81,23 +105,32 @@ export function loadBoundGuardConfig(
   );
   validateComponentMap(config.componentMap, configLabel);
 
-  const manifestPath = path.resolve(root, config.tokensManifest);
-  const manifestLabel = displayPath(root, manifestPath);
+  const manifestLocation = resolveManifestPath(root, config.tokensManifest);
   const manifest = validate(
     TokenManifestSchema,
     readJson(
-      manifestPath,
-      manifestLabel,
-      `Token manifest not found at ${manifestLabel}. Run npm run build:packages first.`,
+      manifestLocation.absolutePath,
+      manifestLocation.label,
+      `Token manifest not found at ${manifestLocation.label}. Run npm run build:packages first.`,
     ),
-    manifestLabel,
+    manifestLocation.label,
   );
 
   if (config.tokenPrefix !== manifest.prefix) {
     throw new Error(
-      `Token prefix mismatch: ${configLabel} sets "${config.tokenPrefix}" but ${manifestLabel} built "${manifest.prefix}".`,
+      `Token prefix mismatch: ${configLabel} sets "${config.tokenPrefix}" but ${manifestLocation.label} built "${manifest.prefix}".`,
     );
   }
+
+  const localContracts = loadLocalComponentContracts(root, config);
+  const localOverrides = componentMapOverridesFromContracts(localContracts);
+  const normalizedLocalDir = config.localComponentsDir
+    ?.replace(/\\/g, '/')
+    .replace(/^\.\//, '')
+    .replace(/\/+$/, '');
+  const localComponentsGlobs = normalizedLocalDir
+    ? [`${normalizedLocalDir}/**/*.{ts,tsx,js,jsx,mts,cts,mjs}`]
+    : [];
 
   // Build timestamps and contrast data are dropped so options stay stable across rebuilds.
   // Color, spacing/radius/text scale, weight, and duration tokens keep values by default so
@@ -128,7 +161,10 @@ export function loadBoundGuardConfig(
         : { name: token.name, tier: token.tier, ...motionMeta };
     }),
   };
-  const resolvedComponentMap = resolveComponentMap(config.componentMap);
+  const resolvedComponentMap = resolveComponentMap({
+    ...localOverrides,
+    ...config.componentMap,
+  });
   const ruleLevels = config.rules;
   const sharedRuleExtras = {
     ...(config.enforceTailwindPaletteBan === undefined
@@ -139,6 +175,8 @@ export function loadBoundGuardConfig(
   };
   return {
     config,
+    localContracts,
+    localComponentsGlobs,
     ...(ruleLevels === undefined ? {} : { rules: ruleLevels }),
     eslintOptions: {
       tokensManifest,

@@ -1,4 +1,4 @@
-import { ALL_TOKEN_NAMES, type ThemeMode } from '../src/index.js';
+import { ALL_TOKEN_NAMES, type ThemeMode } from '../index.js';
 
 export type JsonObject = Record<string, unknown>;
 

@@ -73,17 +73,17 @@ export function ThemeProvider({
 
   return (
     <CSPProvider disableStyleElements>
-      <ExplicitDirectionContext value={explicitDir}>
+      <ExplicitDirectionContext.Provider value={explicitDir}>
         <DirectionProvider direction={resolvedDir}>
-          <PortalContainerContext value={needsHost ? host : parentHost}>
-            <LinkComponentContext value={linkComponent ?? inheritedLink}>
+          <PortalContainerContext.Provider value={needsHost ? host : parentHost}>
+            <LinkComponentContext.Provider value={linkComponent ?? inheritedLink}>
               <div className={scoped ? styles.scope : styles.root} {...scopeAttrs}>
                 {children}
               </div>
-            </LinkComponentContext>
-          </PortalContainerContext>
+            </LinkComponentContext.Provider>
+          </PortalContainerContext.Provider>
         </DirectionProvider>
-      </ExplicitDirectionContext>
+      </ExplicitDirectionContext.Provider>
       {needsHost ? (
         <div
           ref={setHost}

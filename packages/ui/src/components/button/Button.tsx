@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from 'react';
+import { forwardRef, type ReactNode, type Ref } from 'react';
 import { Button as BaseButton } from '@base-ui/react/button';
 import type { ButtonVariant, ControlSize, IconButtonVariant } from '@boundui/contracts/literals';
 import { cx } from '../shared/cx';
@@ -12,6 +12,8 @@ export interface ButtonProps {
   disabled?: boolean | undefined;
   type?: 'button' | 'submit' | 'reset' | undefined;
   form?: string | undefined;
+  name?: string | undefined;
+  value?: string | undefined;
   onClick?: (() => void) | undefined;
   ariaExpanded?: boolean | undefined;
   ariaControls?: string | undefined;
@@ -28,6 +30,8 @@ export interface IconButtonProps {
   disabled?: boolean | undefined;
   type?: 'button' | 'submit' | 'reset' | undefined;
   form?: string | undefined;
+  name?: string | undefined;
+  value?: string | undefined;
   onClick?: (() => void) | undefined;
   ariaExpanded?: boolean | undefined;
   ariaControls?: string | undefined;
@@ -65,26 +69,32 @@ export function Glyph({ children }: { children: ReactNode }) {
 }
 
 // Defaults to secondary so a view only gains a primary action when the author asks for one.
-export function Button({
-  variant = 'secondary',
-  size = 'md',
-  fullWidth = false,
-  loading = false,
-  disabled = false,
-  type = 'button',
-  form,
-  onClick,
-  ariaExpanded,
-  ariaControls,
-  ariaPressed,
+export const Button = forwardRef<HTMLButtonElement, Omit<ButtonProps, 'ref'>>(function Button(
+  {
+    variant = 'secondary',
+    size = 'md',
+    fullWidth = false,
+    loading = false,
+    disabled = false,
+    type = 'button',
+    form,
+    name,
+    value,
+    onClick,
+    ariaExpanded,
+    ariaControls,
+    ariaPressed,
+    children,
+  },
   ref,
-  children,
-}: ButtonProps) {
+) {
   return (
     <BaseButton
       ref={ref as Ref<HTMLElement> | undefined}
       type={type}
       form={form}
+      name={name}
+      value={value}
       className={buttonClass(variant, size, false, fullWidth)}
       disabled={disabled || loading}
       // Pending buttons stay focusable so keyboard focus is not dropped to <body> mid-action.
@@ -99,39 +109,47 @@ export function Button({
       {children}
     </BaseButton>
   );
-}
+});
 
-export function IconButton({
-  label,
-  variant = 'ghost',
-  size = 'md',
-  loading = false,
-  disabled = false,
-  type = 'button',
-  form,
-  onClick,
-  ariaExpanded,
-  ariaControls,
-  ariaPressed,
-  ref,
-  icon,
-}: IconButtonProps) {
-  return (
-    <BaseButton
-      ref={ref as Ref<HTMLElement> | undefined}
-      type={type}
-      form={form}
-      className={buttonClass(variant, size, true)}
-      disabled={disabled || loading}
-      focusableWhenDisabled={loading}
-      aria-busy={loading || undefined}
-      aria-label={label}
-      aria-expanded={ariaExpanded}
-      aria-controls={ariaControls}
-      aria-pressed={ariaPressed}
-      onClick={onClick}
-    >
-      {loading ? <span className={styles.spinner} aria-hidden="true" /> : <Glyph>{icon}</Glyph>}
-    </BaseButton>
-  );
-}
+export const IconButton = forwardRef<HTMLButtonElement, Omit<IconButtonProps, 'ref'>>(
+  function IconButton(
+    {
+      label,
+      variant = 'ghost',
+      size = 'md',
+      loading = false,
+      disabled = false,
+      type = 'button',
+      form,
+      name,
+      value,
+      onClick,
+      ariaExpanded,
+      ariaControls,
+      ariaPressed,
+      icon,
+    },
+    ref,
+  ) {
+    return (
+      <BaseButton
+        ref={ref as Ref<HTMLElement> | undefined}
+        type={type}
+        form={form}
+        name={name}
+        value={value}
+        className={buttonClass(variant, size, true)}
+        disabled={disabled || loading}
+        focusableWhenDisabled={loading}
+        aria-label={label}
+        aria-busy={loading || undefined}
+        aria-expanded={ariaExpanded}
+        aria-controls={ariaControls}
+        aria-pressed={ariaPressed}
+        onClick={onClick}
+      >
+        {loading ? <span className={styles.spinner} aria-hidden="true" /> : <Glyph>{icon}</Glyph>}
+      </BaseButton>
+    );
+  },
+);

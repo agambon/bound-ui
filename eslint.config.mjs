@@ -33,6 +33,7 @@ const BOUNDARY_ELEMENTS = [
   { type: 'ui', pattern: 'packages/ui' },
   { type: 'lint', pattern: 'packages/lint' },
   { type: 'mcp', pattern: 'packages/mcp' },
+  { type: 'cli', pattern: 'packages/cli' },
   { type: 'web-worker', pattern: 'apps/web/src/workers' },
   { type: 'web', pattern: 'apps/web' },
   { type: 'root-scripts', pattern: 'scripts' },
@@ -72,6 +73,14 @@ const BOUNDARY_POLICIES = [
     'contracts-literals',
     'tokens',
   ]),
+  allowTypes('cli', [
+    'cli',
+    'lint',
+    'contracts-dist',
+    'contracts-schemas',
+    'contracts-literals',
+    'tokens',
+  ]),
   allowTypes('web-worker', [
     'web-worker',
     'lint',
@@ -90,6 +99,7 @@ const BOUNDARY_POLICIES = [
     'ui',
     'lint',
     'mcp',
+    'cli',
   ]),
   allowTypes('root-tests', [
     'root-tests',
@@ -230,9 +240,10 @@ export default tseslint.config(
   {
     files: [
       'scripts/**/*.ts',
-      'packages/tokens/scripts/**/*.ts',
+      'packages/tokens/src/build-bin.ts',
       'packages/contracts/scripts/**/*.ts',
       'packages/mcp/src/**/*.ts',
+      'packages/cli/src/**/*.ts',
     ],
     rules: {
       'no-console': 'off',

@@ -1,4 +1,4 @@
-import { useId, type Ref } from 'react';
+import { forwardRef, useId, type Ref } from 'react';
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
 import type { ToggleControlLayout } from '@boundui/contracts/literals';
 import { cx } from '../shared/cx';
@@ -18,17 +18,19 @@ export interface CheckboxProps {
   ref?: Ref<HTMLElement> | undefined;
 }
 
-export function Checkbox({
-  label,
-  description,
-  layout = 'inline',
-  checked,
-  defaultChecked,
-  onCheckedChange,
-  disabled,
-  name,
+export const Checkbox = forwardRef<HTMLElement, Omit<CheckboxProps, 'ref'>>(function Checkbox(
+  {
+    label,
+    description,
+    layout = 'inline',
+    checked,
+    defaultChecked,
+    onCheckedChange,
+    disabled,
+    name,
+  },
   ref,
-}: CheckboxProps) {
+) {
   const baseId = useId();
   const labelId = `${baseId}-label`;
   const descriptionId = `${baseId}-description`;
@@ -86,4 +88,4 @@ export function Checkbox({
       )}
     </label>
   );
-}
+});

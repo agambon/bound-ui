@@ -3,6 +3,10 @@ import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import type { z } from 'zod';
 import { BREAKPOINT_NAMES, BREAKPOINTS } from '@boundui/contracts/literals';
 import { ContractsManifestSchema, TokenManifestSchema } from '@boundui/contracts/schemas';
+import {
+  componentMapOverridesFromContracts,
+  loadLocalComponentContracts,
+} from '@boundui/lint/config';
 import { createLintContext, matchesAnyGlob, resolveComponentMap } from '@boundui/lint/core';
 import { BOUND_MOTION_DURATIONS, DEFAULT_MOTION_BOUNDS } from '@boundui/tokens/motion';
 import { loadWorkspaceConfig, readWorkspaceJson, type WorkspaceConfig } from './config.js';
@@ -139,11 +143,25 @@ function includesText(haystack: readonly string[], query: string | undefined): b
 }
 
 function loadContracts(workspace: WorkspaceConfig) {
-  return parseManifest(
+  const base = parseManifest(
     ContractsManifestSchema,
     readWorkspaceJson(workspace, workspace.config.contractsManifest),
     'Contracts manifest',
   );
+  const local = loadLocalComponentContracts(workspace.workspaceRoot, workspace.config);
+  if (local.length === 0) return base;
+  const builtInIds = new Set<string>(base.components.map((c) => c.id));
+  for (const contract of local) {
+    if (builtInIds.has(contract.id)) {
+      throw new Error(
+        `Local component contract id "${contract.id}" collides with a built-in @boundui/ui component.`,
+      );
+    }
+  }
+  return {
+    ...base,
+    components: [...base.components, ...local],
+  };
 }
 
 function loadTokens(workspace: WorkspaceConfig) {
@@ -173,13 +191,13 @@ export function createMcpHandlers(workspaceRoot: string): McpHandlers {
         const manifest = loadContracts(workspace);
         const components = manifest.components
           .filter((c) =>
-            includesText([c.id, c.displayName, c.group, c.baseUiPrimitive, c.summary], query),
+            includesText([c.id, c.displayName, c.group, c.baseUiPrimitive ?? '', c.summary], query),
           )
           .map(({ id, displayName, group, baseUiPrimitive, summary }) => ({
             id,
             displayName,
             group,
-            baseUiPrimitive,
+            ...(baseUiPrimitive === undefined ? {} : { baseUiPrimitive }),
             summary,
           }));
         const excludedPrimitives = manifest.excludedPrimitives
@@ -267,9 +285,13 @@ export function createMcpHandlers(workspaceRoot: string): McpHandlers {
             note: 'App governance rules were skipped because filePath did not match governedAppGlobs; pass a governed app path or omit filePath to lint a snippet.',
           });
         }
+        const localContracts = loadLocalComponentContracts(workspace.workspaceRoot, config);
         const context = createLintContext(
           loadTokens(workspace),
-          resolveComponentMap(config.componentMap),
+          resolveComponentMap({
+            ...componentMapOverridesFromContracts(localContracts),
+            ...config.componentMap,
+          }),
           {
             tokenPrefix: config.tokenPrefix,
             protectedTokenGlobs: config.protectedTokenGlobs,

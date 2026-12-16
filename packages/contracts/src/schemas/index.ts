@@ -112,6 +112,27 @@ export const ComponentContractSchema = z.object({
   usageExample: z.string().min(1),
 });
 
+export const LocalComponentContractSchema = z.object({
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/, 'Local contract id must be lowercase kebab-case.'),
+  displayName: z.string().min(1),
+  group: z.string().min(1),
+  importPath: z.string().min(1),
+  baseUiPrimitive: z.string().min(1).optional(),
+  backing: ComponentBackingSchema.optional(),
+  replaces: ComponentReplacesSchema.optional(),
+  requiresLabel: z.boolean(),
+  summary: z.string().min(1),
+  whenToUse: z.string().min(1),
+  whenNotToUse: z.string().min(1),
+  compileTimeGuards: z.array(z.string().min(1)),
+  props: z.array(PropSpecSchema),
+  keyboardMap: z.array(KeyboardBindingSchema),
+  guidance: z.array(GuidancePairSchema),
+  usageExample: z.string().min(1),
+});
+
+export type LocalComponentContract = z.infer<typeof LocalComponentContractSchema>;
+
 export const ContractsManifestSchema = z.object({
   schemaVersion: z.literal(1),
   generatedAt: z.string().min(1),
@@ -238,6 +259,8 @@ export const BoundGuardConfigSchema = z
     contractsManifest: z.string().min(1),
     protectedTokenGlobs: z.array(z.string().min(1)),
     governedAppGlobs: z.array(z.string().min(1)),
+    localComponentsDir: z.string().min(1).optional(),
+    localContractsDir: z.string().min(1).optional(),
     componentMap: z.record(z.string(), ComponentMapEntrySchema),
     enforceTailwindPaletteBan: z.boolean().optional(),
     fixScales: FixScalesSchema.optional(),

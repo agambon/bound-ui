@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import { forwardRef, type Ref } from 'react';
 import { Input as BaseInput } from '@base-ui/react/input';
 import type { AutoCompleteToken, InputMode, InputType } from '@boundui/contracts/literals';
 import { useFieldContext } from '../field/field-context';
@@ -27,26 +27,28 @@ export interface InputProps {
   ref?: Ref<HTMLInputElement> | undefined;
 }
 
-export function Input({
-  label,
-  labelHidden,
-  value,
-  defaultValue,
-  onValueChange,
-  onBlur,
-  placeholder,
-  type = 'text',
-  autoComplete,
-  inputMode,
-  maxLength,
-  prefix,
-  suffix,
-  required,
-  disabled,
-  readOnly,
-  name,
+export const Input = forwardRef<HTMLInputElement, Omit<InputProps, 'ref'>>(function Input(
+  {
+    label,
+    labelHidden,
+    value,
+    defaultValue,
+    onValueChange,
+    onBlur,
+    placeholder,
+    type = 'text',
+    autoComplete,
+    inputMode,
+    maxLength,
+    prefix,
+    suffix,
+    required,
+    disabled,
+    readOnly,
+    name,
+  },
   ref,
-}: InputProps) {
+) {
   const field = useFieldContext();
   const isRequired = Boolean(required) || field.required;
   const hasAffix = Boolean(prefix || suffix);
@@ -93,4 +95,4 @@ export function Input({
       )}
     </LabeledControl>
   );
-}
+});

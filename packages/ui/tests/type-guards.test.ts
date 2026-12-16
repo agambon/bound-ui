@@ -220,8 +220,8 @@ describe('governed prop types', () => {
 
   it('keeps component signatures identical to the public interfaces', () => {
     expectTypeOf<ComponentProps<typeof ThemeProvider>>().toEqualTypeOf<ThemeProviderProps>();
-    expectTypeOf<ComponentProps<typeof IconButton>>().toEqualTypeOf<IconButtonProps>();
-    expectTypeOf<ComponentProps<typeof Button>>().toEqualTypeOf<ButtonProps>();
+    expectTypeOf<Omit<ComponentProps<typeof IconButton>, 'key'>>().toEqualTypeOf<IconButtonProps>();
+    expectTypeOf<Omit<ComponentProps<typeof Button>, 'key'>>().toEqualTypeOf<ButtonProps>();
     expectTypeOf<ComponentProps<typeof Dialog>>().toEqualTypeOf<DialogProps>();
     expectTypeOf<ComponentProps<typeof Menu>>().toEqualTypeOf<MenuProps>();
     expectTypeOf<ComponentProps<typeof Popover>>().toEqualTypeOf<PopoverProps>();
@@ -229,13 +229,13 @@ describe('governed prop types', () => {
     expectTypeOf<ComponentProps<typeof Drawer>>().toEqualTypeOf<DrawerProps>();
     expectTypeOf<ComponentProps<typeof Tooltip>>().toEqualTypeOf<TooltipProps>();
     expectTypeOf<ComponentProps<typeof Field>>().toEqualTypeOf<FieldProps>();
-    expectTypeOf<ComponentProps<typeof Input>>().toEqualTypeOf<InputProps>();
-    expectTypeOf<ComponentProps<typeof Textarea>>().toEqualTypeOf<TextareaProps>();
+    expectTypeOf<Omit<ComponentProps<typeof Input>, 'key'>>().toEqualTypeOf<InputProps>();
+    expectTypeOf<Omit<ComponentProps<typeof Textarea>, 'key'>>().toEqualTypeOf<TextareaProps>();
     expectTypeOf<ComponentProps<typeof ToggleGroup>>().toEqualTypeOf<ToggleGroupProps>();
     expectTypeOf<ComponentProps<typeof Pagination>>().toEqualTypeOf<PaginationProps>();
     expectTypeOf<ComponentProps<typeof Skeleton>>().toEqualTypeOf<SkeletonProps>();
     expectTypeOf<ComponentProps<typeof Fieldset>>().toEqualTypeOf<FieldsetProps>();
-    expectTypeOf<ComponentProps<typeof Switch>>().toEqualTypeOf<SwitchProps>();
+    expectTypeOf<Omit<ComponentProps<typeof Switch>, 'key'>>().toEqualTypeOf<SwitchProps>();
     expectTypeOf<ComponentProps<typeof LinkButton>>().toEqualTypeOf<LinkButtonProps>();
   });
 

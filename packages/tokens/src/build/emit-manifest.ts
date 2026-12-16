@@ -8,8 +8,8 @@ import {
   type TokenManifestEntry,
   type TokenName,
   type TokenTier,
-} from '../src/index.js';
-import { motionTokenKindOf, type MotionProofResult } from '../src/motion-proof.js';
+} from '../index.js';
+import { motionTokenKindOf, type MotionProofResult } from '../motion-proof.js';
 import { CONTRAST_PAIRS, inSrgb, measurePair, parseColor, toHex } from './contrast-proof.js';
 
 export interface ManifestSourceToken {

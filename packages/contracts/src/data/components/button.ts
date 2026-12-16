@@ -46,6 +46,16 @@ export const buttonContract: ComponentContract = {
       'string',
       'Id of the form this button submits or resets, for buttons rendered outside the form, such as in a Dialog footer.',
     ),
+    opt(
+      'name',
+      'string',
+      'Form field name sent with FormData when this submit button activates the form.',
+    ),
+    opt(
+      'value',
+      'string',
+      'Intent value submitted alongside name in FormData (for example "draft" or "publish").',
+    ),
     opt('onClick', '() => void', 'Called when the button is activated.'),
     opt(
       'ariaExpanded',

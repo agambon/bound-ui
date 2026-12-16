@@ -21,7 +21,7 @@ export function Field({ description, error, required, children }: FieldProps) {
 
   return (
     <BaseField.Root className={control.stack} invalid={Boolean(error)}>
-      <FieldContext value={context}>{children}</FieldContext>
+      <FieldContext.Provider value={context}>{children}</FieldContext.Provider>
       {description ? (
         <BaseField.Description className={styles.description}>{description}</BaseField.Description>
       ) : null}

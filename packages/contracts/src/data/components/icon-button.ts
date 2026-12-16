@@ -34,6 +34,8 @@ export const iconButtonContract: ComponentContract = {
     opt('disabled', 'boolean', 'Disables the button.', 'false'),
     opt('type', `'button' | 'submit' | 'reset'`, 'Native HTML button type.', `'button'`),
     opt('form', 'string', 'Associates a submit button with a form id.'),
+    opt('name', 'string', 'Form field name submitted in FormData when used as a submit button.'),
+    opt('value', 'string', 'Intent value submitted alongside name in FormData.'),
     opt('onClick', '() => void', 'Called when the button is activated.'),
     opt('ariaExpanded', 'boolean', 'Expanded state when controlling a collapsible region.'),
     opt('ariaControls', 'string', 'Id of the controlled region.'),

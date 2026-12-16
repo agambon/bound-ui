@@ -1,8 +1,28 @@
 {
   "name": "@boundui/lint",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.2.0",
+  "description": "ESLint, Stylelint, baseline, and Claude Code PostToolUse hook governance plugins for Bound UI.",
+  "license": "MIT",
+  "author": "Fort Whimsy LLC",
+  "homepage": "https://boundui.com/checker/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/agambon/bound-ui.git",
+    "directory": "packages/lint"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "type": "module",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "bin": {
     "bound-hook": "./dist/hook-bin.js"
   },
@@ -37,8 +57,8 @@
     "typecheck": "tsc --noEmit && tsc --project tsconfig.core.json --noEmit"
   },
   "peerDependencies": {
-    "eslint": ">=9.0.0",
-    "stylelint": ">=16.0.0"
+    "eslint": "^9.0.0 || ^10.0.0",
+    "stylelint": "^16.0.0 || ^17.0.0 || ^18.0.0"
   },
   "peerDependenciesMeta": {
     "eslint": {
@@ -49,10 +69,11 @@
     }
   },
   "dependencies": {
-    "@babel/parser": "8.1.7",
-    "@boundui/contracts": "*",
-    "@boundui/tokens": "*",
-    "postcss": "8.5.35",
-    "postcss-value-parser": "4.2.0"
+    "@babel/parser": "^8.1.7",
+    "@boundui/contracts": "^0.2.0",
+    "@boundui/tokens": "^0.2.0",
+    "postcss": "^8.5.35",
+    "postcss-value-parser": "^4.2.0",
+    "zod": "^4.6.7"
   }
 }

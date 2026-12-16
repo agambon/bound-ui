@@ -1,8 +1,31 @@
 {
   "name": "@boundui/tokens",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.2.0",
+  "description": "OKLCH color, spacing, typography, density, and motion design tokens with WCAG/APCA contrast and spring physics build proofs.",
+  "license": "MIT",
+  "author": "Fort Whimsy LLC",
+  "homepage": "https://boundui.com/tokens/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/agambon/bound-ui.git",
+    "directory": "packages/tokens"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "type": "module",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "bound-tokens": "./dist/build-bin.js"
+  },
   "sideEffects": [
     "**/*.css"
   ],
@@ -27,19 +50,32 @@
       "types": "./dist/motion-proof.d.ts",
       "default": "./dist/motion-proof.js"
     },
+    "./build": {
+      "types": "./dist/build/index.d.ts",
+      "default": "./dist/build/index.js"
+    },
     "./motion-source": "./dist/motion.source.json",
     "./tokens.css": "./dist/tokens.css",
     "./tokens.unlayered.css": "./dist/tokens.unlayered.css",
+    "./tokens.tailwind.css": "./dist/tokens.tailwind.css",
     "./manifest": "./dist/tokens.manifest.json",
     "./dtcg": "./dist/tokens.dtcg.json",
     "./token-usage": "./dist/token-usage.json"
   },
   "scripts": {
-    "build": "tsc --project tsconfig.build.json && tsx scripts/build-tokens.ts",
+    "build": "tsc --project tsconfig.build.json && node dist/build-bin.js --package-build",
     "typecheck": "tsc --noEmit"
   },
-  "dependencies": {
-    "colorjs.io": "0.7.1",
-    "style-dictionary": "5.8.0"
+  "peerDependencies": {
+    "colorjs.io": "^0.7.1",
+    "style-dictionary": "^5.8.0"
+  },
+  "peerDependenciesMeta": {
+    "colorjs.io": {
+      "optional": true
+    },
+    "style-dictionary": {
+      "optional": true
+    }
   }
 }
