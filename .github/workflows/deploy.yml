@@ -3,6 +3,11 @@ name: Deploy boundui.com
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '.github/dependabot.yml'
+      - '.github/workflows/base-ui-compat.yml'
+      - '.github/workflows/ci.yml'
+      - '.github/workflows/publish-npm.yml'
   workflow_dispatch:
 
 permissions:
