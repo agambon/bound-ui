@@ -134,7 +134,10 @@ jobs:
                   }
                 } catch {}
               }
-              const tgzPath = path.join("dist-tarballs", item.tarball);
+              const tgzPath = path.resolve("dist-tarballs", item.tarball);
+              if (!fs.existsSync(tgzPath)) {
+                throw new Error(`Missing tarball artifact: ${tgzPath}`);
+              }
               const args = ["publish", tgzPath, "--access", "public", "--provenance"];
               if (!isRealRelease) args.push("--dry-run");
               console.log(`Running: npm ${args.join(" ")}`);
