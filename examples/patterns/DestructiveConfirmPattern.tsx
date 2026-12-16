@@ -1,4 +1,4 @@
-import { AlertDialog, Card, useToast } from '@bound/ui';
+import { AlertDialog, Card, useToast } from '@boundui/ui';
 import styles from './patterns.module.css';
 
 export interface DestructiveConfirmPatternProps {

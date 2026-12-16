@@ -8,7 +8,7 @@ import {
   Table,
   ToggleGroup,
   type AccordionItem,
-} from '@bound/ui';
+} from '@boundui/ui';
 import evalData from '../data/agent-eval-results.json';
 import {
   ARM_META,
@@ -100,9 +100,9 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
           pre-loaded, agents still emit raw HTML controls, guess spacing and motion values, leave
           phone buttons too small to tap, and write hundreds of lines of custom styles. We asked
           Claude to build the same 16 real app screens under three setups, from written guidelines
-          alone to <code>@bound/ui</code> components, a local <code>@bound/mcp</code> docs server
-          (so the AI checks exact props and tokens instead of guessing), and automated checks, then
-          tested every screen in Chrome.
+          alone to <code>@boundui/ui</code> components, a local <code>@boundui/mcp</code> docs
+          server (so the AI checks exact props and tokens instead of guessing), and automated
+          checks, then tested every screen in Chrome.
         </p>
       </header>
 
@@ -310,8 +310,9 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
             </h2>
             <p className={styles.sectionLead}>
               Filter the full benchmark ledger by screen type. Across the 16 Bound UI screens,
-              Claude queried the local <code>@bound/mcp</code> docs server {governed.totalMcpCalls}{' '}
-              times to check exact component props and token names before writing code.
+              Claude queried the local <code>@boundui/mcp</code> docs server{' '}
+              {governed.totalMcpCalls} times to check exact component props and token names before
+              writing code.
             </p>
           </div>
           <ToggleGroup

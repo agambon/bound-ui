@@ -135,7 +135,7 @@
         "value": 1,
         "unit": "rem"
       },
-      "$description": "Internal vertical gap used inside @bound/ui dialogs, drawers, and fieldsets (comfortable 16px, compact 12px). For app layout stacks inside those containers, prefer density-invariant --bound-stack-gap unless you want the stack to tighten in compact density.",
+      "$description": "Internal vertical gap used inside @boundui/ui dialogs, drawers, and fieldsets (comfortable 16px, compact 12px). For app layout stacks inside those containers, prefer density-invariant --bound-stack-gap unless you want the stack to tighten in compact density.",
       "$extensions": {
         "bound.tier": "protected",
         "bound.modes": {

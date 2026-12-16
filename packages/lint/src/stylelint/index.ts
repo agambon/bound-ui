@@ -2,11 +2,12 @@ import process from 'node:process';
 import stylelint from 'stylelint';
 import {
   FIXABLE_STYLELINT_RULE_IDS,
+  GOVERNED_PACKAGES,
   STYLELINT_RULE_IDS,
   type LintRuleId,
   type LintRuleLevel,
   type StylelintRuleId,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import {
   DEFAULT_RULE_LEVELS,
   contextFromRuleOptions,
@@ -17,7 +18,7 @@ import {
 import { resolveRepoRelative } from '../repo-path.js';
 import { DeclEditTracker, singleDeclRoot } from './decl-fix.js';
 
-export const BOUND_STYLELINT_PLUGIN_NAME = '@bound/lint' as const;
+export const BOUND_STYLELINT_PLUGIN_NAME = GOVERNED_PACKAGES.lint;
 
 /** Stylelint rule names are the core rule IDs, so CSS diagnostics need no translation. */
 export const BOUND_STYLELINT_RULE_IDS = STYLELINT_RULE_IDS;

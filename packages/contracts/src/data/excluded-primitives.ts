@@ -63,5 +63,5 @@ export const EXCLUDED_PRIMITIVES: readonly ExcludedPrimitive[] = [
   },
 ];
 
-// All 38 Base UI 1.9.0 UI primitives are either wrapped by @bound/ui (28) or excluded above (10).
+// All 38 Base UI 1.9.0 UI primitives are either wrapped by @boundui/ui (28) or excluded above (10).
 export const PLANNED_BASE_UI_ENTRIES: readonly string[] = [] as const;

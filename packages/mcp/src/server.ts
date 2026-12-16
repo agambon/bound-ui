@@ -1,5 +1,5 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { BREAKPOINT_NAMES, BREAKPOINTS } from '@bound/contracts/literals';
+import { BREAKPOINT_NAMES, BREAKPOINTS } from '@boundui/contracts/literals';
 import { createMcpHandlers } from './handlers.js';
 import { MCP_TOOL_NAMES } from './limits.js';
 import { TOOL_DESCRIPTIONS, TOOL_INPUT_SHAPES, TOOL_OUTPUT_SCHEMAS } from './tool-schemas.js';

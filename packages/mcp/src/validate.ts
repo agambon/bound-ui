@@ -1,8 +1,8 @@
 import { Buffer } from 'node:buffer';
 import { Worker } from 'node:worker_threads';
 import { z } from 'zod';
-import { LintDiagnosticSchema } from '@bound/contracts/schemas';
-import type { LintDiagnostic } from '@bound/lint/core';
+import { LintDiagnosticSchema } from '@boundui/contracts/schemas';
+import type { LintDiagnostic } from '@boundui/lint/core';
 import { boundedErrorMessage } from './errors.js';
 import {
   DEFAULT_MCP_VALIDATION_LIMITS,

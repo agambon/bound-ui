@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { COMPONENT_CONTRACTS } from '@bound/contracts';
+import { COMPONENT_CONTRACTS } from '@boundui/contracts';
 import { loadBoundGuardConfig } from '../src/config/index.js';
 import {
   DEFAULT_COMPONENT_MAP,
@@ -621,7 +621,7 @@ describe('bound/no-raw-html-controls', () => {
     const replacement = componentMap[tag as keyof typeof componentMap];
     expect(diagnostic).toMatchObject({
       ruleId: 'bound/no-raw-html-controls',
-      message: `Use <${replacement.component}> from "@bound/ui"${labelHint} instead of a raw <${tag}> element.`,
+      message: `Use <${replacement.component}> from "@boundui/ui"${labelHint} instead of a raw <${tag}> element.`,
       line: 1,
       column: 2,
       endColumn: 2 + tag.length,
@@ -653,8 +653,8 @@ describe('bound/no-raw-html-controls', () => {
     expect(rest).toEqual([]);
     expect(diagnostic).toMatchObject({
       ruleId: 'bound/no-raw-html-controls',
-      message: `Use <${component}> from "@bound/ui" with its required label prop instead of a raw <input type="${type}"> element.`,
-      suggestion: `<${component} label="..."> from "@bound/ui"`,
+      message: `Use <${component}> from "@boundui/ui" with its required label prop instead of a raw <input type="${type}"> element.`,
+      suggestion: `<${component} label="..."> from "@boundui/ui"`,
     });
     const fixed = suggestFix(source, context, { syntax: 'tsx' });
     expect(fixed.appliedCount).toBe(0);
@@ -663,7 +663,7 @@ describe('bound/no-raw-html-controls', () => {
 
   it('flags governed input types including tel and dynamic types', () => {
     const inputMessage =
-      'Use <Input> from "@bound/ui" with its required label prop instead of a raw <input> element.';
+      'Use <Input> from "@boundui/ui" with its required label prop instead of a raw <input> element.';
     for (const source of [
       '<input type="text" />',
       '<input type="tel" />',
@@ -682,8 +682,8 @@ describe('bound/no-raw-html-controls', () => {
       expect(rest).toEqual([]);
       expect(diagnostic).toMatchObject({
         ruleId: 'bound/no-raw-html-controls',
-        message: `Use <Button> from "@bound/ui" instead of a raw <input type="${type}"> element.`,
-        suggestion: '<Button> from "@bound/ui"',
+        message: `Use <Button> from "@boundui/ui" instead of a raw <input type="${type}"> element.`,
+        suggestion: '<Button> from "@boundui/ui"',
       });
       const fixed = suggestFix(source, context, { syntax: 'tsx' });
       expect(fixed.appliedCount).toBe(0);
@@ -698,8 +698,8 @@ describe('bound/no-raw-html-controls', () => {
     expect(diagnostic).toMatchObject({
       ruleId: 'bound/no-raw-html-controls',
       message:
-        'Use <Checkbox> from "@bound/ui" with its required label prop instead of a raw <input type="checkbox"> element.',
-      suggestion: '<Checkbox label="..."> from "@bound/ui"',
+        'Use <Checkbox> from "@boundui/ui" with its required label prop instead of a raw <input type="checkbox"> element.',
+      suggestion: '<Checkbox label="..."> from "@boundui/ui"',
     });
     const fixed = suggestFix('<input type="checkbox" />', context, { syntax: 'tsx' });
     expect(fixed.appliedCount).toBe(0);
@@ -718,23 +718,23 @@ describe('bound/no-raw-html-controls', () => {
     const cases: readonly [string, string][] = [
       [
         '<motion.button>Save</motion.button>',
-        'Use <Button> from "@bound/ui" instead of a raw <motion.button> element.',
+        'Use <Button> from "@boundui/ui" instead of a raw <motion.button> element.',
       ],
       [
         '<styled.input type="text" />',
-        'Use <Input> from "@bound/ui" with its required label prop instead of a raw <styled.input> element.',
+        'Use <Input> from "@boundui/ui" with its required label prop instead of a raw <styled.input> element.',
       ],
       [
         '<styled.input type="checkbox" />',
-        'Use <Checkbox> from "@bound/ui" with its required label prop instead of a raw <styled.input type="checkbox"> element.',
+        'Use <Checkbox> from "@boundui/ui" with its required label prop instead of a raw <styled.input type="checkbox"> element.',
       ],
       [
         '<styled.input type="submit" value="Go" />',
-        'Use <Button> from "@bound/ui" instead of a raw <styled.input type="submit"> element.',
+        'Use <Button> from "@boundui/ui" instead of a raw <styled.input type="submit"> element.',
       ],
       [
         '<a.b.button>Nested</a.b.button>',
-        'Use <Button> from "@bound/ui" instead of a raw <a.b.button> element.',
+        'Use <Button> from "@boundui/ui" instead of a raw <a.b.button> element.',
       ],
     ];
     for (const [source, expectedMessage] of cases) {
@@ -792,7 +792,7 @@ describe('bound/no-raw-html-controls', () => {
     expect([...UNGOVERNED_INPUT_TYPES].sort()).toEqual([...ungovernedTypes].sort());
   });
 
-  it('derives LABELED_COMPONENTS and DEFAULT_COMPONENT_MAP from @bound/contracts', () => {
+  it('derives LABELED_COMPONENTS and DEFAULT_COMPONENT_MAP from @boundui/contracts', () => {
     const expectedLabeled = new Set(
       COMPONENT_CONTRACTS.filter((c) => c.requiresLabel).map((c) => c.displayName),
     );
@@ -825,7 +825,7 @@ describe('bound/no-raw-html-controls safe renames', () => {
     ],
   ])('renames %s', (source, component, expected) => {
     const result = rename(source);
-    expect(result.output).toBe(`import { ${component} } from '@bound/ui';\n${expected}`);
+    expect(result.output).toBe(`import { ${component} } from '@boundui/ui';\n${expected}`);
     expect(result.remaining).toEqual([]);
   });
 
@@ -840,8 +840,10 @@ describe('bound/no-raw-html-controls safe renames', () => {
     expect(result.diagnostics).toEqual([
       expect.objectContaining({
         ruleId: 'bound/no-raw-html-controls',
-        message: expect.stringContaining(`<${component}> from "@bound/ui" with its required label`),
-        suggestion: `<${component} label="..."> from "@bound/ui"`,
+        message: expect.stringContaining(
+          `<${component}> from "@boundui/ui" with its required label`,
+        ),
+        suggestion: `<${component} label="..."> from "@boundui/ui"`,
       }),
     ]);
   });
@@ -877,7 +879,7 @@ describe('bound/no-raw-html-controls safe renames', () => {
     expect(result.output).toBe(source);
   });
 
-  it('only renames toward the governed @bound/ui components', () => {
+  it('only renames toward the governed @boundui/ui components', () => {
     const other = createLintContext(manifest, {
       button: { component: 'Button', importPath: '@acme/ui' },
     });
@@ -1244,7 +1246,7 @@ describe('suggestFix', () => {
 
   it('renames drop-in controls, adds the import, fixes near-exact tokens, and leaves palette classes suggestion-only', () => {
     const source = [
-      "import { Badge } from '@bound/ui';",
+      "import { Badge } from '@boundui/ui';",
       'export function Toolbar() {',
       '  return (',
       '    <div className="bg-[#f4f7f9] p-[13px] text-gray-500" style={{ padding: 13, color: \'#12171b\' }}>',
@@ -1257,7 +1259,7 @@ describe('suggestFix', () => {
     const result = suggestFix(source, defaultRealContext, { filePath: 'src/Toolbar.tsx' });
     expect(result.output).toBe(
       [
-        "import { Badge, Button } from '@bound/ui';",
+        "import { Badge, Button } from '@boundui/ui';",
         'export function Toolbar() {',
         '  return (',
         "    <div className=\"bg-[var(--bound-surface-subtle)] p-3 text-gray-500\" style={{ padding: 'var(--bound-space-3)', color: 'var(--bound-text-primary)' }}>",
@@ -1274,12 +1276,12 @@ describe('suggestFix', () => {
     ]);
   });
 
-  it('inserts a new import after existing imports when none targets @bound/ui', () => {
+  it('inserts a new import after existing imports when none targets @boundui/ui', () => {
     const result = suggestFix("import x from 'y';\nconst a = <button>Go</button>;\n", context, {
       syntax: 'tsx',
     });
     expect(result.output).toBe(
-      "import x from 'y';\nimport { Button } from '@bound/ui';\nconst a = <Button>Go</Button>;\n",
+      "import x from 'y';\nimport { Button } from '@boundui/ui';\nconst a = <Button>Go</Button>;\n",
     );
   });
 

@@ -1,4 +1,4 @@
-/* Workbench-specific overrides on top of @bound/ui/base.css inside @layer bound.base. */
+/* Workbench-specific overrides on top of @boundui/ui/base.css inside @layer bound.base. */
 @layer bound.base {
   html {
     background-color: var(--bound-surface-subtle);

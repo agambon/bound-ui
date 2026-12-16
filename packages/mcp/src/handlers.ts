@@ -1,10 +1,10 @@
 import os from 'node:os';
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import type { z } from 'zod';
-import { BREAKPOINT_NAMES, BREAKPOINTS } from '@bound/contracts/literals';
-import { ContractsManifestSchema, TokenManifestSchema } from '@bound/contracts/schemas';
-import { createLintContext, matchesAnyGlob, resolveComponentMap } from '@bound/lint/core';
-import { BOUND_MOTION_DURATIONS, DEFAULT_MOTION_BOUNDS } from '@bound/tokens/motion';
+import { BREAKPOINT_NAMES, BREAKPOINTS } from '@boundui/contracts/literals';
+import { ContractsManifestSchema, TokenManifestSchema } from '@boundui/contracts/schemas';
+import { createLintContext, matchesAnyGlob, resolveComponentMap } from '@boundui/lint/core';
+import { BOUND_MOTION_DURATIONS, DEFAULT_MOTION_BOUNDS } from '@boundui/tokens/motion';
 import { loadWorkspaceConfig, readWorkspaceJson, type WorkspaceConfig } from './config.js';
 import { boundedErrorMessage } from './errors.js';
 import {
@@ -248,22 +248,46 @@ export function createMcpHandlers(workspaceRoot: string): McpHandlers {
     validate_snippet: (args) =>
       guarded(TOOL_INPUT_SCHEMAS.validate_snippet, args, async ({ code, syntax, filePath }) => {
         const { config } = workspace;
+        const normalizedFilePath = filePath?.replace(/\\/g, '/');
+        const isAppSyntax = syntax !== 'css';
+        if (
+          normalizedFilePath &&
+          isAppSyntax &&
+          config.governedAppGlobs.length > 0 &&
+          !matchesAnyGlob(normalizedFilePath, config.governedAppGlobs)
+        ) {
+          return jsonResult('validate_snippet', {
+            syntax,
+            diagnostics: [],
+            fixedCode: code,
+            appliedCount: 0,
+            remaining: [],
+            protectedSourceExempt: false,
+            governedAppExempt: true,
+            note: 'App governance rules were skipped because filePath did not match governedAppGlobs; pass a governed app path or omit filePath to lint a snippet.',
+          });
+        }
         const context = createLintContext(
           loadTokens(workspace),
           resolveComponentMap(config.componentMap),
           {
             tokenPrefix: config.tokenPrefix,
             protectedTokenGlobs: config.protectedTokenGlobs,
+            enforceTailwindPaletteBan: config.enforceTailwindPaletteBan,
+            fixScales: config.fixScales,
             ruleLevels: config.rules,
           },
         );
         const result = await validateSnippetInWorker(
-          { code, syntax, filePath, context },
+          { code, syntax, filePath: normalizedFilePath, context },
           DEFAULT_MCP_VALIDATION_LIMITS,
         );
         // Tells callers when protected token rules were waived for this filePath, so a
         // clean result from a token source is never mistaken for a clean app file.
-        const protectedSourceExempt = matchesAnyGlob(filePath, context.protectedTokenGlobs);
+        const protectedSourceExempt = matchesAnyGlob(
+          normalizedFilePath,
+          context.protectedTokenGlobs,
+        );
         return jsonResult('validate_snippet', {
           syntax: result.syntax,
           diagnostics: [...result.diagnostics],

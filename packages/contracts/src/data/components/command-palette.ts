@@ -5,7 +5,7 @@ export const commandPaletteContract: ComponentContract = {
   id: 'command-palette',
   displayName: 'CommandPalette',
   group: 'overlays',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/dialog with a filtered listbox',
   backing: { kind: 'base-ui', entries: ['dialog'], note: 'with a filtered listbox' },
   requiresLabel: false,
@@ -65,7 +65,7 @@ export const commandPaletteContract: ComponentContract = {
     },
   ],
   usageExample: `import { useEffect, useState } from 'react';
-import { CommandPalette } from '@bound/ui';
+import { CommandPalette } from '@boundui/ui';
 import { COMMANDS } from './commands';
 
 export function AppCommands() {

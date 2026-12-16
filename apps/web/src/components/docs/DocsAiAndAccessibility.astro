@@ -1,12 +1,12 @@
 ---
-import { LINT_RULE_IDS } from '@bound/contracts/literals';
+import { LINT_RULE_IDS } from '@boundui/contracts/literals';
 import {
   BOUND_MOTION_DURATIONS,
   DEFAULT_MOTION_BOUNDS,
   FULL_AMBIENT_MIN_MS,
   FULL_SPINNER_MIN_MS,
-} from '@bound/tokens/motion';
-import { Table } from '@bound/ui';
+} from '@boundui/tokens/motion';
+import { Table } from '@boundui/ui';
 import { FORCED_COLORS_CAPTURES } from '../../data/a11y-evidence';
 import { CONTRACTS, EXCLUDED_PRIMITIVES } from '../../lib/contracts';
 import type { DocsSnippets } from '../../lib/docs-snippets';
@@ -39,7 +39,7 @@ const PALETTE_LABELS = { light: 'light system palette', dark: 'dark system palet
   <h2 id="mcp-heading">AI coding tools (MCP and AGENTS.md)</h2>
   <p>
     Without live access to your component contracts and token registry, AI coding assistants invent
-    prop names and fall back to hardcoded hex colors. <code>@bound/mcp</code> gives your editor or
+    prop names and fall back to hardcoded hex colors. <code>@boundui/mcp</code> gives your editor or
     agent direct, local access to the built component contracts, token manifest, canonical
     breakpoints, and lint engine so it can look up real props, search valid tokens, and lint
     generated code before showing it to you. On startup, <code>BOUND_MCP_INSTRUCTIONS</code> briefs
@@ -142,7 +142,7 @@ const PALETTE_LABELS = { light: 'light system palette', dark: 'dark system palet
   <h3 id="agents">AGENTS.md starter</h3>
   <p>
     Drop this compact routing file into any repository adopting Bound UI so AI coding tools follow
-    your foundations, query <code>@bound/mcp</code>, and copy from <code>examples/patterns/</code>{' '}
+    your foundations, query <code>@boundui/mcp</code>, and copy from <code>examples/patterns/</code>{' '}
     from the first prompt without bloating the context window. The exact file is served raw at{' '}
     <a href="/agents.md">/agents.md</a>, alongside the full machine-readable index at{' '}
     <a href="/llms.txt">/llms.txt</a>.
@@ -237,7 +237,7 @@ const PALETTE_LABELS = { light: 'light system palette', dark: 'dark system palet
         <h3>Windows High Contrast (forced colors)</h3>
         <p>
           When Windows High Contrast is active, the browser strips custom backgrounds and applies
-          the user&apos;s system palette. Every <code>@bound/ui</code> component includes{' '}
+          the user&apos;s system palette. Every <code>@boundui/ui</code> component includes{' '}
           <code>@media (forced-colors: active)</code> fallbacks so borders, focus outlines, and
           selected states stay visible.
         </p>

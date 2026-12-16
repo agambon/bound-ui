@@ -1,0 +1,156 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import { loadBoundGuardConfig } from '../src/config/index.js';
+import {
+  createLintContext,
+  lintSource,
+  suggestFix,
+  type MinimalTokenManifest,
+} from '../src/core/index.js';
+import { runPostEditHook } from '../src/hook.js';
+import rawManifest from '@boundui/tokens/manifest' with { type: 'json' };
+
+const manifest = rawManifest as unknown as MinimalTokenManifest;
+
+const tmpDirs: string[] = [];
+
+function makeTempDir(prefix: string): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+  tmpDirs.push(dir);
+  return dir;
+}
+
+afterEach(() => {
+  while (tmpDirs.length > 0) {
+    const dir = tmpDirs.pop();
+    if (dir) fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+describe('non-Bound componentMap typed input handling', () => {
+  it('never fabricates Bound component names for foreign input import paths', () => {
+    const context = createLintContext(manifest, {
+      input: { component: 'AppInput', importPath: '@/components/ui/input' },
+    });
+    const checkbox = lintSource('<input type="checkbox" />', context, { syntax: 'tsx' });
+    expect(checkbox).toHaveLength(1);
+    expect(checkbox[0]?.message).not.toContain('Checkbox');
+    expect(checkbox[0]?.message).toContain('input[type="checkbox"]');
+    expect(checkbox[0]?.suggestion).toBeUndefined();
+
+    const submit = lintSource('<input type="submit" value="Go" />', context, { syntax: 'tsx' });
+    expect(submit).toHaveLength(1);
+    expect(submit[0]?.message).not.toContain('Button');
+    expect(submit[0]?.message).toContain('input[type="submit"]');
+  });
+
+  it('uses explicit input[type="..."] entries when configured for custom component libraries', () => {
+    const context = createLintContext(manifest, {
+      input: { component: 'AppInput', importPath: '@/components/ui/input' },
+      'input[type="checkbox"]': {
+        component: 'AppCheckbox',
+        importPath: '@/components/ui/checkbox',
+      },
+    });
+    const findings = lintSource('<input type="checkbox" />', context, { syntax: 'tsx' });
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.message).toContain('<AppCheckbox>');
+    expect(findings[0]?.message).toContain('@/components/ui/checkbox');
+  });
+});
+
+describe('bound-guard.config.json parity for enforceTailwindPaletteBan and fixScales', () => {
+  it('propagates enforceTailwindPaletteBan and fixScales from config to eslintOptions and stylelintOptions', () => {
+    const dir = makeTempDir('bound-config-parity-');
+    const manifestPath = path.join(dir, 'tokens.manifest.json');
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest), 'utf8');
+    fs.writeFileSync(
+      path.join(dir, 'bound-guard.config.json'),
+      JSON.stringify({
+        schemaVersion: 1,
+        tokenPrefix: '--bound-',
+        tokensManifest: 'tokens.manifest.json',
+        contractsManifest: 'contracts.json',
+        protectedTokenGlobs: [],
+        governedAppGlobs: ['src/**/*.tsx'],
+        componentMap: {},
+        enforceTailwindPaletteBan: false,
+        fixScales: { space: { '4': 18 } },
+      }),
+      'utf8',
+    );
+
+    const loaded = loadBoundGuardConfig(dir);
+    expect(loaded.eslintOptions.enforceTailwindPaletteBan).toBe(false);
+    expect(loaded.stylelintOptions.enforceTailwindPaletteBan).toBe(false);
+    expect(loaded.eslintOptions.fixScales).toEqual({ space: { '4': 18 } });
+    expect(loaded.stylelintOptions.fixScales).toEqual({ space: { '4': 18 } });
+
+    const ctx = createLintContext(
+      loaded.eslintOptions.tokensManifest,
+      {},
+      {
+        enforceTailwindPaletteBan: loaded.eslintOptions.enforceTailwindPaletteBan,
+        fixScales: loaded.eslintOptions.fixScales,
+      },
+    );
+    // Palette ban disabled via config: Tailwind palette utility is not flagged.
+    const paletteFindings = lintSource('<div className="bg-blue-500" />', ctx, { syntax: 'tsx' });
+    expect(paletteFindings).toEqual([]);
+
+    // Custom fixScales steers 18px to --bound-space-4 via suggestFix.
+    const cssFix = suggestFix('.card { padding: 18px; }', ctx, { syntax: 'css' });
+    expect(cssFix.output).toContain('var(--bound-space-4)');
+  });
+});
+
+describe('runPostEditHook cross-platform behavior', () => {
+  it('returns exitCode 0 for missing or non-linted files and exitCode 2 on invalid JSON', () => {
+    expect(runPostEditHook('')).toEqual({ exitCode: 0, stderr: '' });
+    expect(
+      runPostEditHook(JSON.stringify({ tool_input: { file_path: 'does-not-exist.tsx' } })),
+    ).toEqual({ exitCode: 0, stderr: '' });
+
+    const invalid = runPostEditHook('{bad json');
+    expect(invalid.exitCode).toBe(2);
+    expect(invalid.stderr).toContain('bound-hook');
+  });
+
+  it('runs local stylelint via process.execPath and exits 2 with stderr when errors remain', () => {
+    const dir = makeTempDir('bound-hook-css-');
+    const stylelintPluginUrl = new URL('../dist/stylelint/index.js', import.meta.url).href;
+    const manifestPath = path.join(dir, 'tokens.manifest.json');
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest), 'utf8');
+    fs.writeFileSync(
+      path.join(dir, 'stylelint.config.mjs'),
+      [
+        `import fs from 'node:fs';`,
+        `import { createBoundStylelintPlugins, recommendedStylelintRules } from ${JSON.stringify(stylelintPluginUrl)};`,
+        `const tokensManifest = JSON.parse(fs.readFileSync(${JSON.stringify(manifestPath)}, 'utf8'));`,
+        `export default {`,
+        `  plugins: createBoundStylelintPlugins(),`,
+        `  rules: recommendedStylelintRules({ tokensManifest }),`,
+        `};`,
+      ].join('\n'),
+      'utf8',
+    );
+    const target = path.join(dir, 'sample.css');
+    // Unfixable arbitrary color hex that does not match a known token within auto-fix threshold.
+    fs.writeFileSync(target, '.box { color: #12ab34; }\n', 'utf8');
+
+    const result = runPostEditHook(JSON.stringify({ tool_input: { file_path: target } }), {
+      cwd: dir,
+    });
+    expect(result.exitCode).toBe(2);
+    expect(result.stderr).toContain('bound/no-hardcoded-color');
+
+    // Clean CSS exits 0 with empty stderr.
+    fs.writeFileSync(target, '.box { color: var(--bound-text-primary); }\n', 'utf8');
+    const clean = runPostEditHook(JSON.stringify({ tool_input: { file_path: target } }), {
+      cwd: dir,
+    });
+    expect(clean).toEqual({ exitCode: 0, stderr: '' });
+  });
+});

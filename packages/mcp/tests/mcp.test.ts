@@ -7,15 +7,15 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BREAKPOINT_NAMES, BREAKPOINTS, THEME_MODES } from '@bound/contracts/literals';
+import { BREAKPOINT_NAMES, BREAKPOINTS, THEME_MODES } from '@boundui/contracts/literals';
 import {
   LintDiagnosticSchema,
   type ComponentContract,
   type ExcludedPrimitive,
-} from '@bound/contracts/schemas';
-import { createLintContext, suggestFix } from '@bound/lint/core';
-import { PROTECTED_TOKEN_NAMES, SCOPED_TOKEN_NAMES } from '@bound/tokens';
-import { BOUND_MOTION_DURATIONS, DEFAULT_MOTION_BOUNDS } from '@bound/tokens/motion';
+} from '@boundui/contracts/schemas';
+import { createLintContext, suggestFix } from '@boundui/lint/core';
+import { PROTECTED_TOKEN_NAMES, SCOPED_TOKEN_NAMES } from '@boundui/tokens';
+import { BOUND_MOTION_DURATIONS, DEFAULT_MOTION_BOUNDS } from '@boundui/tokens/motion';
 // The worker thread loads compiled JavaScript, so these tests exercise the built package.
 import { BOUND_MCP_USAGE, parseCliArgs } from '../dist/cli.js';
 import { MAX_ERROR_LENGTH, boundedErrorMessage } from '../dist/errors.js';
@@ -37,8 +37,8 @@ import {
 const fixtureWorker = (name: string) => new URL(`./fixtures/${name}`, import.meta.url);
 
 const componentMap = {
-  button: { component: 'Button', importPath: '@bound/ui' },
-  input: { component: 'Input', importPath: '@bound/ui' },
+  button: { component: 'Button', importPath: '@boundui/ui' },
+  input: { component: 'Input', importPath: '@boundui/ui' },
 };
 
 const guardConfig = {
@@ -67,7 +67,7 @@ const tokensManifest = {
         : 'component',
     dtcgType: 'other',
     description: `Fixture token ${name}.`,
-    // Not lengths, so fixes snap to DEFAULT_FIX_SCALES, which @bound/lint pins to the real scale.
+    // Not lengths, so fixes snap to DEFAULT_FIX_SCALES, which @boundui/lint pins to the real scale.
     values: {
       light: 'fixture',
       dark: 'fixture',
@@ -91,7 +91,7 @@ const buttonContract: ComponentContract = {
   id: 'button',
   displayName: 'Button',
   group: 'actions',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/button',
   backing: { kind: 'base-ui', entries: ['button'] },
   replaces: { element: 'button' },
@@ -189,7 +189,7 @@ describe('workspace confinement', () => {
     const loaded = loadWorkspaceConfig(workspace);
     expect(loaded.config.componentMap['button']).toEqual({
       component: 'Button',
-      importPath: '@bound/ui',
+      importPath: '@boundui/ui',
     });
     expect(path.isAbsolute(loaded.workspaceRoot)).toBe(true);
   });
@@ -567,7 +567,7 @@ describe('MCP tool handlers', () => {
     expect(payload(await handlers.search_tokens({}))['returned']).toBe(20);
   });
 
-  it('search_tokens accepts only the token categories @bound/tokens defines', async () => {
+  it('search_tokens accepts only the token categories @boundui/tokens defines', async () => {
     expect(TOKEN_CATEGORIES).toHaveLength(15);
     const typo = await handlers.search_tokens({ category: 'spacings' });
     expect(typo.isError).toBe(true);
@@ -629,7 +629,7 @@ describe('MCP tool handlers', () => {
       appliedCount: 2,
       protectedSourceExempt: false,
       fixedCode:
-        "import { Button } from '@bound/ui';\n<div className=\"bg-white p-3\" style={{ color: '#fff' }}><Button>Go</Button></div>;",
+        "import { Button } from '@boundui/ui';\n<div className=\"bg-white p-3\" style={{ color: '#fff' }}><Button>Go</Button></div>;",
     });
     expect(result['diagnostics']).toHaveLength(4);
     expect((result['remaining'] as { ruleId: string }[]).map((d) => d.ruleId)).toEqual([
@@ -709,6 +709,45 @@ describe('MCP tool handlers', () => {
     ]);
   });
 
+  it('honors enforceTailwindPaletteBan, fixScales, and governedAppGlobs in validate_snippet', async () => {
+    const custom = makeWorkspace('parity-config', {
+      ...guardConfig,
+      enforceTailwindPaletteBan: false,
+      fixScales: { space: { '4': 18 } },
+      governedAppGlobs: ['apps/web/src/**/*.{tsx,astro}'],
+    });
+    const customHandlers = createMcpHandlers(custom);
+
+    const tw = payload(
+      await customHandlers.validate_snippet({
+        code: '<div className="bg-blue-500" />',
+        syntax: 'tsx',
+        filePath: 'apps/web/src/Card.tsx',
+      }),
+    );
+    expect(tw['diagnostics']).toEqual([]);
+    expect(tw['governedAppExempt']).toBeUndefined();
+
+    const scaled = payload(
+      await customHandlers.validate_snippet({
+        code: '.box { padding: 18px; }',
+        syntax: 'css',
+      }),
+    );
+    expect(scaled['fixedCode']).toContain('var(--bound-space-4)');
+
+    const exempt = payload(
+      await customHandlers.validate_snippet({
+        code: '<button>Click</button>',
+        syntax: 'tsx',
+        filePath: 'scripts/internal-tool.tsx',
+      }),
+    );
+    expect(exempt['diagnostics']).toEqual([]);
+    expect(exempt['governedAppExempt']).toBe(true);
+    expect(exempt['note']).toContain('governedAppGlobs');
+  });
+
   it('summarizes a malformed manifest instead of returning the raw schema error', async () => {
     const stale = makeWorkspace('stale');
     writeJson(stale, guardConfig.tokensManifest, {
@@ -771,7 +810,7 @@ describe('createBoundMcpServer', () => {
       expect(result.isError).toBeUndefined();
       expect(result.structuredContent).toEqual(payload(result));
       expect(payload(result)['fixedCode']).toBe(
-        "import { Button } from '@bound/ui';\n<Button>x</Button>",
+        "import { Button } from '@boundui/ui';\n<Button>x</Button>",
       );
 
       const listed = (await client.callTool({

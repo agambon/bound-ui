@@ -3,7 +3,7 @@ import path from 'node:path';
 import postcss, { type AnyNode } from 'postcss';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { CSS_LAYER_ORDER } from '@bound/contracts/literals';
+import { CSS_LAYER_ORDER } from '@boundui/contracts/literals';
 
 /** True when a selector is already wrapped in a single balanced :where(...) call. */
 function isSingleWhereWrapper(selector: string): boolean {
@@ -187,7 +187,7 @@ export default defineConfig({
     },
     cssCodeSplit: false,
     rollupOptions: {
-      external: ['react', 'react-dom', 'react/jsx-runtime', /^@base-ui\/react/, /^@bound\//],
+      external: ['react', 'react-dom', 'react/jsx-runtime', /^@base-ui\/react/, /^@boundui\//],
       output: {
         preserveModules: true,
         preserveModulesRoot: 'src',

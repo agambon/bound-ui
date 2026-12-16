@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import type { ComponentId } from '@bound/contracts/literals';
-import { Avatar, Badge, Card, Separator, Table } from '@bound/ui';
+import type { ComponentId } from '@boundui/contracts/literals';
+import { Avatar, Badge, Card, Separator, Table } from '@boundui/ui';
 import styles from '../CatalogPreviews.module.css';
 
 const TABLE_ROWS = [

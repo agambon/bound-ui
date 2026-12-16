@@ -35,4 +35,4 @@ export type {
   MotionPreference,
   ThemeMode,
   ThemePreference,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';

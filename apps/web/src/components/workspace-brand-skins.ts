@@ -1,5 +1,5 @@
-import type { ThemeMode } from '@bound/tokens';
-import { solveSpring } from '@bound/tokens/motion';
+import type { ThemeMode } from '@boundui/tokens';
+import { solveSpring } from '@boundui/tokens/motion';
 import { BRAND_TOKEN_NAMES, solveBrandAccent } from './workbench/oklch-brand';
 import { MOTION_FEEL_PROFILES, type FeelProfileId } from './motion/motion-presets';
 import type {

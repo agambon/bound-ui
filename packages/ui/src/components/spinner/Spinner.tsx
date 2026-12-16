@@ -1,4 +1,4 @@
-import type { ControlSize } from '@bound/contracts/literals';
+import type { ControlSize } from '@boundui/contracts/literals';
 import a11y from '../../styles/a11y.module.css';
 import { cx } from '../shared/cx';
 import styles from './Spinner.module.css';

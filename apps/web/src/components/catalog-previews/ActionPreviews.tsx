@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { ComponentId } from '@bound/contracts/literals';
+import type { ComponentId } from '@boundui/contracts/literals';
 import {
   Alert,
   Button,
@@ -9,7 +9,7 @@ import {
   Progress,
   Skeleton,
   Spinner,
-} from '@bound/ui';
+} from '@boundui/ui';
 import { SITE_CONFIG } from '../../../../../site.config';
 import { MANIFEST } from '../../lib/tokens';
 import { Icon } from '../Icon';

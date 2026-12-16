@@ -357,5 +357,5 @@ writeDist('motion.js', motionJs);
 writeDist('motion.d.ts', motionDts);
 
 console.log(
-  `Built @bound/tokens: ${manifest.tokens.length} tokens, ${manifest.contrastPairs.length} contrast pairs across ${THEMES.length} themes, ${motionProofResult.proofs.length} motion proofs, all passing.`,
+  `Built @boundui/tokens: ${manifest.tokens.length} tokens, ${manifest.contrastPairs.length} contrast pairs across ${THEMES.length} themes, ${motionProofResult.proofs.length} motion proofs, all passing.`,
 );

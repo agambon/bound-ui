@@ -109,7 +109,7 @@ export function NotificationBanner({ open }: { open: boolean }) {
     id: 'compliant-toolbar',
     title: 'Clean toolbar, no issues',
     syntax: 'tsx',
-    source: `import { Button, ToggleGroup } from '@bound/ui';
+    source: `import { Button, ToggleGroup } from '@boundui/ui';
 
 const FORMATS = [
   { value: 'css', label: 'CSS' },

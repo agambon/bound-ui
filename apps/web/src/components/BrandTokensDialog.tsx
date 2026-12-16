@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Badge, Button, Dialog } from '@bound/ui';
-import type { ThemeMode } from '@bound/tokens';
+import { Badge, Button, Dialog } from '@boundui/ui';
+import type { ThemeMode } from '@boundui/tokens';
 import { useCopyToClipboard } from '../lib/clipboard';
 import { formatBrandTokenCss, type ExampleBrandSpec } from './workspace-brand-skins';
 import styles from './WorkspacePreview.module.css';

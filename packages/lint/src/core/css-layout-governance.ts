@@ -5,7 +5,7 @@ import {
   BREAKPOINT_REM_VALUES,
   BREAKPOINTS,
   type BreakpointName,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import { hasCssEscapeComment } from './css-motion-governance.js';
 import { FindingCollector, messages, type TextSpan } from './findings.js';
 import { advance } from './positions.js';

@@ -1,4 +1,4 @@
-import { suggestFix, type LintSyntax } from '@bound/lint/core';
+import { suggestFix, type LintSyntax } from '@boundui/lint/core';
 import type { CheckSuccess } from './checker-protocol';
 import { getWebLintContext } from './lint-context';
 
@@ -19,9 +19,9 @@ export function buildInitialCheckerResult(preset: {
 }
 
 /**
- * Runs the real @bound/lint/core engine against a Code Checker preset at build time so the
+ * Runs the real @boundui/lint/core engine against a Code Checker preset at build time so the
  * homepage diff preview always matches what /checker/ actually outputs. Lives inside workers/ so
- * @bound/lint stays behind the single web-worker boundary and never ships to non-checker bundles.
+ * @boundui/lint stays behind the single web-worker boundary and never ships to non-checker bundles.
  */
 export function buildCheckerPreview(preset: {
   readonly source: string;

@@ -6,7 +6,7 @@ export const skeletonContract: ComponentContract = {
   id: 'skeleton',
   displayName: 'Skeleton',
   group: 'feedback',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: 'None (semantic loading placeholder div)',
   backing: { kind: 'native', element: 'div' },
   requiresLabel: false,
@@ -68,7 +68,7 @@ export const skeletonContract: ComponentContract = {
         'Use Skeleton for error states or empty results; switch to Alert or plain empty-state copy once loading finishes.',
     },
   ],
-  usageExample: `import { Card, Skeleton } from '@bound/ui';
+  usageExample: `import { Card, Skeleton } from '@boundui/ui';
 
 export function ProfileCardSkeleton() {
   return (

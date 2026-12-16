@@ -3,7 +3,7 @@ import {
   DEFAULT_MOTION_BOUNDS,
   FULL_AMBIENT_MIN_MS,
   FULL_SPINNER_MIN_MS,
-} from '@bound/tokens/motion';
+} from '@boundui/tokens/motion';
 import {
   FIXABLE_STYLELINT_RULE_IDS,
   LINT_RULE_IDS,
@@ -40,7 +40,7 @@ const ROUTES = [
   [
     'Motion',
     '/motion/',
-    'Interactive spring physics workbench and choreography lab: tune stiffness, damping, mass, and stagger against build-time guardrails, preview live @bound/ui overlays, and export CSS, DTCG JSON, or JS/WAAPI configs.',
+    'Interactive spring physics workbench and choreography lab: tune stiffness, damping, mass, and stagger against build-time guardrails, preview live @boundui/ui overlays, and export CSS, DTCG JSON, or JS/WAAPI configs.',
   ],
   [
     'Code Checker',
@@ -50,7 +50,7 @@ const ROUTES = [
   [
     'Components',
     '/components/',
-    "Live demos and plain-text specs for every locked @bound/ui component, with props, keyboard shortcuts, and dos and don'ts.",
+    "Live demos and plain-text specs for every locked @boundui/ui component, with props, keyboard shortcuts, and dos and don'ts.",
   ],
   [
     'Demo',
@@ -179,13 +179,13 @@ export function renderLlmsTxt(
     [
       'Architecture:',
       '',
-      'These workspace packages live inside the Bound UI monorepo; fork or clone the repository instead of installing `@bound/*` from the public npm registry.',
+      'These workspace packages live inside the Bound UI monorepo; fork or clone the repository instead of installing `@boundui/*` from the public npm registry.',
       '',
-      '- `@bound/tokens` compiles DTCG sources with Style Dictionary into `tokens.css` (inside `@layer bound.tokens`), an unlayered build, a DTCG JSON export, a contrast- and motion-verified manifest, and `@bound/tokens/motion` plus `@bound/tokens/motion-solver` for JS, WAAPI, and `motion/react` consumers.',
-      '- `@bound/contracts` publishes zero-dependency prop literals, jitless Zod schemas, and the component contracts listed below.',
-      '- `@bound/ui` ships React components on Base UI whose prop types make unlabeled controls and off-palette variants fail to compile, with zero runtime animation JS and first-class `data-theme`, `data-contrast`, `data-density`, `data-motion`, and `dir` axes.',
-      `- \`@bound/lint\` enforces ${lintRuleCount} ESLint rules and ${cssRuleCount} Stylelint CSS rules covering hardcoded colors, off-scale spacing, unknown or overridden tokens, raw HTML controls, breakpoints, physical directions, arbitrary motion, layout animation, and reduced-motion guards.`,
-      '- `@bound/mcp` lets AI coding tools look up component specs, search tokens (including canonical breakpoints and motion guardrails), and validate code through a local stdio MCP server.',
+      '- `@boundui/tokens` compiles DTCG sources with Style Dictionary into `tokens.css` (inside `@layer bound.tokens`), an unlayered build, a DTCG JSON export, a contrast- and motion-verified manifest, and `@boundui/tokens/motion` plus `@boundui/tokens/motion-solver` for JS, WAAPI, and `motion/react` consumers.',
+      '- `@boundui/contracts` publishes zero-dependency prop literals, jitless Zod schemas, and the component contracts listed below.',
+      '- `@boundui/ui` ships React components on Base UI whose prop types make unlabeled controls and off-palette variants fail to compile, with zero runtime animation JS and first-class `data-theme`, `data-contrast`, `data-density`, `data-motion`, and `dir` axes.',
+      `- \`@boundui/lint\` enforces ${lintRuleCount} ESLint rules and ${cssRuleCount} Stylelint CSS rules covering hardcoded colors, off-scale spacing, unknown or overridden tokens, raw HTML controls, breakpoints, physical directions, arbitrary motion, layout animation, and reduced-motion guards.`,
+      '- `@boundui/mcp` lets AI coding tools look up component specs, search tokens (including canonical breakpoints and motion guardrails), and validate code through a local stdio MCP server.',
     ].join('\n'),
     '## Routes',
     ROUTES.map(([name, url, note]) => `- [${name}](${absoluteUrl(url)}): ${note}`).join('\n'),
@@ -196,7 +196,7 @@ export function renderLlmsTxt(
       `- Themes: ${themes.join(', ')}, composed from independent \`data-theme\` (light or dark) and \`data-contrast\` (standard or high) axes; density with \`data-density\` (comfortable or compact); motion with \`data-motion\` (full, reduced, or none, following \`prefers-reduced-motion: reduce\`).`,
       `- ${passing} of ${tokens.contrastPairs.length} measured contrast pairs pass their WCAG 2.1 and APCA floors; every color is inside sRGB.`,
       `- ${passingMotionProofs} of ${motionProofTotal} build-time motion proofs pass (monotonic durations, pairwise-distinct autofix allowlist, settling at or below ${DEFAULT_MOTION_BOUNDS.maxSettlingMs}ms with spinner >= ${FULL_SPINNER_MIN_MS}ms and ambient >= ${FULL_AMBIENT_MIN_MS}ms cycle floors, spring damping floor zeta >= ${minZeta.toFixed(2)} capping overshoot at ${maxOvershootPct}%, stagger at or below ${DEFAULT_MOTION_BOUNDS.maxStaggerMs}ms within a ${DEFAULT_MOTION_BOUNDS.maxCascadeMs}ms ${cascadeItemCount}-item cascade budget, bounded spatial displacement, valid monotonic non-spring cubic-beziers, and complete reduced and none mode collapse).`,
-      '- Package exports: `@bound/tokens/manifest`, `@bound/tokens/dtcg`, `@bound/tokens/tokens.css`, `@bound/tokens/motion`, `@bound/tokens/motion-solver`.',
+      '- Package exports: `@boundui/tokens/manifest`, `@boundui/tokens/dtcg`, `@boundui/tokens/tokens.css`, `@boundui/tokens/motion`, `@boundui/tokens/motion-solver`.',
     ].join('\n'),
     '## Lint rules',
     [
@@ -206,8 +206,8 @@ export function renderLlmsTxt(
     ].join('\n'),
     '## Agent setup',
     [
-      `- [AGENTS.md starter](${absoluteUrl('/agents.md')}): instructions file to drop into a repository so coding agents use @bound/ui components and tokens instead of raw HTML and hardcoded values.`,
-      '- Local MCP server: `@bound/mcp` speaks JSON-RPC over stdio, reads `bound-guard.config.json` from the workspace root as data only, and opens no network ports.',
+      `- [AGENTS.md starter](${absoluteUrl('/agents.md')}): instructions file to drop into a repository so coding agents use @boundui/ui components and tokens instead of raw HTML and hardcoded values.`,
+      '- Local MCP server: `@boundui/mcp` speaks JSON-RPC over stdio, reads `bound-guard.config.json` from the workspace root as data only, and opens no network ports.',
       '- MCP tools: `list_components`, `get_component_contract`, `search_tokens`, and `validate_snippet`. Snippet validation accepts up to 64 KB of source and stops after 2000 ms.',
     ].join('\n'),
     '## Component contracts',
@@ -216,7 +216,7 @@ export function renderLlmsTxt(
       .join('\n'),
     '## Excluded Base UI primitives',
     [
-      `${manifest.excludedPrimitives.length} Base UI primitives are intentionally excluded from \`@bound/ui\`; use these governed alternatives instead:`,
+      `${manifest.excludedPrimitives.length} Base UI primitives are intentionally excluded from \`@boundui/ui\`; use these governed alternatives instead:`,
       '',
       ...excludedLines,
     ].join('\n'),

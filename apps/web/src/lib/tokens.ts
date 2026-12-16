@@ -1,13 +1,13 @@
-import manifestJson from '@bound/tokens/manifest';
-import usageJson from '@bound/tokens/token-usage';
-import { COMPONENT_IDS, type ComponentId } from '@bound/contracts/literals';
+import manifestJson from '@boundui/tokens/manifest';
+import usageJson from '@boundui/tokens/token-usage';
+import { COMPONENT_IDS, type ComponentId } from '@boundui/contracts/literals';
 import type {
   ContrastPairMeasurement,
   ThemeMode,
   TokenManifest,
   TokenManifestEntry,
   TokenUsageMap,
-} from '@bound/tokens';
+} from '@boundui/tokens';
 
 // JSON imports widen literal unions to string; the build pipeline validates these files with Zod.
 export const MANIFEST = manifestJson as unknown as TokenManifest;
@@ -215,7 +215,7 @@ export interface TokenConsumer {
 }
 
 const SHARED_MODULE_LABELS: Readonly<Record<string, string>> = {
-  base: 'Base stylesheet (@bound/ui/base.css)',
+  base: 'Base stylesheet (@boundui/ui/base.css)',
 };
 
 export function consumersOf(name: string): TokenConsumer[] {
@@ -228,7 +228,7 @@ export function consumersOf(name: string): TokenConsumer[] {
   });
 }
 
-/** Tokens a component reads directly or through composed @bound/ui stylesheets. */
+/** Tokens a component reads directly or through composed @boundui/ui stylesheets. */
 export function tokensConsumedBy(displayName: string): string[] {
   return Object.entries(USAGE)
     .filter(([, consumers]) => consumers.includes(displayName))

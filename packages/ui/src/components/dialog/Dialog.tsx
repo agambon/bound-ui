@@ -1,6 +1,6 @@
 import { useRef, type ReactNode, type RefObject } from 'react';
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
-import type { ButtonVariant, ControlSize, DialogSize } from '@bound/contracts/literals';
+import type { ButtonVariant, ControlSize, DialogSize } from '@boundui/contracts/literals';
 import { usePortalContainer } from '../../theme/portal-container';
 import { Button, buttonClass } from '../button/Button';
 import { CloseGlyph, closeButtonClass } from '../shared/close';

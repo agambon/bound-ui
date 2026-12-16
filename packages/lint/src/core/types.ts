@@ -1,4 +1,4 @@
-import type { LintRuleId } from '@bound/contracts/literals';
+import type { LintRuleId } from '@boundui/contracts/literals';
 import type { ComponentReplacement, LintDiagnostic, LintSourceOptions } from './index.js';
 
 /** One-based line and column, matching LintDiagnostic positions. */

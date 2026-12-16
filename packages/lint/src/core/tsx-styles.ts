@@ -1,5 +1,5 @@
 import { CssSyntaxError, parse as parseCss, type Declaration } from 'postcss';
-import type { LintRuleId } from '@bound/contracts/literals';
+import type { LintRuleId } from '@boundui/contracts/literals';
 import {
   checkVhValue,
   checkZIndexNumeric,

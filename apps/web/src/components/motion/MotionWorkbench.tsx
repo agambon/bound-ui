@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, Badge, Button, Card, Link, Select, ToggleGroup, useToast } from '@bound/ui';
-import { isMotionMode, useResolvedMotion } from '@bound/ui/theme';
+import { Alert, Badge, Button, Card, Link, Select, ToggleGroup, useToast } from '@boundui/ui';
+import { isMotionMode, useResolvedMotion } from '@boundui/ui/theme';
 import {
   DEFAULT_MOTION_BOUNDS,
   FULL_AMBIENT_MIN_MS,
   FULL_SPINNER_MIN_MS,
   type SpringParams,
-} from '@bound/tokens/motion';
+} from '@boundui/tokens/motion';
 import { useCopyToClipboard } from '../../lib/clipboard';
 import { MOTION_OPTIONS, useSiteSyncedState } from '../../lib/stage-controls';
 import { trackEvent } from '../../lib/track-event';

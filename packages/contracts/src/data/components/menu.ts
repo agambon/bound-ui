@@ -5,7 +5,7 @@ export const menuContract: ComponentContract = {
   id: 'menu',
   displayName: 'Menu',
   group: 'overlays',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/menu',
   backing: { kind: 'base-ui', entries: ['menu'] },
   requiresLabel: false,
@@ -61,7 +61,7 @@ export const menuContract: ComponentContract = {
       dontText: 'Hide the only path to a primary action inside a menu.',
     },
   ],
-  usageExample: `import { Menu } from '@bound/ui';
+  usageExample: `import { Menu } from '@boundui/ui';
 
 export function RowActions({ onDuplicate, onDelete }: { onDuplicate: () => void; onDelete: () => void }) {
   return (

@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import dtcgJson from '@bound/tokens/dtcg';
+import dtcgJson from '@boundui/tokens/dtcg';
 
 const BODY = `${JSON.stringify(dtcgJson, null, 2)}\n`;
 

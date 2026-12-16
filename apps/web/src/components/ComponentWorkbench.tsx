@@ -1,6 +1,6 @@
 import { useState, type ComponentType } from 'react';
-import { Button, ThemeProvider, ToggleGroup } from '@bound/ui';
-import { useResolvedColorScheme, useResolvedContrast, useResolvedMotion } from '@bound/ui/theme';
+import { Button, ThemeProvider, ToggleGroup } from '@boundui/ui';
+import { useResolvedColorScheme, useResolvedContrast, useResolvedMotion } from '@boundui/ui/theme';
 import {
   COLOR_SCHEMES,
   DENSITY_MODES,
@@ -9,8 +9,8 @@ import {
   THEME_META,
   type ComponentId,
   type Direction,
-} from '@bound/contracts/literals';
-import type { ColorScheme, ContrastMode, DensityMode, MotionMode } from '@bound/tokens';
+} from '@boundui/contracts/literals';
+import type { ColorScheme, ContrastMode, DensityMode, MotionMode } from '@boundui/tokens';
 import {
   DENSITY_OPTIONS,
   DIRECTION_OPTIONS,

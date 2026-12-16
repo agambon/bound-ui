@@ -1,5 +1,5 @@
-import { loadBoundGuardConfig } from '@bound/lint/config';
-import { createBoundStylelintPlugins, recommendedStylelintRules } from '@bound/lint/stylelint';
+import { loadBoundGuardConfig } from '@boundui/lint/config';
+import { createBoundStylelintPlugins, recommendedStylelintRules } from '@boundui/lint/stylelint';
 
 // Throws when the token manifest is missing, so run npm run build:packages before linting.
 const { config: boundGuardConfig, stylelintOptions: boundRuleOptions } = loadBoundGuardConfig(

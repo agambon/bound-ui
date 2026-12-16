@@ -1,6 +1,6 @@
 import { useId, type Ref } from 'react';
 import { Switch as BaseSwitch } from '@base-ui/react/switch';
-import type { ToggleControlLayout } from '@bound/contracts/literals';
+import type { ToggleControlLayout } from '@boundui/contracts/literals';
 import { cx } from '../shared/cx';
 import choice from '../../styles/choice.module.css';
 import styles from './Switch.module.css';

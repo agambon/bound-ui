@@ -11,9 +11,20 @@ import {
   type MotionTokenKind,
   type ThemeMode,
   type TokenTier,
-} from '@bound/tokens';
+} from '@boundui/tokens';
 
-// Zero-dependency literal unions and pure shared types imported by @bound/ui, @bound/lint, and @bound/web.
+// Zero-dependency literal unions and pure shared types imported by @boundui/ui, @boundui/lint, and @boundui/web.
+export const GOVERNED_PACKAGE_SCOPE = '@boundui' as const;
+export const GOVERNED_PACKAGES = {
+  tokens: `${GOVERNED_PACKAGE_SCOPE}/tokens`,
+  contracts: `${GOVERNED_PACKAGE_SCOPE}/contracts`,
+  ui: `${GOVERNED_PACKAGE_SCOPE}/ui`,
+  lint: `${GOVERNED_PACKAGE_SCOPE}/lint`,
+  mcp: `${GOVERNED_PACKAGE_SCOPE}/mcp`,
+  cli: `${GOVERNED_PACKAGE_SCOPE}/cli`,
+} as const;
+export const GOVERNED_UI_PACKAGE = GOVERNED_PACKAGES.ui;
+
 export { CSS_LAYER_NAMES, CSS_LAYER_ORDER };
 export type {
   ColorScheme,
@@ -245,7 +256,7 @@ export const COMPONENT_GROUP_META: Readonly<Record<ComponentGroupId, ComponentGr
   'data-display': { label: 'Data Display & Surfaces', shortLabel: 'Data' },
 };
 
-// The 39 governed components exported by @bound/ui.
+// The 39 governed components exported by @boundui/ui.
 export const COMPONENT_IDS = [
   'button',
   'icon-button',
@@ -349,7 +360,7 @@ export type LintRuleLevel = (typeof LINT_RULE_LEVELS)[number];
 export const LINT_SEVERITIES = ['error', 'warning'] as const;
 export type LintSeverity = (typeof LINT_SEVERITIES)[number];
 
-// Compile-time exhaustiveness guard ensuring every @bound/tokens union member is listed above.
+// Compile-time exhaustiveness guard ensuring every @boundui/tokens union member is listed above.
 type _AssertTrue<T extends true> = T;
 type _IsExhaustive<Union, Tuple extends readonly Union[]> = [
   Exclude<Union, Tuple[number]>,

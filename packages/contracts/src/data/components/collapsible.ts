@@ -5,7 +5,7 @@ export const collapsibleContract: ComponentContract = {
   id: 'collapsible',
   displayName: 'Collapsible',
   group: 'navigation',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/collapsible',
   backing: { kind: 'base-ui', entries: ['collapsible'] },
   replaces: { element: 'details' },
@@ -45,7 +45,7 @@ export const collapsibleContract: ComponentContract = {
         'Pass a Button element inside trigger, because Collapsible already renders its own button.',
     },
   ],
-  usageExample: `import { Collapsible } from '@bound/ui';
+  usageExample: `import { Collapsible } from '@boundui/ui';
 
 export function BuildLogsDisclosure() {
   return (

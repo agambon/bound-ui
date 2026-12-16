@@ -5,7 +5,7 @@ export const paginationContract: ComponentContract = {
   id: 'pagination',
   displayName: 'Pagination',
   group: 'navigation',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: 'None (semantic nav with page links or buttons)',
   backing: { kind: 'native', element: 'nav' },
   requiresLabel: false,
@@ -64,7 +64,7 @@ export const paginationContract: ComponentContract = {
     },
   ],
   usageExample: `import { useState } from 'react';
-import { Pagination } from '@bound/ui';
+import { Pagination } from '@boundui/ui';
 
 export function ResultsPager() {
   const [page, setPage] = useState(1);

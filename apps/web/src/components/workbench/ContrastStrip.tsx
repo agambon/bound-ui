@@ -1,5 +1,5 @@
 import type { CSSProperties, MouseEvent } from 'react';
-import type { ThemeMode } from '@bound/tokens';
+import type { ThemeMode } from '@boundui/tokens';
 import { findToken } from '../../lib/tokens';
 import styles from './WorkbenchPrimitives.module.css';
 

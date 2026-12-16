@@ -6,7 +6,7 @@ export const toastContract: ComponentContract = {
   id: 'toast',
   displayName: 'Toast',
   group: 'feedback',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/toast',
   backing: { kind: 'base-ui', entries: ['toast'] },
   requiresLabel: false,
@@ -70,7 +70,7 @@ export const toastContract: ComponentContract = {
       dontText: 'Use assertive priority on a toast that requires clicking an inline action button.',
     },
   ],
-  usageExample: `import { Button, ToastProvider, useToast } from '@bound/ui';
+  usageExample: `import { Button, ToastProvider, useToast } from '@boundui/ui';
 
 function ExportButton({ onExport }: { onExport: () => Promise<void> }) {
   const { toast } = useToast();

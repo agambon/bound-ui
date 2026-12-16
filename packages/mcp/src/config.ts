@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { BoundGuardConfigSchema, type BoundGuardConfig } from '@bound/contracts/schemas';
+import { BoundGuardConfigSchema, type BoundGuardConfig } from '@boundui/contracts/schemas';
 import { DEFAULT_CONFIG_FILE } from './limits.js';
 
 export interface WorkspaceConfig {

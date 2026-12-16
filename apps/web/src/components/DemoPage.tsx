@@ -8,7 +8,7 @@ export function DemoPage() {
         <div className={styles.headIntro}>
           <h1 className={styles.title}>Demo workspace</h1>
           <p className={styles.lead}>
-            One composed app built from locked <code>@bound/ui</code> components. Switch example
+            One composed app built from locked <code>@boundui/ui</code> components. Switch example
             brands to see how swapping token variables and nesting ThemeProvider zones reshapes
             surfaces, typography, micro-charts, and spring motion with zero component CSS edits.
           </p>

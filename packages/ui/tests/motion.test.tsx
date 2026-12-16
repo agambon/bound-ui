@@ -23,7 +23,7 @@ function listCssFiles(dir: string, out: string[] = []): string[] {
   return out.sort();
 }
 
-describe('@bound/ui motion governance', () => {
+describe('@boundui/ui motion governance', () => {
   it('replaces all component prefers-reduced-motion media blocks with token-driven cascade', () => {
     const files = listCssFiles(SRC_DIR);
     expect(files.length).toBeGreaterThan(20);

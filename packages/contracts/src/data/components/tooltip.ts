@@ -5,7 +5,7 @@ export const tooltipContract: ComponentContract = {
   id: 'tooltip',
   displayName: 'Tooltip',
   group: 'overlays',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/tooltip',
   backing: { kind: 'base-ui', entries: ['tooltip'] },
   requiresLabel: false,
@@ -40,7 +40,7 @@ export const tooltipContract: ComponentContract = {
       dontText: 'Wrap a group of controls or a link list; only one trigger can own the hint.',
     },
   ],
-  usageExample: `import { IconButton, Tooltip } from '@bound/ui';
+  usageExample: `import { IconButton, Tooltip } from '@boundui/ui';
 import { CopyIcon } from './icons';
 
 export function CopyToken({ onCopy }: { onCopy: () => void }) {

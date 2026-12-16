@@ -1,4 +1,4 @@
-import type { ThemeMode } from '@bound/tokens';
+import type { ThemeMode } from '@boundui/tokens';
 
 export interface ExampleBrandThemeColors {
   readonly '--bound-surface-canvas': string;

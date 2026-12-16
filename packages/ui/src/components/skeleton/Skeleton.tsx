@@ -3,7 +3,7 @@ import type {
   SkeletonLines,
   SkeletonShape,
   SkeletonWidth,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import a11y from '../../styles/a11y.module.css';
 import { cx } from '../shared/cx';
 import styles from './Skeleton.module.css';

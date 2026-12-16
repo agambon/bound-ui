@@ -1,6 +1,6 @@
 import { useMemo, type RefObject } from 'react';
-import { Alert, Badge, Button, Card, Link, Slider, ToggleGroup } from '@bound/ui';
-import { MAX_SETTLING_MS, type SpringParams, type SpringSolution } from '@bound/tokens/motion';
+import { Alert, Badge, Button, Card, Link, Slider, ToggleGroup } from '@boundui/ui';
+import { MAX_SETTLING_MS, type SpringParams, type SpringSolution } from '@boundui/tokens/motion';
 import { Icon } from '../Icon';
 import { PLOT_BOTTOM, PLOT_LEFT, PLOT_RIGHT, PLOT_TOP, buildCurveGeometry } from './SpringCurveViz';
 import type { StudioGuardrailReport } from './motion-guardrails';

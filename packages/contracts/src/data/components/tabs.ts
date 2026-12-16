@@ -5,7 +5,7 @@ export const tabsContract: ComponentContract = {
   id: 'tabs',
   displayName: 'Tabs',
   group: 'navigation',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/tabs',
   backing: { kind: 'base-ui', entries: ['tabs'] },
   requiresLabel: false,
@@ -52,7 +52,7 @@ export const tabsContract: ComponentContract = {
       dontText: 'Hide content the user must compare across tabs.',
     },
   ],
-  usageExample: `import { Tabs } from '@bound/ui';
+  usageExample: `import { Tabs } from '@boundui/ui';
 import { PropsTable, KeyboardTable, UsageBlock } from './sections';
 
 export function ContractTabs() {

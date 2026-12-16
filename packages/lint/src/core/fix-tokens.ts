@@ -18,7 +18,7 @@ export {
 } from './fix-colors.js';
 
 /**
- * Pixel values of the @bound/tokens scales at a 16px root, used when the context carries
+ * Pixel values of the @boundui/tokens scales at a 16px root, used when the context carries
  * no resolved token values (a names-only manifest). A test pins them to the built
  * tokens manifest so the two cannot drift apart.
  */
@@ -127,7 +127,7 @@ function scaleTable(
   context: LintRuleContext,
   scales: FixScales | undefined,
 ): Readonly<Record<string, number>> {
-  const override = scales?.[family];
+  const override = scales?.[family] ?? context.fixScales?.[family];
   if (override) return override;
   const head = `${context.tokenPrefix}${family}-`;
   const fromManifest: Record<string, number> = {};

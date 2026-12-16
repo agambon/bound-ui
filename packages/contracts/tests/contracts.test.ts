@@ -7,7 +7,7 @@ import {
   ALL_TOKEN_NAMES,
   CSS_LAYER_NAMES as TOKEN_CSS_LAYER_NAMES,
   CSS_LAYER_ORDER as TOKEN_CSS_LAYER_ORDER,
-} from '@bound/tokens';
+} from '@boundui/tokens';
 import { SITE_CONFIG } from '../../../site.config';
 import { EXCLUDED_PRIMITIVES, PLANNED_BASE_UI_ENTRIES } from '../src/data/excluded-primitives.js';
 import {
@@ -64,12 +64,12 @@ describe('contracts manifest', () => {
     expect(contracts.baseUiVersion).toBe(uiPkg.dependencies['@base-ui/react']);
   });
 
-  it('gives every contract props, guards, guidance, and an @bound/ui usage example', () => {
+  it('gives every contract props, guards, guidance, and an @boundui/ui usage example', () => {
     for (const contract of contracts.components) {
       expect(contract.props.length, contract.id).toBeGreaterThan(0);
       expect(contract.compileTimeGuards.length, contract.id).toBeGreaterThan(0);
       expect(contract.guidance.length, contract.id).toBeGreaterThan(0);
-      expect(contract.usageExample, contract.id).toContain("from '@bound/ui'");
+      expect(contract.usageExample, contract.id).toContain("from '@boundui/ui'");
     }
   });
 
@@ -220,7 +220,7 @@ describe('Base UI 1.9.0 primitive export parity', () => {
   });
 });
 
-describe('contract props match the public @bound/ui interfaces', () => {
+describe('contract props match the public @boundui/ui interfaces', () => {
   // Interfaces whose members make up each contract's props table.
   const SOURCES: Record<ComponentId, readonly string[]> = {
     button: ['ButtonProps'],

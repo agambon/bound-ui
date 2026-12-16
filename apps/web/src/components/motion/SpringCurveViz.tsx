@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Button, Switch, ThemeProvider } from '@bound/ui';
-import type { MotionMode } from '@bound/tokens';
+import { Button, Switch, ThemeProvider } from '@boundui/ui';
+import type { MotionMode } from '@boundui/tokens';
 import {
   BOUND_MOTION_DURATIONS,
   BOUND_MOTION_EASINGS,
@@ -8,7 +8,7 @@ import {
   MAX_SETTLING_MS,
   type MotionGuardrailTarget,
   type SpringSolution,
-} from '@bound/tokens/motion';
+} from '@boundui/tokens/motion';
 import { Icon } from '../Icon';
 import styles from './SpringCurveViz.module.css';
 

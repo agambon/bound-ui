@@ -5,7 +5,7 @@ export const breadcrumbsContract: ComponentContract = {
   id: 'breadcrumbs',
   displayName: 'Breadcrumbs',
   group: 'navigation',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: 'None (semantic nav and ordered list)',
   backing: { kind: 'native', element: 'nav' },
   requiresLabel: false,
@@ -46,7 +46,7 @@ export const breadcrumbsContract: ComponentContract = {
       dontText: 'Repeat the full site tagline inside the first breadcrumb item.',
     },
   ],
-  usageExample: `import { Breadcrumbs } from '@bound/ui';
+  usageExample: `import { Breadcrumbs } from '@boundui/ui';
 
 export function ComponentTrail() {
   return (

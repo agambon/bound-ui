@@ -8,7 +8,7 @@ import {
   Pagination,
   Switch,
   ToggleGroup,
-} from '@bound/ui';
+} from '@boundui/ui';
 import {
   BUTTON_VARIANTS,
   LINK_VARIANTS,
@@ -16,7 +16,7 @@ import {
   type ButtonVariant,
   type ControlSize,
   type LinkVariant,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import { options, pick } from './options';
 import { Controls, Readout, Stage } from './Stage';
 import styles from './Specimens.module.css';

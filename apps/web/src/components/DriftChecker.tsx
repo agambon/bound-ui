@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { LINT_RULE_IDS } from '@bound/contracts/literals';
-import { Button, Field, Select, Textarea, ToggleGroup, useToast } from '@bound/ui';
+import { LINT_RULE_IDS } from '@boundui/contracts/literals';
+import { Button, Field, Select, Textarea, ToggleGroup, useToast } from '@boundui/ui';
 import { CHECKER_PRESETS, type CheckerPreset } from '../data/checker-presets';
 import { useCopyToClipboard } from '../lib/clipboard';
 import { trackEvent } from '../lib/track-event';

@@ -15,7 +15,7 @@ export const popoverContract: ComponentContract = {
   id: 'popover',
   displayName: 'Popover',
   group: 'overlays',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/popover',
   backing: { kind: 'base-ui', entries: ['popover'] },
   requiresLabel: false,
@@ -67,7 +67,7 @@ export const popoverContract: ComponentContract = {
       dontText: 'Nest a popover inside another popover.',
     },
   ],
-  usageExample: `import { Popover, Switch } from '@bound/ui';
+  usageExample: `import { Popover, Switch } from '@boundui/ui';
 
 export function FilterPopover({ aaOnly, onAaOnly }: { aaOnly: boolean; onAaOnly: (v: boolean) => void }) {
   return (

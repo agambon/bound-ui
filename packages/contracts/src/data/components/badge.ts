@@ -6,7 +6,7 @@ export const badgeContract: ComponentContract = {
   id: 'badge',
   displayName: 'Badge',
   group: 'data-display',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: 'None (semantic span)',
   backing: { kind: 'native', element: 'span' },
   requiresLabel: false,
@@ -30,7 +30,7 @@ export const badgeContract: ComponentContract = {
       dontText: 'Rely on tone color alone; the text must carry the meaning.',
     },
   ],
-  usageExample: `import { Badge } from '@bound/ui';
+  usageExample: `import { Badge } from '@boundui/ui';
 
 export function BuildStatus({ passed }: { passed: boolean }) {
   return <Badge tone={passed ? 'success' : 'danger'}>{passed ? 'Passed' : 'Failed'}</Badge>;

@@ -4,12 +4,12 @@ import boundaries from 'eslint-plugin-boundaries';
 import jsxA11y from 'eslint-plugin-jsx-a11y-x';
 import reactHooks from 'eslint-plugin-react-hooks';
 import astro from 'eslint-plugin-astro';
-import { loadBoundGuardConfig } from '@bound/lint/config';
+import { loadBoundGuardConfig } from '@boundui/lint/config';
 import {
   BASE_UI_RESTRICTED_IMPORTS,
   recommendedConfig,
   requireBoundSuppressionReasonConfig,
-} from '@bound/lint/eslint';
+} from '@boundui/lint/eslint';
 
 // Throws when the token manifest is missing, so run npm run build:packages before linting.
 const { config: boundGuardConfig, eslintOptions } = loadBoundGuardConfig(import.meta.dirname);
@@ -168,7 +168,7 @@ export default tseslint.config(
     },
   },
   {
-    // Block zod and internal or unstable Base UI entrypoints in @bound/ui.
+    // Block zod and internal or unstable Base UI entrypoints in @boundui/ui.
     files: ['packages/ui/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': [
@@ -178,7 +178,7 @@ export default tseslint.config(
             {
               name: 'zod',
               message:
-                'Do not import zod into @bound/ui or main web routes; use @bound/contracts/literals.',
+                'Do not import zod into @boundui/ui or main web routes; use @boundui/contracts/literals.',
             },
           ],
           patterns: [
@@ -239,7 +239,7 @@ export default tseslint.config(
     },
   },
   {
-    // Enforce @bound/lint governance rules across the governed web app and CI-verified golden patterns.
+    // Enforce @boundui/lint governance rules across the governed web app and CI-verified golden patterns.
     ...recommendedConfig(eslintOptions, boundGuardConfig.rules),
     files: [...boundGuardConfig.governedAppGlobs, 'examples/patterns/**/*.{ts,tsx}'],
     // The Code Checker presets are sample code that must contain the drift the checker finds.
@@ -265,7 +265,7 @@ export default tseslint.config(
             {
               name: 'zod',
               message:
-                'Do not import zod into @bound/ui or main web routes; use @bound/contracts/literals.',
+                'Do not import zod into @boundui/ui or main web routes; use @boundui/contracts/literals.',
             },
             ...BASE_UI_RESTRICTED_IMPORTS.paths,
           ],
@@ -287,14 +287,14 @@ export default tseslint.config(
               message: 'Lint core and web workers run in the browser and must not import zod.',
             },
             {
-              name: '@bound/contracts',
+              name: '@boundui/contracts',
               message:
-                'Use @bound/contracts/literals or contracts.json instead of @bound/contracts in browser-safe code.',
+                'Use @boundui/contracts/literals or contracts.json instead of @boundui/contracts in browser-safe code.',
             },
             {
-              name: '@bound/contracts/schemas',
+              name: '@boundui/contracts/schemas',
               message:
-                'Do not import Zod schemas into browser-safe lint core or web workers; use @bound/contracts/literals.',
+                'Do not import Zod schemas into browser-safe lint core or web workers; use @boundui/contracts/literals.',
             },
             ...BASE_UI_RESTRICTED_IMPORTS.paths,
           ],

@@ -17,7 +17,7 @@ function migrate(code: string) {
 describe('Button intent to variant', () => {
   it('maps intent="danger" to variant="destructive" and keeps quotes and comments', () => {
     const source = [
-      "import { Button } from '@bound/ui';",
+      "import { Button } from '@boundui/ui';",
       '',
       'export function Toolbar() {',
       '  return (',
@@ -38,7 +38,7 @@ describe('Button intent to variant', () => {
 
   it('maps the other intents, handles aliases, and skips buttons that already set variant', () => {
     const source = [
-      "import { Button as BoundButton } from '@bound/ui';",
+      "import { Button as BoundButton } from '@boundui/ui';",
       'const a = <BoundButton intent="primary">A</BoundButton>;',
       'const b = <BoundButton intent={"ghost"}>B</BoundButton>;',
       'const c = <BoundButton intent="danger" variant="secondary">C</BoundButton>;',
@@ -65,7 +65,7 @@ describe('Button intent to variant', () => {
 
 describe('parser selection by extension', () => {
   const genericArrow = [
-    "import { Button } from '@bound/ui';",
+    "import { Button } from '@boundui/ui';",
     'export const id = <T>(x: T) => x;',
     'export const save = <Button>(x: Button) => x;',
     '',
@@ -82,7 +82,7 @@ describe('parser selection by extension', () => {
 
   it('keeps JSX parsing for .tsx, .jsx, .js, .mjs, and .cjs files', () => {
     const source =
-      'import { Button } from \'@bound/ui\';\nconst a = <Button intent="danger">X</Button>;\n';
+      'import { Button } from \'@boundui/ui\';\nconst a = <Button intent="danger">X</Button>;\n';
     for (const filename of ['a.tsx', 'a.jsx', 'a.js', 'a.mjs', 'a.cjs']) {
       expect(transformSource(source, { filename }).code).toContain('variant="destructive"');
     }
@@ -93,8 +93,8 @@ describe('parser selection by extension', () => {
 describe('manual review reporting', () => {
   it('reports every v1 call site it cannot migrate safely, with its line', () => {
     const source = [
-      "import { Button, Dialog } from '@bound/ui';",
-      "import * as UI from '@bound/ui';",
+      "import { Button, Dialog } from '@boundui/ui';",
+      "import * as UI from '@boundui/ui';",
       'const a = <Button intent={dynamicIntent}>A</Button>;',
       'const b = <Button intent="loud">B</Button>;',
       'const c = <Button intent="danger" variant="secondary">C</Button>;',
@@ -119,7 +119,7 @@ describe('manual review reporting', () => {
 
   it('migrates safe call sites in the same file as manual ones', () => {
     const source = [
-      "import { Button } from '@bound/ui';",
+      "import { Button } from '@boundui/ui';",
       'const a = <Button intent="ghost">A</Button>;',
       'const b = <Button intent={x}>B</Button>;',
     ].join('\n');
@@ -132,7 +132,7 @@ describe('manual review reporting', () => {
 describe('AlertDialog binding collisions', () => {
   it('aliases the new import when the file already binds AlertDialog', () => {
     const source = [
-      "import { Dialog } from '@bound/ui';",
+      "import { Dialog } from '@boundui/ui';",
       "import { AlertDialog } from './legacy';",
       'export const Confirm = () => <Dialog confirmDestructive title="Delete?" />;',
       'export const Old = () => <AlertDialog />;',
@@ -141,24 +141,24 @@ describe('AlertDialog binding collisions', () => {
     const result = migrate(source);
     expect(result.code).toBe(
       [
-        "import { AlertDialog as BoundAlertDialog } from '@bound/ui';",
+        "import { AlertDialog as BoundAlertDialog } from '@boundui/ui';",
         "import { AlertDialog } from './legacy';",
         'export const Confirm = () => <BoundAlertDialog title="Delete?" />;',
         'export const Old = () => <AlertDialog />;',
       ].join('\n'),
     );
-    expect(result.changes).toContain('1:1 import AlertDialog as BoundAlertDialog from @bound/ui');
+    expect(result.changes).toContain('1:1 import AlertDialog as BoundAlertDialog from @boundui/ui');
   });
 
   it('picks a further free alias when BoundAlertDialog is also taken', () => {
     const source = [
-      "import { Dialog } from '@bound/ui';",
+      "import { Dialog } from '@boundui/ui';",
       'const AlertDialog = 1;',
       'const BoundAlertDialog = 2;',
       'export const Confirm = () => <Dialog confirmDestructive title="Delete?" />;',
     ].join('\n');
     const { code } = migrate(source);
-    expect(code).toContain("import { AlertDialog as BoundAlertDialog2 } from '@bound/ui';");
+    expect(code).toContain("import { AlertDialog as BoundAlertDialog2 } from '@boundui/ui';");
     expect(code).toContain('<BoundAlertDialog2 title="Delete?" />');
   });
 });
@@ -166,7 +166,7 @@ describe('AlertDialog binding collisions', () => {
 describe('Dialog confirmDestructive to AlertDialog', () => {
   it('rewrites both tags and swaps the import when no Dialog remains', () => {
     const source = [
-      "import { Button, Dialog } from '@bound/ui';",
+      "import { Button, Dialog } from '@boundui/ui';",
       '',
       'export const Confirm = () => (',
       '  <Dialog',
@@ -182,7 +182,7 @@ describe('Dialog confirmDestructive to AlertDialog', () => {
     const result = migrate(source);
     expect(result.code).toBe(
       [
-        "import { Button, AlertDialog } from '@bound/ui';",
+        "import { Button, AlertDialog } from '@boundui/ui';",
         '',
         'export const Confirm = () => (',
         '  <AlertDialog',
@@ -194,13 +194,13 @@ describe('Dialog confirmDestructive to AlertDialog', () => {
         '',
       ].join('\n'),
     );
-    expect(result.changes).toContain('1:1 import AlertDialog from @bound/ui');
+    expect(result.changes).toContain('1:1 import AlertDialog from @boundui/ui');
     expect(result.changes).toContain('1:1 drop unused Dialog import');
   });
 
   it('keeps Dialog imported when a plain Dialog remains in the same file', () => {
     const source = [
-      "import { Dialog } from '@bound/ui';",
+      "import { Dialog } from '@boundui/ui';",
       'export const Both = () => (',
       '  <>',
       '    <Dialog title="Settings">Body</Dialog>',
@@ -210,21 +210,21 @@ describe('Dialog confirmDestructive to AlertDialog', () => {
     ].join('\n');
 
     const { code } = migrate(source);
-    expect(code).toContain("import { Dialog, AlertDialog } from '@bound/ui';");
+    expect(code).toContain("import { Dialog, AlertDialog } from '@boundui/ui';");
     expect(code).toContain('<Dialog title="Settings">Body</Dialog>');
     expect(code).toContain('<AlertDialog title="Delete?" />');
   });
 
   it('reuses an existing AlertDialog import and drops the now unused Dialog specifier', () => {
     const source = [
-      "import { AlertDialog, Dialog, Badge } from '@bound/ui';",
+      "import { AlertDialog, Dialog, Badge } from '@boundui/ui';",
       'const x = <Dialog confirmDestructive={true} title="A" />;',
     ].join('\n');
 
     const { code } = migrate(source);
     expect(code).toBe(
       [
-        "import { AlertDialog, Badge } from '@bound/ui';",
+        "import { AlertDialog, Badge } from '@boundui/ui';",
         'const x = <AlertDialog title="A" />;',
       ].join('\n'),
     );
@@ -232,7 +232,7 @@ describe('Dialog confirmDestructive to AlertDialog', () => {
 
   it('only strips confirmDestructive={false} and leaves dynamic flags for review', () => {
     const source = [
-      "import { Dialog } from '@bound/ui';",
+      "import { Dialog } from '@boundui/ui';",
       'const a = <Dialog confirmDestructive={false} title="A" />;',
       'const b = <Dialog confirmDestructive={isRisky} title="B" />;',
     ].join('\n');
@@ -240,14 +240,14 @@ describe('Dialog confirmDestructive to AlertDialog', () => {
     const { code } = migrate(source);
     expect(code).toContain('<Dialog title="A" />');
     expect(code).toContain('<Dialog confirmDestructive={isRisky} title="B" />');
-    expect(code).toContain("import { Dialog } from '@bound/ui';");
+    expect(code).toContain("import { Dialog } from '@boundui/ui';");
   });
 });
 
 describe('CLI', () => {
   const script = path.resolve(import.meta.dirname, 'migrate-v2.mjs');
   const V1_BUTTON =
-    'import { Button } from \'@bound/ui\';\nconst a = <Button intent="danger">X</Button>;\n';
+    'import { Button } from \'@boundui/ui\';\nconst a = <Button intent="danger">X</Button>;\n';
   const run = (args: string[], scriptPath = script) =>
     spawnSync(process.execPath, [scriptPath, ...args], { encoding: 'utf8' });
 
@@ -294,15 +294,15 @@ describe('CLI', () => {
     });
   });
 
-  it('exits 2 and lists manual items, including .astro files that import @bound/ui', () => {
+  it('exits 2 and lists manual items, including .astro files that import @boundui/ui', () => {
     withTempDir((dir) => {
       fs.writeFileSync(
         path.join(dir, 'Dynamic.tsx'),
-        "import { Button } from '@bound/ui';\nconst a = <Button intent={tone}>X</Button>;\n",
+        "import { Button } from '@boundui/ui';\nconst a = <Button intent={tone}>X</Button>;\n",
       );
       fs.writeFileSync(
         path.join(dir, 'Page.astro'),
-        '---\nimport { Button } from \'@bound/ui\';\n---\n<Button intent="danger" />\n',
+        '---\nimport { Button } from \'@boundui/ui\';\n---\n<Button intent="danger" />\n',
       );
       fs.writeFileSync(path.join(dir, 'Plain.astro'), '<p>No system import.</p>\n');
 
@@ -311,7 +311,7 @@ describe('CLI', () => {
       expect(result.stderr).toContain('Manual review needed for 2 call site(s)');
       expect(result.stderr).toContain('1 skipped .astro file(s)');
       expect(result.stderr).toMatch(/Dynamic\.tsx:2 Button intent is dynamic/);
-      expect(result.stderr).toMatch(/Page\.astro imports @bound\/ui/);
+      expect(result.stderr).toMatch(/Page\.astro imports @boundui\/ui/);
       expect(result.stderr).not.toContain('Plain.astro');
     });
   });

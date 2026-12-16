@@ -5,9 +5,9 @@ import {
   type LintRuleContext,
   type LintRuleId,
   type LintRuleLevel,
-} from '@bound/lint/core';
-import manifestJson from '@bound/tokens/manifest';
-import type { TokenTier } from '@bound/tokens';
+} from '@boundui/lint/core';
+import manifestJson from '@boundui/tokens/manifest';
+import type { TokenTier } from '@boundui/tokens';
 import guardConfig from '../../../../bound-guard.config.json';
 
 let cachedContext: LintRuleContext | undefined;
@@ -15,7 +15,7 @@ let cachedContext: LintRuleContext | undefined;
 /**
  * Builds the shared web lint context from the built token manifest and `bound-guard.config.json`,
  * merging contract-derived defaults with any repo overrides so `/checker/` and build-time previews
- * match ESLint and `@bound/mcp` identically.
+ * match ESLint and `@boundui/mcp` identically.
  */
 export function getWebLintContext(): LintRuleContext {
   if (cachedContext) return cachedContext;

@@ -5,7 +5,7 @@ export const checkboxGroupContract: ComponentContract = {
   id: 'checkbox-group',
   displayName: 'CheckboxGroup',
   group: 'form-controls',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/checkbox-group and @base-ui/react/checkbox',
   backing: {
     kind: 'base-ui',
@@ -70,7 +70,7 @@ export const checkboxGroupContract: ComponentContract = {
         'Use CheckboxGroup for settings that take effect immediately without saving; use Switch.',
     },
   ],
-  usageExample: `import { CheckboxGroup } from '@bound/ui';
+  usageExample: `import { CheckboxGroup } from '@boundui/ui';
 
 const CHANNELS = [
   { value: 'email', label: 'Email', description: 'Daily summary digest.' },

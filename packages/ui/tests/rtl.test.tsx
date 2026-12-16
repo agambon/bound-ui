@@ -11,7 +11,7 @@ import type {
   Direction,
   DrawerSide,
   MotionMode,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import {
   Dialog,
   Drawer,

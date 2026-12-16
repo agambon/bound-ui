@@ -1,6 +1,6 @@
 import { useState, type ComponentProps, type Ref } from 'react';
 import { Input as BaseInput } from '@base-ui/react/input';
-import type { AutoCompleteToken } from '@bound/contracts/literals';
+import type { AutoCompleteToken } from '@boundui/contracts/literals';
 import { useFieldContext } from '../field/field-context';
 import { LabeledControl } from '../field/LabeledControl';
 import { cx } from '../shared/cx';

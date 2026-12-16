@@ -3,11 +3,12 @@ import {
   LINT_RULE_LEVELS,
   type LintRuleId,
   type LintRuleLevel,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import {
   DEFAULT_COMPONENT_MAP,
   createLintContext,
   type ComponentReplacement,
+  type FixScales,
   type LintRuleContext,
   type MinimalTokenManifest,
 } from './index.js';
@@ -25,6 +26,7 @@ export interface BoundLintRuleOptions {
   readonly componentMap?: Readonly<Record<string, ComponentReplacement>> | undefined;
   readonly protectedTokenGlobs?: readonly string[] | undefined;
   readonly enforceTailwindPaletteBan?: boolean | undefined;
+  readonly fixScales?: FixScales | undefined;
   readonly tokenPrefix?: string | undefined;
   /** Optional per-rule severity overrides (`off`, `warn`, `error`). */
   readonly ruleLevels?: Partial<Record<LintRuleId, LintRuleLevel>> | undefined;
@@ -87,6 +89,15 @@ export const BOUND_LINT_RULE_OPTIONS_SCHEMA = {
     },
     protectedTokenGlobs: { type: 'array', items: { type: 'string' } },
     enforceTailwindPaletteBan: { type: 'boolean' },
+    fixScales: {
+      type: 'object',
+      properties: {
+        space: { type: 'object', additionalProperties: { type: 'number', minimum: 0 } },
+        radius: { type: 'object', additionalProperties: { type: 'number', minimum: 0 } },
+        text: { type: 'object', additionalProperties: { type: 'number', minimum: 0 } },
+      },
+      additionalProperties: false,
+    },
     tokenPrefix: { type: 'string' },
     ruleLevels: {
       type: 'object',
@@ -125,12 +136,29 @@ export function isBoundLintRuleOptions(value: unknown): value is BoundLintRuleOp
         ([key, level]) =>
           VALID_RULE_IDS.has(key) && typeof level === 'string' && VALID_RULE_LEVELS.has(level),
       ));
+  const fixScales = options['fixScales'];
+  const isScaleMap = (entry: unknown): boolean =>
+    typeof entry === 'object' &&
+    entry !== null &&
+    !Array.isArray(entry) &&
+    Object.values(entry as Record<string, unknown>).every(
+      (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0,
+    );
+  const fixScalesValid =
+    fixScales === undefined ||
+    (typeof fixScales === 'object' &&
+      fixScales !== null &&
+      !Array.isArray(fixScales) &&
+      Object.entries(fixScales as Record<string, unknown>).every(
+        ([k, v]) => (k === 'space' || k === 'radius' || k === 'text') && isScaleMap(v),
+      ));
   return (
     tokensValid &&
     (globs === undefined || (Array.isArray(globs) && globs.every((g) => typeof g === 'string'))) &&
     (map === undefined || (typeof map === 'object' && map !== null)) &&
     (options['enforceTailwindPaletteBan'] === undefined ||
       typeof options['enforceTailwindPaletteBan'] === 'boolean') &&
+    fixScalesValid &&
     (options['tokenPrefix'] === undefined || typeof options['tokenPrefix'] === 'string') &&
     ruleLevelsValid &&
     (options['rootDir'] === undefined || typeof options['rootDir'] === 'string')
@@ -150,6 +178,7 @@ export function contextFromRuleOptions(options: BoundLintRuleOptions): LintRuleC
       tokenPrefix: options.tokenPrefix,
       protectedTokenGlobs: options.protectedTokenGlobs,
       enforceTailwindPaletteBan: options.enforceTailwindPaletteBan,
+      fixScales: options.fixScales,
       ruleLevels: options.ruleLevels,
     },
   );

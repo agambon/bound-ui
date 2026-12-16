@@ -1,4 +1,4 @@
-import type { ContrastPairMeasurement, ThemeMode, TokenTier } from '@bound/tokens';
+import type { ContrastPairMeasurement, ThemeMode, TokenTier } from '@boundui/tokens';
 import {
   CATEGORY_LABELS,
   TOKENS,

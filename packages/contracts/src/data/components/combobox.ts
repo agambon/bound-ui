@@ -5,7 +5,7 @@ export const comboboxContract: ComponentContract = {
   id: 'combobox',
   displayName: 'Combobox',
   group: 'form-controls',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/combobox',
   backing: { kind: 'base-ui', entries: ['combobox'] },
   requiresLabel: true,
@@ -57,7 +57,7 @@ export const comboboxContract: ComponentContract = {
       dontText: 'Leave the list blank when nothing matches.',
     },
   ],
-  usageExample: `import { Combobox } from '@bound/ui';
+  usageExample: `import { Combobox } from '@boundui/ui';
 
 export function TokenPicker({ options, token, onToken }: {
   options: readonly { value: string; label: string }[];

@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import { Menu as BaseMenu } from '@base-ui/react/menu';
-import type { ButtonVariant, ControlSize } from '@bound/contracts/literals';
+import type { ButtonVariant, ControlSize } from '@boundui/contracts/literals';
 import { usePortalContainer } from '../../theme/portal-container';
 import { Glyph, buttonClass } from '../button/Button';
 import { cx } from '../shared/cx';

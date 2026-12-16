@@ -8,7 +8,7 @@ import {
   Slider,
   Switch,
   ToggleGroup,
-} from '@bound/ui';
+} from '@boundui/ui';
 import {
   FIELDSET_VARIANTS,
   ORIENTATIONS,
@@ -16,7 +16,7 @@ import {
   THEME_MODES,
   type FieldsetVariant,
   type Orientation,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import { options, pick } from './options';
 import { Controls, Readout, Stage } from './Stage';
 import styles from './Specimens.module.css';

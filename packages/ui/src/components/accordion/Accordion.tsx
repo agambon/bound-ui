@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
 import { Accordion as BaseAccordion } from '@base-ui/react/accordion';
-import type { HeadingLevel, StatusTone } from '@bound/contracts/literals';
+import type { HeadingLevel, StatusTone } from '@boundui/contracts/literals';
 import { Badge } from '../badge/Badge';
 import { ChevronDownIcon } from '../shared/icons';
 import styles from './Accordion.module.css';

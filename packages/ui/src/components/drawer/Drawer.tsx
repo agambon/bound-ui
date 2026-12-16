@@ -1,6 +1,6 @@
 import { useRef, type ReactNode } from 'react';
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer';
-import type { ButtonVariant, ControlSize, DrawerSide } from '@bound/contracts/literals';
+import type { ButtonVariant, ControlSize, DrawerSide } from '@boundui/contracts/literals';
 import { useBoundDirection } from '../../theme/direction';
 import { usePortalContainer } from '../../theme/portal-container';
 import { buttonClass } from '../button/Button';

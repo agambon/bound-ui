@@ -6,7 +6,7 @@ export const avatarContract: ComponentContract = {
   id: 'avatar',
   displayName: 'Avatar',
   group: 'data-display',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/avatar',
   backing: { kind: 'base-ui', entries: ['avatar'] },
   requiresLabel: false,
@@ -59,7 +59,7 @@ export const avatarContract: ComponentContract = {
         'Make an Avatar interactive by attaching click handlers directly; place it inside a Button or Link.',
     },
   ],
-  usageExample: `import { Avatar } from '@bound/ui';
+  usageExample: `import { Avatar } from '@boundui/ui';
 
 export function AuthorBadge({ photoUrl }: { photoUrl?: string | undefined }) {
   return <Avatar name="Jordan Avery" src={photoUrl} size="md" />;

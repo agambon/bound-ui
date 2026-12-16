@@ -4,9 +4,9 @@
  */
 @layer reset, bound.tokens, bound.base, bound.components, bound.app, utilities;
 
-@import '@bound/tokens/tokens.css';
-@import '@bound/ui/base.css';
-@import '@bound/ui/styles.css';
+@import '@boundui/tokens/tokens.css';
+@import '@boundui/ui/base.css';
+@import '@boundui/ui/styles.css';
 
 @layer bound.app {
   .app-shell {

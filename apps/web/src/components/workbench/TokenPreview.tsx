@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import type { ThemeMode, TokenManifestEntry } from '@bound/tokens';
+import type { ThemeMode, TokenManifestEntry } from '@boundui/tokens';
 import { TOKENS, cssPropertyFor, resolveTokenValue, shortName } from '../../lib/tokens';
 import { Icon } from '../Icon';
 import { durationToMs, easeCurveGeometry, parseCubicBezier } from './easing-geometry';

@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { COMPONENT_IDS } from '@bound/contracts/literals';
+import { COMPONENT_IDS } from '@boundui/contracts/literals';
 import { SITE_CONFIG } from '../../../site.config';
 
 // Reads the real static build. `npm run build` produces apps/web/dist and its .htaccess; ci:check
@@ -265,7 +265,7 @@ describe.skipIf(!HAS_DIST)('apps/web static build', () => {
     }
   });
 
-  it('keeps heavy studio-only @bound/ui primitives out of the /docs/ route JS closure', () => {
+  it('keeps heavy studio-only @boundui/ui primitives out of the /docs/ route JS closure', () => {
     const docsClosure = chunkClosure(read('docs/index.html'));
     const docsCode = [...docsClosure]
       .map((name) => fs.readFileSync(path.join(ASSETS, name), 'utf8'))

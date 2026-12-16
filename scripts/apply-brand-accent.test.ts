@@ -5,9 +5,9 @@ import path from 'node:path';
 import * as prettier from 'prettier';
 import StyleDictionary from 'style-dictionary';
 import { afterEach, describe, expect, it } from 'vitest';
-import { THEME_MODES } from '@bound/contracts/literals';
-import type { ThemeMode, TokenName } from '@bound/tokens';
-import { BRAND_ACCENT_TOKEN_SPECS, BRAND_THEME_FILES } from '@bound/tokens/brand-accent';
+import { THEME_MODES } from '@boundui/contracts/literals';
+import type { ThemeMode, TokenName } from '@boundui/tokens';
+import { BRAND_ACCENT_TOKEN_SPECS, BRAND_THEME_FILES } from '@boundui/tokens/brand-accent';
 import { CONTRAST_PAIRS, measurePair } from '../packages/tokens/scripts/contrast-proof';
 import { dtcgValueToCss } from '../packages/tokens/scripts/dtcg-css';
 

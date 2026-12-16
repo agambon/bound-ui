@@ -15,7 +15,7 @@ export const dialogContract: ComponentContract = {
   id: 'dialog',
   displayName: 'Dialog',
   group: 'overlays',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/dialog',
   backing: { kind: 'base-ui', entries: ['dialog'] },
   replaces: { element: 'dialog' },
@@ -72,7 +72,7 @@ export const dialogContract: ComponentContract = {
       dontText: 'Open a dialog from inside another dialog.',
     },
   ],
-  usageExample: `import { Dialog, Input } from '@bound/ui';
+  usageExample: `import { Dialog, Input } from '@boundui/ui';
 
 export function RenameDialog({ name, onName, onSave }: {
   name: string;

@@ -1,12 +1,12 @@
-import type { ThemeMode } from '@bound/tokens';
+import type { ThemeMode } from '@boundui/tokens';
 import {
   BRAND_ACCENT_TOKEN_SPECS,
   BRAND_THEME_FILES,
   BRAND_TOKEN_NAMES,
   WCAG_CONTRAST_FLOORS,
   type BrandTokenName,
-} from '@bound/tokens/brand-accent';
-import { THEME_MODES } from '@bound/contracts/literals';
+} from '@boundui/tokens/brand-accent';
+import { THEME_MODES } from '@boundui/contracts/literals';
 import { MANIFEST, resolveTokenValue } from '../../lib/tokens';
 import {
   contrastRatioFromOklch,
@@ -21,7 +21,7 @@ import {
   type OklchColor,
 } from './oklch-math';
 
-export { BRAND_TOKEN_NAMES, type BrandTokenName } from '@bound/tokens/brand-accent';
+export { BRAND_TOKEN_NAMES, type BrandTokenName } from '@boundui/tokens/brand-accent';
 export {
   clampChromaToSrgb,
   contrastRatio,

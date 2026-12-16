@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { Badge, Button, Input, Link, Slider, Switch, Tabs, useToast } from '@bound/ui';
-import { useResolvedTheme } from '@bound/ui/theme';
-import { THEME_META, THEME_MODES } from '@bound/contracts/literals';
+import { Badge, Button, Input, Link, Slider, Switch, Tabs, useToast } from '@boundui/ui';
+import { useResolvedTheme } from '@boundui/ui/theme';
+import { THEME_META, THEME_MODES } from '@boundui/contracts/literals';
 import { useCopyToClipboard } from '../../lib/clipboard';
 import { downloadTextFile } from '../../lib/download';
 import { trackEvent } from '../../lib/track-event';

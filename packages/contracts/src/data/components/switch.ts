@@ -6,7 +6,7 @@ export const switchContract: ComponentContract = {
   id: 'switch',
   displayName: 'Switch',
   group: 'form-controls',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/switch',
   backing: { kind: 'base-ui', entries: ['switch'] },
   requiresLabel: true,
@@ -50,7 +50,7 @@ export const switchContract: ComponentContract = {
       dontText: 'Build custom flex rows around Switch to align a label and helper description.',
     },
   ],
-  usageExample: `import { Switch } from '@bound/ui';
+  usageExample: `import { Switch } from '@boundui/ui';
 
 export function CompactTablesSetting({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
   return <Switch label="Compact tables" checked={on} onCheckedChange={onChange} />;

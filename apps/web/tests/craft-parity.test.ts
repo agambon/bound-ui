@@ -7,10 +7,10 @@ import { cleanup, render, screen, waitFor, within } from '@testing-library/react
 import userEvent from '@testing-library/user-event';
 import * as prettier from 'prettier';
 import { afterEach, describe, expect, it } from 'vitest';
-import { THEME_MODES } from '@bound/contracts/literals';
-import { BRAND_THEME_FILES } from '@bound/tokens/brand-accent';
-import { proveMotionTokens } from '@bound/tokens/motion-proof';
-import { ThemeProvider, ToastProvider } from '@bound/ui';
+import { THEME_MODES } from '@boundui/contracts/literals';
+import { BRAND_THEME_FILES } from '@boundui/tokens/brand-accent';
+import { proveMotionTokens } from '@boundui/tokens/motion-proof';
+import { ThemeProvider, ToastProvider } from '@boundui/ui';
 import { IconProvider } from '../src/components/Icon';
 import { WorkspacePreview } from '../src/components/WorkspacePreview';
 import { EXAMPLE_BRANDS, resolveExampleBrandVars } from '../src/components/workspace-brand-skins';

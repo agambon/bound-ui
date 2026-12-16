@@ -6,7 +6,7 @@ export const radioGroupContract: ComponentContract = {
   id: 'radio-group',
   displayName: 'RadioGroup',
   group: 'form-controls',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/radio-group and @base-ui/react/radio',
   backing: {
     kind: 'base-ui',
@@ -77,7 +77,7 @@ export const radioGroupContract: ComponentContract = {
         'Leave a radio group without an initial selection when one sensible default exists.',
     },
   ],
-  usageExample: `import { RadioGroup } from '@bound/ui';
+  usageExample: `import { RadioGroup } from '@boundui/ui';
 
 const PLANS = [
   { value: 'starter', label: 'Starter', description: 'Up to 3 team members.' },

@@ -16,9 +16,9 @@ import {
   Table,
   ThemeProvider,
   type AccordionItem,
-} from '@bound/ui';
-import { useResolvedMotion, useResolvedTheme } from '@bound/ui/theme';
-import type { DensityMode, Direction, MotionMode } from '@bound/contracts/literals';
+} from '@boundui/ui';
+import { useResolvedMotion, useResolvedTheme } from '@boundui/ui/theme';
+import type { DensityMode, Direction, MotionMode } from '@boundui/contracts/literals';
 import { useSiteSyncedState } from '../lib/stage-controls';
 import { pick } from './specimens/options';
 import { useWorkspaceMembers } from './useWorkspaceMembers';

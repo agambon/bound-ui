@@ -5,7 +5,7 @@ export const selectContract: ComponentContract = {
   id: 'select',
   displayName: 'Select',
   group: 'form-controls',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/select',
   backing: { kind: 'base-ui', entries: ['select'] },
   replaces: { element: 'select' },
@@ -53,7 +53,7 @@ export const selectContract: ComponentContract = {
       dontText: 'Hide a required decision behind an empty placeholder with no default.',
     },
   ],
-  usageExample: `import { Select } from '@bound/ui';
+  usageExample: `import { Select } from '@boundui/ui';
 
 const REGIONS = [
   { value: 'us', label: 'United States' },

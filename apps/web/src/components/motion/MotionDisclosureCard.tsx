@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Accordion, Badge, Button, Card, Drawer } from '@bound/ui';
+import { Accordion, Badge, Button, Card, Drawer } from '@boundui/ui';
 import { Icon } from '../Icon';
 import type { XraySpecimen } from './motion-presets';
 import { MotionXrayBanner } from './MotionXrayBanner';

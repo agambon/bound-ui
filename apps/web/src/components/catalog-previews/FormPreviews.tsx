@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { ComponentId } from '@bound/contracts/literals';
+import type { ComponentId } from '@boundui/contracts/literals';
 import {
   Checkbox,
   CheckboxGroup,
@@ -14,7 +14,7 @@ import {
   Switch,
   Textarea,
   ToggleGroup,
-} from '@bound/ui';
+} from '@boundui/ui';
 import styles from '../CatalogPreviews.module.css';
 
 const NOOP = () => {};

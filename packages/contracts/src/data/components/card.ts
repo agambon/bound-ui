@@ -6,7 +6,7 @@ export const cardContract: ComponentContract = {
   id: 'card',
   displayName: 'Card',
   group: 'data-display',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: 'None (semantic section or div)',
   backing: { kind: 'native', element: 'section' },
   requiresLabel: false,
@@ -79,7 +79,7 @@ export const cardContract: ComponentContract = {
       dontText: 'Place a non-interactive decorative icon inside headerAction.',
     },
   ],
-  usageExample: `import { Button, Card } from '@bound/ui';
+  usageExample: `import { Button, Card } from '@boundui/ui';
 
 export function AuditSummary({ onExport }: { onExport: () => void }) {
   return (

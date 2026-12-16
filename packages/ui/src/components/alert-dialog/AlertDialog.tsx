@@ -4,7 +4,7 @@ import type {
   AlertDialogConfirmVariant,
   ButtonVariant,
   ControlSize,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import { usePortalContainer } from '../../theme/portal-container';
 import { Alert } from '../alert/Alert';
 import { Button, buttonClass } from '../button/Button';

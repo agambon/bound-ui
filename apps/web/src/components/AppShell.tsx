@@ -9,7 +9,7 @@ import {
   ToastProvider,
   ToggleGroup,
   type CommandItem,
-} from '@bound/ui';
+} from '@boundui/ui';
 import {
   isThemePreference,
   setContrastPreference,
@@ -17,13 +17,13 @@ import {
   setThemePreference,
   useResolvedColorScheme,
   useResolvedContrast,
-} from '@bound/ui/theme';
+} from '@boundui/ui/theme';
 import {
   COLOR_SCHEMES,
   THEME_META,
   THEME_PREFERENCES,
   type ColorScheme,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import type { IconName } from '../lib/icon-names';
 import {
   NAV_GROUP_LABELS,

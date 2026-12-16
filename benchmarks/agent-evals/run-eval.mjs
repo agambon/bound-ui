@@ -3,8 +3,8 @@ import os from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
 import { spawn, spawnSync } from 'node:child_process';
-import { contextFromRuleOptions, lintCss, lintTsx } from '@bound/lint/core';
-import { loadBoundGuardConfig } from '@bound/lint/config';
+import { contextFromRuleOptions, lintCss, lintTsx } from '@boundui/lint/core';
+import { loadBoundGuardConfig } from '@boundui/lint/config';
 import { EVAL_TASKS } from './tasks.mjs';
 
 const BENCH_DIR = import.meta.dirname;
@@ -287,7 +287,7 @@ function buildBaselinePrompt(task, guidelines) {
     '',
     '## Output Contract (Strict)',
     '- Export a zero-prop default React component (`export default function Component()`).',
-    '- Use only React (`react`) and `./Component.module.css` (do NOT import `@bound/ui` or any third-party UI/icon packages; use crisp inline `<svg aria-hidden="true">` icons where needed).',
+    '- Use only React (`react`) and `./Component.module.css` (do NOT import `@boundui/ui` or any third-party UI/icon packages; use crisp inline `<svg aria-hidden="true">` icons where needed).',
     '- Make all interactive states (filters, dialogs, drawers, tabs, forms, validation, toasts, menus) genuinely functional in local React state.',
     '- Reply with ONLY two fenced code blocks: first a ```tsx block for `Component.tsx`, then a ```css block for `Component.module.css`. No prose outside the code blocks.',
   ].join('\n');
@@ -295,9 +295,9 @@ function buildBaselinePrompt(task, guidelines) {
 
 function buildBoundPass1Prompt(task, agentsMd) {
   return [
-    'You are building a production React 19 UI component using the Bound UI design system (`@bound/ui` and `@bound/tokens`).',
+    'You are building a production React 19 UI component using the Bound UI design system (`@boundui/ui` and `@boundui/tokens`).',
     'You have the live `bound` MCP server connected (`list_components`, `get_component_contract`, `search_tokens`).',
-    'IMPORTANT: Call `list_components`, `get_component_contract` for each `@bound/ui` component you plan to use, and `search_tokens` for any CSS tokens before writing code so every prop name, type, and token matches the real contract.',
+    'IMPORTANT: Call `list_components`, `get_component_contract` for each `@boundui/ui` component you plan to use, and `search_tokens` for any CSS tokens before writing code so every prop name, type, and token matches the real contract.',
     '',
     agentsMd,
     '',
@@ -307,7 +307,7 @@ function buildBoundPass1Prompt(task, agentsMd) {
     '',
     '## Output Contract (Strict)',
     '- Export a zero-prop default React component (`export default function Component()`).',
-    '- Import UI primitives from `@bound/ui` (the harness already wraps your component in `<ThemeProvider>` and `<ToastProvider>`, so you can call `useToast()` directly).',
+    '- Import UI primitives from `@boundui/ui` (the harness already wraps your component in `<ThemeProvider>` and `<ToastProvider>`, so you can call `useToast()` directly).',
     '- Put layout CSS in `./Component.module.css` wrapped in `@layer bound.app { ... }` using ONLY valid `--bound-*` tokens and logical CSS properties.',
     '- Do NOT import third-party icon packages; use crisp inline `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">` icons where needed.',
     '- Make every interactive state (filters, dialogs, drawers, tabs, forms, validation, toasts, menus) genuinely functional in local React state.',
@@ -317,7 +317,7 @@ function buildBoundPass1Prompt(task, agentsMd) {
 
 function buildRepairPrompt({ task, tsx, css, diagnosticsText, useBound }) {
   const modeLine = useBound
-    ? 'Fix EVERY TypeScript and `@bound/lint` diagnostic listed below. Call `get_component_contract`, `search_tokens`, and `validate_snippet` via the `bound` MCP server to verify zero diagnostics remain before outputting your final code. Never add `eslint-disable` or `stylelint-disable` comments.'
+    ? 'Fix EVERY TypeScript and `@boundui/lint` diagnostic listed below. Call `get_component_contract`, `search_tokens`, and `validate_snippet` via the `bound` MCP server to verify zero diagnostics remain before outputting your final code. Never add `eslint-disable` or `stylelint-disable` comments.'
     : 'Fix ONLY the TypeScript compilation errors listed below so `Component.tsx` compiles cleanly under strict TypeScript, keeping the existing React + CSS Module design intact.';
   return [
     `Task: ${task.title}`,

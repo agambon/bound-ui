@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { BREAKPOINT_NAMES, THEME_MODES } from '@bound/contracts/literals';
+import { BREAKPOINT_NAMES, THEME_MODES } from '@boundui/contracts/literals';
 import {
   ComponentContractSchema,
   ExcludedPrimitiveSchema,
@@ -7,9 +7,9 @@ import {
   MotionTokenMetadataSchema,
   TokenCategorySchema,
   TokenTierSchema,
-} from '@bound/contracts/schemas';
-import { TOKEN_CATEGORIES } from '@bound/tokens';
-import type { MotionBounds } from '@bound/tokens/motion';
+} from '@boundui/contracts/schemas';
+import { TOKEN_CATEGORIES } from '@boundui/tokens';
+import type { MotionBounds } from '@boundui/tokens/motion';
 import {
   DEFAULT_MCP_VALIDATION_LIMITS,
   SEARCH_TOKENS_MAX_LIMIT,
@@ -124,7 +124,9 @@ export const TOOL_OUTPUT_SCHEMAS = {
     ),
     excludedPrimitives: z
       .array(ExcludedPrimitiveSchema)
-      .describe('Base UI primitives deliberately excluded from @bound/ui and what to use instead.'),
+      .describe(
+        'Base UI primitives deliberately excluded from @boundui/ui and what to use instead.',
+      ),
   }),
   get_component_contract: ComponentContractSchema,
   search_tokens: z.object({
@@ -166,11 +168,17 @@ export const TOOL_OUTPUT_SCHEMAS = {
     protectedSourceExempt: z
       .boolean()
       .describe('True when filePath is a protected token source, so override rules were waived.'),
+    governedAppExempt: z
+      .boolean()
+      .optional()
+      .describe(
+        'True when a TSX or Astro filePath falls outside governedAppGlobs, so app governance rules were skipped.',
+      ),
     note: z
       .string()
       .optional()
       .describe(
-        'Present when protectedSourceExempt is true: explains that token drift rules were waived.',
+        'Present when protectedSourceExempt or governedAppExempt is true: explains why rules were waived.',
       ),
   }),
 } as const satisfies Record<McpToolName, z.ZodType>;
@@ -181,7 +189,7 @@ export const TOOL_DESCRIPTIONS: Record<McpToolName, { title: string; description
   list_components: {
     title: 'List governed components',
     description:
-      'Lists governed @bound/ui components with id, display name, group, Base UI primitive, and summary, plus deliberately excluded Base UI primitives and what to use instead.',
+      'Lists governed @boundui/ui components with id, display name, group, Base UI primitive, and summary, plus deliberately excluded Base UI primitives and what to use instead.',
   },
   get_component_contract: {
     title: 'Get component contract',

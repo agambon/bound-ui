@@ -3,7 +3,7 @@ import {
   COMPONENT_GROUP_META,
   type ComponentGroupId,
   type ComponentId,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import { CONTRACTS } from './contracts';
 
 export interface ComponentGroup {

@@ -5,7 +5,7 @@ export const sliderContract: ComponentContract = {
   id: 'slider',
   displayName: 'Slider',
   group: 'form-controls',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/slider',
   backing: { kind: 'base-ui', entries: ['slider'] },
   replaces: { element: 'input', inputTypes: ['range'] },
@@ -70,7 +70,7 @@ export const sliderContract: ComponentContract = {
     },
   ],
   usageExample: `import { useState } from 'react';
-import { Slider } from '@bound/ui';
+import { Slider } from '@boundui/ui';
 
 export function VolumeControl() {
   const [volume, setVolume] = useState(60);

@@ -9,7 +9,7 @@ import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { build, type Plugin } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BREAKPOINTS, CSS_LAYER_ORDER } from '@bound/contracts/literals';
+import { BREAKPOINTS, CSS_LAYER_ORDER } from '@boundui/contracts/literals';
 import {
   BOUND_MOTION_DURATIONS,
   BOUND_MOTION_EASINGS,
@@ -19,14 +19,14 @@ import {
   resolveMotionForElement as motionResolveMotionForElement,
   selectMotionTransition as motionSelectMotionTransition,
   solveSpring as motionSolveSpring,
-} from '@bound/tokens/motion';
+} from '@boundui/tokens/motion';
 import {
   evaluateMotionGuardrails,
   remediateSpring,
   resolveMotionForElement,
   selectMotionTransition,
   solveSpring,
-} from '@bound/tokens/motion-solver';
+} from '@boundui/tokens/motion-solver';
 import {
   Field,
   Input,
@@ -43,7 +43,7 @@ import {
   useResolvedTheme as uiUseResolvedTheme,
   useThemePreference as uiUseThemePreference,
   type BoundLinkRenderProps,
-} from '@bound/ui';
+} from '@boundui/ui';
 import {
   setContrastPreference,
   setDensity,
@@ -57,14 +57,14 @@ import {
   useResolvedMotion,
   useResolvedTheme,
   useThemePreference,
-} from '@bound/ui/theme';
+} from '@boundui/ui/theme';
 import {
   CONTRAST_STORAGE_KEY,
   DENSITY_STORAGE_KEY,
   MOTION_STORAGE_KEY,
   THEME_INIT_SCRIPT,
   THEME_STORAGE_KEY,
-} from '@bound/ui/theme-script';
+} from '@boundui/ui/theme-script';
 import { extractInlineHashes, sha256Csp } from './csp-hash.mjs';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..');
@@ -230,9 +230,9 @@ const CONSUMER_INDEX_HTML = `<!doctype html>
 </html>
 `;
 
-const CONSUMER_STYLES_CSS = `@import '@bound/tokens/tokens.css';
-@import '@bound/ui/base.css';
-@import '@bound/ui/styles.css';
+const CONSUMER_STYLES_CSS = `@import '@boundui/tokens/tokens.css';
+@import '@boundui/ui/base.css';
+@import '@boundui/ui/styles.css';
 
 @layer bound.app {
   .consumer-shell {
@@ -256,7 +256,7 @@ const CONSUMER_APP_TSX = `import {
   BOUND_MOTION_SPRINGS,
   resolveMotionForElement,
   selectMotionTransition,
-} from '@bound/tokens/motion';
+} from '@boundui/tokens/motion';
 import {
   Button,
   Dialog,
@@ -266,7 +266,7 @@ import {
   LinkButton,
   ThemeProvider,
   type BoundLinkRenderProps,
-} from '@bound/ui';
+} from '@boundui/ui';
 import {
   setContrastPreference,
   setDensity,
@@ -280,7 +280,7 @@ import {
   useResolvedMotion,
   useResolvedTheme,
   useThemePreference,
-} from '@bound/ui/theme';
+} from '@boundui/ui/theme';
 
 function RouterLink({
   href,
@@ -464,7 +464,7 @@ function ThemeSsrProbe() {
 }
 
 describe('package export map integrity', () => {
-  it('resolves every declared export target in @bound/tokens and @bound/ui on disk', () => {
+  it('resolves every declared export target in @boundui/tokens and @boundui/ui on disk', () => {
     const tokensExports = readPackageExports(TOKENS_PKG_DIR);
     const uiExports = readPackageExports(UI_PKG_DIR);
 
@@ -478,7 +478,7 @@ describe('package export map integrity', () => {
       './dtcg',
       './token-usage',
     ]) {
-      expect(Object.hasOwn(tokensExports, key), `@bound/tokens exports ${key}`).toBe(true);
+      expect(Object.hasOwn(tokensExports, key), `@boundui/tokens exports ${key}`).toBe(true);
     }
 
     for (const key of [
@@ -490,12 +490,12 @@ describe('package export map integrity', () => {
       './base.css',
       './base.unlayered.css',
     ]) {
-      expect(Object.hasOwn(uiExports, key), `@bound/ui exports ${key}`).toBe(true);
+      expect(Object.hasOwn(uiExports, key), `@boundui/ui exports ${key}`).toBe(true);
     }
 
     for (const [pkgName, pkgDir, exportsMap] of [
-      ['@bound/tokens', TOKENS_PKG_DIR, tokensExports],
-      ['@bound/ui', UI_PKG_DIR, uiExports],
+      ['@boundui/tokens', TOKENS_PKG_DIR, tokensExports],
+      ['@boundui/ui', UI_PKG_DIR, uiExports],
     ] as const) {
       for (const [subpath, entry] of Object.entries(exportsMap)) {
         const targets = collectExportTargets(entry);
@@ -515,10 +515,10 @@ describe('package export map integrity', () => {
     }
   });
 
-  it('keeps @bound/ui/theme-script server-safe and shares one theme store across @bound/ui and @bound/ui/theme', () => {
+  it('keeps @boundui/ui/theme-script server-safe and shares one theme store across @boundui/ui and @boundui/ui/theme', () => {
     const requireFromWorkspace = createRequire(path.join(REPO_ROOT, 'package.json'));
     const resolvedThemeScript = fs.realpathSync(
-      requireFromWorkspace.resolve('@bound/ui/theme-script'),
+      requireFromWorkspace.resolve('@boundui/ui/theme-script'),
     );
     expect(resolvedThemeScript).toBe(
       fs.realpathSync(path.join(UI_PKG_DIR, 'dist', 'theme-script.js')),
@@ -553,12 +553,12 @@ describe('package export map integrity', () => {
     expect(uiUseResolvedTheme).toBe(useResolvedTheme);
   });
 
-  it('resolves @bound/tokens/motion and @bound/tokens/motion-solver with solver, guardrails, and generated specs', () => {
+  it('resolves @boundui/tokens/motion and @boundui/tokens/motion-solver with solver, guardrails, and generated specs', () => {
     const requireFromWorkspace = createRequire(path.join(REPO_ROOT, 'package.json'));
-    expect(fs.realpathSync(requireFromWorkspace.resolve('@bound/tokens/motion'))).toBe(
+    expect(fs.realpathSync(requireFromWorkspace.resolve('@boundui/tokens/motion'))).toBe(
       fs.realpathSync(path.join(TOKENS_PKG_DIR, 'dist', 'motion.js')),
     );
-    expect(fs.realpathSync(requireFromWorkspace.resolve('@bound/tokens/motion-solver'))).toBe(
+    expect(fs.realpathSync(requireFromWorkspace.resolve('@boundui/tokens/motion-solver'))).toBe(
       fs.realpathSync(path.join(TOKENS_PKG_DIR, 'dist', 'motion-solver.js')),
     );
 
@@ -645,9 +645,9 @@ describe('workspace-resolved Vite 8 + React 19 consumer build', () => {
       resolve: {
         alias: [
           {
-            // Vite's postcss-import resolver skips Rollup plugin resolveId hooks, so map @bound CSS
+            // Vite's postcss-import resolver skips Rollup plugin resolveId hooks, so map @boundui CSS
             // specifiers through Node's real package.json exports resolver anchored at repo root.
-            find: /^@bound\/.+\.css$/,
+            find: /^@boundui\/.+\.css$/,
             replacement: '$&',
             customResolver(source) {
               return requireFromWorkspace.resolve(source);
@@ -763,7 +763,7 @@ describe('workspace-resolved Vite 8 + React 19 consumer build', () => {
   });
 });
 
-describe('multi-route Vite 8 tree-shaking across preserved @bound/ui modules', () => {
+describe('multi-route Vite 8 tree-shaking across preserved @boundui/ui modules', () => {
   let multiDir = '';
   let multiDistDir = '';
 
@@ -810,7 +810,7 @@ describe('multi-route Vite 8 tree-shaking across preserved @bound/ui modules', (
     fs.writeFileSync(
       path.join(multiDir, 'src', 'docs.tsx'),
       `import { createRoot } from 'react-dom/client';
-import { Button, ThemeProvider } from '@bound/ui';
+import { Button, ThemeProvider } from '@boundui/ui';
 
 createRoot(document.getElementById('root')!).render(
   <ThemeProvider>
@@ -835,7 +835,7 @@ import {
   Select,
   Slider,
   ThemeProvider,
-} from '@bound/ui';
+} from '@boundui/ui';
 
 const OPTIONS = [{ value: 'a', label: 'Alpha' }];
 
@@ -997,9 +997,9 @@ describe('CSS starter examples', () => {
     expect(hasLayerOrderStatement).toBe(true);
     expect(effectiveLayerOrder(root)).toEqual(EXPECTED_LAYER_ORDER);
     expect(hasAppLayerBlock).toBe(true);
-    expect(css).toContain('@bound/tokens/tokens.css');
-    expect(css).toContain('@bound/ui/base.css');
-    expect(css).toContain('@bound/ui/styles.css');
+    expect(css).toContain('@boundui/tokens/tokens.css');
+    expect(css).toContain('@boundui/ui/base.css');
+    expect(css).toContain('@boundui/ui/styles.css');
 
     const widthTokens: string[] = [];
     root.walkAtRules('media', (rule) => {
@@ -1025,9 +1025,9 @@ describe('CSS starter examples', () => {
 
     expect(layerOrders.length).toBeGreaterThanOrEqual(1);
     expect(layerOrders.some((params) => /\butilities\b/.test(params))).toBe(true);
-    expect(css).toContain('@bound/tokens/tokens.css');
-    expect(css).toContain('@bound/ui/base.css');
-    expect(css).toContain('@bound/ui/styles.css');
+    expect(css).toContain('@boundui/tokens/tokens.css');
+    expect(css).toContain('@boundui/ui/base.css');
+    expect(css).toContain('@boundui/ui/styles.css');
     for (const breakpoint of CANONICAL_BREAKPOINTS) {
       expect(css, `examples/tailwind-v4.css should include ${breakpoint}`).toContain(breakpoint);
     }

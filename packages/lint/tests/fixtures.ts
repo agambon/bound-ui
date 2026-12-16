@@ -1,4 +1,4 @@
-import { PROTECTED_TOKEN_NAMES, SCOPED_TOKEN_NAMES } from '@bound/tokens';
+import { PROTECTED_TOKEN_NAMES, SCOPED_TOKEN_NAMES } from '@boundui/tokens';
 import {
   createLintContext,
   type MinimalTokenManifest,
@@ -15,11 +15,11 @@ export const manifest: MinimalTokenManifest = {
 };
 
 export const componentMap = {
-  button: { component: 'Button', importPath: '@bound/ui' },
-  input: { component: 'Input', importPath: '@bound/ui' },
-  textarea: { component: 'Textarea', importPath: '@bound/ui' },
-  select: { component: 'Select', importPath: '@bound/ui' },
-  dialog: { component: 'Dialog', importPath: '@bound/ui' },
+  button: { component: 'Button', importPath: '@boundui/ui' },
+  input: { component: 'Input', importPath: '@boundui/ui' },
+  textarea: { component: 'Textarea', importPath: '@boundui/ui' },
+  select: { component: 'Select', importPath: '@boundui/ui' },
+  dialog: { component: 'Dialog', importPath: '@boundui/ui' },
 } as const;
 
 export const protectedTokenGlobs = ['packages/tokens/src/protected/**'];

@@ -6,7 +6,7 @@ export const buttonContract: ComponentContract = {
   id: 'button',
   displayName: 'Button',
   group: 'actions',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/button',
   backing: { kind: 'base-ui', entries: ['button'] },
   replaces: { element: 'button' },
@@ -17,7 +17,7 @@ export const buttonContract: ComponentContract = {
   whenNotToUse:
     'Do not use to go to another URL; render a link instead. For actions shown only as an icon, use IconButton.',
   compileTimeGuards: [
-    `variant accepts only ${union(BUTTON_VARIANTS)} from @bound/contracts/literals.`,
+    `variant accepts only ${union(BUTTON_VARIANTS)} from @boundui/contracts/literals.`,
     `size accepts only ${union(SIZES)}.`,
     'children is required, so a button without a visible label does not compile.',
     'onClick takes no event argument, which keeps DOM event handling inside the component.',
@@ -76,7 +76,7 @@ export const buttonContract: ComponentContract = {
       dontText: 'Disable the button without explaining why.',
     },
   ],
-  usageExample: `import { Button } from '@bound/ui';
+  usageExample: `import { Button } from '@boundui/ui';
 
 export function SaveBar({ saving, onSave }: { saving: boolean; onSave: () => void }) {
   return (

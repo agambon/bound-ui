@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Button, Drawer, Input, Select, Tabs, ToggleGroup, useToast } from '@bound/ui';
-import { isDensityMode, setDensity, useDensity, useResolvedTheme } from '@bound/ui/theme';
-import dtcgJson from '@bound/tokens/dtcg';
+import { Button, Drawer, Input, Select, Tabs, ToggleGroup, useToast } from '@boundui/ui';
+import { isDensityMode, setDensity, useDensity, useResolvedTheme } from '@boundui/ui/theme';
+import dtcgJson from '@boundui/tokens/dtcg';
 import { downloadTextFile } from '../lib/download';
 import { COMPACT_LAYOUT_QUERY } from '../lib/shell';
 import { DENSITY_OPTIONS } from '../lib/stage-controls';

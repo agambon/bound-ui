@@ -1,6 +1,6 @@
 import { useCallback, type ReactNode } from 'react';
 import { Toast } from '@base-ui/react/toast';
-import type { StatusTone } from '@bound/contracts/literals';
+import type { StatusTone } from '@boundui/contracts/literals';
 import { useBoundDirection } from '../../theme/direction';
 import { usePortalContainer } from '../../theme/portal-container';
 import { buttonClass } from '../button/Button';

@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { COMPONENT_IDS, THEME_META } from '@bound/contracts/literals';
+import { COMPONENT_IDS, THEME_META } from '@boundui/contracts/literals';
 import {
   CORE_ROUTES,
   THEMES,

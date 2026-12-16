@@ -9,7 +9,7 @@ Live workbench and docs: [boundui.com](https://boundui.com)
 ![Bound UI token workbench showing OKLCH swatches, contrast ledger, and token inspector](docs/workbench-preview.png)
 
 ```tsx
-import { Button, Dialog, Field, Input } from '@bound/ui';
+import { Button, Dialog, Field, Input } from '@boundui/ui';
 
 export const InviteTeammate = ({ onInvite }: { onInvite: () => void }) => (
   <Dialog title="Invite a teammate" trigger="Invite" triggerVariant="secondary">
@@ -40,8 +40,8 @@ Run `npm run test:e2e` after `npm run build` for Playwright across Chromium, Fir
 
 ## What is in the box
 
-- **39 locked React components (`@bound/ui`):** `29` built on Base UI 1.9.0 and `10` native HTML components with no `className` or `style` props, zero-JS CSS choreography, typed contracts, Markdown mirrors, and `10` documented exclusions in `EXCLUDED_PRIMITIVES`.
-- **Theming, RTL, and mobile ergonomics:** opt-in `@bound/ui/base.css`, pre-paint theme and motion bootstrapping across independent `data-theme`, `data-contrast`, `data-density`, and `data-motion` axes, scoped portal propagation, router `linkComponent` support, RTL mirroring, `44px` coarse touch targets, and `16px` mobile inputs.
+- **39 locked React components (`@boundui/ui`):** `29` built on Base UI 1.9.0 and `10` native HTML components with no `className` or `style` props, zero-JS CSS choreography, typed contracts, Markdown mirrors, and `10` documented exclusions in `EXCLUDED_PRIMITIVES`.
+- **Theming, RTL, and mobile ergonomics:** opt-in `@boundui/ui/base.css`, pre-paint theme and motion bootstrapping across independent `data-theme`, `data-contrast`, `data-density`, and `data-motion` axes, scoped portal propagation, router `linkComponent` support, RTL mirroring, `44px` coarse touch targets, and `16px` mobile inputs.
 - **191 OKLCH and motion tokens, 316 contrast pairs, and 8 motion proofs:** `153` protected tokens (including `19` motion tokens) and `38` customizable scoped tokens compiled by Style Dictionary 5 with automatic WCAG 2, APCA, sRGB gamut, and motion proof gates.
 - **15 lint rules and local AI tooling:** one browser-safe engine powers ESLint 10, Stylelint 18 (`13` CSS rules with safe token autofix), a legacy baseline ratchet, the local stdio MCP server, and the browser Code Checker.
 - **49 static pages:** Overview, OKLCH token workbench with Brand Accent Playground, `/motion/` studio, Code Checker, Component catalog and `39` component pages, dedicated `/demo/` workspace (demonstrating nine token-only example brands), `/benchmarks/` agent benchmark results, docs, privacy, 404, and machine-readable `/contracts/<id>.md`, `/llms.txt`, and `/agents.md`.
@@ -50,22 +50,22 @@ Run `npm run test:e2e` after `npm run build` for Playwright across Chromium, Fir
 
 ## Motion governance and `/motion/` workbench
 
-Bound UI governs motion at build time with zero runtime animation JS in `@bound/ui`:
+Bound UI governs motion at build time with zero runtime animation JS in `@boundui/ui`:
 
 - **Analytical CSS `linear()` springs:** `packages/tokens/src/protected/motion.tokens.json` defines `19` motion tokens, including `--bound-ease-spring` (`330ms`, `6.01%` overshoot) and `--bound-ease-spring-snappy` (`280ms`, `6.43%` overshoot), compiled with monotonic `cubic-bezier()` fallbacks and `bound.springDurationOf` build locks (solver specs live in [`DESIGN.md`](DESIGN.md)).
 - **Three motion modes:** `data-motion="full" | "reduced" | "none"` works globally (`bound-motion` and OS `prefers-reduced-motion: reduce`) and on scoped `<ThemeProvider motion="...">` subtrees, collapsing spatial travel and ambient loops in `reduced` while keeping a `100ms` overlay crossfade and calm `2000ms` spinner, or forcing strict `0ms` everywhere in `none`.
-- **Interactive `/motion/` workbench:** switch system presets (`Crisp`, `Snappy`, `Calm`, `Lively`, `Editorial`, `Expressive`, or `Too bouncy`), tune overlays, controls, panels, and loaders live on real portaled `@bound/ui` components, check guardrails with one-click fixes, and export a drop-in `motion.tokens.json` or CSS and JS/WAAPI configs.
-- **JS, WAAPI, and `motion/react` interop and linting:** `@bound/tokens/motion` exports spring/duration specs, `resolveMotionForElement(el)`, and `selectMotionTransition(spring, el)` for custom JS or velocity-preserving drag gestures, while ESLint and Stylelint enforce governed motion across CSS, Tailwind, WAAPI, `<motion.*>`, smooth scrolling, View Transitions, and SVG SMIL.
+- **Interactive `/motion/` workbench:** switch system presets (`Crisp`, `Snappy`, `Calm`, `Lively`, `Editorial`, `Expressive`, or `Too bouncy`), tune overlays, controls, panels, and loaders live on real portaled `@boundui/ui` components, check guardrails with one-click fixes, and export a drop-in `motion.tokens.json` or CSS and JS/WAAPI configs.
+- **JS, WAAPI, and `motion/react` interop and linting:** `@boundui/tokens/motion` exports spring/duration specs, `resolveMotionForElement(el)`, and `selectMotionTransition(spring, el)` for custom JS or velocity-preserving drag gestures, while ESLint and Stylelint enforce governed motion across CSS, Tailwind, WAAPI, `<motion.*>`, smooth scrolling, View Transitions, and SVG SMIL.
 
 ## Adopting in five minutes
 
-The `@bound/*` packages are private workspace packages inside this monorepo, designed to be forked and owned directly inside your product repository rather than installed as a black-box npm dependency:
+The `@boundui/*` packages are private workspace packages inside this monorepo, designed to be forked and owned directly inside your product repository rather than installed as a black-box npm dependency:
 
 1. **Fork or clone** this repository and install dependencies with `npm ci` (Node `22.23.4` or later).
 2. **Swap in your brand tokens:** preview your palette in the Brand Accent Playground on the [Tokens page](https://boundui.com/tokens/), download `brand-accent.json`, and apply it to the four protected semantic theme files with `node scripts/apply-brand-accent.mjs brand-accent.json` (or edit `packages/tokens/src/protected/` and `packages/tokens/src/scoped/` directly; see `ALLOW_PROTECTED_TOKEN_EDIT=1` below).
 3. **Rebuild and prove contrast and motion** with `npm run build`. Style Dictionary emits fresh CSS (with the unified 6-layer order prepended) and manifests, and fails automatically if any of the 316 contrast pairs falls below WCAG or APCA floors or any of the 8 motion proofs fails.
 4. **Update fork ownership and site identity:** update `.github/CODEOWNERS` to your team and set `PRODUCTION_HOST`, `author`, and `repoUrl` in `site.config.ts` if you deploy the docs site. Analytics (`PUBLIC_GA4_ID`), footer newsletter (`PUBLIC_NEWSLETTER_ENDPOINT`), and Cloudflare Web Analytics (`PUBLIC_CLOUDFLARE_INSIGHTS`) default to off so forks ship zero third-party tracking out of the box (copy `apps/web/.env.example` to gitignored `apps/web/.env.local` to opt in).
-5. **Wire CSS layers and pre-paint theming:** start from `examples/app.css` (or `examples/tailwind-v4.css`), import `@bound/ui/base.css` for Bound UI's base defaults, and inline `THEME_INIT_SCRIPT` from `@bound/ui/theme-script` paired with `@bound/ui/theme` color scheme, contrast, density, and motion hooks.
+5. **Wire CSS layers and pre-paint theming:** start from `examples/app.css` (or `examples/tailwind-v4.css`), import `@boundui/ui/base.css` for Bound UI's base defaults, and inline `THEME_INIT_SCRIPT` from `@boundui/ui/theme-script` paired with `@boundui/ui/theme` color scheme, contrast, density, and motion hooks.
 6. **Enable ESLint and Stylelint:** copy the ESLint and Stylelint starter configs from [`examples/`](examples/) beside `bound-guard.config.json` to enforce all `15` lint rules locally and in CI.
 7. **Connect AI tooling:** drop `examples/AGENTS.md` into your repository and point Cursor, Claude Code, or another MCP client at `packages/mcp/dist/bin.js`.
 8. **Connect your router (optional):** pass a `linkComponent` adapter to `ThemeProvider` so `Link`, `LinkButton`, `Breadcrumbs`, and `Pagination` use client-side navigation for relative routes while automatically rendering native anchors for `external`, `mailto:`, `tel:`, and `https://` URLs. In React Server Components frameworks such as Next.js App Router, define the adapter in a Client Component module (`'use client'`):
@@ -74,7 +74,7 @@ The `@bound/*` packages are private workspace packages inside this monorepo, des
 'use client';
 // app/providers.tsx
 import NextLink from 'next/link';
-import { ThemeProvider, type BoundLinkRenderProps } from '@bound/ui';
+import { ThemeProvider, type BoundLinkRenderProps } from '@boundui/ui';
 
 function AppLink({ href, className, children, ...rest }: BoundLinkRenderProps) {
   return (
@@ -91,17 +91,17 @@ export const Providers = ({ children }: { children: React.ReactNode }) => (
 
 ### Adopting into an existing repository
 
-You do not have to move your product into this Astro repository. `apps/web/` stays here as the live proof that `@bound/lint` governs a real frontend at `error` level, and as a ready-made internal docs portal if you want one. To adopt Bound UI inside an existing monorepo:
+You do not have to move your product into this Astro repository. `apps/web/` stays here as the live proof that `@boundui/lint` governs a real frontend at `error` level, and as a ready-made internal docs portal if you want one. To adopt Bound UI inside an existing monorepo:
 
-1. **Copy `packages/*` and `bound-guard.config.json`** into your existing repository's `workspaces` (or publish `@bound/tokens`, `@bound/contracts`, `@bound/ui`, `@bound/lint`, and `@bound/mcp` to your private registry) and drop `apps/web/`.
+1. **Copy `packages/*` and `bound-guard.config.json`** into your existing repository's `workspaces` (or publish `@boundui/tokens`, `@boundui/contracts`, `@boundui/ui`, `@boundui/lint`, and `@boundui/mcp` to your private registry) and drop `apps/web/`.
 2. **Swap neutrals, radii, and fonts alongside your accent:** beyond the Brand Accent Playground, neutral hue and warmth, corner radii, and font families live in `packages/tokens/src/protected/primitives.tokens.json`, and per-component radii live in `packages/tokens/src/scoped/components.tokens.json`. Export `tokens.dtcg.json` from `npm run build` to keep Figma Variables or Tokens Studio synced to the verified code source of truth.
-3. **Know the runtime vs. framework boundary:** `@bound/tokens` and `@bound/contracts` are framework-agnostic ESM and CSS packages, `@bound/ui` targets React 19, and Node `22.23.4+`, ESLint 10, Stylelint 18, and Astro 7 apply to this repository's lint and docs toolchain.
-4. **Use the governance layer without React:** Only `@bound/ui` and the JSX rules in `@bound/lint/eslint` require React 19. `@bound/tokens` (OKLCH CSS variables, contrast and motion proofs, W3C DTCG JSON, `@bound/tokens/motion` DOM helpers), `@bound/lint/stylelint` (all `13` PostCSS rules and autofix across `.css`, `.astro`, `.vue`, and `.svelte`), `THEME_INIT_SCRIPT`, `base.css`, and `@bound/mcp` token/CSS checks have zero React dependency. Astro sites can pair CSS governance with `@bound/ui` islands; Vue, Svelte, PHP, and vanilla HTML apps can drop `@bound/ui` and pair `@bound/tokens` + Stylelint with their own primitives.
-5. **Extend cleanly:** build one-off product layouts in `@layer bound.app` using `--bound-*` tokens (with parent flex/grid containers owning layout instead of `className` on primitives), and promote repeating patterns into `@bound/ui` with a matching contract in `packages/contracts/src/data/components/`. See `/docs/#governance-boundaries` for details.
+3. **Know the runtime vs. framework boundary:** `@boundui/tokens` and `@boundui/contracts` are framework-agnostic ESM and CSS packages, `@boundui/ui` targets React 19, and Node `22.23.4+`, ESLint 10, Stylelint 18, and Astro 7 apply to this repository's lint and docs toolchain.
+4. **Use the governance layer without React:** Only `@boundui/ui` and the JSX rules in `@boundui/lint/eslint` require React 19. `@boundui/tokens` (OKLCH CSS variables, contrast and motion proofs, W3C DTCG JSON, `@boundui/tokens/motion` DOM helpers), `@boundui/lint/stylelint` (all `13` PostCSS rules and autofix across `.css`, `.astro`, `.vue`, and `.svelte`), `THEME_INIT_SCRIPT`, `base.css`, and `@boundui/mcp` token/CSS checks have zero React dependency. Astro sites can pair CSS governance with `@boundui/ui` islands; Vue, Svelte, PHP, and vanilla HTML apps can drop `@boundui/ui` and pair `@boundui/tokens` + Stylelint with their own primitives.
+5. **Extend cleanly:** build one-off product layouts in `@layer bound.app` using `--bound-*` tokens (with parent flex/grid containers owning layout instead of `className` on primitives), and promote repeating patterns into `@boundui/ui` with a matching contract in `packages/contracts/src/data/components/`. See `/docs/#governance-boundaries` for details.
 
 ## Configuration
 
-`bound-guard.config.json` at the workspace root tells the lint plugins and the MCP server where everything is. `loadBoundGuardConfig` from `@bound/lint/config` validates it and turns it into plugin options; see [`examples/`](examples/) for ready ESLint and Stylelint configs.
+`bound-guard.config.json` at the workspace root tells the lint plugins and the MCP server where everything is. `loadBoundGuardConfig` from `@boundui/lint/config` validates it and turns it into plugin options; see [`examples/`](examples/) for ready ESLint and Stylelint configs.
 
 | Key                   | Purpose                                                                                                                                                                                                                  |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -119,7 +119,7 @@ Unknown keys fail validation, so a typo can never silently turn governance off.
 
 ## AI coding tools (MCP and AGENTS.md)
 
-`@bound/mcp` is a local MCP server: it talks JSON-RPC over stdio and opens no network ports. Inside this checkout, the root `.mcp.json` registers it, so tools that read a project `.mcp.json`, such as Claude Code, offer to start it after `npm run build`. On initialization, `BOUND_MCP_INSTRUCTIONS` guides assistants to look up component contracts, use semantic spacing roles, canonical breakpoints, and governed motion tokens, and validate snippets before presenting them.
+`@boundui/mcp` is a local MCP server: it talks JSON-RPC over stdio and opens no network ports. Inside this checkout, the root `.mcp.json` registers it, so tools that read a project `.mcp.json`, such as Claude Code, offer to start it after `npm run build`. On initialization, `BOUND_MCP_INSTRUCTIONS` guides assistants to look up component contracts, use semantic spacing roles, canonical breakpoints, and governed motion tokens, and validate snippets before presenting them.
 
 For a client configured elsewhere, use absolute paths. `--root` is a built Bound UI workspace containing `bound-guard.config.json` and the manifests it names:
 
@@ -147,7 +147,7 @@ On Windows, write the paths with forward slashes, such as `C:/projects/bound-ui/
 
 ## Agent evaluation benchmark
 
-A controlled three-setup benchmark across `16` enterprise B2B UI tasks (`48` generated screens on `claude-sonnet-5-5`, `--effort low`) compares plain React and CSS guidelines, pre-loaded Bound UI `tokens.css` plus written prose, and locked `@bound/ui` primitives with live `@bound/mcp` contracts and automated TypeScript/`@bound/lint` checks (`11/16` clean on the first try, `5/16` fixed in `1` automated pass). Full results and methodology are published at [boundui.com/benchmarks/](https://boundui.com/benchmarks/) and reproducible from [`benchmarks/agent-evals/`](benchmarks/agent-evals/README.md).
+A controlled three-setup benchmark across `16` enterprise B2B UI tasks (`48` generated screens on `claude-sonnet-5-5`, `--effort low`) compares plain React and CSS guidelines, pre-loaded Bound UI `tokens.css` plus written prose, and locked `@boundui/ui` primitives with live `@boundui/mcp` contracts and automated TypeScript/`@boundui/lint` checks (`11/16` clean on the first try, `5/16` fixed in `1` automated pass). Full results and methodology are published at [boundui.com/benchmarks/](https://boundui.com/benchmarks/) and reproducible from [`benchmarks/agent-evals/`](benchmarks/agent-evals/README.md).
 
 | Setup (16 B2B UI tasks each)                      | Rendered | General CSS bugs | All 15 lint rules | WCAG errors | Mobile `< 44px` taps | Avg lines (CSS) | Avg time |
 | ------------------------------------------------- | -------: | ---------------: | ----------------: | ----------: | -------------------: | --------------: | -------: |
@@ -159,10 +159,10 @@ A controlled three-setup benchmark across `16` enterprise B2B UI tasks (`48` gen
 
 Adopt incrementally without turning the design system into a human bottleneck:
 
-1. **Baseline first:** record existing legacy violations with `@bound/lint/baseline` so old files never block unrelated pull requests while new drift fails CI.
+1. **Baseline first:** record existing legacy violations with `@boundui/lint/baseline` so old files never block unrelated pull requests while new drift fails CI.
 2. **Enforce color and safe autofix before stricter rules:** turn on `bound/no-hardcoded-color` and `eslint --fix` / `stylelint --fix` first, then tighten spacing, motion, and RTL once your token set covers every screen.
-3. **Hold agents to the target bar early:** use `agentStrictConfig` and `requireBoundSuppressionReasonConfig` from `@bound/lint/eslint` (`examples/eslint.agent.config.example.mjs`) so AI-edited files meet `error`-level rules immediately and cannot silently drop unexplained `eslint-disable` comments.
-4. **Know the static-lint boundary:** static linting catches tokens, props, raw controls, and motion, but a hand-styled `<div>` card or `<span>` badge built from valid `--bound-*` tokens still passes lint and TypeScript. Point agents at `examples/patterns/` and add one pull-request review check: _"Does any new file duplicate a primitive in `@bound/ui`?"_ See [`/docs/#rollout`](https://boundui.com/docs/#rollout) for action trust tiers and waiver auditing.
+3. **Hold agents to the target bar early:** use `agentStrictConfig` and `requireBoundSuppressionReasonConfig` from `@boundui/lint/eslint` (`examples/eslint.agent.config.example.mjs`) so AI-edited files meet `error`-level rules immediately and cannot silently drop unexplained `eslint-disable` comments.
+4. **Know the static-lint boundary:** static linting catches tokens, props, raw controls, and motion, but a hand-styled `<div>` card or `<span>` badge built from valid `--bound-*` tokens still passes lint and TypeScript. Point agents at `examples/patterns/` and add one pull-request review check: _"Does any new file duplicate a primitive in `@boundui/ui`?"_ See [`/docs/#rollout`](https://boundui.com/docs/#rollout) for action trust tiers and waiver auditing.
 
 ## Example migration codemod
 
@@ -171,18 +171,18 @@ node scripts/codemods/migrate-v2.mjs src            # dry run: reports what woul
 node scripts/codemods/migrate-v2.mjs --write src    # applies the edits
 ```
 
-`scripts/codemods/migrate-v2.mjs` is a working AST migration template for rolling out breaking API changes in a fork. As its worked example, it renames `<Button intent>` to `<Button variant>` (`danger` becomes `destructive`) and turns `<Dialog confirmDestructive>` into `<AlertDialog>`, updating the `@bound/ui` import with range edits so quotes, comments, and formatting survive. It exits `0` when every rewrite applied, `2` when some call sites (including `.astro` files) need migrating by hand, and `1` for a usage error, a missing path, or a parse failure.
+`scripts/codemods/migrate-v2.mjs` is a working AST migration template for rolling out breaking API changes in a fork. As its worked example, it renames `<Button intent>` to `<Button variant>` (`danger` becomes `destructive`) and turns `<Dialog confirmDestructive>` into `<AlertDialog>`, updating the `@boundui/ui` import with range edits so quotes, comments, and formatting survive. It exits `0` when every rewrite applied, `2` when some call sites (including `.astro` files) need migrating by hand, and `1` for a usage error, a missing path, or a parse failure.
 
 ## Workspaces
 
-| Workspace            | Package            | Role                                                                                                                                                                                                                                                                            |
-| -------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/tokens`    | `@bound/tokens`    | 191 DTCG OKLCH and motion tokens (`153` protected including `19` motion tokens, `38` scoped), Style Dictionary 5 builds to layered and unlayered CSS, DTCG export, contrast- and motion-verified manifest (`8` motion proofs), and `@bound/tokens/motion` plus `/motion-solver` |
-| `packages/contracts` | `@bound/contracts` | Component contracts, dependency-free `/literals` (`CSS_LAYER_ORDER`, canonical `BREAKPOINTS`, `MOTION_MODES`), Zod `/schemas`, Markdown mirrors, and `llms.txt`                                                                                                                 |
-| `packages/ui`        | `@bound/ui`        | 39 locked components (`29` Base UI 1.9.0, `10` native HTML) with CSS Modules, tiered motion choreography with zero runtime animation JS, standalone `@bound/ui/base.css`, pre-paint theming and motion, RTL, touch ergonomics, and router links                                 |
-| `packages/lint`      | `@bound/lint`      | Shared 15-rule browser-safe core plus `/eslint`, `/stylelint` (`13` CSS rules, `5` with safe autofix), `/baseline`, and `/config` entry points                                                                                                                                  |
-| `packages/mcp`       | `@bound/mcp`       | Local stdio MCP server exposing component contracts, token manifest, canonical breakpoints, motion guardrails, and the 15-rule lint engine                                                                                                                                      |
-| `apps/web`           | `@bound/web`       | Static Astro 7 and React 19 workbench (`49` pages including `/motion/`, `/demo/`, and `/benchmarks/`) served with a generated hash-based Content Security Policy                                                                                                                |
+| Workspace            | Package              | Role                                                                                                                                                                                                                                                                              |
+| -------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/tokens`    | `@boundui/tokens`    | 191 DTCG OKLCH and motion tokens (`153` protected including `19` motion tokens, `38` scoped), Style Dictionary 5 builds to layered and unlayered CSS, DTCG export, contrast- and motion-verified manifest (`8` motion proofs), and `@boundui/tokens/motion` plus `/motion-solver` |
+| `packages/contracts` | `@boundui/contracts` | Component contracts, dependency-free `/literals` (`CSS_LAYER_ORDER`, canonical `BREAKPOINTS`, `MOTION_MODES`), Zod `/schemas`, Markdown mirrors, and `llms.txt`                                                                                                                   |
+| `packages/ui`        | `@boundui/ui`        | 39 locked components (`29` Base UI 1.9.0, `10` native HTML) with CSS Modules, tiered motion choreography with zero runtime animation JS, standalone `@boundui/ui/base.css`, pre-paint theming and motion, RTL, touch ergonomics, and router links                                 |
+| `packages/lint`      | `@boundui/lint`      | Shared 15-rule browser-safe core plus `/eslint`, `/stylelint` (`13` CSS rules, `5` with safe autofix), `/baseline`, and `/config` entry points                                                                                                                                    |
+| `packages/mcp`       | `@boundui/mcp`       | Local stdio MCP server exposing component contracts, token manifest, canonical breakpoints, motion guardrails, and the 15-rule lint engine                                                                                                                                        |
+| `apps/web`           | `@boundui/web`       | Static Astro 7 and React 19 workbench (`49` pages including `/motion/`, `/demo/`, and `/benchmarks/`) served with a generated hash-based Content Security Policy                                                                                                                  |
 
 ## Repository scripts
 

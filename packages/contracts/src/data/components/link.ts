@@ -6,7 +6,7 @@ export const linkContract: ComponentContract = {
   id: 'link',
   displayName: 'Link',
   group: 'actions',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: 'None (semantic anchor)',
   backing: { kind: 'native', element: 'a' },
   requiresLabel: false,
@@ -18,7 +18,7 @@ export const linkContract: ComponentContract = {
     'Do not use to trigger in-place state changes or submit forms; use Button. For link destinations that need button emphasis, use LinkButton.',
   compileTimeGuards: [
     'href is required, so an anchor without a real destination does not compile.',
-    `variant accepts only ${union(LINK_VARIANTS)} from @bound/contracts/literals.`,
+    `variant accepts only ${union(LINK_VARIANTS)} from @boundui/contracts/literals.`,
     `ariaCurrent accepts only 'page', preventing misspelled ARIA tokens.`,
     'children is required, so an unlabeled anchor does not compile.',
     'There is no className or style prop, so link colors and underlines stay tied to the design tokens.',
@@ -56,7 +56,7 @@ export const linkContract: ComponentContract = {
       dontText: 'Wrap Link inside another anchor or attach onClick handlers to fake navigation.',
     },
   ],
-  usageExample: `import { Link } from '@bound/ui';
+  usageExample: `import { Link } from '@boundui/ui';
 
 export function DocsNote() {
   return (

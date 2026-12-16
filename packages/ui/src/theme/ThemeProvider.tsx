@@ -7,7 +7,7 @@ import type {
   DensityMode,
   Direction,
   MotionMode,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import { ExplicitDirectionContext, useBoundDirection } from './direction';
 import { LinkComponentContext, useLinkComponent, type BoundLinkComponent } from './link-context';
 import { PortalContainerContext, usePortalContainer } from './portal-container';

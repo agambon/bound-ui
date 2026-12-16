@@ -1,6 +1,6 @@
 import { createContext, useContext, useSyncExternalStore } from 'react';
 import { useDirection } from '@base-ui/react/direction-provider';
-import type { Direction } from '@bound/contracts/literals';
+import type { Direction } from '@boundui/contracts/literals';
 
 /** Tracks an explicit `dir` prop set by an enclosing `ThemeProvider`. */
 export const ExplicitDirectionContext = createContext<Direction | undefined>(undefined);
@@ -45,7 +45,7 @@ export function useDocumentDirection(): Direction {
 }
 
 /**
- * Resolves the active reading direction for `@bound/ui` components:
+ * Resolves the active reading direction for `@boundui/ui` components:
  * explicit `ThemeProvider dir`, then an external Base UI `DirectionProvider direction="rtl"`,
  * then `<html dir="...">` via `useDocumentDirection()`.
  */

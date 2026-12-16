@@ -1,12 +1,12 @@
 ---
 import '../styles/layers.css';
-import '@bound/tokens/tokens.css';
-import '@bound/ui/base.css';
-import '@bound/ui/styles.css';
+import '@boundui/tokens/tokens.css';
+import '@boundui/ui/base.css';
+import '@boundui/ui/styles.css';
 import '../styles/reset.css';
 import '../styles/fonts.css';
 import '../styles/app.css';
-import { THEME_INIT_SCRIPT } from '@bound/ui/theme-script';
+import { THEME_INIT_SCRIPT } from '@boundui/ui/theme-script';
 import EmailEngage from '../components/static/EmailEngage.astro';
 import { GA4_ID } from '../lib/ga4';
 import { NEWSLETTER, SITE_CONFIG, absoluteUrl, websiteJsonLd } from '../lib/site';
@@ -53,7 +53,7 @@ const ogImageAlt =
   customOgImageAlt ??
   `${SITE_CONFIG.displayName} card with token, contrast pair, component, and lint rule counts beside five light theme color swatches`;
 // Browser chrome color per theme, matching the sticky top bar (--bound-surface-subtle) from the
-// token manifest at build time. @bound/ui/theme-script and @bound/ui/theme copy the painted
+// token manifest at build time. @boundui/ui/theme-script and @boundui/ui/theme copy the painted
 // theme's value from these data attributes into content.
 const chrome = findToken('--bound-surface-subtle')?.hexPreview;
 if (!chrome) throw new Error('--bound-surface-subtle has no hexPreview in the token manifest.');

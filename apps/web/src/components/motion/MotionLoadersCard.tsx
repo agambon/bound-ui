@@ -1,4 +1,4 @@
-import { Badge, Button, Card, Progress, Skeleton, Spinner } from '@bound/ui';
+import { Badge, Button, Card, Progress, Skeleton, Spinner } from '@boundui/ui';
 import type { XraySpecimen } from './motion-presets';
 import { MotionXrayBanner } from './MotionXrayBanner';
 import styles from './MotionComponentBench.module.css';

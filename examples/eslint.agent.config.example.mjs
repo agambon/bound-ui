@@ -2,8 +2,8 @@
 // Escalates 'warn' rules from bound-guard.config.json to 'error' while keeping explicit 'off'
 // opt-outs, and blocks unexplained eslint-disable comments targeting bound/* rules.
 import tseslint from 'typescript-eslint';
-import { loadBoundGuardConfig } from '@bound/lint/config';
-import { agentStrictConfig, requireBoundSuppressionReasonConfig } from '@bound/lint/eslint';
+import { loadBoundGuardConfig } from '@boundui/lint/config';
+import { agentStrictConfig, requireBoundSuppressionReasonConfig } from '@boundui/lint/eslint';
 
 const { config, eslintOptions } = loadBoundGuardConfig(import.meta.dirname);
 

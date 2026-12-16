@@ -15,7 +15,7 @@ export const ARM_META: Readonly<Record<ArmKey, { label: string; detail: string }
   'bound-governed': {
     label: '3. Bound UI + local docs + auto-check',
     detail:
-      'Locked @bound/ui components, local @bound/mcp docs server, and up to 1 automatic TypeScript/lint fix',
+      'Locked @boundui/ui components, local @boundui/mcp docs server, and up to 1 automatic TypeScript/lint fix',
   },
 };
 
@@ -67,7 +67,7 @@ export const RULE_LABELS: Readonly<Record<string, string>> = {
   'bound/no-off-scale-spacing': 'Custom pixel sizes outside the spacing scale',
   'bound/no-arbitrary-motion': 'Unlisted animation durations or easings',
   'bound/no-off-scale-font-weight': 'Raw font-weight numbers instead of tokens',
-  'bound/no-raw-html-controls': 'Raw HTML buttons, inputs, or tables instead of @bound/ui',
+  'bound/no-raw-html-controls': 'Raw HTML buttons, inputs, or tables instead of @boundui/ui',
   'bound/require-reduced-motion': 'Animations that ignore prefers-reduced-motion',
   'bound/no-arbitrary-z-index': 'Arbitrary z-index numbers outside the layering scale',
   'bound/no-arbitrary-breakpoint': 'One-off media query widths outside the 4 breakpoints',
@@ -101,6 +101,6 @@ export const PASS1_MISTAKES: Readonly<Record<string, { headline: string; detail:
   'feature-flag-rollout': {
     headline: 'wrote raw font-weight: 600 in CSS (1 lint error)',
     detail:
-      'Compiled cleanly with zero TypeScript errors, but wrote font-weight: 600 directly in the CSS module instead of var(--bound-weight-semibold). @bound/lint caught the line and the repair pass replaced it with the token.',
+      'Compiled cleanly with zero TypeScript errors, but wrote font-weight: 600 directly in the CSS module instead of var(--bound-weight-semibold). @boundui/lint caught the line and the repair pass replaced it with the token.',
   },
 };

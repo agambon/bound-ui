@@ -1,4 +1,4 @@
-import type { LintDiagnostic } from '@bound/contracts/literals';
+import type { LintDiagnostic } from '@boundui/contracts/literals';
 
 // Message contract between the /checker/ page and checker.worker.ts.
 export type CheckSyntax = 'tsx' | 'css';

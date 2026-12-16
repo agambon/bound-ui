@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { Button, Field, Input } from '@bound/ui';
+import { Button, Field, Input } from '@boundui/ui';
 import { NAV_ROUTES, type NewsletterConfig, type ShellData } from '../lib/shell';
 import { trackEvent } from '../lib/track-event';
 import { BrandMark } from './BrandMark';

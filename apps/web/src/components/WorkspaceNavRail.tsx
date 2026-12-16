@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { Avatar, Badge, Button, Card, ThemeProvider } from '@bound/ui';
-import type { ThemeMode } from '@bound/tokens';
-import type { ColorScheme, ContrastMode } from '@bound/contracts/literals';
+import { Avatar, Badge, Button, Card, ThemeProvider } from '@boundui/ui';
+import type { ThemeMode } from '@boundui/tokens';
+import type { ColorScheme, ContrastMode } from '@boundui/contracts/literals';
 import type { IconName } from '../lib/icon-names';
 import { Icon } from './Icon';
 import {

@@ -1,4 +1,4 @@
-import { BREAKPOINT_NAMES } from '@bound/contracts/literals';
+import { BREAKPOINT_NAMES } from '@boundui/contracts/literals';
 import {
   findArbitraryMediaWidths,
   isCanonicalRemBreakpoint,

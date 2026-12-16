@@ -4,7 +4,7 @@ import {
   FIXABLE_STYLELINT_RULE_IDS,
   LINT_RULE_IDS,
   STYLELINT_RULE_IDS,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import WorkbenchLayout from '../layouts/WorkbenchLayout.astro';
 import CheckerRoute from '../islands/CheckerRoute';
 import { CHECKER_PRESETS } from '../data/checker-presets';
@@ -38,7 +38,7 @@ const fixableCssSet = new Set<string>(FIXABLE_STYLELINT_RULE_IDS);
       <div class="checker-rules-head">
         <h2 id="checker-rules-heading">All {LINT_RULE_IDS.length} rules checked locally</h2>
         <p class="checker-rules-lead">
-          The checker runs the same <code>@bound/lint</code> engine used by ESLint (all{' '}
+          The checker runs the same <code>@boundui/lint</code> engine used by ESLint (all{' '}
           {LINT_RULE_IDS.length} rules) and Stylelint ({STYLELINT_RULE_IDS.length} CSS rules,{' '}
           {FIXABLE_STYLELINT_RULE_IDS.length} auto-fixable).{' '}
           <a href="/docs/#linting">Read the full rule reference</a>.

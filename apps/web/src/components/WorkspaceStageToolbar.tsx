@@ -1,4 +1,4 @@
-import { Button, ToggleGroup, type ToggleGroupOption } from '@bound/ui';
+import { Button, ToggleGroup, type ToggleGroupOption } from '@boundui/ui';
 import {
   DENSITY_MODES,
   DIRECTIONS,
@@ -6,7 +6,7 @@ import {
   type DensityMode,
   type Direction,
   type MotionMode,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import { DENSITY_OPTIONS, DIRECTION_OPTIONS, MOTION_OPTIONS } from '../lib/stage-controls';
 import { pick } from './specimens/options';
 import {

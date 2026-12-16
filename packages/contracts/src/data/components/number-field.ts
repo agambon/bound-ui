@@ -5,7 +5,7 @@ export const numberFieldContract: ComponentContract = {
   id: 'number-field',
   displayName: 'NumberField',
   group: 'form-controls',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/number-field',
   backing: { kind: 'base-ui', entries: ['number-field'] },
   requiresLabel: true,
@@ -78,7 +78,7 @@ export const numberFieldContract: ComponentContract = {
       dontText: 'Use NumberField for numeric strings with leading zeros such as ZIP codes.',
     },
   ],
-  usageExample: `import { NumberField } from '@bound/ui';
+  usageExample: `import { NumberField } from '@boundui/ui';
 
 export function SeatCount({
   seats,

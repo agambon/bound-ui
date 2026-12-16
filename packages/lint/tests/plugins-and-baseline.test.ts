@@ -6,7 +6,7 @@ import { Linter } from 'eslint';
 import stylelint from 'stylelint';
 import tseslint from 'typescript-eslint';
 import { describe, expect, it } from 'vitest';
-import { LINT_RULE_IDS } from '@bound/contracts/literals';
+import { LINT_RULE_IDS } from '@boundui/contracts/literals';
 import { loadBoundGuardConfig } from '../src/config/index.js';
 import { resolveRepoRelative } from '../src/repo-path.js';
 import {
@@ -166,7 +166,7 @@ const sortComparable = (list: Comparable[]) =>
 
 describe('ESLint 10 plugin', () => {
   it('exposes a flat config plugin with all 15 JS rules', () => {
-    expect(boundEslintPlugin.meta?.name).toBe('@bound/lint');
+    expect(boundEslintPlugin.meta?.name).toBe('@boundui/lint');
     expect(Object.keys(createBoundEslintPlugin().rules ?? {}).sort()).toEqual([
       'no-arbitrary-breakpoint',
       'no-arbitrary-motion',
@@ -186,7 +186,7 @@ describe('ESLint 10 plugin', () => {
     ]);
   });
 
-  it('reports protected token overrides in inline styles, as @bound/lint/core does', () => {
+  it('reports protected token overrides in inline styles, as @boundui/lint/core does', () => {
     const source =
       "export const A = () => <div style={{ '--bound-action-primary-bg': '#f00' }} />;";
     const filename = 'apps/web/src/A.tsx';
@@ -194,7 +194,7 @@ describe('ESLint 10 plugin', () => {
     const expected = lintTsx(source, context, { filePath: filename });
     expect(expected.map((d) => d.ruleId)).toEqual(['bound/no-protected-token-override']);
     expect(eslintDiagnostics(messages)).toEqual(expected.map(comparable));
-    expect(messages[0]?.ruleId).toBe('@bound/lint/no-protected-token-override');
+    expect(messages[0]?.ruleId).toBe('@boundui/lint/no-protected-token-override');
   });
 
   it('walks each file once no matter how many of its rules are enabled', () => {
@@ -273,10 +273,10 @@ describe('ESLint 10 plugin', () => {
       ].join('\n'),
     );
     expect(report.messages.map((m) => m.ruleId).sort()).toEqual([
-      '@bound/lint/no-hardcoded-color',
-      '@bound/lint/no-inline-style-drift',
-      '@bound/lint/no-protected-token-override',
-      '@bound/lint/no-raw-html-controls',
+      '@boundui/lint/no-hardcoded-color',
+      '@boundui/lint/no-inline-style-drift',
+      '@boundui/lint/no-protected-token-override',
+      '@boundui/lint/no-raw-html-controls',
     ]);
   });
 
@@ -354,7 +354,7 @@ describe('ESLint 10 plugin', () => {
       "import { Button } from '@base-ui/react';",
       "import { Dialog } from '@base-ui/react/dialog';",
       "import { x } from '@base-ui/react/internals/foo';",
-      "import { Button as BoundButton } from '@bound/ui';",
+      "import { Button as BoundButton } from '@boundui/ui';",
       'export const ok = [Button, Dialog, x, BoundButton];',
     ].join('\n');
     const importMessages = new Linter().verify(
@@ -368,7 +368,7 @@ describe('ESLint 10 plugin', () => {
       'no-restricted-imports',
     ]);
     for (const msg of importMessages) {
-      expect(msg.message).toContain('@bound/ui');
+      expect(msg.message).toContain('@boundui/ui');
       expect(msg.message).toContain('list_components');
     }
 
@@ -429,7 +429,7 @@ describe('ESLint 10 plugin', () => {
       expect.stringContaining('<Fieldset>'),
       expect.stringContaining('<Collapsible>'),
       expect.stringContaining('<Separator>'),
-      expect.stringContaining('<Progress> from "@bound/ui" with its required label'),
+      expect.stringContaining('<Progress> from "@boundui/ui" with its required label'),
       expect.stringContaining('<Table>'),
     ]);
   });
@@ -568,7 +568,7 @@ describe('ESLint 10 plugin', () => {
       },
       {
         ruleId: 'bound/no-raw-html-controls',
-        message: 'Use <Button> from "@bound/ui" instead of a raw <button> element.',
+        message: 'Use <Button> from "@boundui/ui" instead of a raw <button> element.',
         line: 7,
         column: 4,
         endLine: 7,
@@ -624,7 +624,7 @@ describe('ESLint 10 plugin', () => {
         files: ['**/*.tsx'],
         languageOptions: { parser: tseslint.parser },
         plugins: { [BOUND_ESLINT_PLUGIN_NAME]: boundEslintPlugin },
-        rules: { '@bound/lint/no-unknown-token': 'error' },
+        rules: { '@boundui/lint/no-unknown-token': 'error' },
       },
     ];
     expect(() => new Linter().verify('const a = 1;', config, { filename: 'a.tsx' })).toThrow(
@@ -644,7 +644,7 @@ describe('ESLint 10 plugin', () => {
         files: ['**/*.tsx'],
         languageOptions: { parser: tseslint.parser },
         plugins: { [BOUND_ESLINT_PLUGIN_NAME]: boundEslintPlugin },
-        rules: { '@bound/lint/no-unknown-token': ['error', validOptions] },
+        rules: { '@boundui/lint/no-unknown-token': ['error', validOptions] },
       },
     ];
     expect(new Linter().verify('const a = 1;', validConfig, { filename: 'a.tsx' })).toEqual([]);
@@ -660,7 +660,7 @@ describe('ESLint 10 plugin', () => {
         files: ['**/*.tsx'],
         languageOptions: { parser: tseslint.parser },
         plugins: { [BOUND_ESLINT_PLUGIN_NAME]: boundEslintPlugin },
-        rules: { '@bound/lint/no-unknown-token': ['error', invalidOptions] },
+        rules: { '@boundui/lint/no-unknown-token': ['error', invalidOptions] },
       },
     ];
     expect(() => new Linter().verify('const a = 1;', invalidConfig, { filename: 'a.tsx' })).toThrow(

@@ -9,13 +9,13 @@ import {
   Switch,
   Textarea,
   ToggleGroup,
-} from '@bound/ui';
+} from '@boundui/ui';
 import {
   SIZES,
   TOGGLE_CONTROL_LAYOUTS,
   type ControlSize,
   type ToggleControlLayout,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import { options, pick } from './options';
 import { Controls, Readout, Stage } from './Stage';
 import styles from './Specimens.module.css';

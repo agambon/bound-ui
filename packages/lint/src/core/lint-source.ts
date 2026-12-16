@@ -111,7 +111,7 @@ export function resolveSyntax(options: LintSourceOptions | undefined): LintSynta
           : undefined);
   if (syntax === 'astro') {
     throw new Error(
-      'Astro sources are linted by the @bound/lint ESLint and Stylelint plugins; lintSource accepts tsx and css.',
+      'Astro sources are linted by the @boundui/lint ESLint and Stylelint plugins; lintSource accepts tsx and css.',
     );
   }
   if (syntax === undefined) {

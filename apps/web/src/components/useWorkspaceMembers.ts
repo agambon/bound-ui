@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useToast, type MenuItem } from '@bound/ui';
-import type { StatusTone } from '@bound/contracts/literals';
+import { useToast, type MenuItem } from '@boundui/ui';
+import type { StatusTone } from '@boundui/contracts/literals';
 import {
   INITIAL_MEMBERS,
   ROLE_LABELS,

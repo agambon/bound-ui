@@ -11,7 +11,7 @@ import {
   Switch,
   ToggleGroup,
   useToast,
-} from '@bound/ui';
+} from '@boundui/ui';
 import {
   CARD_PADDINGS,
   CARD_SURFACES,
@@ -28,7 +28,7 @@ import {
   type SkeletonLines,
   type SkeletonShape,
   type SkeletonWidth,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import { Icon } from '../Icon';
 import { MANIFEST, TOKENS } from '../../lib/tokens';
 import { options, pick } from './options';

@@ -13,9 +13,9 @@ import {
   ToggleGroup,
   Tooltip,
   useToast,
-} from '@bound/ui';
-import type { MotionMode } from '@bound/tokens';
-import { BOUND_MOTION_DURATIONS, type SpringSolution } from '@bound/tokens/motion';
+} from '@boundui/ui';
+import type { MotionMode } from '@boundui/tokens';
+import { BOUND_MOTION_DURATIONS, type SpringSolution } from '@boundui/tokens/motion';
 import { Icon } from '../Icon';
 import {
   XRAY_SPECIMENS_BY_TIER,

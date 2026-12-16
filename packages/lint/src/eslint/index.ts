@@ -1,7 +1,11 @@
 import fs from 'node:fs';
 import process from 'node:process';
 import type { ESLint, Linter, Rule } from 'eslint';
-import type { LintRuleId, LintRuleLevel } from '@bound/contracts/literals';
+import {
+  GOVERNED_PACKAGES,
+  type LintRuleId,
+  type LintRuleLevel,
+} from '@boundui/contracts/literals';
 import { auditBoundSuppressionComment } from '../baseline/suppressions.js';
 import {
   BOUND_LINT_RULE_OPTIONS_SCHEMA,
@@ -15,7 +19,7 @@ import {
 } from '../core/index.js';
 import { resolveRepoRelative } from '../repo-path.js';
 
-export const BOUND_ESLINT_PLUGIN_NAME = '@bound/lint' as const;
+export const BOUND_ESLINT_PLUGIN_NAME = GOVERNED_PACKAGES.lint;
 
 /** Namespace used by `configs.recommended` and the key it reads under `settings`. */
 export const BOUND_ESLINT_NAMESPACE = 'bound' as const;
@@ -94,7 +98,7 @@ function readPackageVersion(): string {
   const data: unknown = JSON.parse(text);
   const version =
     typeof data === 'object' && data !== null && 'version' in data ? data.version : undefined;
-  if (typeof version !== 'string') throw new Error('@bound/lint package.json has no version.');
+  if (typeof version !== 'string') throw new Error('@boundui/lint package.json has no version.');
   return version;
 }
 
@@ -188,8 +192,7 @@ function createRule(name: BoundEslintRuleName): Rule.RuleModule {
   };
 }
 
-const BASE_UI_IMPORT_RESTRICTION_MESSAGE =
-  'Import governed components from "@bound/ui" instead of "@base-ui/react". Call the @bound/mcp list_components tool to inspect wrapped components and documented excluded primitives.';
+const BASE_UI_IMPORT_RESTRICTION_MESSAGE = `Import governed components from "${GOVERNED_PACKAGES.ui}" instead of "@base-ui/react". Call the ${GOVERNED_PACKAGES.mcp} list_components tool to inspect wrapped components and documented excluded primitives.`;
 
 /** Composable `no-restricted-imports` path entries banning direct `@base-ui/react` root imports. */
 export const BASE_UI_IMPORT_RESTRICTION_PATHS = [

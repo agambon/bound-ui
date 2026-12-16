@@ -1,4 +1,5 @@
-import contractsJson from '@bound/contracts/contracts.json' with { type: 'json' };
+import contractsJson from '@boundui/contracts/contracts.json' with { type: 'json' };
+import { GOVERNED_UI_PACKAGE } from '@boundui/contracts/literals';
 import { messages } from './findings.js';
 import type { ComponentReplacement } from './index.js';
 import {
@@ -95,8 +96,8 @@ export const UNGOVERNED_INPUT_TYPES: ReadonlySet<string> = new Set([
 /** Input types that act as buttons and map to Button (never auto-renamed since value becomes children). */
 const BUTTON_INPUT_TYPES: ReadonlySet<string> = new Set(['submit', 'reset', 'button']);
 
-/** Tag renames below mirror the public @bound/ui prop interfaces, so they apply to it only. */
-const GOVERNED_IMPORT_PATH = '@bound/ui';
+/** Tag renames below mirror the public @boundui/ui prop interfaces, so they apply to it only. */
+const GOVERNED_IMPORT_PATH = GOVERNED_UI_PACKAGE;
 
 /** Decides whether one JSX attribute value (undefined for a bare attribute) is accepted. */
 type AttributeCheck = (value: AstNode | undefined) => boolean;
@@ -123,7 +124,7 @@ const zeroArgumentFunction: AttributeCheck = (value) => {
  * rename happens only when the element has content (Button requires children) and every
  * attribute is listed here; anything else (className, id, style, aria-*, data-*, spreads,
  * event handlers with parameters) is reported without an edit, because the renamed
- * element would not type check against the public @bound/ui prop interfaces.
+ * element would not type check against the public @boundui/ui prop interfaces.
  *
  * Input and Textarea are absent on purpose: both require a `label` prop that no native
  * attribute supplies, so raw `<input>` and `<textarea>` are reported without a rename.
@@ -154,19 +155,43 @@ export function checkRawControl(run: RunState, element: AstNode): void {
 
   let target: ComponentReplacement = mapped;
   let label = displayTag;
+  const mappedIsGoverned = mapped.importPath === GOVERNED_IMPORT_PATH;
   if (tag === 'input') {
     const type = staticAttributeText(opening, 'type')?.trim().toLowerCase();
     if (type !== undefined && UNGOVERNED_INPUT_TYPES.has(type)) return;
-    const typedComponent = type === undefined ? undefined : INPUT_TYPE_COMPONENTS.get(type);
-    if (typedComponent !== undefined) {
-      target = { component: typedComponent, importPath: mapped.importPath };
+    const explicitTypeKey = type === undefined ? undefined : `input[type="${type}"]`;
+    const explicitTypeMapped =
+      explicitTypeKey !== undefined && Object.hasOwn(context.componentMap, explicitTypeKey)
+        ? context.componentMap[explicitTypeKey]
+        : undefined;
+    if (explicitTypeMapped) {
+      target = explicitTypeMapped;
       label = `${displayTag} type="${type}"`;
-    } else if (type !== undefined && BUTTON_INPUT_TYPES.has(type)) {
-      target = context.componentMap['button'] ?? {
-        component: 'Button',
-        importPath: mapped.importPath,
-      };
+    } else if (mappedIsGoverned) {
+      const typedComponent = type === undefined ? undefined : INPUT_TYPE_COMPONENTS.get(type);
+      if (typedComponent !== undefined) {
+        target = { component: typedComponent, importPath: mapped.importPath };
+        label = `${displayTag} type="${type}"`;
+      } else if (type !== undefined && BUTTON_INPUT_TYPES.has(type)) {
+        target = context.componentMap['button'] ?? {
+          component: 'Button',
+          importPath: mapped.importPath,
+        };
+        label = `${displayTag} type="${type}"`;
+      }
+    } else if (
+      type !== undefined &&
+      (INPUT_TYPE_COMPONENTS.has(type) || BUTTON_INPUT_TYPES.has(type))
+    ) {
       label = `${displayTag} type="${type}"`;
+      collector.add(
+        'bound/no-raw-html-controls',
+        `Avoid raw <${label}>; map 'input[type="${type}"]' in componentMap to your custom replacement component.`,
+        startOf(nameNode),
+        endOf(nameNode),
+        { edits: [] },
+      );
+      return;
     }
   }
 

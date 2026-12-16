@@ -6,7 +6,7 @@ export const progressContract: ComponentContract = {
   id: 'progress',
   displayName: 'Progress',
   group: 'feedback',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/progress',
   backing: { kind: 'base-ui', entries: ['progress'] },
   replaces: { element: 'progress' },
@@ -57,7 +57,7 @@ export const progressContract: ComponentContract = {
         'Rely on tone color alone to communicate an error or warning; pair with text or Alert.',
     },
   ],
-  usageExample: `import { Progress } from '@bound/ui';
+  usageExample: `import { Progress } from '@boundui/ui';
 
 export function UploadProgress({ percent }: { percent: number | null }) {
   return (

@@ -9,7 +9,7 @@ import {
   useTable,
   type SortingState,
 } from '@tanstack/react-table';
-import { Badge, Button, Table } from '@bound/ui';
+import { Badge, Button, Table } from '@boundui/ui';
 import { formatLc, formatRatio, type ContrastGrade } from '../../lib/tokens';
 import { Icon } from '../Icon';
 import type { LedgerRow } from './ledger-model';

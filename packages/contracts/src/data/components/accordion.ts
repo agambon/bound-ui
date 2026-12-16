@@ -6,7 +6,7 @@ export const accordionContract: ComponentContract = {
   id: 'accordion',
   displayName: 'Accordion',
   group: 'navigation',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/accordion',
   backing: { kind: 'base-ui', entries: ['accordion'] },
   requiresLabel: false,
@@ -70,7 +70,7 @@ export const accordionContract: ComponentContract = {
         'Nest interactive checkboxes or buttons inside an Accordion trigger button, or duplicate steps into separate Checkbox and Accordion lists.',
     },
   ],
-  usageExample: `import { Accordion } from '@bound/ui';
+  usageExample: `import { Accordion } from '@boundui/ui';
 
 export function GovernanceFaq() {
   return (

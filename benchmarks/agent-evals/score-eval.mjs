@@ -5,8 +5,8 @@ import { spawnSync } from 'node:child_process';
 import { createServer } from 'vite';
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
-import { contextFromRuleOptions, lintCss, lintTsx } from '@bound/lint/core';
-import { loadBoundGuardConfig } from '@bound/lint/config';
+import { contextFromRuleOptions, lintCss, lintTsx } from '@boundui/lint/core';
+import { loadBoundGuardConfig } from '@boundui/lint/config';
 import { EVAL_TASKS } from './tasks.mjs';
 
 const BENCH_DIR = import.meta.dirname;
@@ -473,17 +473,17 @@ async function main() {
       baseline: {
         label: 'Tokens + prose guidelines',
         description:
-          'Plain React 19 + CSS Modules with Bound UI tokens.css pre-loaded and a complete written token and a11y guide (no @bound/ui, no MCP, no lint loop).',
+          'Plain React 19 + CSS Modules with Bound UI tokens.css pre-loaded and a complete written token and a11y guide (no @boundui/ui, no MCP, no lint loop).',
       },
       'bound-pass1': {
         label: 'Bound UI + MCP (Pass 1)',
         description:
-          'Locked @bound/ui primitives + live read-only @bound/mcp contract queries on first generation pass (before lint or TS repairs).',
+          'Locked @boundui/ui primitives + live read-only @boundui/mcp contract queries on first generation pass (before lint or TS repairs).',
       },
       'bound-governed': {
         label: 'Bound UI + MCP + Lint gate',
         description:
-          'Full governed loop: @bound/ui + @bound/mcp + up to 2 automated TypeScript and @bound/lint repair passes.',
+          'Full governed loop: @boundui/ui + @boundui/mcp + up to 2 automated TypeScript and @boundui/lint repair passes.',
       },
     },
     summary,

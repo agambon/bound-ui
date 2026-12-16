@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { LinkVariant } from '@bound/contracts/literals';
+import type { LinkVariant } from '@boundui/contracts/literals';
 import { BoundAnchor } from '../../theme/link-context';
 import { cx } from '../shared/cx';
 import { StrokeGlyph } from '../shared/icons';

@@ -1,4 +1,4 @@
-import type { TokenName } from '@bound/tokens';
+import type { TokenName } from '@boundui/tokens';
 import {
   BOUND_MOTION_DURATIONS,
   BOUND_MOTION_SPRINGS,
@@ -6,8 +6,8 @@ import {
   type NumericGridRange,
   type SpringGridBounds,
   type SpringParams,
-} from '@bound/tokens/motion';
-import rawMotionSource from '@bound/tokens/motion-source';
+} from '@boundui/tokens/motion';
+import rawMotionSource from '@boundui/tokens/motion-source';
 
 export type SliderRange = NumericGridRange;
 

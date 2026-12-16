@@ -15,7 +15,7 @@ export const fieldContract: ComponentContract = {
   id: 'field',
   displayName: 'Field',
   group: 'form-controls',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/field',
   backing: { kind: 'base-ui', entries: ['field'] },
   requiresLabel: false,
@@ -55,7 +55,7 @@ export const fieldContract: ComponentContract = {
       dontText: 'Use placeholder text as the only description of the expected format.',
     },
   ],
-  usageExample: `import { Field, Input } from '@bound/ui';
+  usageExample: `import { Field, Input } from '@boundui/ui';
 
 export function EmailField({ value, error, onChange }: {
   value: string;

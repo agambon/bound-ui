@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Alert, Badge, Button, Card, Input, Menu, Skeleton, Table, ToggleGroup } from '@bound/ui';
+import { Alert, Badge, Button, Card, Input, Menu, Skeleton, Table, ToggleGroup } from '@boundui/ui';
 import styles from './patterns.module.css';
 
 export type OrderStatus = 'paid' | 'pending' | 'failed';

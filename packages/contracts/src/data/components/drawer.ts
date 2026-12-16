@@ -15,7 +15,7 @@ export const drawerContract: ComponentContract = {
   id: 'drawer',
   displayName: 'Drawer',
   group: 'overlays',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/drawer',
   backing: { kind: 'base-ui', entries: ['drawer'] },
   requiresLabel: false,
@@ -54,7 +54,7 @@ export const drawerContract: ComponentContract = {
       dontText: 'Navigate away from the page to close a drawer.',
     },
   ],
-  usageExample: `import { Drawer } from '@bound/ui';
+  usageExample: `import { Drawer } from '@boundui/ui';
 
 export function TokenDetail({ name, open, onOpenChange }: {
   name: string;

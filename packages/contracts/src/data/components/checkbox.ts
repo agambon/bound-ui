@@ -6,7 +6,7 @@ export const checkboxContract: ComponentContract = {
   id: 'checkbox',
   displayName: 'Checkbox',
   group: 'form-controls',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/checkbox',
   backing: { kind: 'base-ui', entries: ['checkbox'] },
   replaces: { element: 'input', inputTypes: ['checkbox'] },
@@ -53,7 +53,7 @@ export const checkboxContract: ComponentContract = {
         'Nest interactive checkboxes inside a disclosure trigger button or split steps across duplicate Checkbox and Accordion lists.',
     },
   ],
-  usageExample: `import { Checkbox } from '@bound/ui';
+  usageExample: `import { Checkbox } from '@boundui/ui';
 
 export function TermsConsent({ accepted, onChange }: {
   accepted: boolean;

@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { Alert, Badge, Button, IconButton, Switch, Table, ToggleGroup, useToast } from '@bound/ui';
+import {
+  Alert,
+  Badge,
+  Button,
+  IconButton,
+  Switch,
+  Table,
+  ToggleGroup,
+  useToast,
+} from '@boundui/ui';
 import {
   BUTTON_VARIANTS,
   ICON_BUTTON_VARIANTS,
@@ -9,7 +18,7 @@ import {
   type ControlSize,
   type IconButtonVariant,
   type StatusTone,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import { Icon } from '../Icon';
 import { options, pick } from './options';
 import { Controls, Stage } from './Stage';

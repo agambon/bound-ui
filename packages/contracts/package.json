@@ -1,5 +1,5 @@
 {
-  "name": "@bound/contracts",
+  "name": "@boundui/contracts",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -28,7 +28,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@bound/tokens": "*",
+    "@boundui/tokens": "*",
     "zod": "4.6.7"
   }
 }

@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
-import { Button } from '@bound/ui';
-import { BREAKPOINT_NAMES, BREAKPOINT_REM_VALUES, BREAKPOINTS } from '@bound/contracts/literals';
+import { Button } from '@boundui/ui';
+import { BREAKPOINT_NAMES, BREAKPOINT_REM_VALUES, BREAKPOINTS } from '@boundui/contracts/literals';
 import { findToken, resolveTokenValue } from '../../lib/tokens';
 import { Icon } from '../Icon';
 import { BrandAccentPlayground } from './BrandAccentPlayground';
@@ -110,9 +110,9 @@ export function FoundationsBand({ selected, onSelect }: FoundationsBandProps) {
             Typography, spacing roles, breakpoints, and motion
           </h2>
           <p className={styles.sectionText}>
-            Heading defaults from <code>@bound/ui/base.css</code>, density-invariant spacing roles,
-            canonical viewport breakpoints, and build-verified motion scales. Select any token row
-            to inspect it.
+            Heading defaults from <code>@boundui/ui/base.css</code>, density-invariant spacing
+            roles, canonical viewport breakpoints, and build-verified motion scales. Select any
+            token row to inspect it.
           </p>
         </div>
 
@@ -121,7 +121,7 @@ export function FoundationsBand({ selected, onSelect }: FoundationsBandProps) {
             <h3 className={styles.blockTitle}>Typography and reading measure</h3>
             <p className={styles.panelNote}>
               Six heading sizes and the <code>.bound-prose</code> reading measure from{' '}
-              <code>@bound/ui/base.css</code>.
+              <code>@boundui/ui/base.css</code>.
             </p>
           </div>
 

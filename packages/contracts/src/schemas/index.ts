@@ -1,7 +1,7 @@
 // Keep init-zod as the first import so jitless is enabled before any z.object() runs.
 import './init-zod.js';
 import { z } from 'zod';
-import { TOKEN_CATEGORIES, type ThemeMode } from '@bound/tokens';
+import { TOKEN_CATEGORIES, type ThemeMode } from '@boundui/tokens';
 import {
   COMPONENT_GROUP_IDS,
   COMPONENT_IDS,
@@ -218,6 +218,16 @@ export const ComponentReplacementSchema = z.object({
 // Setting a tag to `false` explicitly opts out of that contract-derived default replacement.
 export const ComponentMapEntrySchema = z.union([ComponentReplacementSchema, z.literal(false)]);
 
+const ScaleMapSchema = z.record(z.string().min(1), z.number().finite().min(0));
+
+export const FixScalesSchema = z
+  .object({
+    space: ScaleMapSchema.optional(),
+    radius: ScaleMapSchema.optional(),
+    text: ScaleMapSchema.optional(),
+  })
+  .strict();
+
 // Strict so a misspelled key fails loudly instead of silently falling back to no governance.
 export const BoundGuardConfigSchema = z
   .object({
@@ -229,6 +239,8 @@ export const BoundGuardConfigSchema = z
     protectedTokenGlobs: z.array(z.string().min(1)),
     governedAppGlobs: z.array(z.string().min(1)),
     componentMap: z.record(z.string(), ComponentMapEntrySchema),
+    enforceTailwindPaletteBan: z.boolean().optional(),
+    fixScales: FixScalesSchema.optional(),
     // partialRecord accepts any subset of LINT_RULE_IDS while still rejecting unknown rule names.
     rules: z.partialRecord(z.enum(LINT_RULE_IDS), LintRuleLevelSchema).optional(),
   })

@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { COMPONENT_CONTRACTS } from '@bound/contracts';
+import { COMPONENT_CONTRACTS } from '@boundui/contracts';
 import {
   LABELED_COMPONENTS,
   deriveDefaultComponentMap,
@@ -239,7 +239,7 @@ describe('loadBoundGuardConfig', () => {
     );
   });
 
-  it('rejects unknown @bound/ui component names in componentMap while allowing custom packages', () => {
+  it('rejects unknown @boundui/ui component names in componentMap while allowing custom packages', () => {
     const baseConfig = JSON.parse(
       fs.readFileSync(path.join(repoRoot, 'bound-guard.config.json'), 'utf8'),
     );
@@ -248,13 +248,13 @@ describe('loadBoundGuardConfig', () => {
         ...baseConfig,
         componentMap: {
           ...baseConfig.componentMap,
-          button: { component: 'PhantomButton', importPath: '@bound/ui' },
+          button: { component: 'PhantomButton', importPath: '@boundui/ui' },
         },
       },
       [guardConfig.tokensManifest]: builtManifest,
     });
     expect(() => loadBoundGuardConfig(badRoot)).toThrow(
-      'Invalid bound-guard.config.json: componentMap.button targets unknown @bound/ui component "PhantomButton".',
+      'Invalid bound-guard.config.json: componentMap.button targets unknown @boundui/ui component "PhantomButton".',
     );
 
     const customRoot = workspace('custom-package', {
@@ -275,15 +275,15 @@ describe('loadBoundGuardConfig', () => {
     expect(customLoaded.eslintOptions.componentMap?.['details']).toBeUndefined();
     expect(customLoaded.eslintOptions.componentMap?.['fieldset']).toEqual({
       component: 'Fieldset',
-      importPath: '@bound/ui',
+      importPath: '@boundui/ui',
     });
   });
 
-  it('derives default componentMap and LABELED_COMPONENTS from @bound/contracts', () => {
+  it('derives default componentMap and LABELED_COMPONENTS from @boundui/contracts', () => {
     const derived = deriveDefaultComponentMap();
-    expect(derived['button']).toEqual({ component: 'Button', importPath: '@bound/ui' });
-    expect(derived['table']).toEqual({ component: 'Table', importPath: '@bound/ui' });
-    expect(derived['input']).toEqual({ component: 'Input', importPath: '@bound/ui' });
+    expect(derived['button']).toEqual({ component: 'Button', importPath: '@boundui/ui' });
+    expect(derived['table']).toEqual({ component: 'Table', importPath: '@boundui/ui' });
+    expect(derived['input']).toEqual({ component: 'Input', importPath: '@boundui/ui' });
     expect([...LABELED_COMPONENTS].sort()).toEqual(
       COMPONENT_CONTRACTS.filter((c) => c.requiresLabel)
         .map((c) => c.displayName)

@@ -9,6 +9,6 @@ function readPackageVersion(): string {
   const data: unknown = JSON.parse(text);
   const version =
     typeof data === 'object' && data !== null && 'version' in data ? data.version : undefined;
-  if (typeof version !== 'string') throw new Error('@bound/mcp package.json has no version.');
+  if (typeof version !== 'string') throw new Error('@boundui/mcp package.json has no version.');
   return version;
 }

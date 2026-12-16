@@ -48,7 +48,7 @@ describe('contract usage examples', () => {
       'export const CopyIcon = (_props: IconProps) => null;',
     ].join('\n'),
     'commands.ts': [
-      "import type { CommandItem } from '@bound/ui';",
+      "import type { CommandItem } from '@boundui/ui';",
       'export const COMMANDS: readonly CommandItem[] = [];',
     ].join('\n'),
     'sections.tsx': [
@@ -68,7 +68,7 @@ describe('contract usage examples', () => {
     virtualFiles.set(key(exampleFile(contract.id)), contract.usageExample);
   }
 
-  // Same strictness as the package itself, with @bound/ui pointing at the source barrel.
+  // Same strictness as the package itself, with @boundui/ui pointing at the source barrel.
   const config = ts.getParsedCommandLineOfConfigFile(
     path.join(UI_DIR, 'tsconfig.json'),
     {},
@@ -82,7 +82,7 @@ describe('contract usage examples', () => {
   const options: ts.CompilerOptions = {
     ...config?.options,
     noEmit: true,
-    paths: { '@bound/ui': [path.join(UI_DIR, 'src', 'index.ts')] },
+    paths: { '@boundui/ui': [path.join(UI_DIR, 'src', 'index.ts')] },
   };
   const host = ts.createCompilerHost(options);
   const { fileExists, readFile, getSourceFile, directoryExists } = host;
@@ -106,7 +106,7 @@ describe('contract usage examples', () => {
   });
 
   it.each(contracts.map((c) => [c.id, c] as const))(
-    '%s usageExample compiles against the @bound/ui prop types',
+    '%s usageExample compiles against the @boundui/ui prop types',
     (_id, contract) => {
       const sourceFile = program.getSourceFile(exampleFile(contract.id));
       if (sourceFile === undefined) throw new Error(`${contract.id} example was not loaded.`);
@@ -191,7 +191,7 @@ describe('documented defaults match the implementation', () => {
 describe('documented trigger usage renders valid HTML', () => {
   const triggerContracts = contracts.filter((c) => c.props.some((p) => p.name === 'trigger'));
   const MODULES: Readonly<Record<string, unknown>> = {
-    '@bound/ui': ui,
+    '@boundui/ui': ui,
     react: React,
     'react/jsx-runtime': jsxRuntime,
   };
@@ -222,7 +222,7 @@ describe('documented trigger usage renders valid HTML', () => {
     return found;
   }
 
-  /** Compiles the example and returns its exported component, wired to the real @bound/ui. */
+  /** Compiles the example and returns its exported component, wired to the real @boundui/ui. */
   function exampleComponent(contract: Contract): React.ComponentType {
     const { outputText } = ts.transpileModule(contract.usageExample, {
       fileName: `${contract.id}.tsx`,
@@ -279,7 +279,7 @@ describe('documented trigger usage renders valid HTML', () => {
 });
 
 describe('Field contract lists every Field-integrated control', () => {
-  it('matches every @bound/ui component that reads Field context directly or via LabeledControl', () => {
+  it('matches every @boundui/ui component that reads Field context directly or via LabeledControl', () => {
     const componentsDir = path.join(UI_DIR, 'src', 'components');
     const integrated: string[] = [];
     for (const entry of fs.readdirSync(componentsDir, { recursive: true, encoding: 'utf8' })) {

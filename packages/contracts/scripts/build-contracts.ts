@@ -67,7 +67,7 @@ if (ids.join() !== COMPONENT_IDS.join()) {
 }
 
 // Fail fast if the token build drifted from the schema every downstream consumer parses.
-const tokenManifestPath = fileURLToPath(import.meta.resolve('@bound/tokens/manifest'));
+const tokenManifestPath = fileURLToPath(import.meta.resolve('@boundui/tokens/manifest'));
 const tokenManifest = TokenManifestSchema.parse(
   JSON.parse(fs.readFileSync(tokenManifestPath, 'utf8')),
 );
@@ -113,5 +113,5 @@ fs.writeFileSync(
 );
 
 console.log(
-  `Built @bound/contracts: ${manifest.components.length} contracts, ${manifest.components.length} Markdown mirrors, llms.txt, bound-guard.schema.json.`,
+  `Built @boundui/contracts: ${manifest.components.length} contracts, ${manifest.components.length} Markdown mirrors, llms.txt, bound-guard.schema.json.`,
 );

@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { Badge, Card, Progress, ThemeProvider } from '@bound/ui';
-import type { ThemeMode } from '@bound/tokens';
-import type { ColorScheme, ContrastMode } from '@bound/contracts/literals';
-import type { StatusTone } from '@bound/contracts/literals';
+import { Badge, Card, Progress, ThemeProvider } from '@boundui/ui';
+import type { ThemeMode } from '@boundui/tokens';
+import type { ColorScheme, ContrastMode } from '@boundui/contracts/literals';
+import type { StatusTone } from '@boundui/contracts/literals';
 import {
   ALL_EXAMPLE_BRAND_VAR_NAMES,
   getInvertedThemeMode,

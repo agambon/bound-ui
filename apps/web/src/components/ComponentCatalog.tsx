@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { ComponentGroupId, ComponentId } from '@bound/contracts/literals';
-import { Button, Collapsible, Input, LinkButton, ToggleGroup } from '@bound/ui';
+import type { ComponentGroupId, ComponentId } from '@boundui/contracts/literals';
+import { Button, Collapsible, Input, LinkButton, ToggleGroup } from '@boundui/ui';
 import type { ExcludedPrimitive } from '../lib/contracts';
 import { CatalogPreview } from './CatalogPreviews';
 import { Icon } from './Icon';
@@ -195,7 +195,7 @@ export function ComponentCatalog({
           trigger={`Intentionally excluded Base UI primitives (${excludedPrimitives.length})`}
         >
           <p className={styles.excludedIntro}>
-            These Base UI primitives are deliberately omitted from <code>@bound/ui</code> to avoid
+            These Base UI primitives are deliberately omitted from <code>@boundui/ui</code> to avoid
             duplicate APIs, hover-only interactions, or awkward touch and keyboard ergonomics.
           </p>
           <ul className={styles.excludedList}>

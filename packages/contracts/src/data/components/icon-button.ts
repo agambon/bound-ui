@@ -6,7 +6,7 @@ export const iconButtonContract: ComponentContract = {
   id: 'icon-button',
   displayName: 'IconButton',
   group: 'actions',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/button',
   backing: { kind: 'base-ui', entries: ['button'] },
   requiresLabel: true,
@@ -51,7 +51,7 @@ export const iconButtonContract: ComponentContract = {
       dontText: 'Rely on the icon alone to explain an uncommon action.',
     },
   ],
-  usageExample: `import { IconButton } from '@bound/ui';
+  usageExample: `import { IconButton } from '@boundui/ui';
 import { TrashIcon } from './icons';
 
 export function DeleteRow({ onDelete }: { onDelete: () => void }) {

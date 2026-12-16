@@ -4,7 +4,7 @@ import type { ComponentContract } from '../../schemas/index.js';
 export type PropSpec = ComponentContract['props'][number];
 export type KeyBinding = ComponentContract['keyboardMap'][number];
 
-// Literal unions are derived from @bound/contracts/literals so prop docs cannot drift from @bound/ui types.
+// Literal unions are derived from @boundui/contracts/literals so prop docs cannot drift from @boundui/ui types.
 export const union = (values: readonly string[]): string => values.map((v) => `'${v}'`).join(' | ');
 
 export const req = (name: string, type: string, description: string): PropSpec => ({

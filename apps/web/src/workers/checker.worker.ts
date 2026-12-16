@@ -1,5 +1,5 @@
 /// <reference lib="webworker" />
-import { LintParseError, suggestFix } from '@bound/lint/core';
+import { LintParseError, suggestFix } from '@boundui/lint/core';
 import type { CheckRequest, CheckResponse } from './checker-protocol';
 import { getWebLintContext } from './lint-context';
 

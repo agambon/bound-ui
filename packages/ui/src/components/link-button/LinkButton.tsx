@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { ButtonVariant, ControlSize } from '@bound/contracts/literals';
+import type { ButtonVariant, ControlSize } from '@boundui/contracts/literals';
 import { BoundAnchor } from '../../theme/link-context';
 import { buttonClass } from '../button/Button';
 import { ExternalCue } from '../link/Link';

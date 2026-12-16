@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { ComponentId } from '@bound/contracts/literals';
+import type { ComponentId } from '@boundui/contracts/literals';
 import {
   Accordion,
   Badge,
@@ -9,7 +9,7 @@ import {
   IconButton,
   Pagination,
   Tabs,
-} from '@bound/ui';
+} from '@boundui/ui';
 import { Icon } from '../Icon';
 import styles from '../CatalogPreviews.module.css';
 

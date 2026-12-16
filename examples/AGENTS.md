@@ -2,26 +2,26 @@
 
 Instructions for AI coding tools building UI with the Bound UI design system.
 
-## 1. Use `@bound/mcp` first (never guess props or tokens)
+## 1. Use `@boundui/mcp` first (never guess props or tokens)
 
 Query the local `bound` MCP server before writing UI code:
 
 | Tool                     | When to call                                                                                                                                                           |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `list_components`        | Before creating any UI primitive or wrapper (checks all `39` governed components and `10` excluded Base UI primitives)                                                 |
-| `get_component_contract` | Before using any `@bound/ui` component for the first time (exact typed props, keyboard map, dos and don'ts)                                                            |
+| `get_component_contract` | Before using any `@boundui/ui` component for the first time (exact typed props, keyboard map, dos and don'ts)                                                          |
 | `search_tokens`          | Before writing any `--bound-*` custom property (includes `"Do not use for..."` disambiguation, canonical breakpoints via `query: "breakpoint"`, and motion guardrails) |
 | `validate_snippet`       | On new TSX or CSS before finishing (runs all `15` lint rules, returns `fixedCode` for safe near-exact fixes plus `remaining`)                                          |
 
 ## 2. Always-on foundations
 
-- **Components:** Import UI from `@bound/ui`. Never import `@base-ui/react` directly and never emit raw `<button>`, `<select>`, `<textarea>`, `<dialog>`, `<fieldset>`, `<details>`, `<hr>`, `<progress>`, `<table>`, or text/tel/checkbox/radio/range/button `<input>` elements. Native `<input>` types without a governed replacement (`hidden`, `file`, `date`, `color`, `time`, `datetime-local`, `month`, `week`, `image`) and layout `<a>` tags stay allowed.
-- **No `className` or `style` on primitives:** `@bound/ui` components omit `className` and `style`. Put layout (`flex`, `grid`, alignment, widths, gaps) on parent wrappers in `@layer bound.app`.
+- **Components:** Import UI from `@boundui/ui`. Never import `@base-ui/react` directly and never emit raw `<button>`, `<select>`, `<textarea>`, `<dialog>`, `<fieldset>`, `<details>`, `<hr>`, `<progress>`, `<table>`, or text/tel/checkbox/radio/range/button `<input>` elements. Native `<input>` types without a governed replacement (`hidden`, `file`, `date`, `color`, `time`, `datetime-local`, `month`, `week`, `image`) and layout `<a>` tags stay allowed.
+- **No `className` or `style` on primitives:** `@boundui/ui` components omit `className` and `style`. Put layout (`flex`, `grid`, alignment, widths, gaps) on parent wrappers in `@layer bound.app`.
 - **Do not rebuild governed primitives with tokens:** Static linting passes a hand-styled `<div>` card or `<span>` status pill built from `--bound-*` tokens. Before creating a new card, badge, alert, avatar, skeleton, dialog, or drawer wrapper, check `list_components` and import `Card`, `Badge`, `Alert`, `Avatar`, `Skeleton`, `Dialog`, `AlertDialog`, or `Drawer`.
 - **Labels live on controls:** `Input`, `Textarea`, `Select`, `Combobox`, `RadioGroup`, `CheckboxGroup`, `NumberField`, `Slider`, `Progress`, and `Spinner` require `label` (accept `labelHidden`); `Checkbox` and `Switch` require a visible `label`; `IconButton` and `ToggleGroup` require `label` (`aria-label`). Wrap in `<Field description error required>` only when adding helper text, validation errors, or shared required state.
 - **Tokens & cascade (`191` tokens: `153` protected, `38` scoped):** Style inside `@layer bound.app` with `--bound-*` tokens only. Prefer the four density-invariant spacing roles (`--bound-inline-gap` 8px, `--bound-stack-gap` 16px, `--bound-group-gap` 24px, `--bound-section-gap` 48px), logical horizontal CSS (`margin-inline-start`, `padding-inline-end`, `text-align: start`; prefix genuine physical edges with `/* physical: reason */`), and the four canonical rem breakpoints (`sm: 40rem`, `md: 48rem`, `lg: 64rem`, `xl: 75rem`; `@container` exempt). Never redefine protected tokens or private `--_bound-full-*` variables outside `protectedTokenGlobs`.
-- **Motion (`19` protected motion tokens):** Use `--bound-duration-*`, `--bound-ease-*`, and `--bound-motion-*` tokens. Animate compositor or paint properties (`transform`, `opacity`, `clip-path`), never layout properties (`width`, `height`, `top`/`left`, `margin`, `padding`). Keep variable-width track indicators (`Tabs`, `ToggleGroup`) and flush drawers on critically damped `--bound-ease-standard` (`0%` overshoot). For CSS-only ambient loops, pair `--bound-duration-ambient` with `@container style(--bound-motion-enabled: 0)` so nested motion scopes collapse cleanly. For custom JS, WAAPI, or `motion/react` animations, use `resolveMotionForElement(el)` and `selectMotionTransition(spring, el)` from `@bound/tokens/motion` so `data-motion="full" | "reduced" | "none"` stays respected.
-- **Theming & routing:** Wrap scoped previews in `<ThemeProvider theme contrast density motion dir linkComponent>`. Use `@bound/ui/theme-script` (`THEME_INIT_SCRIPT`) in `<head>` for zero-flash pre-paint theming and `@bound/ui/theme` for client hooks.
+- **Motion (`19` protected motion tokens):** Use `--bound-duration-*`, `--bound-ease-*`, and `--bound-motion-*` tokens. Animate compositor or paint properties (`transform`, `opacity`, `clip-path`), never layout properties (`width`, `height`, `top`/`left`, `margin`, `padding`). Keep variable-width track indicators (`Tabs`, `ToggleGroup`) and flush drawers on critically damped `--bound-ease-standard` (`0%` overshoot). For CSS-only ambient loops, pair `--bound-duration-ambient` with `@container style(--bound-motion-enabled: 0)` so nested motion scopes collapse cleanly. For custom JS, WAAPI, or `motion/react` animations, use `resolveMotionForElement(el)` and `selectMotionTransition(spring, el)` from `@boundui/tokens/motion` so `data-motion="full" | "reduced" | "none"` stays respected.
+- **Theming & routing:** Wrap scoped previews in `<ThemeProvider theme contrast density motion dir linkComponent>`. Use `@boundui/ui/theme-script` (`THEME_INIT_SCRIPT`) in `<head>` for zero-flash pre-paint theming and `@boundui/ui/theme` for client hooks.
 
 ## 3. Copy from CI-verified golden patterns
 
@@ -36,4 +36,4 @@ When building a common screen, match the structure of these compiled, lint-verif
 
 - Run the project's lint and typecheck commands (`npm run lint && npm run typecheck`) and fix every `bound/*` error.
 - Never silence `bound/*` rules with bare `eslint-disable` or `stylelint-disable` comments. Fix the drift, or if a genuine exception exists, document it with `-- <reason>` (for example `// eslint-disable-next-line bound/no-hardcoded-color -- third-party canvas palette`).
-- Check your diff once for duplicate primitives: did you write a custom card, badge, alert, or button wrapper that already exists in `@bound/ui`?
+- Check your diff once for duplicate primitives: did you write a custom card, badge, alert, or button wrapper that already exists in `@boundui/ui`?

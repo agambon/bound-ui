@@ -5,8 +5,8 @@ import { gzipSync } from 'node:zlib';
 import postcss, { type AnyNode } from 'postcss';
 import { build as viteBuild } from 'vite';
 import { describe, expect, it } from 'vitest';
-import { CSS_LAYER_ORDER } from '@bound/contracts/literals';
-import { ALL_TOKEN_NAMES } from '@bound/tokens';
+import { CSS_LAYER_ORDER } from '@boundui/contracts/literals';
+import { ALL_TOKEN_NAMES } from '@boundui/tokens';
 
 // Reads the real build output; run `npm run build:ui` first (ci:check builds before testing).
 const SRC = path.resolve(import.meta.dirname, '../src');
@@ -167,7 +167,7 @@ function expectSingleLayerAfterOrder(rawCss: string, layerName: string): void {
   expect(closesAt).toBe(body.length - 1);
 }
 
-describe('@bound/ui build output', () => {
+describe('@boundui/ui build output', () => {
   it('assigns an explicit gzip budget to every emitted JS and CSS artifact with zero surprises', () => {
     const emitted = listDistArtifacts(DIST);
     const expected = [
@@ -188,9 +188,9 @@ describe('@bound/ui build output', () => {
     }
   });
 
-  // Measures the full @bound/ui wrapper surface bundled as a consumer would ship it (excluding
+  // Measures the full @boundui/ui wrapper surface bundled as a consumer would ship it (excluding
   // externalized react, react-dom, and @base-ui/react) plus styles.css.
-  it('keeps @bound/ui wrapper JS plus CSS within 25 KB gzip, excluding externalized react, react-dom, and @base-ui/react', async () => {
+  it('keeps @boundui/ui wrapper JS plus CSS within 25 KB gzip, excluding externalized react, react-dom, and @base-ui/react', async () => {
     const result = await viteBuild({
       configFile: false,
       logLevel: 'silent',
@@ -200,7 +200,7 @@ describe('@bound/ui build output', () => {
         rollupOptions: {
           input: path.join(DIST, 'index.js'),
           preserveEntrySignatures: 'strict',
-          external: ['react', 'react-dom', 'react/jsx-runtime', /^@base-ui\/react/, /^@bound\//],
+          external: ['react', 'react-dom', 'react/jsx-runtime', /^@base-ui\/react/, /^@boundui\//],
           output: { format: 'es' },
         },
       },

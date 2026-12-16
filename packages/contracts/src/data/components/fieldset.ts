@@ -6,7 +6,7 @@ export const fieldsetContract: ComponentContract = {
   id: 'fieldset',
   displayName: 'Fieldset',
   group: 'form-controls',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/fieldset',
   backing: { kind: 'base-ui', entries: ['fieldset'] },
   replaces: { element: 'fieldset' },
@@ -55,7 +55,7 @@ export const fieldsetContract: ComponentContract = {
       dontText: 'Stack multiple boxed Fieldset frames inside a bordered Card.',
     },
   ],
-  usageExample: `import { Fieldset, Input } from '@bound/ui';
+  usageExample: `import { Fieldset, Input } from '@boundui/ui';
 
 export function ShippingSection({ disabled }: { disabled?: boolean }) {
   return (

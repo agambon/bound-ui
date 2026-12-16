@@ -160,7 +160,7 @@ afterEach(() => {
   resetDomAndStorage();
 });
 
-describe('@bound/ui/theme-script', () => {
+describe('@boundui/ui/theme-script', () => {
   it('pins the exact static SHA-256 CSP hash and mirrors store storage keys', () => {
     const hash = `sha256-${createHash('sha256').update(THEME_INIT_SCRIPT, 'utf8').digest('base64')}`;
     expect(hash).toBe(EXPECTED_SCRIPT_CSP_HASH);
@@ -314,7 +314,7 @@ function ThemeProbe() {
   );
 }
 
-describe('@bound/ui/theme store', () => {
+describe('@boundui/ui/theme store', () => {
   it('validates color scheme, contrast, density, and motion preferences', () => {
     expect(isColorScheme('light')).toBe(true);
     expect(isColorScheme('dark')).toBe(true);

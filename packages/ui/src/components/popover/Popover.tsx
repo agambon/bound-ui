@@ -5,7 +5,7 @@ import type {
   ControlSize,
   PopoverAlign,
   PopoverSide,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import { usePortalContainer } from '../../theme/portal-container';
 import { Glyph, buttonClass } from '../button/Button';
 import { cx } from '../shared/cx';

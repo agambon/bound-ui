@@ -6,7 +6,7 @@ export const toggleGroupContract: ComponentContract = {
   id: 'toggle-group',
   displayName: 'ToggleGroup',
   group: 'form-controls',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/toggle-group',
   backing: { kind: 'base-ui', entries: ['toggle-group', 'toggle'] },
   requiresLabel: true,
@@ -51,7 +51,7 @@ export const toggleGroupContract: ComponentContract = {
       dontText: 'Mix icons and words across options in the same group.',
     },
   ],
-  usageExample: `import { ToggleGroup } from '@bound/ui';
+  usageExample: `import { ToggleGroup } from '@boundui/ui';
 
 const THEMES = [
   { value: 'light', label: 'Light' },

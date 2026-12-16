@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useToast } from '@bound/ui';
+import { useToast } from '@boundui/ui';
 
 export interface CopyToastMessages {
   readonly successTitle: string;

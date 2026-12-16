@@ -11,7 +11,7 @@ export const textareaContract: ComponentContract = {
   id: 'textarea',
   displayName: 'Textarea',
   group: 'form-controls',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/input rendering a native textarea',
   backing: { kind: 'base-ui', entries: ['input'], note: 'rendering a native textarea' },
   replaces: { element: 'textarea' },
@@ -50,7 +50,7 @@ export const textareaContract: ComponentContract = {
       dontText: 'Let text past the limit vanish without telling the user.',
     },
   ],
-  usageExample: `import { Field, Textarea } from '@bound/ui';
+  usageExample: `import { Field, Textarea } from '@boundui/ui';
 
 export function ReleaseNotes({ notes, onNotes }: { notes: string; onNotes: (v: string) => void }) {
   return (

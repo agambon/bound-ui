@@ -9,10 +9,10 @@ import {
   type MotionPreference,
   type ThemeMode,
   type ThemePreference,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 
 // `<html data-theme>`, `<html data-contrast>`, `<html data-density>`, and `<html data-motion>`
-// are the document-level source of truth. The inline head script (`@bound/ui/theme-script`)
+// are the document-level source of truth. The inline head script (`@boundui/ui/theme-script`)
 // applies stored choices before first paint; this store keeps React, storage, and OS media
 // preferences in sync across every axis. Keys are mirrored rather than imported from
 // `../theme-script` so `dist/theme-script.js` stays zero-import and client bundles do not pull

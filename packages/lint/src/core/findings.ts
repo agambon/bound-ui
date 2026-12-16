@@ -1,4 +1,4 @@
-import type { LintRuleId, LintRuleLevel } from '@bound/contracts/literals';
+import type { LintRuleId, LintRuleLevel } from '@boundui/contracts/literals';
 import type { ComponentReplacement, LintDiagnostic } from './index.js';
 import { advance } from './positions.js';
 import type { LintFinding, SourcePosition, TextEdit } from './types.js';
@@ -283,7 +283,7 @@ export const messages = {
   requireReducedMotionSmil: (tag: string, prefix: string) =>
     `SVG SMIL element <${tag}> ignores CSS data-motion and prefers-reduced-motion; use CSS or JS transitions with ${prefix}duration-* tokens or resolveMotionForElement, or document an exception with /* reduced-motion: reason */.`,
   requireReducedMotionJs: (what: string) =>
-    `${what} has no reduced-motion guard; check resolveMotionForElement or selectMotionTransition from "@bound/tokens/motion", match prefers-reduced-motion, or document an exception with /* reduced-motion: reason */.`,
+    `${what} has no reduced-motion guard; check resolveMotionForElement or selectMotionTransition from "@boundui/tokens/motion", match prefers-reduced-motion, or document an exception with /* reduced-motion: reason */.`,
   requireReducedMotionScrollCss: (where: string) =>
     `Smooth scrolling in ${where} has no reduced-motion guard; wrap in @media (prefers-reduced-motion: no-preference), or provide scroll-behavior: auto overrides under @media (prefers-reduced-motion: reduce) plus [data-motion="reduced"] and [data-motion="none"] (or [data-motion]:not([data-motion="full"])).`,
   requireReducedMotionScrollInline: (property: string) =>

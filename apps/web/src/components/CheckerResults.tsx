@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { createTwoFilesPatch } from 'diff';
-import { Alert, Badge, Button, Tabs } from '@bound/ui';
-import type { LintDiagnostic } from '@bound/contracts/literals';
+import { Alert, Badge, Button, Tabs } from '@boundui/ui';
+import type { LintDiagnostic } from '@boundui/contracts/literals';
 import type { CheckResponse, CheckSyntax } from '../workers/checker-protocol';
 import { Icon } from './Icon';
 import styles from './DriftChecker.module.css';
@@ -242,7 +242,8 @@ export function CheckerResults({
           </div>
         ) : success && diagnostics.length === 0 ? (
           <Alert tone="success" title="No issues found">
-            Every control uses @bound/ui and every style value matches a registered --bound-* token.
+            Every control uses @boundui/ui and every style value matches a registered --bound-*
+            token.
           </Alert>
         ) : null)}
       {diagnostics.length > 0 ? (

@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { Field as BaseField } from '@base-ui/react/field';
 import { Radio as BaseRadio } from '@base-ui/react/radio';
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
-import type { Orientation } from '@bound/contracts/literals';
+import type { Orientation } from '@boundui/contracts/literals';
 import { useFieldContext } from '../field/field-context';
 import { RequiredMark } from '../field/RequiredMark';
 import { cx } from '../shared/cx';

@@ -3,10 +3,11 @@ import type {
   LintDiagnostic,
   LintRuleId,
   LintRuleLevel,
-} from '@bound/contracts/literals';
-import type { TokenTier } from '@bound/tokens';
+} from '@boundui/contracts/literals';
+import type { TokenTier } from '@boundui/tokens';
 import { parseNonNegativeDurationMs } from './css-motion-governance.js';
 import { parseOklchToOklab, type OklabColor } from './fix-tokens.js';
+import type { FixScales } from './types.js';
 import { PLAIN_NUMBER_RE, tokenLengthPx } from './values.js';
 
 export type { ComponentReplacement, LintDiagnostic, LintRuleId, LintRuleLevel };
@@ -37,6 +38,8 @@ export interface LintRuleContext {
   readonly protectedTokenGlobs: readonly string[];
   readonly componentMap: Readonly<Record<string, ComponentReplacement>>;
   readonly enforceTailwindPaletteBan?: boolean | undefined;
+  /** Optional custom pixel scales steering nearest-token autofixes across ESLint, Stylelint, and MCP. */
+  readonly fixScales?: FixScales | undefined;
   /** Optional per-rule severity overrides (`off`, `warn`, `error`). */
   readonly ruleLevels?: Partial<Record<LintRuleId, LintRuleLevel>> | undefined;
   /** Pixel size of each token whose manifest value is a plain px or rem length. */
@@ -69,6 +72,7 @@ export function createLintContext(
     tokenPrefix?: string | undefined;
     protectedTokenGlobs?: readonly string[] | undefined;
     enforceTailwindPaletteBan?: boolean | undefined;
+    fixScales?: FixScales | undefined;
     ruleLevels?: Partial<Record<LintRuleId, LintRuleLevel>> | undefined;
   },
 ): LintRuleContext {
@@ -144,6 +148,7 @@ export function createLintContext(
     protectedTokenGlobs: options?.protectedTokenGlobs ?? ['packages/tokens/src/protected/**'],
     componentMap,
     enforceTailwindPaletteBan: options?.enforceTailwindPaletteBan,
+    fixScales: options?.fixScales,
     ruleLevels: options?.ruleLevels,
     tokenPx,
     tokenOklab,

@@ -4,9 +4,14 @@ import { createElement, type ReactNode } from 'react';
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { LINT_RULE_IDS, THEME_META, THEME_MODES, type LintRuleId } from '@bound/contracts/literals';
-import { ALL_TOKEN_NAMES } from '@bound/tokens';
-import { ThemeProvider, ToastProvider } from '@bound/ui';
+import {
+  LINT_RULE_IDS,
+  THEME_META,
+  THEME_MODES,
+  type LintRuleId,
+} from '@boundui/contracts/literals';
+import { ALL_TOKEN_NAMES } from '@boundui/tokens';
+import { ThemeProvider, ToastProvider } from '@boundui/ui';
 import { proveMotionTokens } from '../../../packages/tokens/src/motion-proof';
 import { CheckerResults } from '../src/components/CheckerResults';
 import { IconProvider } from '../src/components/Icon';
@@ -219,7 +224,7 @@ describe('cssSnippetFor parity across all 191 tokens', () => {
     expect(iconSnippet).toContain('block-size: var(--bound-icon-md);');
   });
 
-  it('passes @bound/lint CSS rules with zero diagnostics for every registered token', () => {
+  it('passes @boundui/lint CSS rules with zero diagnostics for every registered token', () => {
     expect(TOKENS).toHaveLength(191);
     for (const token of TOKENS) {
       const snippet = cssSnippetFor(token);
@@ -326,8 +331,8 @@ describe('motion support derivation and Motion Workbench contracts', () => {
 
     for (const relPath of motionFiles) {
       const source = fs.readFileSync(path.join(ROOT, relPath), 'utf8');
-      const importMatch = /import\s*\{([^}]*)\}\s*from\s*['"]@bound\/ui['"]/.exec(source);
-      expect(importMatch, `${relPath} should import @bound/ui specimens`).not.toBeNull();
+      const importMatch = /import\s*\{([^}]*)\}\s*from\s*['"]@boundui\/ui['"]/.exec(source);
+      expect(importMatch, `${relPath} should import @boundui/ui specimens`).not.toBeNull();
       const names = (importMatch?.[1] ?? '')
         .split(',')
         .map((part) => part.trim())

@@ -1,8 +1,8 @@
 import { useId, type CSSProperties } from 'react';
-import { Badge, Button } from '@bound/ui';
-import { THEME_META, THEME_MODES } from '@bound/contracts/literals';
-import type { ContrastPairMeasurement, ThemeMode, TokenManifestEntry } from '@bound/tokens';
-import dtcgJson from '@bound/tokens/dtcg';
+import { Badge, Button } from '@boundui/ui';
+import { THEME_META, THEME_MODES } from '@boundui/contracts/literals';
+import type { ContrastPairMeasurement, ThemeMode, TokenManifestEntry } from '@boundui/tokens';
+import dtcgJson from '@boundui/tokens/dtcg';
 import { useCopyToClipboard } from '../../lib/clipboard';
 import {
   categoryLabel,
@@ -319,7 +319,8 @@ export function CalibrationStudio({ name, theme }: { name: string; theme: ThemeM
           </ul>
         ) : (
           <p className={styles.blockText}>
-            Not read directly by a single @bound/ui component; used by other tokens or page layouts.
+            Not read directly by a single @boundui/ui component; used by other tokens or page
+            layouts.
           </p>
         )}
       </div>

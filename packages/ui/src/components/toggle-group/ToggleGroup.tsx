@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { Toggle } from '@base-ui/react/toggle';
 import { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group';
-import type { ControlSize } from '@bound/contracts/literals';
+import type { ControlSize } from '@boundui/contracts/literals';
 import { useBoundDirection } from '../../theme/direction';
 import { cx } from '../shared/cx';
 import styles from './ToggleGroup.module.css';

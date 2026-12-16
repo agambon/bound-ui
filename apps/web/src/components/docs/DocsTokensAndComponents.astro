@@ -1,7 +1,7 @@
 ---
-import contractsManifest from '@bound/contracts/contracts.json';
-import { BREAKPOINT_REM_VALUES, BREAKPOINTS, LINT_RULE_IDS } from '@bound/contracts/literals';
-import { Table } from '@bound/ui';
+import contractsManifest from '@boundui/contracts/contracts.json';
+import { BREAKPOINT_REM_VALUES, BREAKPOINTS, LINT_RULE_IDS } from '@boundui/contracts/literals';
+import { Table } from '@boundui/ui';
 import {
   BASE_UI_COMPONENT_COUNT,
   BASE_UI_ENTRY_COUNT,
@@ -157,7 +157,7 @@ function bpPx(rem: number): number {
     <li>
       <strong>Heading typography roles (scoped):</strong> <code>--bound-type-h1-size</code> (
       <code>{headingH1Ref}</code>) through <code>--bound-type-h6-size</code> (
-      <code>{headingH6Ref}</code>), wired directly into <code>@bound/ui/base.css</code>.
+      <code>{headingH6Ref}</code>), wired directly into <code>@boundui/ui/base.css</code>.
     </li>
     <li>
       <strong>Page and reading measures (protected):</strong> <code>--bound-measure-page</code> (
@@ -171,7 +171,7 @@ function bpPx(rem: number): number {
   <h3>Canonical breakpoints</h3>
   <p>
     Viewport breakpoints are exported as <code>BREAKPOINTS</code> from{' '}
-    <code>@bound/contracts/literals</code> and enforced by{' '}
+    <code>@boundui/contracts/literals</code> and enforced by{' '}
     <code>bound/no-arbitrary-breakpoint</code>: <code>sm: {BREAKPOINTS.sm}</code> (
     {bpPx(BREAKPOINT_REM_VALUES.sm)}px), <code>md: {BREAKPOINTS.md}</code> (
     {bpPx(BREAKPOINT_REM_VALUES.md)}px), <code>lg: {BREAKPOINTS.lg}</code> (
@@ -188,18 +188,18 @@ function bpPx(rem: number): number {
 <section id="components" class={styles.section} aria-labelledby="components-heading">
   <h2 id="components-heading">Components and Base UI architecture</h2>
   <p>
-    {BASE_UI_COMPONENT_COUNT} interactive <code>@bound/ui</code> components wrap{' '}
+    {BASE_UI_COMPONENT_COUNT} interactive <code>@boundui/ui</code> components wrap{' '}
     {BASE_UI_ENTRY_COUNT} Base UI {BASE_UI_VERSION} primitives so Base UI owns keyboard focus,
     Escape and outside-click dismissal, list typeahead, ARIA wiring, and overlay stacking while{' '}
-    <code>@bound/ui</code> enforces typed props and token styles. Every component omits{' '}
+    <code>@boundui/ui</code> enforces typed props and token styles. Every component omits{' '}
     <code>className</code> and <code>style</code> props, and icon-only buttons, dialogs, drawers,
     and form controls require labels at compile time. For router navigation (
     <code>linkComponent</code>) and RTL direction setup, see{' '}
     <a href="#integration">App integration</a>.
   </p>
   <p>
-    <code>@bound/ui</code> declares <code>@base-ui/react</code> ({BASE_UI_VERSION}) as an internal
-    dependency. Governed apps import only from <code>@bound/ui</code>; ESLint blocks direct{' '}
+    <code>@boundui/ui</code> declares <code>@base-ui/react</code> ({BASE_UI_VERSION}) as an internal
+    dependency. Governed apps import only from <code>@boundui/ui</code>; ESLint blocks direct{' '}
     <code>@base-ui/react</code> imports. The other {NATIVE_COMPONENT_COUNT} components (
     {nativeNames.map((name, index) => (
       <>
@@ -216,7 +216,7 @@ function bpPx(rem: number): number {
 
   <h3>Built-in touch and pointer ergonomics</h3>
   <p>
-    Every <code>@bound/ui</code> component adapts to touch and desktop pointers automatically through
+    Every <code>@boundui/ui</code> component adapts to touch and desktop pointers automatically through
     CSS media queries, without per-screen overrides:
   </p>
   <ul class={styles.list}>
@@ -270,7 +270,7 @@ function bpPx(rem: number): number {
         <td>Unstyled</td>
         <td>
           Complete OKLCH visual system, {TOKENS.length} tokens, standalone{' '}
-          <code>@bound/ui/base.css</code> and <code>.bound-prose</code>, 4 themes across independent
+          <code>@boundui/ui/base.css</code> and <code>.bound-prose</code>, 4 themes across independent
           color scheme and contrast axes (Light, Dark, Light High Contrast, and Dark High Contrast),
           2 densities, fine-pointer hover gating, Windows High Contrast fallbacks
         </td>
@@ -290,7 +290,7 @@ function bpPx(rem: number): number {
           {MOTION_TOKEN_COUNT} protected motion tokens, analytical CSS <code>linear()</code> springs
           with zero runtime animation JS, {MOTION_PROOF_COUNT} build-time motion proofs, tiered
           component choreography, <code>data-motion=&quot;full&quot; | &quot;reduced&quot; | &quot;none&quot;</code>,{' '}
-          <code>@bound/tokens/motion</code> JS/WAAPI interop, and the <a href="/motion/">/motion/</a>{' '}
+          <code>@boundui/tokens/motion</code> JS/WAAPI interop, and the <a href="/motion/">/motion/</a>{' '}
           workbench
         </td>
       </tr>
@@ -332,7 +332,7 @@ function bpPx(rem: number): number {
   class={styles.section}
   aria-labelledby="governance-boundaries-heading"
 >
-  <h2 id="governance-boundaries-heading">Governance boundaries and extending @bound/ui</h2>
+  <h2 id="governance-boundaries-heading">Governance boundaries and extending @boundui/ui</h2>
   <p>
     Omitting <code>className</code> and <code>style</code> from primitives keeps brand chrome and
     accessibility states locked without blocking bespoke product layouts:
@@ -342,17 +342,17 @@ function bpPx(rem: number): number {
       <strong>Laying out locked components:</strong> parent containers in{' '}
       <code>@layer bound.app</code> own flex and grid arrangement, alignment, widths, and spacing
       through <code>--bound-inline-gap</code> and <code>--bound-stack-gap</code>, while{' '}
-      <code>@bound/ui</code> primitives own visual chrome, focus rings, contrast, and motion.
+      <code>@boundui/ui</code> primitives own visual chrome, focus rings, contrast, and motion.
     </li>
     <li>
       <strong>Custom surfaces vs. adding a new primitive:</strong> build one-off product screens
       (marketing sections, data visualizations, bespoke panels) in <code>@layer bound.app</code>{' '}
-      with <code>--bound-*</code> tokens so <code>@bound/lint</code> still checks colors, spacing,
+      with <code>--bound-*</code> tokens so <code>@boundui/lint</code> still checks colors, spacing,
       motion, and RTL. When a UI pattern repeats across screens, add a locked primitive in four
       steps: create the component and CSS Module under <code>packages/ui/src/components/</code>, add
       its contract in <code>packages/contracts/src/data/components/</code>, export it from{' '}
       <code>packages/ui/src/index.ts</code>, and run <code>npm run build</code> to regenerate
-      contracts, Markdown mirrors, <code>llms.txt</code>, and <code>@bound/mcp</code>.
+      contracts, Markdown mirrors, <code>llms.txt</code>, and <code>@boundui/mcp</code>.
     </li>
     <li>
       <strong>Forms, sortable tables, and dates:</strong> <code>Field</code> and form controls pass
@@ -362,7 +362,7 @@ function bpPx(rem: number): number {
       wrap <code>@tanstack/react-table</code>. Date pickers and calendars are outside v0.1; native{' '}
       <code>&lt;input type=&quot;date&quot;&gt;</code> remains allowed by{' '}
       <code>bound/no-raw-html-controls</code>, or you can wrap a calendar library such as{' '}
-      <code>react-day-picker</code> inside your fork&apos;s <code>@bound/ui</code> package.
+      <code>react-day-picker</code> inside your fork&apos;s <code>@boundui/ui</code> package.
     </li>
   </ul>
   <Fragment set:html={snippets.formTableRecipes} />

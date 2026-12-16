@@ -1,5 +1,5 @@
 import { Avatar as BaseAvatar } from '@base-ui/react/avatar';
-import type { ControlSize } from '@bound/contracts/literals';
+import type { ControlSize } from '@boundui/contracts/literals';
 import { cx } from '../shared/cx';
 import styles from './Avatar.module.css';
 

@@ -4,7 +4,7 @@ import {
   suggestFix,
   type LintDiagnostic,
   type LintRuleContext,
-} from '@bound/lint/core';
+} from '@boundui/lint/core';
 import { boundedErrorMessage } from './errors.js';
 import type { SnippetSyntax } from './limits.js';
 

@@ -1,4 +1,4 @@
-import { BREAKPOINTS } from '@bound/contracts/literals';
+import { BREAKPOINTS } from '@boundui/contracts/literals';
 import type { NewsletterConfig } from '../../../../site.config';
 import type { IconMap, IconName } from './icon-names';
 

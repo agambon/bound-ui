@@ -44,10 +44,10 @@ npm run build
 # 3. Verify formatting, types, ESLint and Stylelint rules, unit tests, and repository hygiene
 npm run ci:check`;
 
-const COMPOSITION_SOURCE = `import { Dialog, Field, Input } from '@bound/ui';
+const COMPOSITION_SOURCE = `import { Dialog, Field, Input } from '@boundui/ui';
 
 // Base UI owns focus trapping, Escape handling, and ARIA wiring.
-// @bound/ui owns the prop contract and token styling, with no className escape hatch.
+// @boundui/ui owns the prop contract and token styling, with no className escape hatch.
 <Dialog
   title="Rename token set"
   trigger="Rename"
@@ -106,7 +106,7 @@ const FORM_TABLE_RECIPES_SOURCE = `// 1. React Hook Form: wire controlled values
 const ROUTER_LINK_SOURCE = `'use client';
 // app/providers.tsx
 import NextLink from 'next/link';
-import { ThemeProvider, type BoundLinkRenderProps } from '@bound/ui';
+import { ThemeProvider, type BoundLinkRenderProps } from '@boundui/ui';
 
 function AppLink({ href, className, children, ...rest }: BoundLinkRenderProps) {
   return (
@@ -120,7 +120,7 @@ export function AppRoot({ children }: { children: React.ReactNode }) {
   return <ThemeProvider linkComponent={AppLink}>{children}</ThemeProvider>;
 }`;
 
-const RTL_EXAMPLE_SOURCE = `import { Drawer, ThemeProvider } from '@bound/ui';
+const RTL_EXAMPLE_SOURCE = `import { Drawer, ThemeProvider } from '@boundui/ui';
 
 // Set dir="rtl" on <html> for full pages; use ThemeProvider dir for scoped subtrees.
 export function ArabicPreview({
@@ -159,7 +159,7 @@ import {
   diffAgainstBaseline,
   entriesFromStylelintResults,
   parseBaseline,
-} from '@bound/lint/baseline';
+} from '@boundui/lint/baseline';
 
 const { results } = await stylelint.lint({ files: 'src/**/*.css' });
 const baseline = parseBaseline(fs.readFileSync('stylelint-baseline.json', 'utf8'));
@@ -225,7 +225,7 @@ const MOTION_JS_SOURCE = `import {
   BOUND_MOTION_SPRINGS,
   resolveMotionForElement,
   selectMotionTransition,
-} from '@bound/tokens/motion';
+} from '@boundui/tokens/motion';
 
 // Reads inherited --bound-motion-enabled on the target subtree, then OS prefers-reduced-motion.
 export function animateSurface(el: HTMLElement) {
@@ -245,7 +245,7 @@ export function animateSurface(el: HTMLElement) {
 }`;
 
 const THEME_INIT_SOURCE = `// Next.js App Router reference starter (app/layout.tsx): server-safe, React-free, pinned CSP hash.
-import { THEME_INIT_SCRIPT } from '@bound/ui/theme-script';
+import { THEME_INIT_SCRIPT } from '@boundui/ui/theme-script';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -268,7 +268,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }`;
 
 const THEME_STORE_SOURCE = `'use client';
-import { Button, ToggleGroup } from '@bound/ui';
+import { Button, ToggleGroup } from '@boundui/ui';
 import {
   isDensityMode,
   isMotionPreference,
@@ -281,7 +281,7 @@ import {
   useMotionPreference,
   useResolvedColorScheme,
   useResolvedContrast,
-} from '@bound/ui/theme';
+} from '@boundui/ui/theme';
 
 export function AppearanceControls() {
   const scheme = useResolvedColorScheme();

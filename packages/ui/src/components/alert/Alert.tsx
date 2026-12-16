@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { StatusTone } from '@bound/contracts/literals';
+import type { StatusTone } from '@boundui/contracts/literals';
 import { IconButton } from '../button/Button';
 import { cx } from '../shared/cx';
 import { CloseIcon, DangerIcon, InfoIcon, SuccessIcon, WarningIcon } from '../shared/icons';

@@ -1,4 +1,4 @@
-import type { MotionProofId } from '@bound/tokens';
+import type { MotionProofId } from '@boundui/tokens';
 import {
   CASCADE_GAPS,
   DEFAULT_MOTION_BOUNDS,
@@ -9,8 +9,8 @@ import {
   type MotionBounds,
   type SpringParams,
   type SpringSolution,
-} from '@bound/tokens/motion';
-import { proveMotionTokens } from '@bound/tokens/motion-proof';
+} from '@boundui/tokens/motion';
+import { proveMotionTokens } from '@boundui/tokens/motion-proof';
 import { buildStudioMotionTree } from './motion-exports';
 import {
   DEFAULT_MOTION_CONFIG,

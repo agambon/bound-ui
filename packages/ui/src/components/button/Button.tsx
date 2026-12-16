@@ -1,6 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 import { Button as BaseButton } from '@base-ui/react/button';
-import type { ButtonVariant, ControlSize, IconButtonVariant } from '@bound/contracts/literals';
+import type { ButtonVariant, ControlSize, IconButtonVariant } from '@boundui/contracts/literals';
 import { cx } from '../shared/cx';
 import styles from './Button.module.css';
 

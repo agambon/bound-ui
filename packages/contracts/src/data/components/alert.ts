@@ -6,7 +6,7 @@ export const alertContract: ComponentContract = {
   id: 'alert',
   displayName: 'Alert',
   group: 'feedback',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: 'None (div with role status or alert)',
   backing: { kind: 'native', element: 'div' },
   requiresLabel: false,
@@ -43,7 +43,7 @@ export const alertContract: ComponentContract = {
       dontText: 'Use the danger tone for neutral information to draw attention.',
     },
   ],
-  usageExample: `import { Alert, Button } from '@bound/ui';
+  usageExample: `import { Alert, Button } from '@boundui/ui';
 
 export function ImportFailed({ onRetry }: { onRetry: () => void }) {
   return (

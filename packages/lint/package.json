@@ -1,8 +1,11 @@
 {
-  "name": "@bound/lint",
+  "name": "@boundui/lint",
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "bound-hook": "./dist/hook-bin.js"
+  },
   "exports": {
     "./core": {
       "types": "./dist/core/index.d.ts",
@@ -23,6 +26,10 @@
     "./config": {
       "types": "./dist/config/index.d.ts",
       "default": "./dist/config/index.js"
+    },
+    "./hook": {
+      "types": "./dist/hook.d.ts",
+      "default": "./dist/hook.js"
     }
   },
   "scripts": {
@@ -43,8 +50,8 @@
   },
   "dependencies": {
     "@babel/parser": "8.1.7",
-    "@bound/contracts": "*",
-    "@bound/tokens": "*",
+    "@boundui/contracts": "*",
+    "@boundui/tokens": "*",
     "postcss": "8.5.35",
     "postcss-value-parser": "4.2.0"
   }

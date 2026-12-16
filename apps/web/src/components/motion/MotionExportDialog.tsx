@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Alert, Button, Dialog, Tabs, Textarea, useToast } from '@bound/ui';
-import type { SpringSolution } from '@bound/tokens/motion';
+import { Alert, Button, Dialog, Tabs, Textarea, useToast } from '@boundui/ui';
+import type { SpringSolution } from '@boundui/tokens/motion';
 import { useCopyToClipboard } from '../../lib/clipboard';
 import { downloadTextFile } from '../../lib/download';
 import { trackEvent } from '../../lib/track-event';

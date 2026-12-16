@@ -40,7 +40,7 @@ const DIRECTIVE_RE =
 const GUARD_RULE_ID = 'bound-meta/require-suppression-reason';
 
 function isBoundRule(rule: string): boolean {
-  return rule.startsWith('bound/') || rule.startsWith('@bound/lint/') || rule === GUARD_RULE_ID;
+  return rule.startsWith('bound/') || rule.startsWith('@boundui/lint/') || rule === GUARD_RULE_ID;
 }
 
 function parseRuleList(rawRules: string): string[] {

@@ -1,5 +1,5 @@
-import type { AccordionItem } from '@bound/ui';
-import type { StatusTone } from '@bound/contracts/literals';
+import type { AccordionItem } from '@boundui/ui';
+import type { StatusTone } from '@boundui/contracts/literals';
 
 export type MemberRole = 'admin' | 'editor' | 'viewer';
 export type RoleFilter = 'all' | MemberRole;

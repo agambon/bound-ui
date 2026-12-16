@@ -16,7 +16,7 @@ import {
   ToggleGroup,
   Tooltip,
   useToast,
-} from '@bound/ui';
+} from '@boundui/ui';
 import {
   ALERT_DIALOG_CONFIRM_VARIANTS,
   DIALOG_SIZES,
@@ -28,7 +28,7 @@ import {
   type DrawerSide,
   type PopoverAlign,
   type PopoverSide,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import { Icon } from '../Icon';
 import { CATEGORY_OPTIONS } from './FormSpecimens';
 import { options, pick } from './options';

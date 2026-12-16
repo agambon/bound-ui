@@ -1,7 +1,7 @@
 ---
 import { createHash } from 'node:crypto';
-import { Alert } from '@bound/ui';
-import { THEME_INIT_SCRIPT } from '@bound/ui/theme-script';
+import { Alert } from '@boundui/ui';
+import { THEME_INIT_SCRIPT } from '@boundui/ui/theme-script';
 import type { DocsSnippets } from '../../lib/docs-snippets';
 import { MANIFEST } from '../../lib/tokens';
 import styles from '../../styles/Docs.module.css';
@@ -21,8 +21,8 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
   <h2 id="rebranding-heading">5-minute fork and brand setup</h2>
   <p>
     Bound UI ships as five private workspace packages inside a forkable monorepo (
-    <code>@bound/tokens</code>, <code>@bound/contracts</code>, <code>@bound/ui</code>,{' '}
-    <code>@bound/lint</code>, and <code>@bound/mcp</code>). Nothing is published to the public npm
+    <code>@boundui/tokens</code>, <code>@boundui/contracts</code>, <code>@boundui/ui</code>,{' '}
+    <code>@boundui/lint</code>, and <code>@boundui/mcp</code>). Nothing is published to the public npm
     registry, and this website is static documentation plus a browser playground. Every build check,
     lint rule, and AI lookup runs locally in your repository.
   </p>
@@ -79,48 +79,48 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
   <h3>Adopting into an existing repository</h3>
   <p>
     You do not have to build your product inside this Astro repository. <code>apps/web/</code> lives
-    here so skeptical teams can inspect <code>@bound/lint</code> enforcing a real frontend at{' '}
+    here so skeptical teams can inspect <code>@boundui/lint</code> enforcing a real frontend at{' '}
     <code>error</code> level (and keep it as an internal docs portal if useful). Inside an existing
     monorepo, copy <code>packages/*</code> and <code>bound-guard.config.json</code> into your
     workspace (or publish the five packages to your private npm registry) and omit{' '}
-    <code>apps/web/</code>. <code>@bound/tokens</code> and <code>@bound/contracts</code> are
-    framework-agnostic ESM and CSS packages, <code>@bound/ui</code> targets React 19, and Node{' '}
+    <code>apps/web/</code>. <code>@boundui/tokens</code> and <code>@boundui/contracts</code> are
+    framework-agnostic ESM and CSS packages, <code>@boundui/ui</code> targets React 19, and Node{' '}
     <code>22.23.4+</code>, ESLint 10, Stylelint 18, and Astro 7 apply to this repository&apos;s lint
     and docs toolchain.
   </p>
 
   <h3>Using Bound UI without React</h3>
   <p>
-    Only <code>@bound/ui</code> (the 39 locked components) and the JSX rules in{' '}
-    <code>@bound/lint/eslint</code> require React 19. The rest of the governance stack has zero
+    Only <code>@boundui/ui</code> (the 39 locked components) and the JSX rules in{' '}
+    <code>@boundui/lint/eslint</code> require React 19. The rest of the governance stack has zero
     React dependency and works on Astro, Vue, Svelte, Angular, PHP, or plain HTML and CSS:
   </p>
   <ul class={styles.list}>
     <li>
-      <strong>Tokens, proofs, and motion (<code>@bound/tokens</code>):</strong> emits standard CSS
+      <strong>Tokens, proofs, and motion (<code>@boundui/tokens</code>):</strong> emits standard CSS
       custom properties (<code>tokens.css</code> and <code>tokens.unlayered.css</code>), W3C DTCG
       JSON, all {MANIFEST.contrastPairs.length} WCAG and APCA contrast proofs, analytical CSS{' '}
       <code>linear()</code> springs, and framework-free DOM helpers in{' '}
-      <code>@bound/tokens/motion</code>.
+      <code>@boundui/tokens/motion</code>.
     </li>
     <li>
-      <strong>CSS drift linting (<code>@bound/lint/stylelint</code>):</strong> runs all 13 PostCSS
+      <strong>CSS drift linting (<code>@boundui/lint/stylelint</code>):</strong> runs all 13 PostCSS
       rules, safe token autofixes, and the baseline ratchet across <code>.css</code>,{' '}
       <code>.astro</code>, <code>.vue</code>, and <code>.svelte</code> files (via{' '}
       <code>postcss-html</code>).
     </li>
     <li>
       <strong>Pre-paint theming, base CSS, and MCP:</strong> <code>THEME_INIT_SCRIPT</code> (
-      <code>@bound/ui/theme-script</code>) is plain inline JavaScript, <code>base.css</code> is
-      plain CSS, and <code>@bound/mcp</code> token lookup and CSS snippet validation run without
+      <code>@boundui/ui/theme-script</code>) is plain inline JavaScript, <code>base.css</code> is
+      plain CSS, and <code>@boundui/mcp</code> token lookup and CSS snippet validation run without
       React.
     </li>
   </ul>
   <p>
     In Astro sites (like this documentation site), you can run CSS governance everywhere and mount{' '}
-    <code>@bound/ui</code> as React islands only where interactive controls live. In Vue, Svelte,
-    PHP, or vanilla HTML apps, drop <code>@bound/ui</code>, keep <code>@bound/tokens</code> +{' '}
-    <code>@bound/lint/stylelint</code> + <code>bound-guard.config.json</code>, and style your
+    <code>@boundui/ui</code> as React islands only where interactive controls live. In Vue, Svelte,
+    PHP, or vanilla HTML apps, drop <code>@boundui/ui</code>, keep <code>@boundui/tokens</code> +{' '}
+    <code>@boundui/lint/stylelint</code> + <code>bound-guard.config.json</code>, and style your
     stack&apos;s own primitives with <code>--bound-*</code> tokens.
   </p>
 
@@ -153,12 +153,12 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
     </li>
   </ul>
 
-  <h3>Renaming the @bound prefix (optional)</h3>
+  <h3>Renaming the @boundui prefix (optional)</h3>
   <p>
-    End users never see package scopes (<code>@bound/*</code>), CSS variables (
+    End users never see package scopes (<code>@boundui/*</code>), CSS variables (
     <code>--bound-*</code>), cascade layers (<code>bound.*</code>), or lint rule names (
     <code>bound/*</code>), so keeping the default names works fine. To use your own prefix across a
-    fork, replace them in one pass (for example <code>@bound/</code> to <code>@acme/</code>,{' '}
+    fork, replace them in one pass (for example <code>@boundui/</code> to <code>@acme/</code>,{' '}
     <code>--bound-</code> to <code>--acme-</code>, and <code>bound.</code> and <code>bound/</code>{' '}
     to <code>acme.</code> and <code>acme/</code>), then run <code>npm install</code> to relink the
     workspaces and <code>npm run build</code>. Keep the filename{' '}
@@ -186,8 +186,8 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
     which always override document base defaults (<code>bound.base</code>) regardless of load order
     or selector specificity, without <code>!important</code>. The unified{' '}
     <code>CSS_LAYER_ORDER</code> declaration is prepended automatically to{' '}
-    <code>@bound/tokens/tokens.css</code>, <code>@bound/ui/base.css</code>, and{' '}
-    <code>@bound/ui/styles.css</code>. Start plain CSS apps from the <code>examples/app.css</code>{' '}
+    <code>@boundui/tokens/tokens.css</code>, <code>@boundui/ui/base.css</code>, and{' '}
+    <code>@boundui/ui/styles.css</code>. Start plain CSS apps from the <code>examples/app.css</code>{' '}
     pattern:
   </p>
   <Fragment set:html={snippets.layers} />
@@ -204,16 +204,16 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
   <Fragment set:html={snippets.tailwindLayers} />
   <p>
     If your build cannot use cascade layers, import{' '}
-    <code>@bound/tokens/tokens.unlayered.css</code>, standalone{' '}
-    <code>@bound/ui/base.unlayered.css</code> (with selectors wrapped in <code>:where(...)</code>{' '}
-    for zero specificity), and <code>@bound/ui/styles.unlayered.css</code> instead. Unlayered CSS
+    <code>@boundui/tokens/tokens.unlayered.css</code>, standalone{' '}
+    <code>@boundui/ui/base.unlayered.css</code> (with selectors wrapped in <code>:where(...)</code>{' '}
+    for zero specificity), and <code>@boundui/ui/styles.unlayered.css</code> instead. Unlayered CSS
     outranks every cascade layer, so never mix layered and unlayered builds on the same page.
   </p>
 
-  <h3>Standalone base stylesheet (@bound/ui/base.css)</h3>
+  <h3>Standalone base stylesheet (@boundui/ui/base.css)</h3>
   <p>
-    <code>@bound/ui/base.css</code> is a standalone stylesheet in <code>@layer bound.base</code>,
-    kept separate from <code>@bound/ui/styles.css</code> so apps with an existing reset or base
+    <code>@boundui/ui/base.css</code> is a standalone stylesheet in <code>@layer bound.base</code>,
+    kept separate from <code>@boundui/ui/styles.css</code> so apps with an existing reset or base
     sheet stay in control of global element rules. Importing it adds a minimal zero-specificity{' '}
     <code>:where()</code> margin reset, <code>html</code> and <code>body</code> defaults (omitting{' '}
     <code>font-synthesis-weight: none</code>), <code>:where([data-theme])</code> inheritance for
@@ -225,7 +225,7 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
     full-width blocks inside prose.
   </p>
 
-  <h3>Pre-paint theming and motion (@bound/ui/theme-script and @bound/ui/theme)</h3>
+  <h3>Pre-paint theming and motion (@boundui/ui/theme-script and @boundui/ui/theme)</h3>
   <p>
     Bound UI separates color scheme (<code>data-theme=&quot;light&quot;</code> or{' '}
     <code>&quot;dark&quot;</code>), contrast (<code>data-contrast=&quot;standard&quot;</code> or{' '}
@@ -237,7 +237,7 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
     <code>prefers-contrast: more</code>, and <code>prefers-reduced-motion: reduce</code> compose
     independently. Static HTML paints before client JavaScript hydrates, which can briefly flash a
     Light canvas or full-motion transition for visitors who saved Dark mode, High Contrast, or
-    Reduced motion. <code>@bound/ui/theme-script</code> ships a zero-dependency, React-free,
+    Reduced motion. <code>@boundui/ui/theme-script</code> ships a zero-dependency, React-free,
     server-safe module (with no <code>&apos;use client&apos;</code> directive) exporting{' '}
     <code>THEME_INIT_SCRIPT</code>, <code>THEME_STORAGE_KEY</code> (<code>&apos;bound-theme&apos;</code>
     ), <code>CONTRAST_STORAGE_KEY</code> (<code>&apos;bound-contrast&apos;</code>),{' '}
@@ -274,7 +274,7 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
       <code>suppressHydrationWarning</code> on <code>&lt;html&gt;</code>, place{' '}
       <code>&lt;meta name=&quot;theme-color&quot;&gt;</code> with <code>data-light</code>,{' '}
       <code>data-dark</code>, <code>data-light-contrast</code>, and <code>data-dark-contrast</code>{' '}
-      before the inline script, and call client hooks from <code>@bound/ui/theme</code>.
+      before the inline script, and call client hooks from <code>@boundui/ui/theme</code>.
     </li>
     <li>
       <strong>Vite:</strong> inject <code>THEME_INIT_SCRIPT</code> into <code>&lt;head&gt;</code>{' '}
@@ -292,7 +292,7 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
   </ul>
   <p>
     Client controls read and update preferences independently across all four axes through{' '}
-    <code>@bound/ui/theme</code> (also re-exported from <code>@bound/ui</code> via one shared{' '}
+    <code>@boundui/ui/theme</code> (also re-exported from <code>@boundui/ui</code> via one shared{' '}
     <code>theme/theme-store.js</code> client module marked <code>&apos;use client&apos;</code>):{' '}
     <code>useThemePreference</code>, <code>useResolvedColorScheme</code>,{' '}
     <code>useContrastPreference</code>, <code>useResolvedContrast</code>,{' '}
@@ -305,7 +305,7 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
     <code>isContrastPreference</code>, <code>isDensityMode</code>, <code>isMotionMode</code>, and{' '}
     <code>isMotionPreference</code>. Import <code>THEME_STORAGE_KEY</code>,{' '}
     <code>CONTRAST_STORAGE_KEY</code>, <code>DENSITY_STORAGE_KEY</code>, and{' '}
-    <code>MOTION_STORAGE_KEY</code> from <code>@bound/ui/theme-script</code> on the server. For
+    <code>MOTION_STORAGE_KEY</code> from <code>@boundui/ui/theme-script</code> on the server. For
     scoped subtrees, pass <code>theme</code> (<code>&quot;light&quot;</code> or{' '}
     <code>&quot;dark&quot;</code>), <code>contrast</code> (<code>&quot;standard&quot;</code> or{' '}
     <code>&quot;high&quot;</code>), <code>density</code> (<code>&quot;comfortable&quot;</code> or{' '}
@@ -314,7 +314,7 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
     <code>ThemeProvider</code> so both the subtree and its sibling portal host inherit the active
     tokens. For custom JavaScript, Web Animations API, or <code>motion/react</code> animations that
     respect scoped motion overrides, import <code>BOUND_MOTION_SPRINGS</code> and{' '}
-    <code>resolveMotionForElement</code> from <code>@bound/tokens/motion</code> (see{' '}
+    <code>resolveMotionForElement</code> from <code>@boundui/tokens/motion</code> (see{' '}
     <a href="#motion">Motion governance and springs</a>).
   </p>
   <Fragment set:html={snippets.themeStore} />

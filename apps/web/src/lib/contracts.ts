@@ -1,4 +1,4 @@
-import contractsJson from '@bound/contracts/contracts.json';
+import contractsJson from '@boundui/contracts/contracts.json';
 import type {
   ComponentBacking,
   ComponentContract,
@@ -10,7 +10,7 @@ import type {
   ComponentReplaces,
   ContractsManifest,
   ExcludedPrimitive,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 
 export type {
   ComponentBacking,

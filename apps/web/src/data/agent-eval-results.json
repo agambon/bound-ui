@@ -12,15 +12,15 @@
     },
     "baseline": {
       "label": "Tokens + prose guidelines",
-      "description": "Plain React 19 + CSS Modules with Bound UI tokens.css pre-loaded and a complete written token and a11y guide (no @bound/ui, no MCP, no lint loop)."
+      "description": "Plain React 19 + CSS Modules with Bound UI tokens.css pre-loaded and a complete written token and a11y guide (no @boundui/ui, no MCP, no lint loop)."
     },
     "bound-pass1": {
       "label": "Bound UI + MCP (Pass 1)",
-      "description": "Locked @bound/ui primitives + live read-only @bound/mcp contract queries on first generation pass (before lint or TS repairs)."
+      "description": "Locked @boundui/ui primitives + live read-only @boundui/mcp contract queries on first generation pass (before lint or TS repairs)."
     },
     "bound-governed": {
       "label": "Bound UI + MCP + Lint gate",
-      "description": "Full governed loop: @bound/ui + @bound/mcp + up to 2 automated TypeScript and @bound/lint repair passes."
+      "description": "Full governed loop: @boundui/ui + @boundui/mcp + up to 2 automated TypeScript and @boundui/lint repair passes."
     }
   },
   "summary": {

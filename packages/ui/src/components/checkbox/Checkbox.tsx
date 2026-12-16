@@ -1,6 +1,6 @@
 import { useId, type Ref } from 'react';
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
-import type { ToggleControlLayout } from '@bound/contracts/literals';
+import type { ToggleControlLayout } from '@boundui/contracts/literals';
 import { cx } from '../shared/cx';
 import { CheckIcon } from '../shared/icons';
 import choice from '../../styles/choice.module.css';

@@ -1,7 +1,7 @@
 import { createContext, use, type ReactNode } from 'react';
-import { ThemeProvider } from '@bound/ui';
-import type { Direction } from '@bound/contracts/literals';
-import type { ColorScheme, ContrastMode, DensityMode } from '@bound/tokens';
+import { ThemeProvider } from '@boundui/ui';
+import type { Direction } from '@boundui/contracts/literals';
+import type { ColorScheme, ContrastMode, DensityMode } from '@boundui/tokens';
 import styles from './Specimens.module.css';
 
 interface SpecimenEnvironment {

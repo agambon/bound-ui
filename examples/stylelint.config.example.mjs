@@ -1,6 +1,6 @@
 // stylelint.config.mjs: adds the 13 Bound UI stylesheet rules to an existing Stylelint config.
-import { loadBoundGuardConfig } from '@bound/lint/config';
-import { createBoundStylelintPlugins, recommendedStylelintRules } from '@bound/lint/stylelint';
+import { loadBoundGuardConfig } from '@boundui/lint/config';
+import { createBoundStylelintPlugins, recommendedStylelintRules } from '@boundui/lint/stylelint';
 
 // Reads bound-guard.config.json and the token manifest it names, and throws if either is missing.
 const { config, stylelintOptions } = loadBoundGuardConfig(import.meta.dirname);

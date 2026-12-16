@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react';
 import { Fieldset as BaseFieldset } from '@base-ui/react/fieldset';
-import type { FieldsetVariant } from '@bound/contracts/literals';
+import type { FieldsetVariant } from '@boundui/contracts/literals';
 import { cx } from '../shared/cx';
 import styles from './Fieldset.module.css';
 

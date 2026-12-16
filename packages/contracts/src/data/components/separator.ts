@@ -6,7 +6,7 @@ export const separatorContract: ComponentContract = {
   id: 'separator',
   displayName: 'Separator',
   group: 'data-display',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/separator',
   backing: { kind: 'base-ui', entries: ['separator'] },
   replaces: { element: 'hr' },
@@ -49,7 +49,7 @@ export const separatorContract: ComponentContract = {
       dontText: 'Stack multiple separators back to back between adjacent bordered cards.',
     },
   ],
-  usageExample: `import { Separator } from '@bound/ui';
+  usageExample: `import { Separator } from '@boundui/ui';
 
 export function SettingsGroups() {
   return (

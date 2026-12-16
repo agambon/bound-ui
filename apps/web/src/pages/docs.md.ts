@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { APIRoute } from 'astro';
-import contractsManifest from '@bound/contracts/contracts.json';
+import contractsManifest from '@boundui/contracts/contracts.json';
 import {
   BREAKPOINT_REM_VALUES,
   BREAKPOINTS,
@@ -10,7 +10,7 @@ import {
   LINT_RULE_IDS,
   STYLELINT_RULE_IDS,
   type LintRuleId,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 import {
   BOUND_MOTION_DURATIONS,
   BOUND_MOTION_SPRINGS,
@@ -20,8 +20,8 @@ import {
   FULL_SPINNER_MIN_MS,
   REDUCED_CROSSFADE_MAX_MS,
   REDUCED_SPINNER_MIN_MS,
-} from '@bound/tokens/motion';
-import { THEME_INIT_SCRIPT } from '@bound/ui/theme-script';
+} from '@boundui/tokens/motion';
+import { THEME_INIT_SCRIPT } from '@boundui/ui/theme-script';
 import {
   BASE_UI_COMPONENT_COUNT,
   BASE_UI_ENTRY_COUNT,
@@ -66,7 +66,7 @@ const RULE_SUMMARIES: Readonly<Record<LintRuleId, string>> = {
   'bound/no-protected-token-override':
     'Prevents redefining locked protected tokens or private --_bound-full-* variables outside protectedTokenGlobs.',
   'bound/no-raw-html-controls':
-    'Flags raw HTML controls that have a governed @bound/ui replacement (button, input, textarea, select, dialog, fieldset, details, hr, progress, table).',
+    'Flags raw HTML controls that have a governed @boundui/ui replacement (button, input, textarea, select, dialog, fieldset, details, hr, progress, table).',
   'bound/no-inline-style-drift':
     'Catches hardcoded colors and off-scale lengths inside JSX style objects and inline style strings.',
   'bound/no-arbitrary-z-index':
@@ -121,21 +121,21 @@ function buildDocsMarkdown(): string {
     `> Complete plain-Markdown guide for ${SITE_CONFIG.displayName}, a forkable, self-enforcing React 19 and Base UI ${BASE_UI_VERSION} design system. Interactive web docs: ${absoluteUrl('/docs/')}. Repository: ${SITE_CONFIG.repoUrl}.`,
     '## Quickstart and rebranding',
     [
-      'Bound UI ships as five private workspace packages inside a forkable monorepo (`@bound/tokens`, `@bound/contracts`, `@bound/ui`, `@bound/lint`, and `@bound/mcp`). Nothing is published to the public npm registry.',
+      'Bound UI ships as five private workspace packages inside a forkable monorepo (`@boundui/tokens`, `@boundui/contracts`, `@boundui/ui`, `@boundui/lint`, and `@boundui/mcp`). Nothing is published to the public npm registry.',
       '',
-      '1. Clone your fork on Node `22.23.4` or later (see `.nvmrc`) and run `npm ci`. To adopt inside an existing monorepo instead, copy `packages/*` and `bound-guard.config.json` into your workspace (or publish `@bound/*` privately) and omit `apps/web/`.',
+      '1. Clone your fork on Node `22.23.4` or later (see `.nvmrc`) and run `npm ci`. To adopt inside an existing monorepo instead, copy `packages/*` and `bound-guard.config.json` into your workspace (or publish `@boundui/*` privately) and omit `apps/web/`.',
       '2. Edit your palette in `packages/tokens/src/protected/` (accent themes, or `primitives.tokens.json` for neutral warmth, radii, and font families) and `packages/tokens/src/scoped/` for component aliases, spacing roles, and heading sizes. To apply a brand accent exported from `/tokens/` directly into all four protected semantic theme files, run `node scripts/apply-brand-accent.mjs brand-accent.json`. Import built `tokens.dtcg.json` into Figma Variables or Tokens Studio to keep design synced to code.',
       `3. Run \`npm run build\` to compile CSS, W3C DTCG JSON, manifests, and re-verify all ${MANIFEST.contrastPairs.length} contrast pairs and ${MOTION_PROOF_COUNT} motion proofs. Run \`npm run build:og\` after rebranding to regenerate \`apps/web/public/og-*.png\`.`,
       '4. Run `npm run ci:check` to verify formatting, TypeScript types, ESLint and Stylelint rules, unit tests, and repository hygiene.',
       '',
       'Protected-token edits require `ALLOW_PROTECTED_TOKEN_EDIT=1` locally (or the `approved-token-change` PR label in CI). Update `.github/CODEOWNERS` and `PRODUCTION_HOST` in `site.config.ts` before deploying.',
       '',
-      '**Using Bound UI without React:** Only `@bound/ui` (the 39 components) and the JSX rules in `@bound/lint/eslint` require React 19. `@bound/tokens` (CSS variables, contrast and motion proofs, W3C DTCG JSON, and DOM helpers in `@bound/tokens/motion`), `@bound/lint/stylelint` (all 13 PostCSS rules and autofix across `.css`, `.astro`, `.vue`, and `.svelte`), `THEME_INIT_SCRIPT`, `base.css`, and `@bound/mcp` token and CSS validation have zero React dependency. Astro sites can mix static CSS governance with `@bound/ui` islands, while Vue, Svelte, PHP, and vanilla HTML apps can keep `@bound/tokens`, Stylelint, and `bound-guard.config.json` with their own primitives.',
+      '**Using Bound UI without React:** Only `@boundui/ui` (the 39 components) and the JSX rules in `@boundui/lint/eslint` require React 19. `@boundui/tokens` (CSS variables, contrast and motion proofs, W3C DTCG JSON, and DOM helpers in `@boundui/tokens/motion`), `@boundui/lint/stylelint` (all 13 PostCSS rules and autofix across `.css`, `.astro`, `.vue`, and `.svelte`), `THEME_INIT_SCRIPT`, `base.css`, and `@boundui/mcp` token and CSS validation have zero React dependency. Astro sites can mix static CSS governance with `@boundui/ui` islands, while Vue, Svelte, PHP, and vanilla HTML apps can keep `@boundui/tokens`, Stylelint, and `bound-guard.config.json` with their own primitives.',
     ].join('\n'),
     '## App integration',
     [
-      `- **6-layer CSS cascade:** \`${CSS_LAYER_ORDER}\` is prepended automatically to \`@bound/tokens/tokens.css\`, \`@bound/ui/base.css\`, and \`@bound/ui/styles.css\`. Starter entrypoints live in \`examples/app.css\` and \`examples/tailwind-v4.css\`. Unlayered builds (\`*.unlayered.css\`) are available when cascade layers cannot be used.`,
-      `- **Pre-paint theming and four independent axes:** Color scheme (\`data-theme="light" | "dark"\`), contrast (\`data-contrast="standard" | "high"\`), density (\`data-density="comfortable" | "compact"\`), and motion (\`data-motion="full" | "reduced" | "none"\`) compose independently. Inline \`THEME_INIT_SCRIPT\` from \`@bound/ui/theme-script\` in \`<head>\` after \`<meta name="theme-color">\`. Its pinned SHA-256 CSP hash is \`${THEME_INIT_CSP_HASH}\`. Client hooks and setters live in \`@bound/ui/theme\`.`,
+      `- **6-layer CSS cascade:** \`${CSS_LAYER_ORDER}\` is prepended automatically to \`@boundui/tokens/tokens.css\`, \`@boundui/ui/base.css\`, and \`@boundui/ui/styles.css\`. Starter entrypoints live in \`examples/app.css\` and \`examples/tailwind-v4.css\`. Unlayered builds (\`*.unlayered.css\`) are available when cascade layers cannot be used.`,
+      `- **Pre-paint theming and four independent axes:** Color scheme (\`data-theme="light" | "dark"\`), contrast (\`data-contrast="standard" | "high"\`), density (\`data-density="comfortable" | "compact"\`), and motion (\`data-motion="full" | "reduced" | "none"\`) compose independently. Inline \`THEME_INIT_SCRIPT\` from \`@boundui/ui/theme-script\` in \`<head>\` after \`<meta name="theme-color">\`. Its pinned SHA-256 CSP hash is \`${THEME_INIT_CSP_HASH}\`. Client hooks and setters live in \`@boundui/ui/theme\`.`,
       '- **Router links and RTL:** Pass `linkComponent` to `ThemeProvider` to integrate Next.js, React Router, or TanStack Router. Set `<html dir="rtl">` (or `<ThemeProvider dir="rtl">`) for RTL layouts; `Drawer` defaults to logical `side="end"` and portals inherit direction automatically.',
     ].join('\n'),
     '## Design tokens and breakpoints',
@@ -146,7 +146,7 @@ function buildDocsMarkdown(): string {
     ].join('\n'),
     `## Motion governance and ${MOTION_PROOF_COUNT} build-time guardrails`,
     [
-      `All ${MOTION_TOKEN_COUNT} protected motion tokens compile to native CSS \`linear()\` springs (with monotonic \`cubic-bezier()\` fallbacks) and zero runtime animation JavaScript in \`@bound/ui\`. Shipped springs: surface \`--bound-ease-spring\` (k=${surfaceSpring.stiffness}, c=${surfaceSpring.damping}, m=${surfaceSpring.mass}, settling=${surfaceSpring.settlingMs}ms) and snappy \`--bound-ease-spring-snappy\` (k=${snappySpring.stiffness}, c=${snappySpring.damping}, m=${snappySpring.mass}, settling=${snappySpring.settlingMs}ms). Interactive durations: fast ${BOUND_MOTION_DURATIONS.fast.fullMs}ms, base ${BOUND_MOTION_DURATIONS.base.fullMs}ms, slow ${BOUND_MOTION_DURATIONS.slow.fullMs}ms.`,
+      `All ${MOTION_TOKEN_COUNT} protected motion tokens compile to native CSS \`linear()\` springs (with monotonic \`cubic-bezier()\` fallbacks) and zero runtime animation JavaScript in \`@boundui/ui\`. Shipped springs: surface \`--bound-ease-spring\` (k=${surfaceSpring.stiffness}, c=${surfaceSpring.damping}, m=${surfaceSpring.mass}, settling=${surfaceSpring.settlingMs}ms) and snappy \`--bound-ease-spring-snappy\` (k=${snappySpring.stiffness}, c=${snappySpring.damping}, m=${snappySpring.mass}, settling=${snappySpring.settlingMs}ms). Interactive durations: fast ${BOUND_MOTION_DURATIONS.fast.fullMs}ms, base ${BOUND_MOTION_DURATIONS.base.fullMs}ms, slow ${BOUND_MOTION_DURATIONS.slow.fullMs}ms.`,
       '',
       `The build verifies ${MOTION_PROOF_COUNT} house ergonomic motion guardrails from \`DEFAULT_MOTION_BOUNDS\`:`,
       '',
@@ -159,7 +159,7 @@ function buildDocsMarkdown(): string {
       '7. **Valid cubic-beziers:** Non-spring easings and spring fallbacks keep all four coordinates in `[0, 1]`.',
       `8. **Complete reduced and none mode collapse:** Every motion token defines explicit \`reduced\` and \`none\` values. In \`reduced\`, spatial travel and ambient loops collapse to zero, overlay crossfade stays at or below ${REDUCED_CROSSFADE_MAX_MS}ms (shipped ${BOUND_MOTION_DURATIONS.crossfade.reducedMs}ms), and spinners slow to at least ${REDUCED_SPINNER_MIN_MS}ms (shipped ${BOUND_MOTION_DURATIONS.spinner.reducedMs}ms). In \`none\`, every duration collapses to 0ms.`,
       '',
-      'For custom JS, WAAPI, or `motion/react` transitions, use `resolveMotionForElement` and `selectMotionTransition` from `@bound/tokens/motion` (or `@bound/tokens/motion-solver`).',
+      'For custom JS, WAAPI, or `motion/react` transitions, use `resolveMotionForElement` and `selectMotionTransition` from `@boundui/tokens/motion` (or `@boundui/tokens/motion-solver`).',
     ].join('\n'),
     `## Components (${CONTRACTS.length}) and excluded Base UI primitives (${EXCLUDED_PRIMITIVES.length})`,
     [
@@ -173,20 +173,20 @@ function buildDocsMarkdown(): string {
     ].join('\n'),
     `## Automatic code checks (${LINT_RULE_IDS.length} lint rules)`,
     [
-      `\`@bound/lint\` enforces all ${LINT_RULE_IDS.length} rules in ESLint 10 (TSX and Astro) and ${STYLELINT_RULE_IDS.length} CSS rules in Stylelint 18 (${FIXABLE_STYLELINT_RULE_IDS.length} auto-fixable via \`stylelint --fix\`), powered by one shared engine in \`@bound/lint/core\`. Configure overrides in \`bound-guard.config.json\`, adopt incrementally with \`@bound/lint/baseline\`, and adapt AST migrations from \`scripts/codemods/migrate-v2.mjs\`.`,
+      `\`@boundui/lint\` enforces all ${LINT_RULE_IDS.length} rules in ESLint 10 (TSX and Astro) and ${STYLELINT_RULE_IDS.length} CSS rules in Stylelint 18 (${FIXABLE_STYLELINT_RULE_IDS.length} auto-fixable via \`stylelint --fix\`), powered by one shared engine in \`@boundui/lint/core\`. Configure overrides in \`bound-guard.config.json\`, adopt incrementally with \`@boundui/lint/baseline\`, and adapt AST migrations from \`scripts/codemods/migrate-v2.mjs\`.`,
       '',
       ...lintLines,
     ].join('\n'),
     '## Team rollout, trust tiers, and suppression guards',
     [
-      '- **Effortless for humans, strict for machines:** roll out incrementally with `@bound/lint/baseline`, enable color and safe autofixes first, and use `agentStrictConfig` (`@bound/lint/eslint`) so AI-edited files meet `error`-level rules immediately even while legacy directories stay on `warn`.',
+      '- **Effortless for humans, strict for machines:** roll out incrementally with `@boundui/lint/baseline`, enable color and safe autofixes first, and use `agentStrictConfig` (`@boundui/lint/eslint`) so AI-edited files meet `error`-level rules immediately even while legacy directories stay on `warn`.',
       '- **Three action trust tiers:** (1) deterministic safe auto-fixes for exact near-matches (`eslint --fix`, `stylelint --fix`, MCP `fixedCode`), (2) suggestion-only diagnostics for distant colors, raw controls, layout, and reduced-motion decisions, and (3) protected CI approval gates (`ALLOW_PROTECTED_TOKEN_EDIT=1` / `approved-token-change` + `CODEOWNERS`) for `packages/tokens/src/protected/`.',
-      '- **Suppression guards:** use `requireBoundSuppressionReasonConfig` (`examples/eslint.agent.config.example.mjs`) and `auditBoundSuppressions` (`@bound/lint/baseline`) to block blanket disables and require explicit `-- <reason>` waivers on `bound/*` rules.',
+      '- **Suppression guards:** use `requireBoundSuppressionReasonConfig` (`examples/eslint.agent.config.example.mjs`) and `auditBoundSuppressions` (`@boundui/lint/baseline`) to block blanket disables and require explicit `-- <reason>` waivers on `bound/*` rules.',
       '- **Static-lint boundary:** a hand-styled `<div>` card or `<span>` status pill built from valid `--bound-*` tokens passes lint and TypeScript; pair static checks with the four CI-compiled golden patterns in `examples/patterns/` and a pull-request check for duplicate primitives.',
     ].join('\n'),
     '## Local MCP server, edit hooks, and AGENTS.md',
     [
-      '`@bound/mcp` runs locally over stdio JSON-RPC with no network ports and strict workspace root containment. The root `.mcp.json` registers it automatically once `npm run build` compiles `packages/mcp/dist`. For external clients, point at `packages/mcp/dist/bin.js` with `--root <workspace>` using forward slashes.',
+      '`@boundui/mcp` runs locally over stdio JSON-RPC with no network ports and strict workspace root containment. The root `.mcp.json` registers it automatically once `npm run build` compiles `packages/mcp/dist`. For external clients, point at `packages/mcp/dist/bin.js` with `--root <workspace>` using forward slashes.',
       '',
       '- `list_components`: Returns all governed components and excluded Base UI primitives.',
       "- `get_component_contract`: Returns full typed props, keyboard shortcuts, dos and don'ts, and usage code.",

@@ -1,14 +1,14 @@
 /*
  * Starter Tailwind CSS v4 entry point for applications adopting Bound UI.
  * Declares the cascade layer order before importing Tailwind and Bound UI so
- * @bound/ui component styles sit cleanly between Tailwind's base and utilities layers.
+ * @boundui/ui component styles sit cleanly between Tailwind's base and utilities layers.
  */
 @layer reset, theme, base, bound, components, utilities;
 
 @import 'tailwindcss';
-@import '@bound/tokens/tokens.css';
-@import '@bound/ui/base.css';
-@import '@bound/ui/styles.css';
+@import '@boundui/tokens/tokens.css';
+@import '@boundui/ui/base.css';
+@import '@boundui/ui/styles.css';
 
 /* Align Tailwind responsive variants with Bound UI's four canonical rem breakpoints. */
 @theme {

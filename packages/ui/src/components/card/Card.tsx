@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react';
-import type { CardPadding, CardSurface, HeadingLevel } from '@bound/contracts/literals';
+import type { CardPadding, CardSurface, HeadingLevel } from '@boundui/contracts/literals';
 import { cx } from '../shared/cx';
 import styles from './Card.module.css';
 

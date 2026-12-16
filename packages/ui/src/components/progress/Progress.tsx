@@ -1,5 +1,5 @@
 import { Progress as BaseProgress } from '@base-ui/react/progress';
-import type { ProgressTone } from '@bound/contracts/literals';
+import type { ProgressTone } from '@boundui/contracts/literals';
 import { cx } from '../shared/cx';
 import a11y from '../../styles/a11y.module.css';
 import styles from './Progress.module.css';

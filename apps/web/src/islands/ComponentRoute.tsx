@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { ComponentId } from '@bound/contracts/literals';
+import type { ComponentId } from '@boundui/contracts/literals';
 import { AppShell } from '../components/AppShell';
 import { ComponentWorkbench } from '../components/ComponentWorkbench';
 import type { ShellData } from '../lib/shell';

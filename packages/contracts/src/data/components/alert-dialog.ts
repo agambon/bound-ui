@@ -15,7 +15,7 @@ export const alertDialogContract: ComponentContract = {
   id: 'alert-dialog',
   displayName: 'AlertDialog',
   group: 'overlays',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/alert-dialog',
   backing: { kind: 'base-ui', entries: ['alert-dialog'] },
   requiresLabel: false,
@@ -66,7 +66,7 @@ export const alertDialogContract: ComponentContract = {
       dontText: 'Fire the request and close the dialog before it resolves.',
     },
   ],
-  usageExample: `import { AlertDialog } from '@bound/ui';
+  usageExample: `import { AlertDialog } from '@boundui/ui';
 
 export function DeleteTokens({ count, onDelete }: { count: number; onDelete: () => Promise<void> }) {
   return (

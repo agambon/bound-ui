@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Switch } from '@bound/ui';
+import { Button, Switch } from '@boundui/ui';
 import type { OverviewIconMap, OverviewIconName } from '../lib/icon-names';
 import { Icon } from './Icon';
 import {
@@ -26,25 +26,25 @@ function stagesFor(facts: OverviewFacts): readonly Stage[] {
     {
       step: '01',
       title: 'At token build time',
-      pkg: '@bound/tokens',
+      pkg: '@boundui/tokens',
       body: `Running npm run build verifies all ${facts.pairCount} contrast pairs across four themes and ${facts.motionProofCount} motion proofs for settling, damping, and reduced-motion collapse. Any failure stops the build before CSS is emitted.`,
     },
     {
       step: '02',
       title: 'In TypeScript',
-      pkg: '@bound/ui',
+      pkg: '@boundui/ui',
       body: `All ${facts.componentCount} components omit className and style props, ship compiled CSS linear() choreography with automatic reduced-motion collapse, and require accessible labels so unlabeled controls fail to compile.`,
     },
     {
       step: '03',
       title: 'In your editor and CI',
-      pkg: '@bound/lint',
+      pkg: '@boundui/lint',
       body: `${facts.lintRuleCount} ESLint and Stylelint rules catch token, motion, component, layout, and RTL drift, with safe autofixes and a baseline ratchet.`,
     },
     {
       step: '04',
       title: 'Inside AI coding tools',
-      pkg: '@bound/mcp',
+      pkg: '@boundui/mcp',
       body: 'A local stdio MCP server and AGENTS.md starter expose your component contracts, token manifest, motion specs, and lint engine to Cursor, Claude Code, and other assistants.',
     },
   ];
@@ -122,7 +122,7 @@ const ADOPT_PATHS = [
   {
     title: 'Connect your AI coding tool',
     icon: 'adopt-ai' as const,
-    body: 'Drop the starter AGENTS.md into your fork and point your editor at @bound/mcp. Assistants query the built contracts and lint snippets locally over stdio.',
+    body: 'Drop the starter AGENTS.md into your fork and point your editor at @boundui/mcp. Assistants query the built contracts and lint snippets locally over stdio.',
     href: '/docs/#mcp',
     link: 'Set up local AI guardrails',
   },
@@ -147,7 +147,7 @@ const SWATCH_KEYS = [
   'danger',
 ] as const;
 
-/** Miniature preview inside each workbench card, derived from live tokens, @bound/ui, and @bound/lint. */
+/** Miniature preview inside each workbench card, derived from live tokens, @boundui/ui, and @boundui/lint. */
 function ToolPreview({
   id,
   facts,

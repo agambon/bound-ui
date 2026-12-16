@@ -11,8 +11,8 @@ import {
   LINT_RULE_IDS,
   THEME_META,
   THEME_MODES,
-} from '@bound/contracts/literals';
-import { BOUND_MOTION_SPRINGS, solveSpring } from '@bound/tokens/motion';
+} from '@boundui/contracts/literals';
+import { BOUND_MOTION_SPRINGS, solveSpring } from '@boundui/tokens/motion';
 import { SITE_CONFIG } from '../site.config.ts';
 
 // Renders all 6 Open Graph PNG cards (1200x630) in apps/web/public/ from built tokens, motion

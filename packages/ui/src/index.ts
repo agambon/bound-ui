@@ -1,4 +1,4 @@
-// Pure re-export barrel for @bound/ui. Prop and helper types are co-located with each component
+// Pure re-export barrel for @boundui/ui. Prop and helper types are co-located with each component
 // and theme module, with every optional member carrying `| undefined` for exactOptionalPropertyTypes.
 
 // Theme, portal, and link integration
@@ -65,7 +65,7 @@ export type {
   SkeletonShape,
   SkeletonWidth,
   ToggleControlLayout,
-} from '@bound/contracts/literals';
+} from '@boundui/contracts/literals';
 export {
   ToastProvider,
   useToast,

@@ -5,8 +5,8 @@ import {
   FIXABLE_STYLELINT_RULE_IDS,
   LINT_RULE_IDS,
   STYLELINT_RULE_IDS,
-} from '@bound/contracts/literals';
-import { Table } from '@bound/ui';
+} from '@boundui/contracts/literals';
+import { Table } from '@boundui/ui';
 import type { DocsSnippets } from '../../lib/docs-snippets';
 import styles from '../../styles/Docs.module.css';
 
@@ -34,10 +34,10 @@ const FIXABLE_CSS_RULE_COUNT = FIXABLE_STYLELINT_RULE_IDS.length;
 <section id="linting" class={styles.section} aria-labelledby="linting-heading">
   <h2 id="linting-heading">Automatic code checks (ESLint and Stylelint)</h2>
   <p>
-    <code>@bound/lint</code> plugs {LINT_RULE_COUNT} design-system rules into ESLint 10 (for TSX and
+    <code>@boundui/lint</code> plugs {LINT_RULE_COUNT} design-system rules into ESLint 10 (for TSX and
     Astro templates) and {CSS_RULE_COUNT} CSS rules into Stylelint 18 (for CSS files and Astro style
     blocks). All {LINT_RULE_COUNT} rules default to <code>error</code> and share one engine from{' '}
-    <code>@bound/lint/core</code>, so CSS files, JSX inline styles, class helper calls (
+    <code>@boundui/lint/core</code>, so CSS files, JSX inline styles, class helper calls (
     <code>clsx</code>, <code>cn</code>, or <code>cva</code>), Tailwind arbitrary property utilities
     (<code>[prop:value]</code>), Astro templates, the MCP server, and the browser Code Checker all
     report identical diagnostics. Safe token auto-fixes apply only for near-exact matches through{' '}
@@ -101,7 +101,7 @@ const FIXABLE_CSS_RULE_COUNT = FIXABLE_STYLELINT_RULE_IDS.length;
       <tr>
         <th scope="row" class={styles.codeCell}><code>bound/no-raw-html-controls</code></th>
         <td>
-          10 contract-derived raw HTML elements that have a governed <code>@bound/ui</code>{' '}
+          10 contract-derived raw HTML elements that have a governed <code>@boundui/ui</code>{' '}
           replacement: <code>button</code>, <code>input</code>, <code>textarea</code>,{' '}
           <code>select</code>, <code>dialog</code>, <code>fieldset</code>, <code>details</code>,{' '}
           <code>hr</code>, <code>progress</code>, and <code>table</code>, plus typed{' '}
@@ -320,7 +320,7 @@ const FIXABLE_CSS_RULE_COUNT = FIXABLE_STYLELINT_RULE_IDS.length;
   <h3>Legacy baseline ratchet</h3>
   <p>
     Legacy apps with existing hardcoded colors can adopt strict rules incrementally without blocking
-    unrelated pull requests. The baseline helper (<code>@bound/lint/baseline</code>) records
+    unrelated pull requests. The baseline helper (<code>@boundui/lint/baseline</code>) records
     existing findings by file, rule, and message rather than line number, avoiding churn from
     ordinary edits. CI fails only on new violations, and <code>assertBaselineShrinks</code> rejects
     any baseline update that raises the total count.
@@ -364,7 +364,7 @@ const FIXABLE_CSS_RULE_COUNT = FIXABLE_STYLELINT_RULE_IDS.length;
   <ol class={styles.orderedList}>
     <li>
       <strong>Baseline existing debt first:</strong> snapshot current violations with{' '}
-      <code>@bound/lint/baseline</code> so legacy files never block unrelated pull requests while
+      <code>@boundui/lint/baseline</code> so legacy files never block unrelated pull requests while
       new drift fails CI immediately.
     </li>
     <li>
@@ -376,7 +376,7 @@ const FIXABLE_CSS_RULE_COUNT = FIXABLE_STYLELINT_RULE_IDS.length;
     <li>
       <strong>Hold AI-edited files to the target bar immediately:</strong> while legacy directories
       stay on <code>warn</code> in <code>bound-guard.config.json</code>, run{' '}
-      <code>agentStrictConfig</code> (from <code>@bound/lint/eslint</code>) on staged or
+      <code>agentStrictConfig</code> (from <code>@boundui/lint/eslint</code>) on staged or
       agent-edited files so every <code>warn</code> escalates to <code>error</code> without
       grandfathering legacy habits into generated code.
     </li>
@@ -442,7 +442,7 @@ const FIXABLE_CSS_RULE_COUNT = FIXABLE_STYLELINT_RULE_IDS.length;
     in <code>examples/eslint.agent.config.example.mjs</code>) to block blanket disables and require
     a standard <code>-- &lt;reason&gt;</code> explanation on every suppression targeting a{' '}
     <code>bound/*</code> rule. For CSS and CI waiver audits, call{' '}
-    <code>auditBoundSuppressions</code> from <code>@bound/lint/baseline</code>: one waiver is an
+    <code>auditBoundSuppressions</code> from <code>@boundui/lint/baseline</code>: one waiver is an
     outlier, two is worth watching, and three for the same reason signals a missing component or
     token.
   </p>
@@ -453,11 +453,11 @@ const FIXABLE_CSS_RULE_COUNT = FIXABLE_STYLELINT_RULE_IDS.length;
     Green lint and TypeScript checks verify mechanical correctness, not visual judgment. In
     particular, a hand-styled <code>&lt;div&gt;</code> card or <code>&lt;span&gt;</code> status pill
     built entirely from valid <code>--bound-*</code> tokens passes every static rule even though{' '}
-    <code>Card</code> and <code>Badge</code> already exist in <code>@bound/ui</code>. Close that gap
+    <code>Card</code> and <code>Badge</code> already exist in <code>@boundui/ui</code>. Close that gap
     in three ways: point agents at the CI-compiled golden screens in{' '}
     <code>examples/patterns/</code> so they copy real compositions instead of inventing wrappers,
     add one review check to every pull request (<em>does any new file duplicate a primitive in{' '}
-    <code>@bound/ui</code>?</em>), and layer a product-specific <code>DESIGN_PRINCIPLES.md</code>{' '}
+    <code>@boundui/ui</code>?</em>), and layer a product-specific <code>DESIGN_PRINCIPLES.md</code>{' '}
     plus Playwright screenshot review in your fork when you want automated checks on hierarchy,
     density, and empty states.
   </p>

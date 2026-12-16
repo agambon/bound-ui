@@ -3,8 +3,8 @@ import {
   DEFAULT_MOTION_BOUNDS,
   FULL_AMBIENT_MIN_MS,
   FULL_SPINNER_MIN_MS,
-} from '@bound/tokens/motion';
-import { Alert, Table } from '@bound/ui';
+} from '@boundui/tokens/motion';
+import { Alert, Table } from '@boundui/ui';
 import type { DocsSnippets } from '../../lib/docs-snippets';
 import { findToken, MANIFEST, MOTION_PROOF_COUNT } from '../../lib/tokens';
 import styles from '../../styles/Docs.module.css';
@@ -59,7 +59,7 @@ const maxOvershootPct = (
     Motion is governed with the same build-time rigor as color contrast. All {MOTION_TOKEN_COUNT}{' '}
     protected motion tokens live in <code>packages/tokens/src/protected/motion.tokens.json</code>{' '}
     and compile to native CSS timing functions and custom properties with{' '}
-    <strong>zero runtime animation JavaScript</strong> in <code>@bound/ui</code>, keeping the
+    <strong>zero runtime animation JavaScript</strong> in <code>@boundui/ui</code>, keeping the
     combined wrapper JS and CSS bundle within its 25,600 B gzip budget.
   </p>
 
@@ -73,7 +73,7 @@ const maxOvershootPct = (
     every dismissible overlay exits faster on a crisp <code>ease-out</code>{' '}
     <code>--bound-ease-exit</code> curve so dismissals respond on frame one.
   </p>
-  <Table caption="Governed motion tiers across @bound/ui components">
+  <Table caption="Governed motion tiers across @boundui/ui components">
     <thead>
       <tr>
         <th scope="col">Tier</th>
@@ -169,7 +169,7 @@ const maxOvershootPct = (
   <p>
     Spring tokens stay valid W3C DTCG <code>cubicBezier</code> entries carrying{' '}
     <code>$extensions[&quot;bound.spring&quot;]</code> (<code>stiffness</code>,{' '}
-    <code>damping</code>, <code>mass</code>). At build time, <code>@bound/tokens</code> solves the
+    <code>damping</code>, <code>mass</code>). At build time, <code>@boundui/tokens</code> solves the
     closed-form 1D damped harmonic oscillator analytically, measures exact 1% perceptual settling
     time (rounded to the nearest 10ms), simplifies the curve with Ramer-Douglas-Peucker into a{' '}
     {surfaceSpring.stopCount}-stop CSS <code>linear()</code> function inside{' '}
@@ -271,11 +271,11 @@ const maxOvershootPct = (
   <p>
     Use the interactive <a href="/motion/">Motion workbench</a> to switch system presets or tune
     overlays, switches, panels, and loaders live on real portaled{' '}
-    <code>@bound/ui</code> components, verify guardrails (with one-click automatic fixes), toggle
+    <code>@boundui/ui</code> components, verify guardrails (with one-click automatic fixes), toggle
     Show tokens overlays, and download a complete {MOTION_TOKEN_COUNT}-token drop-in{' '}
     <code>motion.tokens.json</code> or copy CSS and JS/WAAPI configs. For custom JavaScript
-    animations, <code>@bound/tokens/motion</code> (and the pure solver subpath{' '}
-    <code>@bound/tokens/motion-solver</code>) exports <code>BOUND_MOTION_SPRINGS</code>,{' '}
+    animations, <code>@boundui/tokens/motion</code> (and the pure solver subpath{' '}
+    <code>@boundui/tokens/motion-solver</code>) exports <code>BOUND_MOTION_SPRINGS</code>,{' '}
     <code>BOUND_MOTION_DURATIONS</code>, <code>BOUND_MOTION_EASINGS</code>,{' '}
     <code>solveSpring</code>, <code>evaluateMotionGuardrails</code>, <code>remediateSpring</code>,{' '}
     <code>resolveMotionForElement</code>, and <code>selectMotionTransition</code>. Calling{' '}

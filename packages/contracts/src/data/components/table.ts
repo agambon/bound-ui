@@ -5,7 +5,7 @@ export const tableContract: ComponentContract = {
   id: 'table',
   displayName: 'Table',
   group: 'data-display',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: 'None (semantic table)',
   backing: { kind: 'native', element: 'table' },
   replaces: { element: 'table' },
@@ -44,7 +44,7 @@ export const tableContract: ComponentContract = {
       dontText: 'Truncate values without a way to see them in full.',
     },
   ],
-  usageExample: `import { Table } from '@bound/ui';
+  usageExample: `import { Table } from '@boundui/ui';
 
 export function ContrastTable({ rows }: { rows: readonly { id: string; pair: string; ratio: number }[] }) {
   return (

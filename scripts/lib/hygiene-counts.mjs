@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { LINT_RULE_IDS, STYLELINT_RULE_IDS } from '@bound/contracts/literals';
+import { LINT_RULE_IDS, STYLELINT_RULE_IDS } from '@boundui/contracts/literals';
 
 // Anchored right before every captured count so neither multi-digit tail slices ("up to 50" -> "0")
 // nor version numbers ("Base UI 1.9.0 components", "React 19 components") can ever bypass the guard.

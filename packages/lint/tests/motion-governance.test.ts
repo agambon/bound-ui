@@ -838,7 +838,7 @@ describe('JS-driven motion and SVG SMIL governance', () => {
     ).toBe('selectMotionTransition(BOUND_MOTION_SPRINGS.spring, el).waapi');
 
     const good = [
-      'import { BOUND_MOTION_SPRINGS, resolveMotionForElement, selectMotionTransition } from "@bound/tokens/motion";',
+      'import { BOUND_MOTION_SPRINGS, resolveMotionForElement, selectMotionTransition } from "@boundui/tokens/motion";',
       'export function goodAnimate(el: HTMLElement, kf: Keyframe[]) {',
       '  const { reduced } = resolveMotionForElement(el);',
       '  const transition = selectMotionTransition(BOUND_MOTION_SPRINGS.spring, el);',
@@ -941,7 +941,7 @@ describe('JS-driven motion and SVG SMIL governance', () => {
 
   it('flags unguarded JS smooth scroll and View Transitions while honoring lexical guards and escapes', () => {
     const bad = [
-      'import { resolveMotionForElement } from "@bound/tokens/motion";',
+      'import { resolveMotionForElement } from "@boundui/tokens/motion";',
       'export function guardedSibling(el: HTMLElement) {',
       '  if (resolveMotionForElement(el).enabled) el.scrollIntoView({ behavior: "smooth" });',
       '}',

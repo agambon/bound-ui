@@ -1,4 +1,4 @@
-import { Badge, Button, Collapsible, Drawer, Separator, Tabs, Tooltip } from '@bound/ui';
+import { Badge, Button, Collapsible, Drawer, Separator, Tabs, Tooltip } from '@boundui/ui';
 import styles from './patterns.module.css';
 
 export interface AccountSummary {

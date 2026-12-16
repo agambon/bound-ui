@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { THEME_META, THEME_MODES } from '@bound/contracts/literals';
-import { Badge, Button, LinkButton, useToast } from '@bound/ui';
-import type { ThemeMode } from '@bound/tokens';
+import { THEME_META, THEME_MODES } from '@boundui/contracts/literals';
+import { Badge, Button, LinkButton, useToast } from '@boundui/ui';
+import type { ThemeMode } from '@boundui/tokens';
 import type { OverviewIconMap, OverviewIconName } from '../lib/icon-names';
 import { Icon } from './Icon';
 import styles from './OverviewHero.module.css';
@@ -30,7 +30,7 @@ export interface ButtonSpecs {
   readonly radius: { readonly rem: string; readonly px: string };
 }
 
-/** Real output of @bound/lint/core suggestFix() computed at build time. */
+/** Real output of @boundui/lint/core suggestFix() computed at build time. */
 export interface CheckerPreview {
   readonly before: string;
   readonly after: string;

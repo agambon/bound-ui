@@ -15,7 +15,7 @@ type JoinLayerNames<T extends readonly string[], Sep extends string> = T extends
     : `${Head}${Sep}${JoinLayerNames<Tail, Sep>}`
   : '';
 
-// Canonical 6-layer CSS cascade order shared by @bound/tokens, @bound/contracts/literals, and @bound/ui.
+// Canonical 6-layer CSS cascade order shared by @boundui/tokens, @boundui/contracts/literals, and @boundui/ui.
 export const CSS_LAYER_NAMES = [
   'reset',
   'bound.tokens',
@@ -27,7 +27,7 @@ export const CSS_LAYER_NAMES = [
 export type CssLayerName = (typeof CSS_LAYER_NAMES)[number];
 export const CSS_LAYER_ORDER =
   `@layer ${CSS_LAYER_NAMES.join(', ')};` as `@layer ${JoinLayerNames<typeof CSS_LAYER_NAMES, ', '>};`;
-// Canonical category list shared by the manifest schema in @bound/contracts and search in @bound/mcp.
+// Canonical category list shared by the manifest schema in @boundui/contracts and search in @boundui/mcp.
 export const TOKEN_CATEGORIES = [
   'color-neutral',
   'color-semantic',

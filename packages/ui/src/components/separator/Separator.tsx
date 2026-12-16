@@ -1,5 +1,5 @@
 import { Separator as BaseSeparator } from '@base-ui/react/separator';
-import type { Orientation } from '@bound/contracts/literals';
+import type { Orientation } from '@boundui/contracts/literals';
 import { cx } from '../shared/cx';
 import styles from './Separator.module.css';
 

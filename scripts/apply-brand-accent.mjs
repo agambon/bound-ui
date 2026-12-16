@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { BRAND_ACCENT_TOKEN_SPECS, BRAND_THEME_FILES } from '@bound/tokens/brand-accent';
+import { BRAND_ACCENT_TOKEN_SPECS, BRAND_THEME_FILES } from '@boundui/tokens/brand-accent';
 
 // Patches ONLY the 12 brand-accent token color values inside the 4 protected semantic theme files
 // from a brand-accent.json bundle exported by the OKLCH Brand Accent Playground.

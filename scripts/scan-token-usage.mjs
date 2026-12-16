@@ -2,9 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { parse } from '@babel/parser';
-import { COMPONENT_IDS } from '@bound/contracts/literals';
+import { COMPONENT_IDS } from '@boundui/contracts/literals';
 
-// Traces @bound/ui component modules and their composed CSS Modules to record which components
+// Traces @boundui/ui component modules and their composed CSS Modules to record which components
 // reference each --bound-* custom property. Anchored to the repository root so running from
 // another directory can never write an empty map.
 const ROOT = path.resolve(import.meta.dirname, '..');

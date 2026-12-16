@@ -13,7 +13,7 @@ export const inputContract: ComponentContract = {
   id: 'input',
   displayName: 'Input',
   group: 'form-controls',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: '@base-ui/react/input',
   backing: { kind: 'base-ui', entries: ['input'] },
   replaces: { element: 'input' },
@@ -69,7 +69,7 @@ export const inputContract: ComponentContract = {
       dontText: 'Use placeholder text as the only label.',
     },
   ],
-  usageExample: `import { Input } from '@bound/ui';
+  usageExample: `import { Input } from '@boundui/ui';
 
 export function TokenSearch({ query, onQuery }: { query: string; onQuery: (q: string) => void }) {
   return (

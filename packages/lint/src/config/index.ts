@@ -1,13 +1,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { LintRuleId, LintRuleLevel } from '@bound/contracts/literals';
-import { COMPONENT_CONTRACTS } from '@bound/contracts';
+import {
+  GOVERNED_UI_PACKAGE,
+  type LintRuleId,
+  type LintRuleLevel,
+} from '@boundui/contracts/literals';
+import { COMPONENT_CONTRACTS } from '@boundui/contracts';
 import {
   BoundGuardConfigSchema,
   TokenManifestSchema,
   type BoundGuardConfig,
   type ComponentReplacement,
-} from '@bound/contracts/schemas';
+} from '@boundui/contracts/schemas';
 import {
   DEFAULT_COMPONENT_MAP,
   LABELED_COMPONENTS,
@@ -18,9 +22,9 @@ import {
 
 export const BOUND_GUARD_CONFIG_FILE = 'bound-guard.config.json';
 
-const GOVERNED_UI_IMPORT_PATH = '@bound/ui';
+const GOVERNED_UI_IMPORT_PATH = GOVERNED_UI_PACKAGE;
 
-/** Known `@bound/ui` component display names from `@bound/contracts`. */
+/** Known `@boundui/ui` component display names from `@boundui/contracts`. */
 const KNOWN_BOUND_UI_COMPONENTS: ReadonlySet<string> = new Set(
   COMPONENT_CONTRACTS.filter((contract) => contract.importPath === GOVERNED_UI_IMPORT_PATH).map(
     (contract) => contract.displayName,
@@ -126,6 +130,13 @@ export function loadBoundGuardConfig(
   };
   const resolvedComponentMap = resolveComponentMap(config.componentMap);
   const ruleLevels = config.rules;
+  const sharedRuleExtras = {
+    ...(config.enforceTailwindPaletteBan === undefined
+      ? {}
+      : { enforceTailwindPaletteBan: config.enforceTailwindPaletteBan }),
+    ...(config.fixScales === undefined ? {} : { fixScales: config.fixScales }),
+    ...(ruleLevels === undefined ? {} : { ruleLevels }),
+  };
   return {
     config,
     ...(ruleLevels === undefined ? {} : { rules: ruleLevels }),
@@ -134,14 +145,14 @@ export function loadBoundGuardConfig(
       tokenPrefix: config.tokenPrefix,
       componentMap: resolvedComponentMap,
       protectedTokenGlobs: config.protectedTokenGlobs,
-      ...(ruleLevels === undefined ? {} : { ruleLevels }),
+      ...sharedRuleExtras,
       rootDir: root,
     },
     stylelintOptions: {
       tokensManifest,
       tokenPrefix: config.tokenPrefix,
       protectedTokenGlobs: config.protectedTokenGlobs,
-      ...(ruleLevels === undefined ? {} : { ruleLevels }),
+      ...sharedRuleExtras,
       rootDir: root,
     },
   };
@@ -162,7 +173,7 @@ function needsValuesByDefault(
   );
 }
 
-/** Rejects `@bound/ui` targets in `componentMap` that do not match a contract `displayName`. */
+/** Rejects `@boundui/ui` targets in `componentMap` that do not match a contract `displayName`. */
 function validateComponentMap(
   componentMap: Readonly<Record<string, ComponentMapOverride>>,
   configLabel: string,

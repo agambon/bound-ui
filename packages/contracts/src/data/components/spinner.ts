@@ -6,7 +6,7 @@ export const spinnerContract: ComponentContract = {
   id: 'spinner',
   displayName: 'Spinner',
   group: 'feedback',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: 'None (semantic status span)',
   backing: { kind: 'native', element: 'span' },
   requiresLabel: true,
@@ -50,7 +50,7 @@ export const spinnerContract: ComponentContract = {
         'Use an oversized spinner to block an entire page when only one card or table is refreshing.',
     },
   ],
-  usageExample: `import { Spinner } from '@bound/ui';
+  usageExample: `import { Spinner } from '@boundui/ui';
 
 export function LoadingReport() {
   return <Spinner label="Loading contrast report" size="md" />;

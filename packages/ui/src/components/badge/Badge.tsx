@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { StatusTone } from '@bound/contracts/literals';
+import type { StatusTone } from '@boundui/contracts/literals';
 import { cx } from '../shared/cx';
 import tone from '../../styles/tone.module.css';
 import styles from './Badge.module.css';

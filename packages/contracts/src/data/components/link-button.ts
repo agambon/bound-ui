@@ -6,7 +6,7 @@ export const linkButtonContract: ComponentContract = {
   id: 'link-button',
   displayName: 'LinkButton',
   group: 'actions',
-  importPath: '@bound/ui',
+  importPath: '@boundui/ui',
   baseUiPrimitive: 'None (semantic anchor styled as Button)',
   backing: { kind: 'native', element: 'a' },
   requiresLabel: false,
@@ -18,7 +18,7 @@ export const linkButtonContract: ComponentContract = {
     'Do not use for in-place actions, form submissions, or dialogs; use Button. For inline prose links, use Link.',
   compileTimeGuards: [
     'href is required, so a button-styled link always carries a real destination URL.',
-    `variant accepts only ${union(BUTTON_VARIANTS)} from @bound/contracts/literals, matching Button.`,
+    `variant accepts only ${union(BUTTON_VARIANTS)} from @boundui/contracts/literals, matching Button.`,
     `size accepts only ${union(SIZES)}, keeping height locked to the density tokens.`,
     `ariaCurrent accepts only 'page', preventing misspelled ARIA tokens.`,
     'children is required, so an unlabeled link button does not compile.',
@@ -57,7 +57,7 @@ export const linkButtonContract: ComponentContract = {
       dontText: 'Drop className in a custom linkComponent adapter, which strips Button styling.',
     },
   ],
-  usageExample: `import { LinkButton } from '@bound/ui';
+  usageExample: `import { LinkButton } from '@boundui/ui';
 
 export function HeroActions() {
   return (

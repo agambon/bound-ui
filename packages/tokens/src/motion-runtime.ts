@@ -2,7 +2,7 @@ import type { MotionMode } from './index.js';
 
 export type { MotionMode };
 
-/** Structural DOM Element shape so @bound/tokens compiles without DOM lib globals. */
+/** Structural DOM Element shape so @boundui/tokens compiles without DOM lib globals. */
 export interface MotionElementLike {
   readonly nodeType: number;
 }

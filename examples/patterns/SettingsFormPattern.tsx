@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Alert, Button, Card, Checkbox, Field, Fieldset, Input, Select } from '@bound/ui';
+import { Alert, Button, Card, Checkbox, Field, Fieldset, Input, Select } from '@boundui/ui';
 import styles from './patterns.module.css';
 
 const INVOICE_CURRENCIES = [

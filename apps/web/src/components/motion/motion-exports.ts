@@ -4,8 +4,8 @@ import {
   solveSpring,
   type BoundGeneratedSpring,
   type SpringSolution,
-} from '@bound/tokens/motion';
-import rawMotionSource from '@bound/tokens/motion-source';
+} from '@boundui/tokens/motion';
+import rawMotionSource from '@boundui/tokens/motion-source';
 import type { MotionStudioConfig } from './motion-presets';
 
 export const CSS_EXPORT_NOTE =
@@ -42,7 +42,7 @@ export const MOTION_TOKEN_COUNT = countTokenNodes(rawMotionSource as unknown as 
 function getSection(tree: JsonRecord, key: string): JsonRecord {
   const section = tree[key];
   if (!isJsonRecord(section)) {
-    throw new Error(`Expected motion token group "${key}" in @bound/tokens/motion-source.`);
+    throw new Error(`Expected motion token group "${key}" in @boundui/tokens/motion-source.`);
   }
   return section;
 }
@@ -50,7 +50,7 @@ function getSection(tree: JsonRecord, key: string): JsonRecord {
 function patchTokenValue(group: JsonRecord, key: string, value: number, unit: 'ms' | 'px'): void {
   const token = group[key];
   if (!isJsonRecord(token)) {
-    throw new Error(`Expected motion token "${key}" in @bound/tokens/motion-source.`);
+    throw new Error(`Expected motion token "${key}" in @boundui/tokens/motion-source.`);
   }
   token.$value = { value, unit };
 }
@@ -64,7 +64,7 @@ function patchSpringToken(
 ): void {
   const token = easeGroup[key];
   if (!isJsonRecord(token) || !isJsonRecord(token.$extensions)) {
-    throw new Error(`Expected spring token "ease.${key}" in @bound/tokens/motion-source.`);
+    throw new Error(`Expected spring token "ease.${key}" in @boundui/tokens/motion-source.`);
   }
   token.$extensions['bound.spring'] = { stiffness, damping, mass };
   if (typeof token.$description === 'string') {
@@ -282,7 +282,7 @@ export function buildStudioJsExport(
   controlsSol: SpringSolution = solveSpring(config.controls),
 ): string {
   return [
-    "import { resolveMotionForElement, selectMotionTransition, type BoundSpringConfig } from '@bound/tokens/motion';",
+    "import { resolveMotionForElement, selectMotionTransition, type BoundSpringConfig } from '@boundui/tokens/motion';",
     '',
     ...springBlock('customSpring', config.overlays, overlaysSol, OVERLAY_SPRING),
     '',

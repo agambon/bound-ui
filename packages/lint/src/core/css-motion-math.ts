@@ -11,7 +11,7 @@ const PLAIN_SIGNED_NUMBER_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)$/;
 const INTERACTION_ALLOWLIST_SUFFIXES = ['fast', 'base', 'slow'] as const;
 
 /**
- * Fallback duration values in milliseconds mirroring `@bound/tokens/manifest` for names-only
+ * Fallback duration values in milliseconds mirroring `@boundui/tokens/manifest` for names-only
  * manifests. A parity test pins this table to the built manifest so the two cannot drift.
  */
 export const DEFAULT_DURATION_SUGGESTION_MS: readonly {

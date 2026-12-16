@@ -6,12 +6,12 @@ import { fileURLToPath } from 'node:url';
 import { parse } from '@babel/parser';
 import MagicString from 'magic-string';
 
-// Migrates @bound/ui v1 call sites to v2 with range edits, so quotes, comments, and layout survive.
+// Migrates @boundui/ui v1 call sites to v2 with range edits, so quotes, comments, and layout survive.
 //   1. <Button intent="..."> becomes <Button variant="..."> (danger maps to destructive).
-//   2. <Dialog confirmDestructive> becomes <AlertDialog>, and the @bound/ui import follows.
+//   2. <Dialog confirmDestructive> becomes <AlertDialog>, and the @boundui/ui import follows.
 // Call sites that cannot be migrated safely are reported in `manual` and left untouched.
 
-const UI_SOURCE = '@bound/ui';
+const UI_SOURCE = '@boundui/ui';
 const INTENT_TO_VARIANT = new Map([
   ['danger', 'destructive'],
   ['primary', 'primary'],
@@ -91,7 +91,7 @@ export function transformSource(code, { filename = 'source.tsx' } = {}) {
   const manual = [];
   const flag = (node, reason) => manual.push({ line: node.loc.start.line, reason });
 
-  // Maps imported @bound/ui names to their local bindings so aliased imports migrate too.
+  // Maps imported @boundui/ui names to their local bindings so aliased imports migrate too.
   const imports = new Map();
   const namespaces = new Set();
   for (const decl of ast.program.body) {
@@ -253,7 +253,7 @@ function removeSpecifier(out, code, decl, spec) {
 
 const SOURCE_FILE = /\.[cm]?[jt]sx?$/;
 const SKIPPED_NAMES = new Set(['node_modules', 'dist', '.git', '.astro']);
-const UI_IMPORT = /\bfrom\s*['"]@bound\/ui['"]|\bimport\s*['"]@bound\/ui['"]/;
+const UI_IMPORT = /\bfrom\s*['"]@boundui\/ui['"]|\bimport\s*['"]@boundui\/ui['"]/;
 
 /**
  * Collects migratable sources and .astro files. Never follows symbolic links or junctions, so a
