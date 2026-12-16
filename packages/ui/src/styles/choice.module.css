@@ -1,7 +1,11 @@
 @layer bound.components {
-  /* Enclosing label row shared by Checkbox and Switch so the whole row is the hit target. */
+  /* Enclosing label row shared by Checkbox, CheckboxGroup, RadioGroup, and Switch.
+     Block-level flex with fit-content keeps the exact hit target while eliminating inline-flex
+     baseline shifts whenever check or radio indicators mount and unmount. */
   .choice {
-    display: inline-flex;
+    display: flex;
+    inline-size: fit-content;
+    max-inline-size: 100%;
     align-items: center;
     gap: var(--bound-space-2);
     min-height: var(--bound-control-height-sm);

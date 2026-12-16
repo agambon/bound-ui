@@ -18,6 +18,7 @@
     margin: 0;
     padding: var(--bound-cell-pad-y) var(--bound-cell-pad-x);
     border: 0;
+    border-bottom: var(--bound-border-width-thin) solid transparent;
     border-radius: var(--bound-radius-md);
     background-color: transparent;
     color: var(--bound-text-primary);
@@ -30,7 +31,7 @@
   }
 
   .trigger[data-panel-open] {
-    border-bottom: var(--bound-border-width-thin) solid var(--bound-border-subtle);
+    border-bottom-color: var(--bound-border-subtle);
     border-end-start-radius: 0;
     border-end-end-radius: 0;
   }
