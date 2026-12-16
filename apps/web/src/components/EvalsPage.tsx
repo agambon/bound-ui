@@ -216,14 +216,14 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
           </tbody>
         </Table>
 
-        <Alert title="Why CSS tokens and written docs still drifted" tone="info">
+        <Alert title="Tokens alone fix colors, not controls or layout" tone="info">
           <p className={styles.prosePara}>
-            Setup 2 intentionally gave Claude Bound UI&apos;s own verified <code>tokens.css</code>{' '}
-            (316 contrast-checked pairs across Light, Dark, and High Contrast) plus a 60-line style
-            guide so it never had to guess colors. That eliminated raw hex values and color-contrast
-            errors, yet written instructions alone still left {baseline.rawHtmlControlHits} raw HTML
-            controls, 4 invented CSS variable names, {baseline.universalLintDiagnostics} spacing and
-            motion bugs, {baseline.totalSmallTouchTargets} phone buttons under 44px, and{' '}
+            Setup 2 gave Claude Bound UI&apos;s own verified <code>tokens.css</code> (316
+            contrast-checked pairs across Light, Dark, and High Contrast) plus a 60-line style
+            guide. That wiped out raw hex colors and color-contrast errors, yet prose rules alone
+            still left {baseline.rawHtmlControlHits} raw HTML controls, 4 invented CSS variable
+            names, {baseline.universalLintDiagnostics} spacing and motion bugs,{' '}
+            {baseline.totalSmallTouchTargets} phone buttons under 44px, and{' '}
             {baseline.totalCompileRepairs} screens needing a TypeScript compile fix while taking{' '}
             {speedMultiple}x longer and writing 3.6x more code.
           </p>
