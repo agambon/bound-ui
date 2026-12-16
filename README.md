@@ -102,10 +102,7 @@ npx @boundui/cli tokens build --theme bound.theme.json --out src/styles/bound-to
 npx @boundui/cli tokens build --theme bound.theme.json --motion motion.tokens.json --out src/styles/bound-tokens
 ```
 
-Then wire two places to your compiled output:
-
-1. Import `./styles/bound-tokens/tokens.css` instead of `@boundui/tokens/tokens.css` (and `./styles/bound-tokens/tokens.tailwind.css` if using Tailwind CSS v4).
-2. Point `tokensManifest` in `bound-guard.config.json` to `./src/styles/bound-tokens/tokens.manifest.json` so lint autofixes and MCP `search_tokens` match your custom palette.
+Then swap `@boundui/tokens/tokens.css` for `./styles/bound-tokens/tokens.css` (and `./styles/bound-tokens/tokens.tailwind.css` if using Tailwind CSS v4). `tokens build` automatically registers the output in `protectedTokenGlobs` and points `tokensManifest` in `bound-guard.config.json` at `./src/styles/bound-tokens/tokens.manifest.json` so lint autofixes and MCP `search_tokens` match your custom palette (pass `--no-config-update` to manage `bound-guard.config.json` manually).
 
 The build automatically proves all 388 contrast pairs across Light, Dark, Light High Contrast, and Dark High Contrast plus all 8 motion proofs, failing fast if anything violates WCAG 2, APCA perceptual contrast, sRGB gamut, or spring physics bounds.
 

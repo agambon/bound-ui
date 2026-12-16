@@ -154,6 +154,30 @@ describe('runPostEditHook cross-platform behavior', () => {
     });
     expect(clean).toEqual({ exitCode: 0, stderr: '' });
   });
+
+  it('skips CSS lint cleanly when stylelint is uninstalled without config, and fails closed when configured', () => {
+    const dir = makeTempDir('bound-hook-no-stylelint-');
+    const target = path.join(dir, 'sample.css');
+    fs.writeFileSync(target, '.box { color: #12ab34; }\n', 'utf8');
+    const missingResolver = () => {
+      throw new Error('Could not resolve local "stylelint" binary.');
+    };
+
+    const skipped = runPostEditHook(JSON.stringify({ tool_input: { file_path: target } }), {
+      cwd: dir,
+      resolveBin: missingResolver,
+    });
+    expect(skipped.exitCode).toBe(0);
+    expect(skipped.stderr).toContain('skipping CSS lint');
+
+    fs.writeFileSync(path.join(dir, 'stylelint.config.mjs'), 'export default {};\n', 'utf8');
+    const blocked = runPostEditHook(JSON.stringify({ tool_input: { file_path: target } }), {
+      cwd: dir,
+      resolveBin: missingResolver,
+    });
+    expect(blocked.exitCode).toBe(2);
+    expect(blocked.stderr).toContain('stylelint');
+  });
 });
 
 describe('bound/no-primitive-duplication rule', () => {

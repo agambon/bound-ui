@@ -21,7 +21,7 @@ function printHelp(): void {
       'Commands:',
       '  init [--write] [--force] [--local-dir <dir>]',
       '      Initialize a Vite project for Bound UI (previews planned changes by default; --write applies).',
-      '  tokens build [--theme <bound.theme.json>] [--motion <motion.tokens.json>] [--out <dir>] [--sources <dir>] [--overrides <file>] [--no-config-update]',
+      '  tokens build [--theme <bound.theme.json>] [--motion <motion.tokens.json>] [--out <dir>] [--sources <dir>] [--overrides <file>] [--config <file>] [--no-config-update]',
       '      Compile contrast- and motion-verified tokens.css, tokens.tailwind.css, and manifests.',
       '  scaffold <ComponentName> [--dir <dir>] [--base-ui <entry>] [--force]',
       '      Create a local governed component (.tsx, .module.css, .contract.json, .test.tsx).',
@@ -134,7 +134,7 @@ async function main(): Promise<void> {
         ? ' Default density set to compact (override with data-density="comfortable").'
         : '';
     console.log(
-      `Built tokens in ${path.relative(process.cwd(), result.outDir) || '.'}: ${result.manifest.tokens.length} tokens, ${result.manifest.contrastPairs.length} contrast pairs, ${result.motionProofResult.proofs.length} motion proofs, all passing.${densityNote}${result.updatedConfig ? ' Registered output glob in bound-guard.config.json.' : ''}`,
+      `Built tokens in ${path.relative(process.cwd(), result.outDir) || '.'}: ${result.manifest.tokens.length} tokens, ${result.manifest.contrastPairs.length} contrast pairs, ${result.motionProofResult.proofs.length} motion proofs, all passing.${densityNote}${result.updatedConfig ? ' Updated bound-guard.config.json (protectedTokenGlobs and tokensManifest).' : ''}`,
     );
     if (result.configNote) console.warn(result.configNote);
     return;

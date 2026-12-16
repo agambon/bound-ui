@@ -66,8 +66,8 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
           '  --out <dir>           Output directory for tokens.css, tokens.tailwind.css, and manifests',
           '  --sources <dir>       Custom DTCG source directory (defaults to @boundui/tokens bundled sources)',
           '  --overrides <file>    JSON file with per-source DTCG override trees',
-          '  --config <file>       Path to bound-guard.config.json to register generated CSS in protectedTokenGlobs',
-          '  --no-config-update    Do not update bound-guard.config.json protectedTokenGlobs',
+          '  --config <file>       Path to bound-guard.config.json to update protectedTokenGlobs and tokensManifest',
+          '  --no-config-update    Do not update bound-guard.config.json',
           '  --package-build       Internal build mode for @boundui/tokens dist/',
         ].join('\n'),
       );
@@ -139,7 +139,7 @@ async function main(): Promise<void> {
       ? ' Default density set to compact (override with data-density="comfortable").'
       : '';
   console.log(
-    `Built tokens in ${path.relative(cwd, result.outDir) || '.'}: ${result.manifest.tokens.length} tokens, ${result.manifest.contrastPairs.length} contrast pairs, ${result.motionProofResult.proofs.length} motion proofs, all passing.${densityNote}${result.updatedConfig ? ' Registered output glob in bound-guard.config.json.' : ''}`,
+    `Built tokens in ${path.relative(cwd, result.outDir) || '.'}: ${result.manifest.tokens.length} tokens, ${result.manifest.contrastPairs.length} contrast pairs, ${result.motionProofResult.proofs.length} motion proofs, all passing.${densityNote}${result.updatedConfig ? ' Updated bound-guard.config.json (protectedTokenGlobs and tokensManifest).' : ''}`,
   );
   if (result.configNote) console.warn(result.configNote);
 }

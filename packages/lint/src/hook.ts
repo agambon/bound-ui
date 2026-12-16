@@ -9,6 +9,8 @@ export interface HookRunOptions {
   readonly cwd?: string | undefined;
   /** Optional explicit ESLint config file path relative to `cwd`. */
   readonly eslintConfig?: string | undefined;
+  /** Optional binary resolver override (primarily for tests). */
+  readonly resolveBin?: ((packageName: string, binKey: string, cwd: string) => string) | undefined;
 }
 
 export interface HookRunResult {
@@ -96,6 +98,7 @@ export function runPostEditHook(rawPayload: string, options: HookRunOptions = {}
   }
 
   const ext = path.extname(resolvedFile).toLowerCase();
+  const resolveBin = options.resolveBin ?? resolvePackageBin;
   let binPath: string;
   let args: string[];
   try {
@@ -105,7 +108,7 @@ export function runPostEditHook(rawPayload: string, options: HookRunOptions = {}
         Boolean(explicitConfig) ||
         ESLINT_CONFIG_CANDIDATES.some((name) => fs.existsSync(path.join(cwd, name)));
       try {
-        binPath = resolvePackageBin('eslint', 'eslint', cwd);
+        binPath = resolveBin('eslint', 'eslint', cwd);
       } catch (error) {
         if (!hasEslintConfig) {
           return {
@@ -124,10 +127,21 @@ export function runPostEditHook(rawPayload: string, options: HookRunOptions = {}
           : [];
       args = [...configArgs, '--fix', resolvedFile];
     } else if (CSS_EXTENSIONS.has(ext)) {
-      binPath = resolvePackageBin('stylelint', 'stylelint', cwd);
       const foundConfig = STYLELINT_CONFIG_CANDIDATES.map((name) => path.join(cwd, name)).find(
         (candidate) => fs.existsSync(candidate),
       );
+      try {
+        binPath = resolveBin('stylelint', 'stylelint', cwd);
+      } catch (error) {
+        if (!foundConfig) {
+          return {
+            exitCode: 0,
+            stderr:
+              'bound-hook: stylelint not installed and no stylelint config found; skipping CSS lint.\n',
+          };
+        }
+        throw error;
+      }
       // Stylelint treats CLI file arguments as globs, which require forward slashes on Windows.
       const stylelintTarget = resolvedFile.replace(/\\/g, '/');
       args = foundConfig

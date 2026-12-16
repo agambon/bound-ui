@@ -247,4 +247,55 @@ describe('composable 6-axis OKLCH theme recipe engine', () => {
     expect(compiled.geometryVars['--bound-font-display']).toContain('system-ui');
     expect(compiled.cssText).toContain('--bound-font-sans:');
   });
+
+  it('updates both protectedTokenGlobs and tokensManifest in bound-guard.config.json during consumer build', async () => {
+    const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'bound-consumer-config-'));
+    const configPath = path.join(cwd, 'bound-guard.config.json');
+    fs.writeFileSync(
+      configPath,
+      JSON.stringify(
+        {
+          schemaVersion: 1,
+          tokenPrefix: '--bound-',
+          tokensManifest: '@boundui/tokens/manifest',
+          contractsManifest: '@boundui/contracts/contracts.json',
+          protectedTokenGlobs: [],
+          governedAppGlobs: ['src/**/*.{ts,tsx}'],
+          componentMap: {},
+        },
+        null,
+        2,
+      ),
+      'utf8',
+    );
+
+    const first = await runConsumerTokensBuild({
+      cwd,
+      outDir: 'src/styles/bound-tokens',
+    });
+    expect(first.updatedConfig).toBe(true);
+    const updated = JSON.parse(fs.readFileSync(configPath, 'utf8')) as {
+      tokensManifest: string;
+      protectedTokenGlobs: string[];
+    };
+    expect(updated.protectedTokenGlobs).toEqual(['src/styles/bound-tokens/tokens*.css']);
+    expect(updated.tokensManifest).toBe('./src/styles/bound-tokens/tokens.manifest.json');
+
+    const second = await runConsumerTokensBuild({
+      cwd,
+      outDir: 'src/styles/bound-tokens',
+    });
+    expect(second.updatedConfig).toBe(false);
+
+    const untouched = await runConsumerTokensBuild({
+      cwd,
+      outDir: 'src/styles/other-tokens',
+      updateConfig: false,
+    });
+    expect(untouched.updatedConfig).toBe(false);
+    const afterSkip = JSON.parse(fs.readFileSync(configPath, 'utf8')) as {
+      tokensManifest: string;
+    };
+    expect(afterSkip.tokensManifest).toBe('./src/styles/bound-tokens/tokens.manifest.json');
+  });
 });

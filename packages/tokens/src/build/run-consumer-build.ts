@@ -22,8 +22,9 @@ export interface RunConsumerTokensBuildResult extends BuildTokensResult {
 }
 
 /**
- * Registers generated token CSS under `protectedTokenGlobs` in `bound-guard.config.json` when
- * `outDir` sits inside `cwd`. Returns whether the config changed plus an optional skip note.
+ * Updates `protectedTokenGlobs` and `tokensManifest` in `bound-guard.config.json` when
+ * `outDir` sits inside the config directory. Returns whether the config changed plus an
+ * optional skip note.
  */
 export function registerProtectedOutputGlob(
   cwd: string,
@@ -32,19 +33,31 @@ export function registerProtectedOutputGlob(
 ): { readonly updated: boolean; readonly note?: string | undefined } {
   if (!fs.existsSync(configPath)) return { updated: false };
   const raw = JSON.parse(fs.readFileSync(configPath, 'utf8')) as {
+    tokensManifest?: string;
     protectedTokenGlobs?: string[];
   };
   if (!Array.isArray(raw.protectedTokenGlobs)) return { updated: false };
-  const relDir = path.relative(cwd, outDir).replace(/\\/g, '/').replace(/\/+$/, '');
+  const configDir = path.dirname(path.resolve(cwd, configPath));
+  const relDir = path.relative(configDir, outDir).replace(/\\/g, '/').replace(/\/+$/, '');
   if (relDir.startsWith('..') || path.isAbsolute(relDir)) {
     return {
       updated: false,
-      note: `Skipped registering protectedTokenGlobs because output directory "${outDir}" is outside "${cwd}".`,
+      note: `Skipped updating bound-guard.config.json because output directory "${outDir}" is outside "${configDir}".`,
     };
   }
   const glob = relDir.length > 0 ? `${relDir}/tokens*.css` : 'tokens*.css';
-  if (raw.protectedTokenGlobs.includes(glob)) return { updated: false };
-  raw.protectedTokenGlobs = [...raw.protectedTokenGlobs, glob];
+  const manifestRel =
+    relDir.length > 0 ? `./${relDir}/tokens.manifest.json` : './tokens.manifest.json';
+  let updated = false;
+  if (!raw.protectedTokenGlobs.includes(glob)) {
+    raw.protectedTokenGlobs = [...raw.protectedTokenGlobs, glob];
+    updated = true;
+  }
+  if (typeof raw.tokensManifest === 'string' && raw.tokensManifest !== manifestRel) {
+    raw.tokensManifest = manifestRel;
+    updated = true;
+  }
+  if (!updated) return { updated: false };
   fs.writeFileSync(configPath, `${JSON.stringify(raw, null, 2)}\n`, 'utf8');
   return { updated: true };
 }

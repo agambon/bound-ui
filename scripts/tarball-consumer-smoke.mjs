@@ -309,6 +309,13 @@ async function main() {
       fs.existsSync(path.join(appDir, 'src/styles/bound-tokens/tokens.tailwind.css')),
       'CLI tokens build must emit tokens.tailwind.css',
     );
+    const updatedGuard = JSON.parse(
+      fs.readFileSync(path.join(appDir, 'bound-guard.config.json'), 'utf8'),
+    );
+    assert(
+      updatedGuard.tokensManifest === './src/styles/bound-tokens/tokens.manifest.json',
+      `CLI tokens build must update tokensManifest, got ${String(updatedGuard.tokensManifest)}`,
+    );
 
     // Parse and execute the ACTUAL written .mcp.json and .claude/settings.json commands from appDir!
     const writtenMcp = JSON.parse(fs.readFileSync(path.join(appDir, '.mcp.json'), 'utf8'));
