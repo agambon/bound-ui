@@ -248,11 +248,21 @@ export function checkDocCountParity({ root, requireDist, walkFiles, relative, re
       re: /\btargets React 19\b/i,
       msg: 'stale "targets React 19" claim (supports React 18.3 and 19)',
     },
+    {
+      re: /\binstead of installing\b[^.\n]*\bpublic npm registry\b/i,
+      msg: 'stale private-only registry claim in llms.txt',
+    },
+    {
+      re: /\bReact 19 and Base UI\b/i,
+      msg: 'stale "React 19 and Base UI" claim (supports React 18.3 and 19)',
+    },
     { re: /\boutside v0\.1\b/i, msg: 'stale "outside v0.1" claim' },
   ];
 
   const proseScanFiles = [
     ...docs,
+    path.join(root, 'site.config.ts'),
+    path.join(root, 'packages', 'contracts', 'scripts', 'render-markdown.ts'),
     ...walkFiles(path.join(root, 'apps', 'web', 'src'), (f) => /\.(astro|tsx|ts)$/.test(f)),
     ...walkFiles(path.join(root, 'packages', 'cli', 'src'), (f) => /\.ts$/.test(f)),
   ].filter((file) => fs.existsSync(file));

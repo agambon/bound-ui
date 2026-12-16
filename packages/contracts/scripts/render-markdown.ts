@@ -25,7 +25,7 @@ const ROUTES = [
   [
     'Overview',
     '/',
-    'What the system is, the six live surfaces it ships, and where to start whether you build with AI coding tools or integrate it as an engineer.',
+    'What the system is, its interactive workbenches and benchmarks, and where to start whether you build with AI coding tools or integrate it as an engineer.',
   ],
   [
     'Tokens',
@@ -56,6 +56,11 @@ const ROUTES = [
     'Create',
     '/create/',
     'Interactive six-axis Theme Workbench (neutral base, OKLCH accent or mono CTA, radius, typography, density, and motion feel) on a composed product workspace with live WCAG contrast proofs and DTCG export.',
+  ],
+  [
+    'Benchmarks',
+    '/benchmarks/',
+    'Reproducible 16-task AI agent evaluation benchmark (48 runs) comparing plain React and CSS, pre-loaded tokens and a style guide, and Bound UI with local MCP docs and automated lint checks.',
   ],
   [
     'Docs',
@@ -174,18 +179,19 @@ export function renderLlmsTxt(
 
   return [
     '# Bound UI',
-    '> A self-enforcing React 19 design system built on Base UI: design tokens (W3C DTCG format, OKLCH colors, and analytical CSS linear() springs) with verified contrast and build-time motion proofs, locked accessible components, automatic ESLint and Stylelint code checks, and plain-text specs for teams and AI coding tools.',
+    '> A self-enforcing React 18.3 and 19 design system built on Base UI: design tokens (W3C DTCG format, OKLCH colors, and analytical CSS linear() springs) with verified contrast and build-time motion proofs, locked accessible components, automatic ESLint and Stylelint code checks, and plain-text specs for teams and AI coding tools.',
     `Repository: [${site.repoUrl}](${site.repoUrl}). License: ${site.license}.${baseUiNote}`,
     [
       'Architecture:',
       '',
-      'These workspace packages live inside the Bound UI monorepo; fork or clone the repository instead of installing `@boundui/*` from the public npm registry.',
+      'Six scoped packages under `@boundui/*` publish to the public npm registry and can also run directly from a forked monorepo:',
       '',
-      '- `@boundui/tokens` compiles DTCG sources with Style Dictionary into `tokens.css` (inside `@layer bound.tokens`), an unlayered build, a DTCG JSON export, a contrast- and motion-verified manifest, and `@boundui/tokens/motion` plus `@boundui/tokens/motion-solver` for JS, WAAPI, and `motion/react` consumers.',
+      '- `@boundui/tokens` compiles DTCG sources with Style Dictionary into `tokens.css` (inside `@layer bound.tokens`), an unlayered build, a DTCG JSON export, a contrast- and motion-verified manifest, `@boundui/tokens/theme-recipe` plus `@boundui/tokens/build` for consumer theming, and `@boundui/tokens/motion` plus `@boundui/tokens/motion-solver` for JS, WAAPI, and `motion/react` consumers.',
       '- `@boundui/contracts` publishes zero-dependency prop literals, jitless Zod schemas, and the component contracts listed below.',
-      '- `@boundui/ui` ships React components on Base UI whose prop types make unlabeled controls and off-palette variants fail to compile, with zero runtime animation JS and first-class `data-theme`, `data-contrast`, `data-density`, `data-motion`, and `dir` axes.',
-      `- \`@boundui/lint\` enforces ${lintRuleCount} ESLint rules and ${cssRuleCount} Stylelint CSS rules covering hardcoded colors, off-scale spacing, unknown or overridden tokens, raw HTML controls, breakpoints, physical directions, arbitrary motion, layout animation, and reduced-motion guards.`,
+      '- `@boundui/ui` ships React 18.3 and 19 components on Base UI (with `DatePicker` at `@boundui/ui/date-picker`) whose prop types make unlabeled controls and off-palette variants fail to compile, with zero runtime animation JS and first-class `data-theme`, `data-contrast`, `data-density`, `data-motion`, and `dir` axes.',
+      `- \`@boundui/lint\` enforces ${lintRuleCount} ESLint rules and ${cssRuleCount} Stylelint CSS rules covering hardcoded colors, off-scale spacing, unknown or overridden tokens, raw HTML controls, primitive duplication, breakpoints, physical directions, arbitrary motion, layout animation, and reduced-motion guards.`,
       '- `@boundui/mcp` lets AI coding tools look up component specs, search tokens (including canonical breakpoints and motion guardrails), and validate code through a local stdio MCP server.',
+      '- `@boundui/cli` (`npx @boundui/cli init` and `scaffold`) wires `bound-guard.config.json`, ESLint and Stylelint configs, `.mcp.json`, AI editor hooks, and starter local governed components into existing React apps.',
     ].join('\n'),
     '## Routes',
     ROUTES.map(([name, url, note]) => `- [${name}](${absoluteUrl(url)}): ${note}`).join('\n'),
@@ -196,7 +202,7 @@ export function renderLlmsTxt(
       `- Themes: ${themes.join(', ')}, composed from independent \`data-theme\` (light or dark) and \`data-contrast\` (standard or high) axes; density with \`data-density\` (comfortable or compact); motion with \`data-motion\` (full, reduced, or none, following \`prefers-reduced-motion: reduce\`).`,
       `- ${passing} of ${tokens.contrastPairs.length} measured contrast pairs pass their WCAG 2.1 and APCA floors; every color is inside sRGB.`,
       `- ${passingMotionProofs} of ${motionProofTotal} build-time motion proofs pass (monotonic durations, pairwise-distinct autofix allowlist, settling at or below ${DEFAULT_MOTION_BOUNDS.maxSettlingMs}ms with spinner >= ${FULL_SPINNER_MIN_MS}ms and ambient >= ${FULL_AMBIENT_MIN_MS}ms cycle floors, spring damping floor zeta >= ${minZeta.toFixed(2)} capping overshoot at ${maxOvershootPct}%, stagger at or below ${DEFAULT_MOTION_BOUNDS.maxStaggerMs}ms within a ${DEFAULT_MOTION_BOUNDS.maxCascadeMs}ms ${cascadeItemCount}-item cascade budget, bounded spatial displacement, valid monotonic non-spring cubic-beziers, and complete reduced and none mode collapse).`,
-      '- Package exports: `@boundui/tokens/manifest`, `@boundui/tokens/dtcg`, `@boundui/tokens/tokens.css`, `@boundui/tokens/motion`, `@boundui/tokens/motion-solver`.',
+      '- Package exports: `@boundui/tokens/manifest`, `@boundui/tokens/dtcg`, `@boundui/tokens/tokens.css`, `@boundui/tokens/theme-recipe`, `@boundui/tokens/build`, `@boundui/tokens/motion`, `@boundui/tokens/motion-solver`.',
     ].join('\n'),
     '## Lint rules',
     [

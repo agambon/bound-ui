@@ -452,7 +452,7 @@ function docsCard(fontBase) {
     fontBase,
     routeLabel: 'docs',
     title: 'Documentation',
-    subtitle: 'Five-minute fork setup, CSS cascade layers, lint config, and local MCP',
+    subtitle: 'Install via CLI or fork, CSS cascade layers, lint config, and local MCP',
     figures: [
       [LAYER_COUNT, 'CSS layers'],
       [LINT_RULE_IDS.length, 'lint rules'],

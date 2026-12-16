@@ -35,7 +35,7 @@ const GA4_ID_PATTERN = /^G-[A-Z0-9]{6,}$/;
 export const SITE_CONFIG: SiteConfig = {
   displayName: 'Bound UI',
   description:
-    'A forkable, self-enforcing React 19 and Base UI design system with verified OKLCH contrast, CSS linear() motion governance, locked component contracts, lint plugins, and a local MCP server.',
+    'A self-enforcing React 18.3 and 19 design system built on Base UI with verified OKLCH contrast, CSS linear() motion governance, locked component contracts, lint plugins, and a local MCP server.',
   author: 'Alexander Gambon',
   authorUrl: 'https://alexandergambon.com',
   projectsUrl: 'https://alexandergambon.com/projects',

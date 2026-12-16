@@ -367,6 +367,11 @@ describe('generated Markdown and llms.txt', () => {
     expect(EM_EN_DASH.test(llms)).toBe(false);
     expect(PROSE_SPACED_HYPHEN.test(stripCode(llms))).toBe(false);
     expect(llms).toContain('public npm registry');
+    expect(llms).not.toContain('instead of installing');
+    expect(llms).toContain('React 18.3 and 19');
+    expect(llms).toContain('`@boundui/cli`');
+    expect(llms).toContain('`@boundui/tokens/theme-recipe`');
+    expect(llms).toContain('`@boundui/tokens/build`');
     expect(llms).toContain(SITE_CONFIG.repoUrl);
     expect(llms).toContain('License: MIT.');
     for (const route of [
@@ -376,6 +381,8 @@ describe('generated Markdown and llms.txt', () => {
       '/motion/',
       '/checker/',
       '/components/',
+      '/create/',
+      '/benchmarks/',
       '/docs/',
       '/docs.md',
     ]) {

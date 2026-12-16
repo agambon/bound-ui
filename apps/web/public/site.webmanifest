@@ -1,7 +1,7 @@
 {
   "name": "Bound UI",
   "short_name": "Bound UI",
-  "description": "Self-enforcing React 19 design system built on Base UI",
+  "description": "Self-enforcing React 18.3 and 19 design system built on Base UI",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
