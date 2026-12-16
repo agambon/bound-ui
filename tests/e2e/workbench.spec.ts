@@ -1240,10 +1240,12 @@ test.describe('accessibility scan with overlays open', () => {
   test('CheckboxGroup and RadioGroup toggles cause zero vertical layout shift', async ({
     page,
   }) => {
-    await gotoHydrated(page, '/components/checkbox-group/');
-    const cbs = page.getByRole('checkbox');
-    const getCbMetrics = () =>
-      cbs.evaluateAll((els) => ({
+    const measureGroup = (els: Element[]) => {
+      const group = els[0]?.closest('[role="group"], [role="radiogroup"]');
+      const fieldRoot = group?.parentElement;
+      const groupRect = fieldRoot?.getBoundingClientRect();
+      const nextSiblingTop = fieldRoot?.nextElementSibling?.getBoundingClientRect().top ?? 0;
+      return {
         rows: els.map((e) => {
           const r = e.closest('label')?.parentElement?.getBoundingClientRect();
           return {
@@ -1251,35 +1253,29 @@ test.describe('accessibility scan with overlays open', () => {
             h: Math.round((r?.height ?? 0) * 10) / 10,
           };
         }),
-        footerTop:
-          Math.round((document.querySelector('footer')?.getBoundingClientRect().top ?? 0) * 10) /
-          10,
-      }));
-    const cbBefore = await getCbMetrics();
+        groupBottom: Math.round((groupRect?.bottom ?? 0) * 10) / 10,
+        nextSiblingTop: Math.round(nextSiblingTop * 10) / 10,
+      };
+    };
+
+    await gotoHydrated(page, '/components/checkbox-group/');
+    const cbs = page.getByRole('checkbox');
+    const cbBefore = await cbs.evaluateAll(measureGroup);
+    expect(cbBefore.groupBottom).toBeGreaterThan(0);
+    expect(cbBefore.nextSiblingTop).toBeGreaterThan(cbBefore.groupBottom);
     await cbs.nth(0).click();
-    expect(await getCbMetrics()).toEqual(cbBefore);
+    expect(await cbs.evaluateAll(measureGroup)).toEqual(cbBefore);
     await cbs.nth(1).click();
-    expect(await getCbMetrics()).toEqual(cbBefore);
+    expect(await cbs.evaluateAll(measureGroup)).toEqual(cbBefore);
 
     await gotoHydrated(page, '/components/radio-group/');
     const radios = page.getByRole('radio');
-    const getRadioMetrics = () =>
-      radios.evaluateAll((els) => ({
-        rows: els.map((e) => {
-          const r = e.closest('label')?.parentElement?.getBoundingClientRect();
-          return {
-            top: Math.round((r?.top ?? 0) * 10) / 10,
-            h: Math.round((r?.height ?? 0) * 10) / 10,
-          };
-        }),
-        footerTop:
-          Math.round((document.querySelector('footer')?.getBoundingClientRect().top ?? 0) * 10) /
-          10,
-      }));
-    const radioBefore = await getRadioMetrics();
+    const radioBefore = await radios.evaluateAll(measureGroup);
+    expect(radioBefore.groupBottom).toBeGreaterThan(0);
+    expect(radioBefore.nextSiblingTop).toBeGreaterThan(radioBefore.groupBottom);
     await radios.nth(1).click();
-    expect(await getRadioMetrics()).toEqual(radioBefore);
+    expect(await radios.evaluateAll(measureGroup)).toEqual(radioBefore);
     await radios.nth(2).click();
-    expect(await getRadioMetrics()).toEqual(radioBefore);
+    expect(await radios.evaluateAll(measureGroup)).toEqual(radioBefore);
   });
 });
