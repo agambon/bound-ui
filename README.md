@@ -147,14 +147,13 @@ On Windows, write the paths with forward slashes, such as `C:/projects/bound-ui/
 
 ## Agent evaluation benchmark
 
-A controlled four-arm benchmark across `16` enterprise B2B UI tasks (`64` rendered screens on `claude-sonnet-5-5`, `--effort low`) measures how coding agents behave under four conditions: plain React and CSS guidelines, pre-loaded Bound UI `tokens.css` plus written prose, locked `@bound/ui` primitives with read-only `@bound/mcp` contracts (Pass 1), and the full governed loop with TypeScript and `@bound/lint` repair (`<= 1` repair pass). Full results and methodology are published at [boundui.com/evals/](https://boundui.com/evals/) and reproducible from [`benchmarks/agent-evals/`](benchmarks/agent-evals/README.md).
+A controlled three-setup benchmark across `16` enterprise B2B UI tasks (`48` generated screens on `claude-sonnet-5-5`, `--effort low`) compares plain React and CSS guidelines, pre-loaded Bound UI `tokens.css` plus written prose, and locked `@bound/ui` primitives with live `@bound/mcp` contracts and automated TypeScript/`@bound/lint` checks (`11/16` clean on the first try, `5/16` fixed in `1` automated pass). Full results and methodology are published at [boundui.com/evals/](https://boundui.com/evals/) and reproducible from [`benchmarks/agent-evals/`](benchmarks/agent-evals/README.md).
 
-| Condition (16 B2B UI tasks each)              | Mounted | Universal drift | All 15 lint rules | axe-core (3 themes) | Mobile `< 44px` taps | Avg lines (CSS) | Avg time |
-| --------------------------------------------- | ------: | --------------: | ----------------: | ------------------: | -------------------: | --------------: | -------: |
-| Plain React + CSS (`unprimed`)                | `16/16` |         `2,493` |           `2,610` |                 `5` |                  `6` |   `871` (`541`) |  `80.4s` |
-| Tokens + prose guide (`baseline`)             | `16/16` |            `20` |             `121` |                 `0` |                 `14` |   `763` (`445`) |  `72.3s` |
-| Bound UI + MCP Pass 1 (`bound-pass1`)         | `15/16` |             `1` |               `1` |                 `0` |                  `0` |    `213` (`60`) |  `21.7s` |
-| Bound UI + MCP + Lint gate (`bound-governed`) | `16/16` |             `0` |               `0` |                 `0` |                  `0` |    `213` (`60`) |  `29.6s` |
+| Setup (16 B2B UI tasks each)                      | Rendered | General CSS bugs | All 15 lint rules | WCAG errors | Mobile `< 44px` taps | Avg lines (CSS) | Avg time |
+| ------------------------------------------------- | -------: | ---------------: | ----------------: | ----------: | -------------------: | --------------: | -------: |
+| 1. Plain React + CSS (`unprimed`)                 |  `16/16` |          `2,493` |           `2,610` |         `5` |                  `6` |   `871` (`541`) |  `80.4s` |
+| 2. CSS tokens + style guide (`baseline`)          |  `16/16` |             `20` |             `121` |         `0` |                 `14` |   `763` (`445`) |  `72.3s` |
+| 3. Bound UI + MCP + auto-check (`bound-governed`) |  `16/16` |              `0` |               `0` |         `0` |                  `0` |    `213` (`60`) |  `29.6s` |
 
 ## Rolling out to a team
 

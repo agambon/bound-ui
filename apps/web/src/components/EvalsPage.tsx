@@ -40,26 +40,22 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
   const cssReductionVsBaseline = Math.round(
     ((baseline.avgCssLines - governed.avgCssLines) / baseline.avgCssLines) * 100,
   );
-  const speedMultiplePass1 = (baseline.avgElapsedSec / pass1.avgElapsedSec).toFixed(1);
+  const speedMultiple = (baseline.avgElapsedSec / governed.avgElapsedSec).toFixed(1);
 
   const ruleRows = useMemo(() => {
     const compareMap = summary[compareArm].ruleBreakdown as Record<string, number>;
-    const pass1Map = pass1.ruleBreakdown as Record<string, number>;
     const govMap = governed.ruleBreakdown as Record<string, number>;
-    const keys = Array.from(
-      new Set([...Object.keys(compareMap), ...Object.keys(pass1Map), ...Object.keys(govMap)]),
-    );
+    const keys = Array.from(new Set([...Object.keys(compareMap), ...Object.keys(govMap)]));
     return keys
       .map((ruleId) => ({
         ruleId,
         label: RULE_LABELS[ruleId] ?? ruleId,
         scope: SYSTEM_RULES.has(ruleId) ? 'Bound UI rule' : 'Any React app',
         compareCount: compareMap[ruleId] ?? 0,
-        pass1Count: pass1Map[ruleId] ?? 0,
         govCount: govMap[ruleId] ?? 0,
       }))
       .sort((a, b) => b.compareCount - a.compareCount);
-  }, [compareArm, summary, pass1, governed]);
+  }, [compareArm, summary, governed]);
 
   const filteredTasks = useMemo(
     () => evalData.tasks.filter((task) => matchesCategory(task.category, catFilter)),
@@ -94,15 +90,16 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
     <div className={styles.page}>
       <header className={styles.pageHead}>
         <p className={styles.eyebrow}>
-          Claude Sonnet 5.5 · {evalData.taskCount} UI tasks · 64 generated screens · Dec 15, 2026
+          Claude Sonnet 5.5 · {evalData.taskCount} UI tasks · 48 generated screens · Dec 15, 2026
         </p>
         <h1 className={styles.title}>Agent evaluation benchmark</h1>
         <p className={styles.lead}>
           AI coding tools drift off a design system quickly. Left to write plain React and CSS, they
           hardcode hex colors, guess pixel spacing, leave phone buttons too small to tap, and write
-          hundreds of lines of custom styles. We gave Claude the same 16 real app screens under four
-          setups, from written docs alone to <code>@bound/ui</code>, local <code>@bound/mcp</code>{' '}
-          contracts, and automated checks, then tested every rendered screen in Chrome.
+          hundreds of lines of custom styles. We gave Claude the same 16 real app screens under
+          three setups, from written docs alone to <code>@bound/ui</code>, local{' '}
+          <code>@bound/mcp</code> contracts, and automated checks, then tested every rendered screen
+          in Chrome.
         </p>
       </header>
 
@@ -115,7 +112,7 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
             </p>
             <p className={styles.kpiDetail}>
               Down from {baseline.totalLintDiagnostics} even when CSS tokens were pre-loaded (
-              {pass1.totalLintDiagnostics} on first try)
+              {governed.zeroLintTasks}/16 zero-drift)
             </p>
           </div>
         </Card>
@@ -131,11 +128,11 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
         </Card>
         <Card surface="subtle" padding="md">
           <div className={styles.kpiBody}>
-            <p className={styles.kpiLabel}>First-try build speed</p>
-            <p className={styles.kpiValue}>{speedMultiplePass1}x faster</p>
+            <p className={styles.kpiLabel}>End-to-end build speed</p>
+            <p className={styles.kpiValue}>{speedMultiple}x faster</p>
             <p className={styles.kpiDetail}>
-              {pass1.avgElapsedSec}s vs. {baseline.avgElapsedSec}s on the first try (
-              {governed.avgElapsedSec}s total including automatic fixes)
+              {governed.avgElapsedSec}s vs. {baseline.avgElapsedSec}s including automatic fixes (
+              {unprimed.avgElapsedSec}s from scratch)
             </p>
           </div>
         </Card>
@@ -153,7 +150,7 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
       <section className={styles.section} aria-labelledby="arms-heading">
         <div className={styles.sectionIntro}>
           <h2 id="arms-heading" className={styles.sectionTitle}>
-            The four setups, side by side
+            The three setups, side by side
           </h2>
           <p className={styles.sectionLead}>
             Every setup ran the exact same 16 prompts and model settings. The first two setups ran
@@ -162,7 +159,7 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
           </p>
         </div>
 
-        <Table caption="Comparison of all four setups across 16 app screens (64 generated screens total)">
+        <Table caption="Comparison of all three setups across 16 app screens (48 generated screens total)">
           <thead>
             <tr>
               <th scope="col">Setup</th>
@@ -195,12 +192,10 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
           <tbody>
             {ARM_ORDER.map((arm) => {
               const s = summary[arm];
-              const pass1TsFails =
-                arm === 'unprimed' || arm === 'baseline'
-                  ? s.totalCompileRepairs
-                  : arm === 'bound-pass1'
-                    ? s.taskCount - s.compiledCleanCount
-                    : 0;
+              const firstTryTsFails =
+                arm === 'bound-governed'
+                  ? pass1.taskCount - pass1.compiledCleanCount
+                  : s.totalCompileRepairs;
               return (
                 <tr key={arm}>
                   <td>
@@ -214,7 +209,7 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
                   <td className={styles.num}>{s.totalLintDiagnostics.toLocaleString()}</td>
                   <td className={styles.num}>{s.totalAxeViolatingNodes}</td>
                   <td className={styles.num}>{s.totalSmallTouchTargets}</td>
-                  <td className={styles.num}>{pass1TsFails}</td>
+                  <td className={styles.num}>{firstTryTsFails}</td>
                   <td className={styles.num}>
                     {s.avgTotalLines} ({s.avgCssLines})
                   </td>
@@ -233,8 +228,8 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
             errors, yet written rules alone still left {baseline.rawHtmlControlHits} raw HTML
             controls, 4 invented token names, {baseline.universalLintDiagnostics} spacing and motion
             bugs, {baseline.totalSmallTouchTargets} mobile touch targets under 44px, and{' '}
-            {baseline.totalCompileRepairs} first-try TypeScript failures while writing 3.6x more
-            code.
+            {baseline.totalCompileRepairs} first-try TypeScript failures while taking{' '}
+            {speedMultiple}x longer and writing 3.6x more code.
           </p>
         </Alert>
       </section>
@@ -268,10 +263,7 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
                 {compareArm === 'unprimed' ? 'Plain React + CSS' : 'Tokens + guide'}
               </th>
               <th scope="col" className={styles.num}>
-                Bound 1st try
-              </th>
-              <th scope="col" className={styles.num}>
-                Bound checked
+                Bound UI
               </th>
             </tr>
           </thead>
@@ -288,7 +280,6 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
                   </Badge>
                 </td>
                 <td className={styles.num}>{row.compareCount.toLocaleString()}</td>
-                <td className={styles.num}>{row.pass1Count}</td>
                 <td className={styles.num}>
                   <Badge tone={row.govCount === 0 ? 'success' : 'warning'}>{row.govCount}</Badge>
                 </td>
@@ -305,10 +296,10 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
               All 16 screens tested
             </h2>
             <p className={styles.sectionLead}>
-              Every screen built across all four setups, from data tables and settings forms to
+              Every screen built across all three setups, from data tables and settings forms to
               destructive dialogs, command palettes, and mobile drawers. Claude queried{' '}
-              <code>@bound/mcp</code> {pass1.totalMcpCalls} times on the first pass instead of
-              guessing prop names.
+              <code>@bound/mcp</code> {governed.totalMcpCalls} times across the 16 screens instead
+              of guessing prop names.
             </p>
           </div>
           <ToggleGroup
@@ -327,13 +318,13 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
                 Code size (Plain → Bound)
               </th>
               <th scope="col" className={styles.num}>
-                Rule errors (Plain → Tokens → 1st try)
+                Rule errors (Plain → Tokens → Bound)
               </th>
               <th scope="col" className={styles.num}>
                 MCP calls
               </th>
               <th scope="col" className={styles.num}>
-                Final checked result
+                Result
               </th>
             </tr>
           </thead>
@@ -341,7 +332,6 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
             {filteredTasks.map((task) => {
               const u = task.arms.unprimed;
               const b = task.arms.baseline;
-              const p1 = task.arms['bound-pass1'];
               const g = task.arms['bound-governed'];
               const plainLines = u.tsxLines + u.cssLines;
               const boundLines = g.tsxLines + g.cssLines;
@@ -355,9 +345,9 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
                     {plainLines.toLocaleString()} → {boundLines.toLocaleString()} lines
                   </td>
                   <td className={styles.num}>
-                    {u.totalLint} → {b.totalLint} → {p1.totalLint}
+                    {u.totalLint} → {b.totalLint} → {g.totalLint}
                   </td>
-                  <td className={styles.num}>{p1.mcpCallsTotal}</td>
+                  <td className={styles.num}>{g.mcpCallsTotal}</td>
                   <td className={styles.num}>
                     <Badge tone={g.repairPasses === 0 ? 'success' : 'info'}>
                       {g.repairPasses === 0 ? 'Clean on 1st try' : 'Fixed in 1 pass'}
@@ -415,17 +405,18 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
           <Card title="How it was measured (and how to rerun)" headingLevel={3} padding="md">
             <div className={styles.cardStack}>
               <p className={styles.prosePara}>
-                Every prompt, written guideline, raw generated file across all 64 runs, and the
-                Playwright + <code>@axe-core/playwright</code> scorer live in the repo. Mobile tap
-                sizes run in a 390px touch context, measuring each control&apos;s real clickable
-                label box and ignoring visually hidden sr-only inputs across every setup.
+                Every prompt, written guideline, raw generated file, and the Playwright +{' '}
+                <code>@axe-core/playwright</code> scorer live in the repo (including pre-repair
+                first-try snapshots for the 5 fixed screens). Mobile tap sizes run in a 390px touch
+                context, measuring each control&apos;s real clickable label box and ignoring
+                visually hidden sr-only inputs across every setup.
               </p>
               <pre className={styles.codeBlock}>
                 <code>{`npm run build:packages\nnode benchmarks/agent-evals/run-eval.mjs --model sonnet --effort low\nnode benchmarks/agent-evals/score-eval.mjs`}</code>
               </pre>
               <div className={styles.linkRow}>
                 <Link href={`${repoUrl}/tree/main/benchmarks/agent-evals`} external>
-                  Inspect all 64 raw outputs on GitHub
+                  Inspect all raw outputs on GitHub
                 </Link>
               </div>
             </div>

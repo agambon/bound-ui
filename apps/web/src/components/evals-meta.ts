@@ -1,13 +1,8 @@
-export type ArmKey = 'unprimed' | 'baseline' | 'bound-pass1' | 'bound-governed';
+export type ArmKey = 'unprimed' | 'baseline' | 'bound-governed';
 export type CompareArmKey = 'unprimed' | 'baseline';
 export type CategoryFilter = 'all' | 'forms' | 'data' | 'overlays';
 
-export const ARM_ORDER: readonly ArmKey[] = [
-  'unprimed',
-  'baseline',
-  'bound-pass1',
-  'bound-governed',
-];
+export const ARM_ORDER: readonly ArmKey[] = ['unprimed', 'baseline', 'bound-governed'];
 
 export const ARM_META: Readonly<Record<ArmKey, { label: string; detail: string }>> = {
   unprimed: {
@@ -18,13 +13,9 @@ export const ARM_META: Readonly<Record<ArmKey, { label: string; detail: string }
     label: '2. CSS tokens + style guide',
     detail: 'Bound UI tokens.css pre-loaded plus a 60-line guide',
   },
-  'bound-pass1': {
-    label: '3. Bound UI + MCP (first try)',
-    detail: 'Locked @bound/ui components and live @bound/mcp docs, no fixes',
-  },
   'bound-governed': {
-    label: '4. Bound UI + MCP + auto-check',
-    detail: 'Locked @bound/ui, @bound/mcp, and up to 1 automatic TS/lint fix',
+    label: '3. Bound UI + MCP + auto-check',
+    detail: 'Locked @bound/ui components, live @bound/mcp docs, and up to 1 automatic TS/lint fix',
   },
 };
 
