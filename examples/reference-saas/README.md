@@ -14,17 +14,14 @@ Standalone multi-page B2B SaaS reference application consuming the six `@boundui
 
 ## Running locally
 
-From the repository root, the tarball smoke suite packs all six local `@boundui/*` tarballs, installs this app in a clean temporary directory, and verifies `tsc`, strict ESLint, Stylelint, and `vite build`:
+Install and run directly inside this folder against the published `@boundui/*` packages on npm:
+
+```bash
+npm install && npm run lint && npm run build && npm run dev
+```
+
+Or from the Bound UI monorepo root, run the tarball smoke suite to pack all six local `@boundui/*` tarballs, install this app in a clean temporary directory, and verify `tsc`, strict ESLint, Stylelint, and `vite build`:
 
 ```bash
 node scripts/tarball-consumer-smoke.mjs
-```
-
-You can also install and run directly inside this folder against the published `@boundui/*` packages on npm:
-
-```bash
-npm install
-npm run lint
-npm run build
-npm run dev
 ```

@@ -1,8 +1,9 @@
 ---
 import { createHash } from 'node:crypto';
-import { Alert } from '@boundui/ui';
+import { Table } from '@boundui/ui';
 import { THEME_INIT_SCRIPT } from '@boundui/ui/theme-script';
 import type { DocsSnippets } from '../../lib/docs-snippets';
+import { SITE_CONFIG } from '../../lib/site';
 import { MANIFEST } from '../../lib/tokens';
 import styles from '../../styles/Docs.module.css';
 
@@ -20,178 +21,118 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
 <section id="rebranding" class={styles.section} aria-labelledby="rebranding-heading">
   <h2 id="rebranding-heading">5-minute setup and brand customization</h2>
   <p>
-    Bound UI ships as six packages (<code>@boundui/tokens</code>, <code>@boundui/contracts</code>,{' '}
-    <code>@boundui/ui</code>, <code>@boundui/lint</code>, <code>@boundui/mcp</code>, and{' '}
-    <code>@boundui/cli</code>) ready for npm installation or monorepo forking. Install directly in
-    an existing Vite/React app with{' '}
-    <code>npm install @boundui/ui @boundui/tokens</code> and{' '}
-    <code>npm install -D @boundui/lint @boundui/mcp @boundui/cli</code> (then run{' '}
-    <code>npx @boundui/cli init --write</code>), or fork this repository to own the full token and
-    component source tree. Every build check, lint rule, and AI lookup runs locally in your
-    repository.
+    Bound UI ships six coordinated packages on{' '}
+    <a href="https://www.npmjs.com/org/boundui">npm under <code>@boundui/*</code></a> (
+    <code>@boundui/tokens</code>, <code>@boundui/contracts</code>, <code>@boundui/ui</code>,{' '}
+    <code>@boundui/lint</code>, <code>@boundui/mcp</code>, and <code>@boundui/cli</code>). Every
+    contrast proof, motion check, lint rule, and MCP lookup runs locally inside your repository.
   </p>
   <ol class={styles.orderedList}>
     <li>
-      <strong>Fork and install:</strong> Clone your fork on Node <code>22.23.4</code> or later
-      (see <code>.nvmrc</code>) and run <code>npm ci</code>.
+      <strong>Install packages:</strong> Add runtime components and verified tokens with{' '}
+      <code>npm install @boundui/ui @boundui/tokens</code> (React 18.3 or 19), plus dev tooling with{' '}
+      <code>npm install -D @boundui/lint @boundui/mcp @boundui/cli eslint stylelint</code> (Node
+      22+, ESLint 9 or 10, Stylelint 16 to 18).
     </li>
     <li>
-      <strong>Set your brand tokens:</strong> The slate-and-teal theme on this site is a starting
-      palette. Edit the W3C DTCG JSON files in <code>packages/tokens/src/protected/</code> for core
-      colors, typography, motion (<code>motion.tokens.json</code>), and scales, or{' '}
-      <code>packages/tokens/src/scoped/</code> for component aliases, spacing roles, and heading
-      sizes.
+      <strong>Import CSS and wrap your app in <code>ThemeProvider</code>:</strong> Import{' '}
+      <code>@boundui/tokens/tokens.css</code>, <code>@boundui/ui/base.css</code>, and{' '}
+      <code>@boundui/ui/styles.css</code> at your app entry and wrap your tree in{' '}
+      <code>&lt;ThemeProvider&gt;</code>. Import the optional{' '}
+      <code>@boundui/ui/date-picker</code> subpath (and{' '}
+      <code>@boundui/ui/date-picker/styles.css</code>) only on routes that need a calendar, and
+      inline <code>THEME_INIT_SCRIPT</code> from <code>@boundui/ui/theme-script</code> in{' '}
+      <code>&lt;head&gt;</code> for zero-flash pre-paint theming (see{' '}
+      <a href="#integration">App integration</a>).
     </li>
     <li>
-      <strong>Build and verify contrast and motion:</strong> Run <code>npm run build</code>. Every
-      component re-themes automatically, all {MANIFEST.contrastPairs.length} WCAG 2.1 and APCA
-      contrast pairs and {MANIFEST.motionProofs.length} build-time motion proofs re-check against
-      your tokens, and the token and contract manifests update for linting and MCP. After
-      rebranding, run <code>npm run build:og</code> to regenerate{' '}
-      <code>apps/web/public/og-*.png</code> with your updated swatches, curves, and counts.
+      <strong>Wire governance and AI tooling:</strong> Run <code>npx @boundui/cli init</code> for a
+      dry-run preview, then <code>npx @boundui/cli init --write</code> to create or merge{' '}
+      <code>bound-guard.config.json</code>, <code>.mcp.json</code>,{' '}
+      <code>.claude/settings.json</code>, and a fenced Bound UI section in <code>AGENTS.md</code>.{' '}
+      <code>init</code> never overwrites existing linter configs; it prints ready-to-paste ESLint
+      and Stylelint snippets instead (see <a href="#linting">Automatic code checks</a> and{' '}
+      <a href="#mcp">AI coding tools</a>).
     </li>
     <li>
-      <strong>Wire app integration, linting, and AI guardrails:</strong> Copy the CSS, ESLint,
-      Stylelint, and MCP starters from <code>examples/</code> beside{' '}
-      <code>bound-guard.config.json</code> (see <a href="#integration">App integration</a>,{' '}
-      <a href="#linting">Automatic code checks</a>, and <a href="#mcp">AI coding tools</a>).
+      <strong>Match your brand:</strong> Open the <a href="/create/">Theme Workbench</a> to compose
+      neutrals, an OKLCH or hex accent, corner radius, typography, density, and motion feel, export{' '}
+      <code>bound.theme.json</code>, and compile with{' '}
+      <code>npx @boundui/cli tokens build --theme bound.theme.json --out src/styles/bound-tokens</code>{' '}
+      (optionally layering <code>--motion motion.tokens.json</code> from{' '}
+      <a href="/motion/">/motion/</a>). The build proves all {MANIFEST.contrastPairs.length} WCAG
+      2.1 and APCA contrast pairs and {MANIFEST.motionProofs.length} motion proofs, emits layered
+      CSS, Tailwind CSS v4, and <code>tokens.dtcg.json</code>, and automatically updates{' '}
+      <code>protectedTokenGlobs</code> and <code>tokensManifest</code> in{' '}
+      <code>bound-guard.config.json</code> (pass <code>--no-config-update</code> to manage it
+      manually).
     </li>
     <li>
-      <strong>Confirm everything passes:</strong> Run <code>npm run ci:check</code> to verify
-      formatting, TypeScript types, ESLint and Stylelint rules, unit tests, and repository hygiene
-      (customize repo-specific checks in <code>scripts/check-hygiene.mjs</code>).
+      <strong>Add product-specific primitives and inspect a full app:</strong> Run{' '}
+      <code>npx @boundui/cli scaffold &lt;ComponentName&gt;</code> to create a governed local
+      component and <code>.contract.json</code> inside <code>localComponentsDir</code>, or browse
+      the standalone{' '}
+      <a href={`${SITE_CONFIG.repoUrl}/tree/main/examples/reference-saas`}>
+        <code>examples/reference-saas</code>
+      </a>{' '}
+      app on GitHub and published packages at{' '}
+      <a href="https://www.npmjs.com/org/boundui">npmjs.com/org/boundui</a>.
     </li>
   </ol>
-  <Alert title="Two things to update in a fork" tone="info">
-    <ul class={styles.list}>
-      <li>
-        <strong>Protected-token CI gate:</strong> pull requests editing{' '}
-        <code>packages/tokens/src/protected/</code> need the <code>approved-token-change</code>{' '}
-        label (or <code>ALLOW_PROTECTED_TOKEN_EDIT=1</code> locally).
-      </li>
-      <li>
-        <strong>Fork ownership and deployment config:</strong> update{' '}
-        <code>.github/CODEOWNERS</code> to your team and set <code>PRODUCTION_HOST</code> in{' '}
-        <code>site.config.ts</code> before deploying the static site. Analytics and newsletter
-        endpoints default to off; opt in through gitignored <code>apps/web/.env.local</code> (see{' '}
-        <code>apps/web/.env.example</code>).
-      </li>
-    </ul>
-  </Alert>
   <Fragment set:html={snippets.quickstart} />
-
-  <h3>Adopting into an existing repository</h3>
-  <p>
-    You do not have to build your product inside this Astro repository. <code>apps/web/</code> lives
-    here so skeptical teams can inspect <code>@boundui/lint</code> enforcing a real frontend at{' '}
-    <code>error</code> level (and keep it as an internal docs portal if useful). Inside an existing
-    monorepo, copy <code>packages/*</code> and <code>bound-guard.config.json</code> into your
-    workspace (or install the six <code>@boundui/*</code> packages from npm) and omit{' '}
-    <code>apps/web/</code>. <code>@boundui/tokens</code> and <code>@boundui/contracts</code> are
-    framework-agnostic ESM and CSS packages, <code>@boundui/ui</code> supports React 18.3 and 19,
-    and Node{' '}
-    <code>22.23.4+</code>, ESLint 10, Stylelint 18, and Astro 7 apply to this repository&apos;s lint
-    and docs toolchain.
-  </p>
 
   <h3>Using Bound UI without React</h3>
   <p>
-    Only <code>@boundui/ui</code> (the 43 locked components) and the JSX rules in{' '}
+    Only <code>@boundui/ui</code> (the 43 locked components, which declare <code>react</code> and{' '}
+    <code>react-dom</code> peer dependencies) and the JSX rules in{' '}
     <code>@boundui/lint/eslint</code> require React 18.3 or 19. The rest of the governance stack has
-    zero
-    React dependency and works on Astro, Vue, Svelte, Angular, PHP, or plain HTML and CSS:
+    zero React dependency and works on Astro, Vue, Svelte, Angular, PHP, or plain HTML and CSS:
   </p>
   <ul class={styles.list}>
     <li>
       <strong>Tokens, proofs, and motion (<code>@boundui/tokens</code>):</strong> emits standard CSS
-      custom properties (<code>tokens.css</code> and <code>tokens.unlayered.css</code>), W3C DTCG
-      JSON, all {MANIFEST.contrastPairs.length} WCAG and APCA contrast proofs, analytical CSS{' '}
-      <code>linear()</code> springs, and framework-free DOM helpers in{' '}
-      <code>@boundui/tokens/motion</code>.
+      custom properties (<code>tokens.css</code>, <code>tokens.unlayered.css</code>, and{' '}
+      <code>tokens.tailwind.css</code>), W3C DTCG JSON, all {MANIFEST.contrastPairs.length} WCAG and
+      APCA contrast proofs, analytical CSS <code>linear()</code> springs, and framework-free DOM
+      helpers in <code>@boundui/tokens/motion</code>.
     </li>
     <li>
       <strong>CSS drift linting (<code>@boundui/lint/stylelint</code>):</strong> runs all 13 PostCSS
-      rules, safe token autofixes, and the baseline ratchet across <code>.css</code>,{' '}
-      <code>.astro</code>, <code>.vue</code>, and <code>.svelte</code> files (via{' '}
-      <code>postcss-html</code>).
+      rules, safe token autofixes, and the baseline ratchet across <code>.css</code> files, plus{' '}
+      <code>.astro</code>, <code>.vue</code>, and <code>.svelte</code> templates when paired with{' '}
+      <code>postcss-html</code>.
     </li>
     <li>
-      <strong>Pre-paint theming, base CSS, and MCP:</strong> <code>THEME_INIT_SCRIPT</code> (
-      <code>@boundui/ui/theme-script</code>) is plain inline JavaScript, <code>base.css</code> is
-      plain CSS, and <code>@boundui/mcp</code> token lookup and CSS snippet validation run without
-      React.
+      <strong>Token and CSS MCP checks (<code>@boundui/mcp</code>):</strong> token lookup (
+      <code>search_tokens</code>) and CSS snippet validation (<code>validate_snippet</code>) run
+      without React.
     </li>
   </ul>
   <p>
-    In Astro sites (like this documentation site), you can run CSS governance everywhere and mount{' '}
-    <code>@boundui/ui</code> as React islands only where interactive controls live. In Vue, Svelte,
-    PHP, or vanilla HTML apps, drop <code>@boundui/ui</code>, keep <code>@boundui/tokens</code> +{' '}
-    <code>@boundui/lint/stylelint</code> + <code>bound-guard.config.json</code>, and style your
+    In Astro sites using React islands, run CSS governance everywhere and mount{' '}
+    <code>@boundui/ui</code> only on interactive islands. In Vue, Svelte, PHP, or vanilla HTML apps,
+    omit <code>@boundui/ui</code>, keep <code>@boundui/tokens</code>,{' '}
+    <code>@boundui/lint/stylelint</code>, and <code>bound-guard.config.json</code>, and style your
     stack&apos;s own primitives with <code>--bound-*</code> tokens.
   </p>
 
-  <h3>Rebranding beyond accent color and syncing with Figma</h3>
+  <h3>Syncing tokens with Figma</h3>
   <p>
-    The <a href="/create/">Create Theme Workbench</a> lets you combine six verified token axes
-    (neutral base, continuous OKLCH accent or monochrome CTA, corner radius, typography, density,
-    and motion feel) on a live composed workspace and export <code>bound.theme.json</code> or{' '}
-    <code>tokens.css</code>. Compile your theme locally with{' '}
-    <code>npx @boundui/cli tokens build --theme bound.theme.json --out src/styles/bound-tokens</code>{' '}
-    to verify all contrast pairs and motion proofs, plus emit{' '}
-    <code>tokens.tailwind.css</code> (<code>@theme inline</code> bridge for Tailwind v4) and{' '}
-    <code>tokens.dtcg.json</code>.
+    Keep W3C DTCG token JSON in code as the verified source of truth and import{' '}
+    <code>tokens.dtcg.json</code> (generated by <code>tokens build</code> or served at{' '}
+    <a href="/tokens.dtcg.json">/tokens.dtcg.json</a>) into Figma Variables or Tokens Studio so
+    design files mirror the exact contrast-verified values shipped in CSS. Bound UI syncs Figma
+    Variables through W3C DTCG JSON today; a Figma component kit is not included yet, and runtime
+    per-tenant theme switching sits outside the default single-brand build model.
   </p>
-  <p>
-    For Figma sync, import <code>tokens.dtcg.json</code> (or <code>bound.theme.json</code>) through
-    Tokens Studio or Figma&apos;s native W3C DTCG Variables importer. Bound UI syncs Figma Variables
-    through W3C DTCG JSON today; a Figma component kit is not included yet. Runtime per-tenant
-    theme switching is also outside the default single-brand build model.
-  </p>
-  <p>
-    When extending a project installed from npm, configure <code>localComponentsDir</code> in{' '}
-    <code>bound-guard.config.json</code> and run{' '}
-    <code>npx @boundui/cli scaffold StatusBanner</code> to create a local governed component whose{' '}
-    <code>.contract.json</code> registers automatically in <code>@boundui/mcp</code> and{' '}
-    <code>@boundui/lint</code>. For validated forms, use React Hook Form&apos;s{' '}
-    <code>Controller</code> with <code>Field</code> (see <code>ReactHookFormZodPattern.tsx</code>)
-    or React 19 <code>useActionState</code> + <code>FormData</code> + <code>Button</code>{' '}
-    <code>name</code>/<code>value</code> intent submits (see{' '}
-    <code>ServerActionFormPattern.tsx</code>). Non-accent brand identity lives in three token files:
-  </p>
-  <ul class={styles.list}>
-    <li>
-      <strong>Neutral warmth, corner radii, and font families:</strong> edit the neutral OKLCH hue
-      and chroma steps, <code>radius.*</code> scale, and <code>font.sans</code> /{' '}
-      <code>font.mono</code> stacks in{' '}
-      <code>packages/tokens/src/protected/primitives.tokens.json</code>.
-    </li>
-    <li>
-      <strong>Per-component radii and spacing rhythm:</strong> adjust component aliases in{' '}
-      <code>packages/tokens/src/scoped/components.tokens.json</code> and layout gaps in{' '}
-      <code>packages/tokens/src/scoped/spacing-roles.tokens.json</code> without touching protected
-      scales.
-    </li>
-    <li>
-      <strong>Figma Variables and Tokens Studio:</strong> keep the W3C DTCG JSON files in code as
-      the verified source of truth and import the built <code>tokens.dtcg.json</code> (served at{' '}
-      <a href="/tokens.dtcg.json">/tokens.dtcg.json</a>) into Tokens Studio or Figma Variables so
-      design files mirror the exact contrast-verified values shipped in CSS.
-    </li>
-  </ul>
 
-  <h3>Renaming the @boundui prefix (optional)</h3>
+  <h3>Building an internal company design system?</h3>
   <p>
-    End users never see package scopes (<code>@boundui/*</code>), CSS variables (
-    <code>--bound-*</code>), cascade layers (<code>bound.*</code>), or lint rule names (
-    <code>bound/*</code>), so keeping the default names works fine. To use your own prefix across a
-    fork, replace them in one pass (for example <code>@boundui/</code> to <code>@acme/</code>,{' '}
-    <code>--bound-</code> to <code>--acme-</code>, and <code>bound.</code> and <code>bound/</code>{' '}
-    to <code>acme.</code> and <code>acme/</code>), then run <code>npm install</code> to relink the
-    workspaces and <code>npm run build</code>. Keep the filename{' '}
-    <code>bound-guard.config.json</code>, which the lint loader and MCP server read by name. A final
-    search for <code>bound</code> catches anything missed; references to{' '}
-    <code>eslint-plugin-boundaries</code> are unrelated. For the full token format and theme modes,
-    see <a href="#tokens">Tokens, typography, spacing, and breakpoints</a>.
+    Platform teams that want to own the component source tree, publish internal{' '}
+    <code>@acme/*</code> packages (keeping the <code>bound-guard.config.json</code> filename), or
+    host an internal catalog can MIT-fork the monorepo directly. See{' '}
+    <a href={`${SITE_CONFIG.repoUrl}/blob/main/docs/DEPLOY.md`}><code>docs/DEPLOY.md</code></a> on
+    GitHub for workspace build commands, protected-token review gates, and static hosting setup.
   </p>
 </section>
 
@@ -218,16 +159,19 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
   </p>
   <Fragment set:html={snippets.layers} />
   <p>
-    For Tailwind CSS v4 apps, start from the reference stylesheet in{' '}
-    <code>examples/tailwind-v4.css</code>: declare Tailwind&apos;s layer order with{' '}
-    <code>reset</code> first and the parent <code>bound</code> layer between <code>base</code> and{' '}
-    <code>components</code>, align <code>@theme</code> breakpoints with Bound UI&apos;s canonical
-    rem scale (clearing Tailwind&apos;s default <code>2xl</code> breakpoint), and map governed
-    motion easings inside <code>@theme inline</code> so scoped <code>data-motion</code> overrides
-    stay live. The Tailwind CSS v4 and Next.js App Router snippets on this page are reference
-    starters; CI verifies Vite 8 + React 18.3/19 bundling and Node SSR directly.
+    For Tailwind CSS v4 apps, start from <code>examples/tailwind-v4.css</code>: declare
+    Tailwind&apos;s layer order with <code>reset</code> first and the parent <code>bound</code>{' '}
+    layer between <code>base</code> and <code>components</code>, import{' '}
+    <code>@boundui/tokens/tokens.tailwind.css</code> (or your compiled custom copy), align{' '}
+    <code>@theme</code> breakpoints with Bound UI&apos;s canonical rem scale (clearing{' '}
+    <code>2xl</code>), and map governed motion easings inside <code>@theme inline</code> so scoped{' '}
+    <code>data-motion</code> overrides stay live.
   </p>
   <Fragment set:html={snippets.tailwindLayers} />
+  <p>
+    Note: CI directly verifies Vite + React 18.3 and 19 bundling plus Node SSR; the Tailwind CSS v4
+    and Next.js App Router snippets on this page serve as starter templates.
+  </p>
   <p>
     If your build cannot use cascade layers, import{' '}
     <code>@boundui/tokens/tokens.unlayered.css</code>, standalone{' '}
@@ -290,17 +234,17 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
     </code>{' '}
     <strong>before</strong> the inline <code>THEME_INIT_SCRIPT</code> tag so the script updates it
     synchronously before first paint. For JS-hydrated text readouts that differ by theme, either
-    ship all four variants with pure CSS visibility (as the homepage contrast badge does) or hold
-    non-default readouts at <code>visibility: hidden</code> until hydration.
+    ship all four variants with pure CSS visibility or hold non-default readouts at{' '}
+    <code>visibility: hidden</code> until hydration.
   </p>
   <Fragment set:html={snippets.themeInit} />
   <ul class={styles.list}>
     <li>
-      <strong>Next.js App Router (reference starter):</strong> add{' '}
-      <code>suppressHydrationWarning</code> on <code>&lt;html&gt;</code>, place{' '}
-      <code>&lt;meta name=&quot;theme-color&quot;&gt;</code> with <code>data-light</code>,{' '}
-      <code>data-dark</code>, <code>data-light-contrast</code>, and <code>data-dark-contrast</code>{' '}
-      before the inline script, and call client hooks from <code>@boundui/ui/theme</code>.
+      <strong>Next.js App Router:</strong> add <code>suppressHydrationWarning</code> on{' '}
+      <code>&lt;html&gt;</code>, place <code>&lt;meta name=&quot;theme-color&quot;&gt;</code> with{' '}
+      <code>data-light</code>, <code>data-dark</code>, <code>data-light-contrast</code>, and{' '}
+      <code>data-dark-contrast</code> before the inline script, and call client hooks from{' '}
+      <code>@boundui/ui/theme</code>.
     </li>
     <li>
       <strong>Vite:</strong> inject <code>THEME_INIT_SCRIPT</code> into <code>&lt;head&gt;</code>{' '}
@@ -309,30 +253,76 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
     </li>
     <li>
       <strong>Astro:</strong> render{' '}
-      <code>&lt;script is:inline set:html={`{THEME_INIT_SCRIPT}`} /&gt;</code> in your layout head
-      (as <code>WorkbenchLayout.astro</code> does). If you enable Astro <code>ClientRouter</code>,
-      re-apply stored <code>data-theme</code>, <code>data-contrast</code>, <code>data-density</code>
-      , <code>data-motion</code>, and <code>colorScheme</code> in an <code>astro:after-swap</code>{' '}
-      handler so view transitions keep the chosen appearance.
+      <code>&lt;script is:inline set:html={`{THEME_INIT_SCRIPT}`} /&gt;</code> in your layout head.
+      If you enable Astro <code>ClientRouter</code>, re-apply stored <code>data-theme</code>,{' '}
+      <code>data-contrast</code>, <code>data-density</code>, <code>data-motion</code>, and{' '}
+      <code>colorScheme</code> in an <code>astro:after-swap</code> handler so view transitions keep
+      the chosen appearance.
     </li>
   </ul>
   <p>
     Client controls read and update preferences independently across all four axes through{' '}
-    <code>@boundui/ui/theme</code> (also re-exported from <code>@boundui/ui</code> via one shared{' '}
-    <code>theme/theme-store.js</code> client module marked <code>&apos;use client&apos;</code>):{' '}
-    <code>useThemePreference</code>, <code>useResolvedColorScheme</code>,{' '}
-    <code>useContrastPreference</code>, <code>useResolvedContrast</code>,{' '}
-    <code>useResolvedTheme</code>, <code>setThemePreference</code>,{' '}
-    <code>resetThemePreference</code>, <code>setContrastPreference</code>,{' '}
-    <code>resetContrastPreference</code>, <code>useDensity</code>, <code>setDensity</code>,{' '}
-    <code>useMotionPreference</code>, <code>useResolvedMotion</code>,{' '}
-    <code>setMotionPreference</code>, <code>resetMotionPreference</code>,{' '}
-    <code>isColorScheme</code>, <code>isThemePreference</code>, <code>isContrastMode</code>,{' '}
-    <code>isContrastPreference</code>, <code>isDensityMode</code>, <code>isMotionMode</code>, and{' '}
-    <code>isMotionPreference</code>. Import <code>THEME_STORAGE_KEY</code>,{' '}
-    <code>CONTRAST_STORAGE_KEY</code>, <code>DENSITY_STORAGE_KEY</code>, and{' '}
-    <code>MOTION_STORAGE_KEY</code> from <code>@boundui/ui/theme-script</code> on the server. For
-    scoped subtrees, pass <code>theme</code> (<code>&quot;light&quot;</code> or{' '}
+    <code>@boundui/ui/theme</code> (re-exported from <code>@boundui/ui</code> via one shared{' '}
+    <code>&apos;use client&apos;</code> module). Import the four storage keys from{' '}
+    <code>@boundui/ui/theme-script</code> on the server.
+  </p>
+  <Table caption="Appearance hooks, setters, type guards, and storage keys by axis">
+    <thead>
+      <tr>
+        <th scope="col">Axis</th>
+        <th scope="col">Hooks and setters (<code>@boundui/ui/theme</code>)</th>
+        <th scope="col">Type guards and storage key</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Color scheme</th>
+        <td>
+          <code>useThemePreference</code>, <code>useResolvedColorScheme</code>,{' '}
+          <code>useResolvedTheme</code>, <code>setThemePreference</code>,{' '}
+          <code>resetThemePreference</code>
+        </td>
+        <td>
+          <code>isColorScheme</code>, <code>isThemePreference</code>,{' '}
+          <code>THEME_STORAGE_KEY</code> (<code>&apos;bound-theme&apos;</code>)
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Contrast</th>
+        <td>
+          <code>useContrastPreference</code>, <code>useResolvedContrast</code>,{' '}
+          <code>setContrastPreference</code>, <code>resetContrastPreference</code>
+        </td>
+        <td>
+          <code>isContrastMode</code>, <code>isContrastPreference</code>,{' '}
+          <code>CONTRAST_STORAGE_KEY</code> (<code>&apos;bound-contrast&apos;</code>)
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Density</th>
+        <td>
+          <code>useDensity</code>, <code>setDensity</code>
+        </td>
+        <td>
+          <code>isDensityMode</code>, <code>DENSITY_STORAGE_KEY</code> (
+          <code>&apos;bound-density&apos;</code>)
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Motion</th>
+        <td>
+          <code>useMotionPreference</code>, <code>useResolvedMotion</code>,{' '}
+          <code>setMotionPreference</code>, <code>resetMotionPreference</code>
+        </td>
+        <td>
+          <code>isMotionMode</code>, <code>isMotionPreference</code>,{' '}
+          <code>MOTION_STORAGE_KEY</code> (<code>&apos;bound-motion&apos;</code>)
+        </td>
+      </tr>
+    </tbody>
+  </Table>
+  <p>
+    For scoped subtrees, pass <code>theme</code> (<code>&quot;light&quot;</code> or{' '}
     <code>&quot;dark&quot;</code>), <code>contrast</code> (<code>&quot;standard&quot;</code> or{' '}
     <code>&quot;high&quot;</code>), <code>density</code> (<code>&quot;comfortable&quot;</code> or{' '}
     <code>&quot;compact&quot;</code>), or <code>motion</code> (<code>&quot;full&quot;</code>,{' '}
@@ -384,8 +374,7 @@ const THEME_INIT_CSP_HASH = `sha256-${createHash('sha256').update(THEME_INIT_SCR
     indeterminate <code>Progress</code> animation, <code>Breadcrumbs</code> separators,{' '}
     <code>Pagination</code> chevrons, and external <code>Link</code> and <code>LinkButton</code>{' '}
     arrows. ESLint and Stylelint enforce logical horizontal CSS through{' '}
-    <code>bound/no-physical-direction</code> across <code>packages/ui/src</code> and governed app
-    code.
+    <code>bound/no-physical-direction</code> across governed CSS and JSX.
   </p>
   <Fragment set:html={snippets.rtlExample} />
 </section>

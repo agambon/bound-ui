@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ComponentGroupId, ComponentId } from '@boundui/contracts/literals';
-import { Button, Collapsible, Input, LinkButton, ToggleGroup } from '@boundui/ui';
+import { Button, Collapsible, Input, Link, LinkButton, ToggleGroup } from '@boundui/ui';
 import type { ExcludedPrimitive } from '../lib/contracts';
 import { CatalogPreview } from './CatalogPreviews';
 import { Icon } from './Icon';
@@ -225,10 +225,23 @@ export function ComponentCatalog({
             {total} accessible React components ({baseUiCount} on Base UI, {nativeCount} native
             HTML). None accept className or style props, so every screen stays on your tokens.
           </p>
+          <p className={styles.summary}>
+            Install via <code>npm install @boundui/ui @boundui/tokens</code> (
+            <Link href="/docs/">docs</Link> or{' '}
+            <Link href="https://www.npmjs.com/package/@boundui/ui" external>
+              npm
+            </Link>
+            ).
+          </p>
         </div>
         <div className={styles.headActions}>
+          <LinkButton href="/docs/" variant="primary" size="sm">
+            <Icon name="docs" />
+            Get Started
+          </LinkButton>
           <LinkButton href="/create/" variant="secondary" size="sm">
-            Open Theme Workbench
+            <Icon name="wand" />
+            Theme Workbench
           </LinkButton>
         </div>
       </header>

@@ -15,7 +15,7 @@ export const ARM_META: Readonly<Record<ArmKey, { label: string; detail: string }
   'bound-governed': {
     label: '3. Bound UI + local docs + auto-check',
     detail:
-      'Locked @boundui/ui components, local @boundui/mcp docs server, and up to 1 automatic TypeScript/lint fix',
+      'Locked @boundui/ui components, local @boundui/mcp docs server, and 1 automated fix pass (up to 2 allowed)',
   },
 };
 

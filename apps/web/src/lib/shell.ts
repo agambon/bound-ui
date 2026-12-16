@@ -30,6 +30,7 @@ export interface NavRoute {
   readonly key: RouteKey;
   readonly href: string;
   readonly label: string;
+  readonly description?: string | undefined;
   readonly icon: IconName;
   readonly group: NavGroup;
 }
@@ -53,7 +54,14 @@ export const NAV_ROUTES: readonly NavRoute[] = [
   },
   { key: 'tokens', href: '/tokens/', label: 'Tokens', icon: 'swatches', group: 'system' },
   { key: 'motion', href: '/motion/', label: 'Motion', icon: 'motion', group: 'system' },
-  { key: 'create', href: '/create/', label: 'Create', icon: 'demo', group: 'proof' },
+  {
+    key: 'create',
+    href: '/create/',
+    label: 'Create',
+    description: 'Theme Workbench',
+    icon: 'demo',
+    group: 'system',
+  },
   { key: 'checker', href: '/checker/', label: 'Code Checker', icon: 'diff', group: 'proof' },
   {
     key: 'benchmarks',

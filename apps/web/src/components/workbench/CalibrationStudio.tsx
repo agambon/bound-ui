@@ -1,5 +1,5 @@
 import { useId, type CSSProperties } from 'react';
-import { Badge, Button } from '@boundui/ui';
+import { Badge, Button, Link } from '@boundui/ui';
 import { THEME_META, THEME_MODES } from '@boundui/contracts/literals';
 import type { ContrastPairMeasurement, ThemeMode, TokenManifestEntry } from '@boundui/tokens';
 import dtcgJson from '@boundui/tokens/dtcg';
@@ -298,10 +298,24 @@ export function CalibrationStudio({ name, theme }: { name: string; theme: ThemeM
       <div className={styles.studioBlock}>
         <h3 className={styles.blockTitle}>Edit rule</h3>
         <p className={styles.blockText}>
-          {token.tier === 'protected'
-            ? 'Locked (protected tier). Your app can use this token anywhere; ESLint and Stylelint flag any attempt to redefine it outside the token source files.'
-            : 'Customizable (scoped tier). A component alias, semantic spacing role, or heading size token that product teams can adjust in token JSON (or inside a scoped surface) without changing the locked core palette.'}
+          {token.tier === 'protected' ? (
+            <>
+              Locked (protected tier). Your app can use this token anywhere; ESLint and Stylelint
+              flag attempts to redefine it directly in app CSS. To customize your brand palette,
+              build a theme in the <Link href="/create/">Theme Workbench</Link> and compile with the
+              CLI:
+            </>
+          ) : (
+            <>
+              Customizable (scoped tier). Adjust this component alias, spacing role, or heading size
+              inside a scoped surface, or customize your brand in the{' '}
+              <Link href="/create/">Theme Workbench</Link> and compile with the CLI:
+            </>
+          )}
         </p>
+        <pre className={styles.code}>
+          <code>npx @boundui/cli tokens build --theme bound.theme.json</code>
+        </pre>
         <h4 className={styles.subTitle}>Used by</h4>
         {consumers.length > 0 ? (
           <ul className={styles.chips}>

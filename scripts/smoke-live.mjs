@@ -153,6 +153,8 @@ for (const [file, type] of [
   ['/og-motion.png', 'image/png'],
   ['/og-checker.png', 'image/png'],
   ['/og-components.png', 'image/png'],
+  ['/og-create.png', 'image/png'],
+  ['/og-benchmarks.png', 'image/png'],
   ['/og-docs.png', 'image/png'],
 ]) {
   await check(

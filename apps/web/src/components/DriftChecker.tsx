@@ -397,12 +397,14 @@ export function DriftChecker({ initialResult = null }: DriftCheckerProps = {}) {
       <header className={styles.head}>
         <h1 className={styles.title}>Code Checker</h1>
         <p className={styles.lead}>
-          {`Paste React or CSS code to run all ${LINT_RULE_IDS.length} rules locally in your browser: hardcoded colors, off-scale spacing, arbitrary motion, layout animations, missing reduced-motion guards, plain HTML controls like `}
-          <code>&lt;button&gt;</code>
-          {
-            ', arbitrary z-index, raw vh, physical directions, and arbitrary breakpoints. The same rule engine behind the ESLint and Stylelint plugins and MCP server runs locally, so your code never leaves your machine. '
-          }
-          <Link href="/docs/#linting">Wire these rules into ESLint, Stylelint, and CI</Link>.
+          {`Paste React, Tailwind, or CSS to run all ${LINT_RULE_IDS.length} Bound UI lint rules locally in your browser; your code never leaves your machine.`}
+        </p>
+        <p className={styles.note}>
+          Run in CI and your editor:{' '}
+          <code>
+            npm install -D @boundui/lint @boundui/cli &amp;&amp; npx @boundui/cli init --write
+          </code>{' '}
+          (<Link href="/docs/#linting">linting setup</Link>).
         </p>
       </header>
 

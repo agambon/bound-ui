@@ -5,6 +5,7 @@ import {
   Badge,
   Card,
   Link,
+  LinkButton,
   Table,
   ToggleGroup,
   type AccordionItem,
@@ -92,7 +93,8 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
       <header className={styles.pageHead}>
         <h1 className={styles.title}>Agent evaluation benchmark</h1>
         <p className={styles.eyebrow}>
-          Claude Sonnet 5.5, {evalData.taskCount} UI tasks, 48 generated screens (Dec 15, 2026)
+          Claude Sonnet 5.5, effort: low, identical across all 3 setups ({evalData.taskCount} UI
+          tasks, 48 generated screens, Dec 15, 2026)
         </p>
         <p className={styles.lead}>
           Writing rules in a style guide or <code>AGENTS.md</code> is not enough to keep AI coding
@@ -111,11 +113,11 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
           <div className={styles.kpiBody}>
             <p className={styles.kpiLabel}>Design-system rule errors</p>
             <p className={styles.kpiValue}>
-              {unprimed.totalLintDiagnostics.toLocaleString()} → {governed.totalLintDiagnostics}
+              {baseline.totalLintDiagnostics.toLocaleString()} → {governed.totalLintDiagnostics}
             </p>
             <p className={styles.kpiDetail}>
-              Down from {baseline.totalLintDiagnostics} even when CSS tokens were pre-loaded (
-              {governed.zeroLintTasks}/16 zero-drift)
+              Even with pre-loaded tokens and a style guide ({governed.zeroLintTasks}/16 zero-drift;{' '}
+              {unprimed.totalLintDiagnostics.toLocaleString()} in plain React)
             </p>
           </div>
         </Card>
@@ -156,12 +158,12 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
             The three setups, side by side
           </h2>
           <p className={styles.sectionLead}>
-            Every setup ran the exact same 16 prompts and model settings. The first two setups ran
-            in an empty folder with no Bound UI files in context, and received one TypeScript-only
-            fix pass so every baseline screen could compile and render in Chrome. We report general
-            CSS and UI bugs separately from Bound UI&apos;s 15 error-level lint rules active during
-            the Dec 15 benchmark run (prior to adding the advisory{' '}
-            <code>bound/no-primitive-duplication</code> rule).
+            Every setup ran the exact same 16 prompts and model settings (Claude Sonnet 5.5,{' '}
+            <code>--effort low</code>). The first two setups ran in an empty folder with no Bound UI
+            files in context, and received one TypeScript-only fix pass so every baseline screen
+            could compile and render in Chrome. We report general CSS and UI bugs separately from
+            Bound UI&apos;s 15 error-level lint rules active during the Dec 15 benchmark run (prior
+            to adding the advisory <code>bound/no-primitive-duplication</code> rule).
           </p>
         </div>
 
@@ -222,11 +224,12 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
 
         <Alert title="Style guides and AGENTS.md are not enough" tone="info">
           <p className={styles.prosePara}>
-            Setup 2 gave Claude Bound UI&apos;s own verified <code>tokens.css</code> (316
-            contrast-checked pairs across Light, Dark, and High Contrast) plus a 60-line written
-            guide. That wiped out raw hex colors and color-contrast errors, yet prose instructions
-            alone still left {baseline.rawHtmlControlHits} raw HTML controls, 4 invented CSS
-            variable names, {baseline.universalLintDiagnostics} spacing and motion bugs,{' '}
+            Setup 2 gave Claude Bound UI&apos;s own verified <code>tokens.css</code>{' '}
+            contrast-checked pairs (316 at the Dec 15 benchmark run; 388 in v0.2.1) across Light,
+            Dark, and High Contrast plus a 60-line written guide. That wiped out raw hex colors and
+            color-contrast errors, yet prose instructions alone still left{' '}
+            {baseline.rawHtmlControlHits} raw HTML controls, 4 invented CSS variable names,{' '}
+            {baseline.universalLintDiagnostics} spacing and motion bugs,{' '}
             {baseline.totalSmallTouchTargets} phone buttons under 44px, and{' '}
             {baseline.totalCompileRepairs} screens needing a TypeScript compile fix while taking{' '}
             {speedMultiple}x longer and writing 3.6x more code. Real governance (locked components,
@@ -437,6 +440,13 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
               </div>
             </div>
           </Card>
+        </div>
+
+        <div className={styles.linkRow}>
+          <LinkButton href="/docs/" variant="primary">
+            Get started with @boundui/ui
+          </LinkButton>
+          <Link href="/create/">Customize a brand theme</Link>
         </div>
       </section>
     </div>

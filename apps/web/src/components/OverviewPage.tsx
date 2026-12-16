@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button, Switch } from '@boundui/ui';
-import type { OverviewIconMap, OverviewIconName } from '../lib/icon-names';
+import { Button, Link, Switch } from '@boundui/ui';
+import type { IconName, OverviewIconMap, OverviewIconName } from '../lib/icon-names';
 import { Icon } from './Icon';
 import {
   OverviewHero,
@@ -27,7 +27,7 @@ function stagesFor(facts: OverviewFacts): readonly Stage[] {
       step: '01',
       title: 'At token build time',
       pkg: '@boundui/tokens',
-      body: `Building tokens (npx @boundui/cli tokens build or npm run build) verifies all ${facts.pairCount} contrast pairs across four themes and ${facts.motionProofCount} motion proofs for settling, damping, and reduced-motion collapse. Any failure stops the build before CSS is emitted.`,
+      body: `Building tokens with npx @boundui/cli tokens build verifies all ${facts.pairCount} contrast pairs across four themes and ${facts.motionProofCount} motion proofs for settling, damping, and reduced-motion collapse. Any failure stops the build before CSS is emitted.`,
     },
     {
       step: '02',
@@ -50,83 +50,131 @@ function stagesFor(facts: OverviewFacts): readonly Stage[] {
   ];
 }
 
-type ToolPreviewId = 'tokens' | 'motion' | 'checker' | 'components' | 'docs';
+type ToolPreviewId = 'components' | 'create' | 'tokens' | 'motion' | 'checker' | 'benchmarks';
+
+type CardIconSpec =
+  | { readonly kind: 'overview'; readonly name: OverviewIconName }
+  | { readonly kind: 'ui'; readonly name: IconName };
 
 interface Tool {
   readonly previewId: ToolPreviewId;
   readonly title: string;
   readonly href: string;
-  readonly icon: OverviewIconName;
+  readonly icon: CardIconSpec;
   readonly body: string;
   readonly link: string;
-  readonly secondaryLink?: { readonly href: string; readonly label: string } | undefined;
+}
+
+function CardIcon({ icons, icon }: { icons: OverviewIconMap; icon: CardIconSpec }) {
+  if (icon.kind === 'overview') {
+    return <OverviewSvg icons={icons} name={icon.name} className={styles.cardIcon} />;
+  }
+  return (
+    <span className={styles.cardIconWrap} aria-hidden="true">
+      <Icon name={icon.name} />
+    </span>
+  );
 }
 
 function toolsFor(facts: OverviewFacts): readonly Tool[] {
   return [
     {
+      previewId: 'components',
+      title: 'Components',
+      href: '/components/',
+      icon: { kind: 'overview', name: 'tool-components' },
+      body: `${facts.componentCount} locked React 18.3 and 19 components built on Base UI and native HTML, with built-in RTL, motion governance, and 44px touch targets.`,
+      link: `Browse ${facts.componentCount} Components`,
+    },
+    {
+      previewId: 'create',
+      title: 'Theme Workbench',
+      href: '/create/',
+      icon: { kind: 'ui', name: 'wand' },
+      body: 'Compose neutrals, OKLCH accents, corners, typography, density, and motion across a live SaaS preview, verify all four themes, and export bound.theme.json.',
+      link: 'Open Theme Workbench',
+    },
+    {
       previewId: 'tokens',
-      title: 'Design Tokens and Contrast',
+      title: 'Tokens & Contrast',
       href: '/tokens/',
-      icon: 'tool-tokens',
-      body: `Inspect all ${facts.tokenCount} OKLCH color, chart, spacing, typography, and motion tokens across Light, Dark, and High Contrast with live WCAG and APCA contrast pairs, and export DTCG JSON.`,
+      icon: { kind: 'overview', name: 'tool-tokens' },
+      body: `Inspect all ${facts.tokenCount} OKLCH color, chart, spacing, typography, and motion tokens across Light, Dark, and High Contrast with live WCAG and APCA proofs, and export DTCG JSON.`,
       link: 'Open Tokens',
     },
     {
       previewId: 'motion',
-      title: 'Motion Choreography',
+      title: 'Motion Studio',
       href: '/motion/',
-      icon: 'tool-motion',
-      body: 'Pick a system preset or tune overlays, switches, panels, and loaders live at 0.25x speed, check build guardrails automatically, and download a drop-in motion.tokens.json.',
-      link: 'Open Motion Workbench',
+      icon: { kind: 'overview', name: 'tool-motion' },
+      body: `Pick a system preset or tune overlays, switches, panels, and loaders live at 0.25x speed, check ${facts.motionProofCount} build guardrails automatically, and export motion.tokens.json.`,
+      link: 'Open Motion Studio',
     },
     {
       previewId: 'checker',
       title: 'Code Checker',
       href: '/checker/',
-      icon: 'tool-checker',
+      icon: { kind: 'overview', name: 'tool-checker' },
       body: `Run all ${facts.lintRuleCount} lint rules locally in your browser across React, Tailwind, and CSS, inspect suggested token replacements, and apply safe fixes without uploading code.`,
       link: 'Open Code Checker',
     },
     {
-      previewId: 'components',
-      title: 'Components',
-      href: '/components/',
-      icon: 'tool-components',
-      body: `${facts.componentCount} locked React 18.3 and 19 components with built-in RTL, motion governance, 44px touch targets, and the Create Theme Workbench to test custom brand themes live.`,
-      link: `Browse ${facts.componentCount} Components`,
-      secondaryLink: {
-        href: '/create/',
-        label: 'Open Theme Workbench',
-      },
-    },
-    {
-      previewId: 'docs',
-      title: 'Docs and AI Setup',
-      href: '/docs/',
-      icon: 'tool-docs',
-      body: 'Step-by-step guides for rebranding tokens, tuning motion proofs, wiring CSS layers and pre-paint theming, configuring lint rules, and setting up local MCP.',
-      link: 'Read the Docs',
+      previewId: 'benchmarks',
+      title: 'Agent Benchmarks',
+      href: '/benchmarks/',
+      icon: { kind: 'ui', name: 'benchmarks' },
+      body: 'See Claude Sonnet 5.5 build 16 real app screens across three setups: 121 to 0 lint errors vs. pre-loaded tokens, 72% less code, and 2.4x faster builds.',
+      link: 'Read the Benchmarks',
     },
   ];
 }
 
-const ADOPT_PATHS = [
+interface AdoptPath {
+  readonly title: string;
+  readonly icon: CardIconSpec;
+  readonly body: string;
+  readonly commands: readonly string[];
+  readonly primaryLink: { readonly href: string; readonly label: string };
+  readonly secondaryLink?: {
+    readonly href: string;
+    readonly label: string;
+    readonly external?: boolean | undefined;
+  };
+}
+
+const ADOPT_PATHS: readonly AdoptPath[] = [
   {
-    title: 'Customize for your own brand',
-    icon: 'adopt-fork' as const,
-    body: 'The slate-and-teal theme here is a starting palette, not a fixed look. Compose neutrals, OKLCH accents, corners, typography, density, and motion in the Theme Workbench, export bound.theme.json, and compile verified CSS tokens with @boundui/cli or inside your fork.',
-    href: '/create/',
-    link: 'Open the Theme Workbench',
+    title: 'Install from npm',
+    icon: { kind: 'ui', name: 'download' },
+    body: 'Install the React 18.3 and 19 component library and verified tokens, then scaffold ESLint, Stylelint, and MCP config with one CLI command.',
+    commands: ['npm install @boundui/ui @boundui/tokens', 'npx @boundui/cli init --write'],
+    primaryLink: { href: '/docs/', label: 'Read the Docs' },
+    secondaryLink: {
+      href: 'https://www.npmjs.com/package/@boundui/ui',
+      label: 'View on npm',
+      external: true,
+    },
   },
   {
-    title: 'Connect your AI coding tool',
-    icon: 'adopt-ai' as const,
-    body: 'Drop the starter AGENTS.md into your repo (or run npx @boundui/cli init --write) and connect @boundui/mcp. Assistants query built contracts and lint snippets locally over stdio.',
-    href: '/docs/#mcp',
-    link: 'Set up local AI guardrails',
+    title: 'Build your brand theme',
+    icon: { kind: 'ui', name: 'wand' },
+    body: 'The slate-and-teal palette here is a starting theme, not a fixed look. Compose neutrals, OKLCH accents, corners, typography, density, and motion, then compile verified CSS tokens with @boundui/cli.',
+    commands: ['npx @boundui/cli tokens build --theme bound.theme.json'],
+    primaryLink: { href: '/create/', label: 'Open the Theme Workbench' },
   },
-] as const;
+  {
+    title: 'Reference app and AI tools',
+    icon: { kind: 'overview', name: 'adopt-ai' },
+    body: 'Inspect a complete Vite and React SaaS starter wired with custom tokens, lint gates, and AGENTS.md, or connect @boundui/mcp over local stdio.',
+    commands: ['examples/reference-saas', 'MCP: list_components, search_tokens, validate_snippet'],
+    primaryLink: { href: '/docs/#mcp', label: 'Set up local AI guardrails' },
+    secondaryLink: {
+      href: 'https://github.com/agambon/bound-ui/tree/main/examples/reference-saas',
+      label: 'Explore reference-saas',
+      external: true,
+    },
+  },
+];
 
 const FOOT_LINKS = [
   { href: '/benchmarks/', text: 'Read the 16-task AI agent evaluation benchmark' },
@@ -224,16 +272,37 @@ function ToolPreview({
     );
   }
 
+  if (id === 'create') {
+    return (
+      <div className={styles.preview} aria-hidden="true">
+        <div className={styles.themeAxes}>
+          <span className={styles.themeAxisChip}>
+            <span className={styles.themeAxisDot} />
+            OKLCH accent
+          </span>
+          <span className={styles.themeAxisChip}>Neutrals</span>
+          <span className={styles.themeAxisChip}>Radius</span>
+          <span className={styles.themeAxisChip}>Type</span>
+          <span className={styles.themeAxisChip}>Motion</span>
+        </div>
+        <div className={styles.previewMeta}>
+          <span>6 composable axes</span>
+          <span>bound.theme.json</span>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.previewTerminal} aria-hidden="true">
       <div className={styles.termLine}>
-        <span className={styles.termPrompt}>MCP</span>
-        <span className={styles.termTool}>validate_snippet</span>
-        <span className={styles.termArg}>{`{ syntax: "tsx" }`}</span>
+        <span className={styles.termPrompt}>EVAL</span>
+        <span className={styles.termTool}>16 screens</span>
+        <span className={styles.termArg}>48 runs (Sonnet 5.5)</span>
       </div>
       <div className={styles.termStatus}>
         <span className={styles.termDot} />
-        <span>fixedCode returned, 0 remaining</span>
+        <span>121 → 0 lint errors, 72% less code</span>
       </div>
     </div>
   );
@@ -274,8 +343,8 @@ export function OverviewPage({ facts, proof, specs, checkerPreview, icons }: Ove
               How it enforces the rules
             </h2>
             <p className={styles.bandLead}>
-              Bound UI ships six packages (tokens, contracts, ui, lint, mcp, and cli) for npm
-              installation or monorepo forking. Rules run locally at four stages.
+              Bound UI ships six npm packages (tokens, contracts, ui, lint, mcp, and cli). Rules run
+              locally at four stages.
             </p>
           </header>
           <ol className={styles.stages}>
@@ -310,7 +379,7 @@ export function OverviewPage({ facts, proof, specs, checkerPreview, icons }: Ove
             {toolsFor(facts).map((tool) => (
               <li key={tool.href} className={styles.tool}>
                 <h3 className={styles.cardTitle}>
-                  <OverviewSvg icons={icons} name={tool.icon} className={styles.cardIcon} />
+                  <CardIcon icons={icons} icon={tool.icon} />
                   {tool.title}
                 </h3>
                 <p className={styles.cardBody}>{tool.body}</p>
@@ -318,11 +387,6 @@ export function OverviewPage({ facts, proof, specs, checkerPreview, icons }: Ove
                 <a className={styles.cardLink} href={tool.href}>
                   <LinkLabel text={tool.link} />
                 </a>
-                {tool.secondaryLink ? (
-                  <a className={styles.cardLink} href={tool.secondaryLink.href}>
-                    <LinkLabel text={tool.secondaryLink.label} />
-                  </a>
-                ) : null}
               </li>
             ))}
           </ul>
@@ -333,20 +397,32 @@ export function OverviewPage({ facts, proof, specs, checkerPreview, icons }: Ove
         <div className={styles.bandInner}>
           <header className={styles.bandHead}>
             <h2 id="start-heading" className={styles.bandTitle}>
-              Adopt it in your repository
+              Start in your app
             </h2>
           </header>
           <ul className={styles.paths}>
             {ADOPT_PATHS.map((path) => (
-              <li key={path.href} className={styles.path}>
+              <li key={path.primaryLink.href} className={styles.path}>
                 <h3 className={styles.cardTitle}>
-                  <OverviewSvg icons={icons} name={path.icon} className={styles.cardIcon} />
+                  <CardIcon icons={icons} icon={path.icon} />
                   {path.title}
                 </h3>
                 <p className={styles.cardBody}>{path.body}</p>
-                <a className={styles.cardLink} href={path.href}>
-                  <LinkLabel text={path.link} />
-                </a>
+                <div className={styles.pathCommand}>
+                  {path.commands.map((cmd) => (
+                    <code key={cmd}>{cmd}</code>
+                  ))}
+                </div>
+                <div className={styles.cardLinks}>
+                  <a className={styles.cardLink} href={path.primaryLink.href}>
+                    <LinkLabel text={path.primaryLink.label} />
+                  </a>
+                  {path.secondaryLink ? (
+                    <Link href={path.secondaryLink.href} external={path.secondaryLink.external}>
+                      {path.secondaryLink.label}
+                    </Link>
+                  ) : null}
+                </div>
               </li>
             ))}
           </ul>

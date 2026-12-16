@@ -13,14 +13,14 @@ const description =
   title={title}
   description={description}
   path="/create/"
-  ogImage="/og-components.png"
-  ogImageAlt="Bound UI component catalog and theme preview card showing governed React components"
+  ogImage="/og-create.png"
+  ogImageAlt="Bound UI Theme Workbench card showing 6 composable OKLCH token axes, 9 starter presets, live 4-theme WCAG contrast proofs, and bound.theme.json export"
   jsonLd={webApplicationGraph({
     name: title,
     path: '/create/',
     description,
     breadcrumbName: 'Create',
-    imagePath: '/og-components.png',
+    imagePath: '/og-create.png',
   })}
 >
   <CreateRoute client:load shell={shell} />

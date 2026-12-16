@@ -35,14 +35,18 @@ export interface DocsSnippets {
   readonly agents: string;
 }
 
-const QUICKSTART_SOURCE = `# 1. Clone your fork and install packages (requires Node 22.23.4+, see .nvmrc)
-npm ci
+const QUICKSTART_SOURCE = `# 1. Install runtime components and verified tokens
+npm install @boundui/ui @boundui/tokens
 
-# 2. Edit your palette in packages/tokens/src/protected/, then build everything
-npm run build
+# 2. Install lint rules, local MCP server, CLI, and linters
+npm install -D @boundui/lint @boundui/mcp @boundui/cli eslint stylelint
 
-# 3. Verify formatting, types, ESLint and Stylelint rules, unit tests, and repository hygiene
-npm run ci:check`;
+# 3. Preview and write bound-guard.config.json, .mcp.json, .claude/settings.json, and AGENTS.md
+npx @boundui/cli init
+npx @boundui/cli init --write
+
+# 4. Compile a custom brand theme exported from boundui.com/create/ (optional --motion motion.tokens.json)
+npx @boundui/cli tokens build --theme bound.theme.json --out src/styles/bound-tokens`;
 
 const COMPOSITION_SOURCE = `import { Dialog, Field, Input } from '@boundui/ui';
 

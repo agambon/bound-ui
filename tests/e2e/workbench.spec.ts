@@ -350,9 +350,14 @@ test.describe('overview page', () => {
 
     const main = page.getByRole('main');
     const links: readonly (readonly [string | RegExp, string])[] = [
-      ['Try the Code Checker', '/checker/'],
-      ['Explore Colors and Tokens', '/tokens/'],
+      ['Get Started', '/docs/'],
+      ['Create a Theme', '/create/'],
       [/^Browse \d+ Components$/, '/components/'],
+      ['Open Theme Workbench', '/create/'],
+      ['Open Tokens', '/tokens/'],
+      ['Open Motion Studio', '/motion/'],
+      ['Open Code Checker', '/checker/'],
+      ['Read the Benchmarks', '/benchmarks/'],
       ['Read the Docs', '/docs/'],
       ['Open the Theme Workbench', '/create/'],
       ['Set up local AI guardrails', '/docs/#mcp'],
@@ -362,7 +367,7 @@ test.describe('overview page', () => {
     for (const [name, href] of links) {
       await expect(main.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
     }
-    await main.getByRole('link', { name: 'Try the Code Checker' }).click();
+    await main.getByRole('link', { name: 'Open Code Checker' }).click();
     await page.waitForURL('**/checker/');
   });
 

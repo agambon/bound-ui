@@ -31,15 +31,16 @@ const TAILWIND_AND_FIGMA_SNIPPET = `/* 1. App entry CSS (Tailwind v4 + Bound UI)
 @import '@boundui/ui/styles.css';
 
 /* 2. Compile bound.theme.json with all ${CONTRAST_PAIR_COUNT} contrast pairs and ${MOTION_PROOF_COUNT} motion proofs */
+/* Automatically updates protectedTokenGlobs and tokensManifest in bound-guard.config.json. */
 npx @boundui/cli tokens build --theme bound.theme.json --out src/styles/bound-tokens
 
 /* 3. Optional custom brand fonts (--bound-font-sans and --bound-font-display) */
-/* Swap typography stacks in bound.theme.json (or primitives.tokens.json in a fork), */
-/* then re-run tokens build so every component inherits your display and UI body fonts. */
+/* Swap typography stacks in bound.theme.json, then re-run tokens build */
+/* so every component inherits your display and UI body fonts. */
 
 /* 4. Figma Variables / Tokens Studio sync */
 /* Import the generated tokens.dtcg.json (or bound.theme.json) via Tokens Studio */
-/* or Figma's native W3C DTCG Variables importer. A Figma component kit is not included yet. */`;
+/* or Figma's native W3C DTCG Variables importer. */`;
 
 export function BrandTokensDialog({ open, onOpenChange, label, compiled }: BrandTokensDialogProps) {
   const [tab, setTab] = useState<'json' | 'css' | 'bridge'>('json');
@@ -154,7 +155,9 @@ export function BrandTokensDialog({ open, onOpenChange, label, compiled }: Brand
                       src/styles/bound-tokens
                     </code>{' '}
                     to emit verified <code>tokens.css</code>, <code>tokens.tailwind.css</code>, and{' '}
-                    <code>tokens.dtcg.json</code>.
+                    <code>tokens.dtcg.json</code>. The CLI automatically updates both{' '}
+                    <code>protectedTokenGlobs</code> and <code>tokensManifest</code> in{' '}
+                    <code>bound-guard.config.json</code>.
                   </p>
                 </div>
               ),

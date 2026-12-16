@@ -73,3 +73,16 @@ After the first version lands on npm:
 ### Ongoing releases (`v0.2.1+`)
 
 Bump all 6 package versions together so they match the git release tag `v<version>`, push, and publish a GitHub Release. `publish-npm.yml` verifies and packs all 6 tarballs in an unprivileged `verify` job (zero `id-token` access during `npm ci`), then hands the tarballs to an isolated `publish` job gated by the `npm` environment to publish with OIDC `--provenance` and skip any package version already on npm.
+
+## Repository maintenance scripts
+
+| Script                               | Purpose                                                                                                                                                                                                                                  |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scripts/build-htaccess.mjs`         | Writes `apps/web/dist/.htaccess`: CSP hashes, security headers, caching, and canonical redirects for a real HTTPS origin                                                                                                                 |
+| `scripts/check-hygiene.mjs`          | Flags stray dashes in prose, local machine paths, lockfile entries that would break a Linux install, and doc count parity                                                                                                                |
+| `scripts/check-protected-tokens.mjs` | Fails when a branch changes protected token sources, unless `ALLOW_PROTECTED_TOKEN_EDIT=1` (or the `approved-token-change` PR label in CI) records the acknowledgment (pair with `.github/CODEOWNERS` branch protection for enforcement) |
+| `scripts/release.mjs`                | Production build with a real origin, then origin parity, `.htaccess`, and `ci:check` verification                                                                                                                                        |
+| `scripts/smoke-live.mjs`             | Read-only post-deploy checks of redirects, status codes, content types, and security headers                                                                                                                                             |
+| `scripts/tarball-consumer-smoke.mjs` | Packs all 6 packages and verifies clean installs, CLI init/build/scaffold, hooks, MCP, React 18.3 SSR, and `examples/reference-saas`                                                                                                     |
+| `scripts/apply-brand-accent.mjs`     | Legacy monorepo helper that merges `brand-accent.json` into protected semantic token files (for new themes, prefer `/create/` + `npx @boundui/cli tokens build --theme bound.theme.json`)                                                |
+| `scripts/codemods/migrate-v2.mjs`    | Example migration codemod template                                                                                                                                                                                                       |

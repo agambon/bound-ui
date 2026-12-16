@@ -6,7 +6,7 @@
 
 Bound UI is a self-enforcing React 18.3 and 19 design system built on Base UI: effortless for humans, strict for machines. Acting like an API that lets teammates and AI coding tools build UI safely, its locked components handle accessibility, themes, RTL, and physics-checked motion out of the box while build proofs, lint rules, golden patterns, and a local MCP server catch drift before code review.
 
-[Live Workbench & Docs](https://boundui.com) · [Theme Creator](https://boundui.com/create/) · [Components](https://boundui.com/components/) · [Benchmarks](https://boundui.com/benchmarks/) · [Reference SaaS App](examples/reference-saas/)
+[Live Workbench & Docs](https://boundui.com) · [Theme Workbench](https://boundui.com/create/) · [Components](https://boundui.com/components/) · [Benchmarks](https://boundui.com/benchmarks/) · [Reference SaaS App](examples/reference-saas/)
 
 ![Bound UI Theme Workbench showing neutral and OKLCH brand accent controls, four-theme WCAG contrast proofs, corner radius control, and live workspace preview](docs/workbench-preview.png)
 
@@ -93,7 +93,7 @@ npx @boundui/cli init --write  # writes bound-guard.config.json, .mcp.json, .cla
 
 ### 4. Match your brand in 60 seconds
 
-Open the [Create Theme Workbench](https://boundui.com/create/), compose your neutral palette, OKLCH or `#hex` brand accent, corner radius, typography, motion feel, and density across all four WCAG themes, download `bound.theme.json`, and compile verified tokens directly into your app:
+Open the [Theme Workbench](https://boundui.com/create/), compose your neutral palette, OKLCH or `#hex` brand accent, corner radius, typography, motion feel, and density across all four WCAG themes, download `bound.theme.json`, and compile verified tokens directly into your app:
 
 ```sh
 npx @boundui/cli tokens build --theme bound.theme.json --out src/styles/bound-tokens
@@ -175,7 +175,6 @@ Six coordinated packages ship on npm under `@boundui/*`:
 - **43 locked React components (`@boundui/ui`):** `31` built on Base UI 1.9.0 and `12` native HTML components (42 core + optional `@boundui/ui/date-picker` subpath), no `className` or `style` props, zero-JS CSS choreography, `44px` coarse touch targets, `16px` mobile inputs, RTL mirroring, typed contracts, Markdown mirrors, and `10` documented exclusions in `EXCLUDED_PRIMITIVES` (measured Vite shipped JS gzip including React + Base UI: `71.7 kB` Button route, `121.6 kB` 10-component route).
 - **197 OKLCH and motion tokens, 388 contrast pairs, and 8 motion proofs:** `159` protected build-proved tokens (including `19` motion tokens and `6` categorical `--bound-chart-1..6` tokens) and `38` customizable scoped tokens compiled by Style Dictionary 5 to layered, unlayered, and Tailwind CSS plus W3C DTCG standard token JSON.
 - **16 lint rules and local AI tooling:** one browser-safe engine powers ESLint 9 or 10 (`15` error-level rules plus advisory `bound/no-primitive-duplication`, escalated to `error` in `agentStrictConfig`), Stylelint 16 to 18 (`13` CSS rules, `5` with safe autofix), a legacy baseline ratchet, the local stdio MCP server, `@boundui/cli`, and the browser Code Checker.
-- **53 static pages:** Overview, OKLCH token workbench, `/motion/` studio, composable `/create/` Theme Workbench (six token axes plus nine starter presets), Code Checker, Component catalog and `43` component pages, `/benchmarks/` agent benchmark results, docs, privacy, 404, and machine-readable `/contracts/<id>.md`, `/llms.txt`, and `/agents.md`.
 
 [`DESIGN.md`](DESIGN.md) holds the full visual, token, spring solver, cascade, RTL, theming, and accessibility contract.
 
@@ -195,7 +194,7 @@ Bound UI governs motion at build time with zero runtime animation JS in `@boundu
 
 - **Analytical CSS `linear()` springs:** `packages/tokens/src/protected/motion.tokens.json` defines `19` motion tokens, including `--bound-ease-spring` (`330ms`, `6.01%` overshoot) and `--bound-ease-spring-snappy` (`280ms`, `6.43%` overshoot), compiled with monotonic `cubic-bezier()` fallbacks and locked spring durations (solver specs live in [`DESIGN.md`](DESIGN.md)).
 - **Three motion modes:** `data-motion="full" | "reduced" | "none"` works globally (`bound-motion` in `localStorage` persists `full` or `reduced`, alongside OS `prefers-reduced-motion: reduce`; `none` is set explicitly via `<ThemeProvider motion="none">` or `<html data-motion="none">`) and on scoped `<ThemeProvider motion="...">` subtrees, collapsing spatial travel and ambient loops in `reduced` while keeping a `100ms` overlay crossfade and calm `2000ms` spinner, or forcing strict `0ms` everywhere in `none`.
-- **Interactive `/motion/` studio:** switch feel presets (`Crisp`, `Snappy`, `Calm`, `Lively`, `Editorial`, `Expressive`, or `Too bouncy`), tune overlays, controls, panels, and loaders live on portaled `@boundui/ui` components, check guardrails with one-click fixes, and export `motion.tokens.json` for `npx @boundui/cli tokens build --motion motion.tokens.json`.
+- **Interactive `/motion/` studio:** switch among `Crisp`, `Snappy`, `Calm`, `Lively`, `Editorial`, and `Expressive` feel presets (plus a `Too bouncy` demo preset that triggers the damping guardrail), tune overlays, controls, panels, and loaders live on portaled `@boundui/ui` components, check guardrails with one-click fixes, and export `motion.tokens.json` for `npx @boundui/cli tokens build --motion motion.tokens.json`.
 - **JS, WAAPI, and `motion/react` interop:** `@boundui/tokens/motion` exports spring/duration specs, `resolveMotionForElement(el)`, and `selectMotionTransition(spring, el)` for custom JS or drag gestures, while ESLint and Stylelint govern motion across CSS, Tailwind, WAAPI, `<motion.*>`, smooth scrolling, View Transitions, and SVG SMIL.
 
 ## AI coding tools (MCP and AGENTS.md)
@@ -255,7 +254,7 @@ Adopt incrementally without turning the design system into a human bottleneck:
 
 ## Forking or developing this repository
 
-You do not need to move your product into this Astro repository to use Bound UI. If you want to fork and own the monorepo (or contribute to Bound UI directly), Node `22.23.4` or later is required (see `.nvmrc`):
+Platform teams building an internal company design system can also fork the monorepo (Node `22.23.4+`, see `.nvmrc`):
 
 ```sh
 npm ci
@@ -276,20 +275,7 @@ node scripts/codemods/migrate-v2.mjs --write src    # applies the edits
 
 `scripts/codemods/migrate-v2.mjs` is a working AST migration template for rolling out breaking API changes in a fork. As its worked example, it renames `<Button intent>` to `<Button variant>` (`danger` becomes `destructive`) and turns `<Dialog confirmDestructive>` into `<AlertDialog>`, preserving formatting via range edits. It exits `0` when every rewrite applied, `2` when some call sites need manual edits, and `1` for a usage or parse error.
 
-### Repository scripts
-
-| Script                               | Purpose                                                                                                                                                                                                                                  |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `scripts/build-htaccess.mjs`         | Writes `apps/web/dist/.htaccess`: CSP hashes, security headers, caching, and canonical redirects for a real HTTPS origin                                                                                                                 |
-| `scripts/check-hygiene.mjs`          | Flags stray dashes in prose, local machine paths, lockfile entries that would break a Linux install, and doc count parity                                                                                                                |
-| `scripts/check-protected-tokens.mjs` | Fails when a branch changes protected token sources, unless `ALLOW_PROTECTED_TOKEN_EDIT=1` (or the `approved-token-change` PR label in CI) records the acknowledgment (pair with `.github/CODEOWNERS` branch protection for enforcement) |
-| `scripts/release.mjs`                | Production build with a real origin, then origin parity, `.htaccess`, and `ci:check` verification                                                                                                                                        |
-| `scripts/smoke-live.mjs`             | Read-only post-deploy checks of redirects, status codes, content types, and security headers                                                                                                                                             |
-| `scripts/tarball-consumer-smoke.mjs` | Packs all 6 packages and verifies clean installs, CLI init/build/scaffold, hooks, MCP, React 18.3 SSR, and `examples/reference-saas`                                                                                                     |
-| `scripts/apply-brand-accent.mjs`     | Legacy monorepo helper that merges `brand-accent.json` into protected semantic token files (for new themes, prefer `/create/` + `npx @boundui/cli tokens build --theme bound.theme.json`)                                                |
-| `scripts/codemods/migrate-v2.mjs`    | Example migration codemod template                                                                                                                                                                                                       |
-
-Hosting, npm OIDC releases, and Google Analytics 4 settings live in [`docs/DEPLOY.md`](docs/DEPLOY.md). Contributor guidance for AI agents inside this checkout lives in [`AGENTS.md`](AGENTS.md).
+Hosting, repository maintenance scripts, npm OIDC releases, and Google Analytics 4 settings live in [`docs/DEPLOY.md`](docs/DEPLOY.md). Contributor guidance for AI agents inside this checkout lives in [`AGENTS.md`](AGENTS.md).
 
 ## Third-party assets
 

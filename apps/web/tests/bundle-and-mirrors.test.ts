@@ -255,6 +255,8 @@ describe.skipIf(!HAS_DIST)('apps/web static build', () => {
       'checker/index.html': '/og-checker.png',
       'components/index.html': '/og-components.png',
       'components/button/index.html': '/og-components.png',
+      'create/index.html': '/og-create.png',
+      'benchmarks/index.html': '/og-benchmarks.png',
       'docs/index.html': '/og-docs.png',
     };
 

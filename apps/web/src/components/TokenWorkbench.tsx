@@ -1,5 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Button, Drawer, Input, Select, Tabs, ToggleGroup, useToast } from '@boundui/ui';
+import {
+  Button,
+  Drawer,
+  Input,
+  LinkButton,
+  Select,
+  Tabs,
+  ToggleGroup,
+  useToast,
+} from '@boundui/ui';
 import { isDensityMode, setDensity, useDensity, useResolvedTheme } from '@boundui/ui/theme';
 import dtcgJson from '@boundui/tokens/dtcg';
 import { downloadTextFile } from '../lib/download';
@@ -305,11 +314,16 @@ export function TokenWorkbench({
         <div className={styles.pageIntro}>
           <h1 className={styles.pageTitle}>Design Tokens and Contrast</h1>
           <p className={styles.pageLead}>
-            {TOKENS.length} tokens for color, typography, spacing, motion, and density.{' '}
-            {PAIR_SUMMARY} across Light, Dark, Light High Contrast, and Dark High Contrast themes.
+            Default system palette: {TOKENS.length} tokens for color, typography, spacing, motion,
+            and density. {PAIR_SUMMARY} across Light, Dark, Light High Contrast, and Dark High
+            Contrast themes.
           </p>
         </div>
         <div className={styles.pageActions}>
+          <LinkButton href="/create/" variant="secondary">
+            <Icon name="wand" />
+            Customize for your brand
+          </LinkButton>
           <Button variant="primary" onClick={exportDtcg}>
             <Icon name="download" />
             Download tokens (JSON)

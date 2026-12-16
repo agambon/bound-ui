@@ -26,15 +26,15 @@ const dateModified = gitModifiedDate([
   path="/benchmarks/"
   ogType="article"
   dateModified={dateModified}
-  ogImage="/og-checker.png"
-  ogImageAlt="Bound UI Agent Evaluation Benchmark comparing plain React and CSS against locked components, local MCP contracts, and automated lint gates across 16 tasks"
+  ogImage="/og-benchmarks.png"
+  ogImageAlt="Bound UI Agent Benchmarks card comparing 16 B2B UI tasks across 48 screens, showing 121 to 0 lint issues against tokens and a style guide, zero WCAG and mobile tap errors, 3.6x smaller code, and 2.4x faster runs"
   jsonLd={[
     techArticleJsonLd(
       `${SITE_CONFIG.displayName} ${title}`,
       description,
       '/benchmarks/',
       dateModified,
-      '/og-checker.png',
+      '/og-benchmarks.png',
     ),
     breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Benchmarks', path: '/benchmarks/' }]),
   ]}

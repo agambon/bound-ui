@@ -66,7 +66,7 @@ export function MotionExportDialog({
       toast({
         title: 'Downloaded with failing proofs; fix before building.',
         description:
-          'This file will fail token build verification until out-of-bounds values are fixed or DEFAULT_MOTION_BOUNDS is updated.',
+          'This file will fail token build verification until out-of-bounds values are fixed.',
         tone: 'warning',
       });
       return;
@@ -74,7 +74,7 @@ export function MotionExportDialog({
     toast({
       title: 'Downloaded motion.tokens.json',
       description:
-        'Run npx @boundui/cli tokens build --motion motion.tokens.json (add --theme bound.theme.json to combine with /create/), or replace packages/tokens/src/protected/motion.tokens.json in a fork.',
+        'Run npx @boundui/cli tokens build --motion motion.tokens.json (add --theme bound.theme.json to combine with your Theme Workbench preset).',
       tone: 'success',
     });
   };
@@ -114,15 +114,14 @@ export function MotionExportDialog({
       open={open}
       onOpenChange={onOpenChange}
       title="Export motion tokens"
-      description="Download motion.tokens.json for @boundui/cli (standalone or layered over bound.theme.json from /create/) or a monorepo fork, or copy CSS and JS/WAAPI tokens."
+      description="Download motion.tokens.json for @boundui/cli (standalone or layered over bound.theme.json from the Theme Workbench), or copy CSS and JS/WAAPI tokens."
       footer={{ cancelLabel: 'Close' }}
     >
       <div className={styles.body}>
         {!report.passed ? (
           <Alert tone="warning" title="Configuration fails build-time proofs">
             This motion configuration breaks Bound UI guardrails and will stop the token build until
-            you fix it automatically (or update DEFAULT_MOTION_BOUNDS in a fork at
-            packages/tokens/src/motion-solver.ts).
+            you bring the out-of-bounds values back within spec.
           </Alert>
         ) : null}
 
@@ -135,7 +134,7 @@ export function MotionExportDialog({
               label: 'motion.tokens.json',
               content: renderPanel(
                 'dtcg',
-                `Complete ${MOTION_TOKEN_COUNT}-token W3C DTCG 2025.10 file. Build via CLI with npx @boundui/cli tokens build --motion motion.tokens.json (add --theme bound.theme.json to layer over a /create/ theme). In a monorepo fork, replace packages/tokens/src/protected/motion.tokens.json and run npm run build (CI requires ALLOW_PROTECTED_TOKEN_EDIT=1 or the approved-token-change PR label).`,
+                `Complete ${MOTION_TOKEN_COUNT}-token W3C DTCG 2025.10 file. Build via CLI with npx @boundui/cli tokens build --motion motion.tokens.json (add --theme bound.theme.json to layer over a Theme Workbench preset). The CLI automatically updates both protectedTokenGlobs and tokensManifest in bound-guard.config.json.`,
                 'DTCG JSON',
                 'Exported W3C DTCG JSON motion tokens',
                 dtcgCode,

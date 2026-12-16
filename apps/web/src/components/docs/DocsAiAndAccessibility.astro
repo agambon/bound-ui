@@ -10,7 +10,7 @@ import { Table } from '@boundui/ui';
 import { FORCED_COLORS_CAPTURES } from '../../data/a11y-evidence';
 import { CONTRACTS, EXCLUDED_PRIMITIVES } from '../../lib/contracts';
 import type { DocsSnippets } from '../../lib/docs-snippets';
-import { CORE_ROUTES } from '../../lib/routes';
+import { SITE_CONFIG } from '../../lib/site';
 import { MANIFEST } from '../../lib/tokens';
 import styles from '../../styles/Docs.module.css';
 
@@ -20,12 +20,6 @@ interface Props {
 
 const { snippets } = Astro.props;
 const LINT_RULE_COUNT = LINT_RULE_IDS.length;
-const CORE_ROUTE_COUNT = CORE_ROUTES.length;
-// Every built HTML page: all governed component pages, the non-component core routes, and /404.html.
-const nonComponentCoreRoutes = CORE_ROUTES.filter(
-  (route) => route === '/components/' || !route.startsWith('/components/'),
-).length;
-const builtPageCount = CONTRACTS.length + nonComponentCoreRoutes + 1;
 const minZeta = DEFAULT_MOTION_BOUNDS.minDampingRatio;
 const maxOvershootPct = (
   Math.exp((-Math.PI * minZeta) / Math.sqrt(1 - minZeta * minZeta)) * 100
@@ -54,20 +48,22 @@ const PALETTE_LABELS = { light: 'light system palette', dark: 'dark system palet
 
   <h3>Setting up the MCP server</h3>
   <p>
-    Inside a Bound UI checkout, no extra setup is required: the root <code>.mcp.json</code> already
-    registers the server, and clients that read project MCP files (such as Claude Code) offer to
-    start it once <code>npm run build</code> has generated <code>packages/mcp/dist</code>.
+    Run <code>npx @boundui/cli init --write</code> at your project root to write{' '}
+    <code>.mcp.json</code> and <code>.claude/settings.json</code> automatically. The CLI resolves{' '}
+    <code>@boundui/mcp</code> and <code>@boundui/lint</code> through hoisted{' '}
+    <code>node_modules</code> paths so npm, pnpm, and yarn workspaces work out of the box.
   </p>
   <p>
-    For a client configured outside the repository, point it at the built binary using absolute
-    paths. Pass <code>--root</code> with the workspace directory that holds{' '}
-    <code>bound-guard.config.json</code> and the token and contract manifests it references:
+    To configure an MCP client manually, point it at{' '}
+    <code>./node_modules/@boundui/mcp/dist/bin.js</code> and pass <code>--root</code> with the
+    workspace directory holding <code>bound-guard.config.json</code>:
   </p>
   <Fragment set:html={snippets.mcpConfig} />
   <p>
-    On Windows, write both paths with forward slashes (for example{' '}
-    <code>C:/projects/bound-ui/packages/mcp/dist/bin.js</code>). Node accepts forward slashes
-    directly, avoiding backslash escaping in JSON.
+    For a client configured outside the project directory, pass absolute paths with forward slashes
+    on Windows (for example <code>C:/projects/my-app/node_modules/@boundui/mcp/dist/bin.js</code>{' '}
+    and <code>--root C:/projects/my-app</code>). Node accepts forward slashes directly, avoiding
+    backslash escaping in JSON.
   </p>
 
   <Table caption="Tools the MCP server exposes">
@@ -101,7 +97,7 @@ const PALETTE_LABELS = { light: 'light system palette', dark: 'dark system palet
           <code>&quot;responsive&quot;</code>, <code>&quot;screen&quot;</code>) also returns the
           four canonical rem <code>breakpoints</code>. Whenever any returned token has{' '}
           <code>category: &quot;motion&quot;</code>, the response attaches a{' '}
-          <code>motionSummary</code> with Bound UI&apos;s active house motion bounds and
+          <code>motionSummary</code> with Bound UI&apos;s active motion guardrails and
           reduced-motion policy alongside each token&apos;s <code>motion</code> metadata (reduced
           and none values plus solved spring parameters)
         </td>
@@ -120,23 +116,37 @@ const PALETTE_LABELS = { light: 'light system palette', dark: 'dark system palet
 
   <h3>Real-time edit hooks (Claude Code PostToolUse)</h3>
   <p>
-    Waiting for pull-request CI makes AI feedback slow. Drop{' '}
-    <code>examples/claude-hooks.json</code> into <code>.claude/settings.json</code> to run{' '}
-    <code>eslint.agent.config.mjs --fix</code> on edited <code>.ts</code>/<code>.tsx</code>/
-    <code>.astro</code> files and <code>stylelint --fix</code> on edited <code>.css</code> files
-    right after every <code>Edit</code> or <code>Write</code> call, returning exact diagnostics into
-    the agent&apos;s immediate loop.
+    Waiting for pull-request CI makes AI feedback slow. Running{' '}
+    <code>npx @boundui/cli init --write</code> merges the <code>PostToolUse</code> hook into{' '}
+    <code>.claude/settings.json</code> automatically (or copy{' '}
+    <code>examples/claude-hooks.json</code> below). After every <code>Edit</code> or{' '}
+    <code>Write</code> call, <code>node ./node_modules/@boundui/lint/dist/hook-bin.js</code> (
+    <code>bound-hook</code>) runs local ESLint <code>--fix</code> across JS, TS, and Astro files
+    (preferring <code>eslint.agent.config.mjs</code> when present, otherwise your project&apos;s{' '}
+    <code>eslint.config.*</code>) and Stylelint <code>--fix</code> on <code>.css</code> files,
+    feeding unfixed diagnostics straight back into the agent&apos;s loop. If ESLint or Stylelint is
+    not configured yet, the hook skips gracefully rather than blocking edits; any unreviewed agent
+    edit to <code>bound-guard.config.json</code> exits non-zero so governance changes require human
+    sign-off.
   </p>
   <Fragment set:html={snippets.claudeHooks} />
 
   <h3>CI-verified golden patterns (examples/patterns/)</h3>
   <p>
     Models copy nearby code more reliably than long prose rules, and prose rots silently whenever a
-    prop changes. Bound UI ships four reference screens under <code>examples/patterns/</code> (
-    <code>SettingsFormPattern.tsx</code>, <code>FilterableTablePattern.tsx</code>,{' '}
-    <code>DestructiveConfirmPattern.tsx</code>, and <code>DetailDrawerPattern.tsx</code> with{' '}
-    <code>patterns.module.css</code>) that are typechecked by <code>npm run typecheck</code> and
-    linted by both ESLint and Stylelint in CI so they stay current on every commit.
+    prop changes. Bound UI ships 7 CI-verified golden patterns under{' '}
+    <a href={`${SITE_CONFIG.repoUrl}/tree/main/examples/patterns`}>
+      <code>examples/patterns/</code>
+    </a>{' '}
+    (<code>SettingsFormPattern.tsx</code>, <code>ReactHookFormZodPattern.tsx</code>,{' '}
+    <code>ServerActionFormPattern.tsx</code>, <code>FilterableTablePattern.tsx</code>,{' '}
+    <code>GovernedChartPattern.tsx</code>, <code>DestructiveConfirmPattern.tsx</code>, and{' '}
+    <code>DetailDrawerPattern.tsx</code> with shared <code>patterns.module.css</code>) plus the
+    standalone multi-page{' '}
+    <a href={`${SITE_CONFIG.repoUrl}/tree/main/examples/reference-saas`}>
+      <code>examples/reference-saas/</code>
+    </a>{' '}
+    app on GitHub, all typechecked and linted in CI so they stay current on every commit.
   </p>
 
   <h3 id="agents">AGENTS.md starter</h3>
@@ -153,9 +163,10 @@ const PALETTE_LABELS = { light: 'light system palette', dark: 'dark system palet
 <section id="accessibility" class={styles.section} aria-labelledby="accessibility-heading">
   <h2 id="accessibility-heading">Accessibility verification</h2>
   <p>
-    Automated checks run on every build and pull request to catch contrast, motion, semantic, and
-    focus regressions early; the third column records assistive-technology checks that still require
-    manual testing on real devices. For motion guardrails, touch ergonomics, and RTL wiring, see{' '}
+    Base UI supplies upstream keyboard interaction and ARIA semantics across interactive primitives,
+    while Bound UI layers automated contrast, motion, axe-core, keyboard, RTL, and forced-colors
+    verification on every release. The third column lists manual assistive-technology checks to run
+    in your own app before shipping. For motion guardrails, touch ergonomics, and RTL wiring, see{' '}
     <a href="#motion">Motion governance</a>, <a href="#components">Components</a>, and{' '}
     <a href="#integration">App integration</a>.
   </p>
@@ -164,7 +175,7 @@ const PALETTE_LABELS = { light: 'light system palette', dark: 'dark system palet
       <tr>
         <th scope="col">Checked automatically</th>
         <th scope="col">Simulated in the browser</th>
-        <th scope="col">Not yet tested by hand</th>
+        <th scope="col">Manual AT checks in your app</th>
       </tr>
     </thead>
     <tbody>
@@ -181,25 +192,23 @@ const PALETTE_LABELS = { light: 'light system palette', dark: 'dark system palet
         </td>
         <td>
           Windows forced colors via Chromium emulation: forced-colors mode is detected and control
-          borders remain solid and visible
+          borders, focus outlines, and selected states remain visible
         </td>
-        <td>Screen-reader announcements in NVDA, JAWS, VoiceOver, and TalkBack</td>
+        <td>Screen-reader announcements and reading order in NVDA, JAWS, VoiceOver, and TalkBack</td>
       </tr>
       <tr>
         <td>
-          Automated axe-core scans find zero critical or serious violations on all {builtPageCount}{' '}
-          built pages across Light, Dark, Light High Contrast, and Dark High Contrast themes in
-          Chromium on every push and pull request. Light mode is scanned again at 390px wide and
-          with a dialog, alert dialog, drawer, command palette, select list, and menu open. All{' '}
-          {CORE_ROUTE_COUNT} core pages repeat the four-theme scan in Firefox and Safari (WebKit) in{' '}
-          <code>npm run test:e2e</code>.
+          Automated axe-core scans verify zero critical or serious violations across all{' '}
+          {CONTRACTS.length} components in Light, Dark, Light High Contrast, and Dark High Contrast
+          themes in Chromium, Firefox, and Safari (WebKit), including 390px viewports and open
+          overlay states (dialog, alert dialog, drawer, command palette, select list, and menu)
         </td>
         <td>
           OS dark mode and increased contrast preferences (<code>prefers-color-scheme: dark</code>{' '}
           and <code>prefers-contrast: more</code>), which compose independently across both light
           and dark schemes and update the browser toolbar color when no override is saved
         </td>
-        <td>Real Windows High Contrast themes with custom palettes</td>
+        <td>Real Windows High Contrast themes with custom user palettes</td>
       </tr>
       <tr>
         <td>
@@ -219,14 +228,18 @@ const PALETTE_LABELS = { light: 'light system palette', dark: 'dark system palet
           <code>data-motion=&quot;none&quot;</code> enforcing strict 0ms everywhere across nested
           scopes and portaled overlays
         </td>
-        <td>Speech input, switch access, and screen magnifiers</td>
+        <td>Speech input, switch access, and screen magnifiers on your product workflows</td>
       </tr>
       <tr>
         <td>
-          Unique element IDs on every built page, and an accessible name on every control axe checks
+          Unique element IDs, compile-time accessible labels on interactive controls, and accessible
+          name checks across every component
         </td>
-        <td>390px phone viewports, with zero horizontal overflow on the Tokens and Motion pages</td>
-        <td>Text-spacing overrides and 400 percent zoom on real devices</td>
+        <td>
+          390px mobile viewports, 44px coarse touch targets, and 16px mobile inputs preventing iOS
+          Safari zoom on focus
+        </td>
+        <td>Text-spacing overrides and 400 percent zoom on real devices in your layouts</td>
       </tr>
     </tbody>
   </Table>

@@ -1,10 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { THEME_META, THEME_MODES } from '@boundui/contracts/literals';
 import { Badge, Button, LinkButton, useToast } from '@boundui/ui';
 import type { ThemeMode } from '@boundui/tokens';
+import { useCopyToClipboard } from '../lib/clipboard';
 import type { OverviewIconMap, OverviewIconName } from '../lib/icon-names';
 import { Icon } from './Icon';
 import styles from './OverviewHero.module.css';
+import pageStyles from './OverviewPage.module.css';
+
+const INSTALL_COMMAND = 'npm install @boundui/ui @boundui/tokens';
 
 /** Counts read from the build manifest and the component contracts. */
 export interface OverviewFacts {
@@ -80,7 +84,26 @@ export interface OverviewHeroProps {
 
 export function OverviewHero({ facts, proof, specs, icons }: OverviewHeroProps) {
   const { toast } = useToast();
+  const copyToClipboard = useCopyToClipboard();
   const [showSpecs, setShowSpecs] = useState(false);
+  const [copiedInstall, setCopiedInstall] = useState(false);
+  const copiedTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(copiedTimer.current), []);
+
+  const copyInstallCommand = () => {
+    void copyToClipboard(INSTALL_COMMAND, {
+      successTitle: 'Copied install command',
+      successDescription: INSTALL_COMMAND,
+      errorTitle: 'Copy failed',
+      errorDescription: 'Select the npm install command and copy it manually.',
+    }).then((ok) => {
+      if (!ok) return;
+      setCopiedInstall(true);
+      clearTimeout(copiedTimer.current);
+      copiedTimer.current = setTimeout(() => setCopiedInstall(false), 1800);
+    });
+  };
 
   return (
     <section className={styles.hero} aria-labelledby="overview-title">
@@ -90,20 +113,32 @@ export function OverviewHero({ facts, proof, specs, icons }: OverviewHeroProps) 
             A design system that enforces itself
           </h1>
           <p className={styles.lead}>
-            Effortless for humans, strict for machines. Bound UI is a forkable React and Base UI
-            design system that acts like an API for safe UI generation: locked components handle
-            accessibility, themes, RTL, and motion out of the box, while build proofs, lint rules,
-            and local MCP catch drift before code review.
+            Bound UI is a React 18.3 and 19 design system built on Base UI that acts like an API for
+            safe UI generation: locked components handle accessibility, themes, RTL, and motion out
+            of the box, while build proofs, lint rules, and local MCP catch drift before code
+            review.
           </p>
           <div className={styles.actions}>
-            <LinkButton href="/checker/" variant="primary" size="lg">
-              <Icon name="diff" />
-              Try the Code Checker
+            <LinkButton href="/docs/" variant="primary" size="lg">
+              <Icon name="docs" />
+              Get Started
             </LinkButton>
-            <LinkButton href="/tokens/" variant="secondary" size="lg">
-              <Icon name="swatches" />
-              Explore Colors and Tokens
+            <LinkButton href="/create/" variant="secondary" size="lg">
+              <Icon name="wand" />
+              Create a Theme
             </LinkButton>
+          </div>
+          <div className={pageStyles.heroInstall} role="group" aria-label="Install Bound UI">
+            <code className={pageStyles.heroInstallCode}>
+              <span className={pageStyles.heroInstallPrompt} aria-hidden="true">
+                $
+              </span>
+              <span className={pageStyles.heroInstallText}>{INSTALL_COMMAND}</span>
+            </code>
+            <Button variant="ghost" size="sm" onClick={copyInstallCommand}>
+              <Icon name="copy" />
+              {copiedInstall ? 'Copied' : 'Copy'}
+            </Button>
           </div>
           <dl className={styles.metrics} aria-label="System inventory">
             <div className={styles.metric}>

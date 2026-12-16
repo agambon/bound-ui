@@ -119,24 +119,29 @@ function bpPx(rem: number): number {
   <h3>Locked vs. customizable token tiers</h3>
   <p>
     The {TOKENS.length} tokens split into {PROTECTED_COUNT} locked tokens (the{' '}
-    <code>protected</code> tier, including {MOTION_TOKEN_COUNT} motion tokens in{' '}
-    <code>motion.tokens.json</code>) and {SCOPED_COUNT} customizable tokens (the <code>scoped</code>{' '}
-    tier: {SCOPED_COMPONENT_COUNT} component aliases under <code>--bound-comp-*</code>,{' '}
-    {SCOPED_SPACING_COUNT} semantic spacing roles, and {SCOPED_TYPOGRAPHY_COUNT} heading size
-    roles). Locked tokens govern the neutral color ramp, semantic color roles, typography scale,
-    spacing steps, reading and page measures, motion, and density; they live only in{' '}
-    <code>packages/tokens/src/protected/</code> and require design-system review to change (set{' '}
-    <code>ALLOW_PROTECTED_TOKEN_EDIT=1</code>, or{' '}
-    <code>$env:ALLOW_PROTECTED_TOKEN_EDIT = &apos;1&apos;</code> in PowerShell, locally, or apply
-    the <code>approved-token-change</code> PR label in CI). To compile a brand theme created in the{' '}
-    <a href="/create/">Create Theme Workbench</a>, download <code>bound.theme.json</code> and run{' '}
-    <code>npx @boundui/cli tokens build --theme bound.theme.json --out src/styles/bound-tokens</code>{' '}
-    (or run <code>npm run build</code> inside a fork). Because scoped tokens re-emit on{' '}
-    <code>[data-theme]</code>, <code>[data-contrast]</code>, <code>[data-density]</code>, and{' '}
-    <code>[data-motion]</code> scopes in <code>tokens.css</code>, app-wide overrides belong in the
-    token JSON files under <code>packages/tokens/src/scoped/</code> rather than <code>:root</code>{' '}
-    app CSS. Lint rules enforce both sides: redefining a locked token fails, and referencing an
-    unknown token fails.
+    <code>protected</code> tier, including {MOTION_TOKEN_COUNT} motion tokens) and {SCOPED_COUNT}{' '}
+    customizable tokens (the <code>scoped</code> tier: {SCOPED_COMPONENT_COUNT} component aliases
+    under <code>--bound-comp-*</code>, {SCOPED_SPACING_COUNT} semantic spacing roles, and{' '}
+    {SCOPED_TYPOGRAPHY_COUNT} heading size roles). Locked tokens govern the neutral ramp, semantic
+    color roles, typography scale, spacing steps, reading and page measures, motion, and density.
+    To customize your brand palette, typography, radii, density, or motion, export{' '}
+    <code>bound.theme.json</code> from the <a href="/create/">Create Theme Workbench</a> (and
+    optionally <code>motion.tokens.json</code> from <a href="/motion/">/motion/</a>) and run{' '}
+    <code>npx @boundui/cli tokens build --theme bound.theme.json --out src/styles/bound-tokens</code>
+    . That command verifies every contrast pair and motion proof and automatically updates{' '}
+    <code>tokensManifest</code> and <code>protectedTokenGlobs</code> in{' '}
+    <code>bound-guard.config.json</code> (pass <code>--no-config-update</code> to manage config
+    manually). Because scoped tokens re-emit on <code>[data-theme]</code>,{' '}
+    <code>[data-contrast]</code>, <code>[data-density]</code>, and <code>[data-motion]</code>{' '}
+    scopes in <code>tokens.css</code>, override them through your token build rather than{' '}
+    <code>:root</code> app CSS. Lint rules enforce both boundaries: redefining a protected token
+    outside <code>protectedTokenGlobs</code> fails, and referencing an unknown token fails.
+  </p>
+  <p>
+    In a monorepo fork, protected sources live under <code>packages/tokens/src/protected/</code>{' '}
+    (gated by <code>ALLOW_PROTECTED_TOKEN_EDIT=1</code> locally or the{' '}
+    <code>approved-token-change</code> PR label in CI) and scoped overrides live under{' '}
+    <code>packages/tokens/src/scoped/</code>.
   </p>
 
   <h3>Spacing roles, heading sizes, and measures</h3>
@@ -308,11 +313,11 @@ function bpPx(rem: number): number {
         <th scope="row">Editor and CI drift checks</th>
         <td>None</td>
         <td>
-          {LINT_RULE_COUNT} lint rules across ESLint 10 and Stylelint 18 (with safe token autofix
-          for near-exact matches in <code>eslint --fix</code> and <code>stylelint --fix</code>,
-          per-rule overrides, and <code>clsx</code>/<code>cn</code>/<code>cva</code> inspection),
-          direct <code>@base-ui/react</code> import blocking, legacy baseline ratchet, and browser
-          Code Checker
+          {LINT_RULE_COUNT} lint rules across ESLint 9 or 10 and Stylelint 16 to 18 (with safe token
+          autofix for near-exact matches in <code>eslint --fix</code> and{' '}
+          <code>stylelint --fix</code>, per-rule overrides, and <code>clsx</code>/<code>cn</code>/
+          <code>cva</code> inspection), direct <code>@base-ui/react</code> import blocking, legacy
+          baseline ratchet, and browser Code Checker
         </td>
       </tr>
       <tr>
@@ -348,11 +353,15 @@ function bpPx(rem: number): number {
       <strong>Custom surfaces vs. adding a new primitive:</strong> build one-off product screens
       (marketing sections, data visualizations, bespoke panels) in <code>@layer bound.app</code>{' '}
       with <code>--bound-*</code> tokens so <code>@boundui/lint</code> still checks colors, spacing,
-      motion, and RTL. When a UI pattern repeats across screens, add a locked primitive in four
-      steps: create the component and CSS Module under <code>packages/ui/src/components/</code>, add
-      its contract in <code>packages/contracts/src/data/components/</code>, export it from{' '}
-      <code>packages/ui/src/index.ts</code>, and run <code>npm run build</code> to regenerate
-      contracts, Markdown mirrors, <code>llms.txt</code>, and <code>@boundui/mcp</code>.
+      motion, and RTL. When a UI pattern repeats across screens, run{' '}
+      <code>npx @boundui/cli scaffold &lt;ComponentName&gt;</code> to generate a governed local
+      component, CSS Module, test file, and <code>.contract.json</code> inside{' '}
+      <code>localComponentsDir</code> (default <code>src/components/governed</code>);{' '}
+      <code>@boundui/mcp</code> and <code>@boundui/lint</code> (<code>localComponentsConfig</code>)
+      register it automatically. In a monorepo fork, add shared core primitives under{' '}
+      <code>packages/ui/src/components/</code> with a contract in{' '}
+      <code>packages/contracts/src/data/components/</code>, export from{' '}
+      <code>packages/ui/src/index.ts</code>, and run <code>npm run build</code>.
     </li>
     <li>
       <strong>Forms, sortable tables, and dates:</strong> <code>Field</code> and form controls pass

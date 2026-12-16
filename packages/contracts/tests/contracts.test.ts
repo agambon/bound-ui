@@ -370,6 +370,12 @@ describe('generated Markdown and llms.txt', () => {
     expect(llms).not.toContain('instead of installing');
     expect(llms).toContain('React 18.3 and 19');
     expect(llms).toContain('`@boundui/cli`');
+    expect(llms).toContain('tokens build');
+    expect(llms).toContain('--motion');
+    expect(llms).toContain('protectedTokenGlobs');
+    expect(llms).toContain('tokensManifest');
+    expect(llms).toContain('`@boundui/tokens/tokens.tailwind.css`');
+    expect(llms).toContain('`@boundui/tokens/tokens.unlayered.css`');
     expect(llms).toContain('`@boundui/tokens/theme-recipe`');
     expect(llms).toContain('`@boundui/tokens/build`');
     expect(llms).toContain(SITE_CONFIG.repoUrl);
@@ -404,6 +410,9 @@ describe('generated Markdown and llms.txt', () => {
 
   it('llms.txt tells agents how to connect the AGENTS.md starter and the MCP server', () => {
     const section = /## Agent setup\n\n([\s\S]*?)\n\n## /.exec(llms)?.[1] ?? '';
+    expect(section).toContain('npx @boundui/cli init --write');
+    expect(section).toContain('PostToolUse');
+    expect(section).toContain('`bound-hook`');
     expect(section).toContain(`(${ORIGIN}/agents.md)`);
     expect(section).toContain('`bound-guard.config.json`');
     for (const tool of [

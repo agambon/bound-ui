@@ -13,19 +13,21 @@ import {
   THEME_MODES,
 } from '@boundui/contracts/literals';
 import { BOUND_MOTION_SPRINGS, solveSpring } from '@boundui/tokens/motion';
+import { compileThemeRecipe, oklchToHex, THEME_PRESETS } from '@boundui/tokens/theme-recipe';
 import { SITE_CONFIG } from '../site.config.ts';
 
-// Renders all 6 Open Graph PNG cards (1200x630) in apps/web/public/ from built tokens, motion
-// proofs, and component contracts so every swatch, ratio, curve, and count is the shipped value.
+// Renders all 8 Open Graph PNG cards (1200x630) in apps/web/public/ from built tokens, motion
+// proofs, benchmark results, and component contracts so every swatch, ratio, curve, and count is the shipped value.
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'apps', 'web', 'public');
 const FONTS_DIR = path.join(PUBLIC_DIR, 'fonts');
 const MANIFEST_PATH = path.join(ROOT, 'packages', 'tokens', 'dist', 'tokens.manifest.json');
 const CONTRACTS_PATH = path.join(ROOT, 'packages', 'contracts', 'dist', 'contracts.json');
+const EVALS_PATH = path.join(ROOT, 'apps', 'web', 'src', 'data', 'agent-eval-results.json');
 const WIDTH = 1200;
 const HEIGHT = 630;
 
-for (const file of [MANIFEST_PATH, CONTRACTS_PATH]) {
+for (const file of [MANIFEST_PATH, CONTRACTS_PATH, EVALS_PATH]) {
   if (!fs.existsSync(file)) {
     console.error(
       `generate-og.mjs failed: ${path.relative(ROOT, file)} is missing. Run npm run build:packages first.`,
@@ -36,6 +38,7 @@ for (const file of [MANIFEST_PATH, CONTRACTS_PATH]) {
 
 const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
 const contracts = JSON.parse(fs.readFileSync(CONTRACTS_PATH, 'utf8'));
+const evals = JSON.parse(fs.readFileSync(EVALS_PATH, 'utf8'));
 const HOST = new URL(SITE_CONFIG.origin).host;
 
 function themeHex(name, theme = 'light') {
@@ -57,6 +60,7 @@ const palette = {
   successFg: themeHex('--bound-status-success-fg'),
   successBg: themeHex('--bound-status-success-bg'),
   warningFg: themeHex('--bound-status-warning-fg'),
+  warningBg: themeHex('--bound-status-warning-bg'),
   dangerFg: themeHex('--bound-status-danger-fg'),
   dangerBg: themeHex('--bound-status-danger-bg'),
 };
@@ -473,12 +477,192 @@ function docsCard(fontBase) {
   });
 }
 
+function createCard(fontBase) {
+  const featuredPresets = [
+    ['default', 'slate · teal · 8px'],
+    ['editorial', 'stone · sienna · serif'],
+    ['swiss', 'neutral · mono · 0px'],
+    ['frosted', 'ice · cobalt · pill'],
+  ];
+  const radiusByPreset = {
+    sharp: '0px',
+    crisp: '6px',
+    balanced: '8px',
+    soft: '12px',
+    pill: '999px',
+  };
+  const presetRows = featuredPresets
+    .map(([id, summary]) => {
+      const spec = THEME_PRESETS.find((preset) => preset.id === id);
+      if (!spec) throw new Error(`Missing featured theme preset: ${id}`);
+      const compiled = compileThemeRecipe(spec.recipe);
+      const surface = compiled.surfaces.light;
+      const accent = compiled.accents.light;
+      const bg = oklchToHex(surface.canvas);
+      const text = oklchToHex(surface.textPrimary);
+      const border = oklchToHex(surface.borderDefault);
+      const btnRadius = radiusByPreset[spec.recipe.radius] ?? '8px';
+      const cardRadius = spec.recipe.radius === 'sharp' ? '3px' : '10px';
+      const ratio = `${accent.primaryContrast.toFixed(1)}:1`;
+      return `
+        <li class="preset-card" style="background:${bg};color:${text};border-color:${border};border-radius:${cardRadius}">
+          <div class="preset-meta">
+            <span class="preset-name">${escape(spec.label)}</span>
+            <span class="preset-axes">${escape(summary)}</span>
+          </div>
+          <div class="preset-cta" style="background:${accent.primaryBgHex};color:${accent.primaryFgHex};border-radius:${btnRadius}">
+            <span>CTA</span>
+            <span class="preset-ratio">${escape(ratio)}</span>
+          </div>
+        </li>`;
+    })
+    .join('');
+
+  const axes = ['Neutral', 'OKLCH Accent', 'Radius', 'Typography', 'Density', 'Motion'];
+  const axisPills = axes.map((axis) => `<span class="axis-pill">${escape(axis)}</span>`).join('');
+
+  return renderCardShell({
+    fontBase,
+    routeLabel: 'create',
+    title: 'Theme Workbench',
+    subtitle: 'Six composable token axes with live WCAG proofs across four themes',
+    figures: [
+      [axes.length, 'token axes'],
+      [THEME_PRESETS.length, 'starter presets'],
+      [THEME_MODES.length, 'WCAG themes'],
+    ],
+    extraCss: `
+      .preset-list { display: grid; gap: 11px; margin-top: 16px; list-style: none; }
+      .preset-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 16px; border: 1.5px solid; }
+      .preset-meta { display: grid; gap: 3px; }
+      .preset-name { font-size: 18px; font-weight: 600; line-height: 1.15; }
+      .preset-axes { font-family: 'JetBrains Mono'; font-size: 13px; opacity: 0.78; }
+      .preset-cta { display: flex; align-items: center; gap: 8px; padding: 8px 13px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+      .preset-ratio { font-family: 'JetBrains Mono'; font-size: 13px; font-weight: 600; opacity: 0.92; }
+      .axis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+      .axis-pill { display: inline-flex; align-items: center; justify-content: center; padding: 7px 10px; border: 1px solid ${palette.hairline}; border-radius: 999px; background: ${palette.canvas}; font-family: 'JetBrains Mono'; font-size: 12.5px; font-weight: 500; color: ${palette.secondary}; white-space: nowrap; }
+      .export-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 14px; border: 1px solid ${palette.hairline}; border-radius: 9px; background: ${palette.canvas}; font-family: 'JetBrains Mono'; font-size: 13px; color: ${palette.secondary}; }
+      .export-bar strong { color: ${palette.ink}; font-weight: 600; }
+      .export-badge { padding: 3px 8px; border-radius: 6px; background: ${palette.successBg}; color: ${palette.successFg}; font-size: 12px; font-weight: 600; }
+    `,
+    rightHtml: `
+      <p class="heading">Starter presets &amp; 6 token axes</p>
+      <ul class="preset-list">${presetRows}</ul>
+      <div class="axis-grid">${axisPills}</div>
+      <div class="export-bar">
+        <span>exports <strong>bound.theme.json</strong></span>
+        <span class="export-badge">4-theme WCAG proved</span>
+      </div>
+    `,
+  });
+}
+
+function benchmarksCard(fontBase) {
+  const { unprimed, baseline, 'bound-governed': governed } = evals.summary;
+  const taskCount = evals.taskCount;
+  const screenCount = taskCount * 3;
+  const smallerRatio = (baseline.avgTotalLines / governed.avgTotalLines).toFixed(1);
+  const fasterRatio = (baseline.avgElapsedSec / governed.avgElapsedSec).toFixed(1);
+  const fmtInt = (value) => value.toLocaleString('en-US');
+
+  const arms = [
+    {
+      name: 'Plain React + CSS',
+      meta: `${unprimed.avgTotalLines} lines · ${unprimed.avgElapsedSec}s`,
+      featured: false,
+      metrics: [
+        { label: `${fmtInt(unprimed.totalLintDiagnostics)} lint`, tone: 'bad' },
+        { label: `${unprimed.totalAxeViolatingNodes} WCAG`, tone: 'bad' },
+        { label: `${unprimed.totalSmallTouchTargets} tap <44px`, tone: 'bad' },
+      ],
+    },
+    {
+      name: 'Tokens + style guide',
+      meta: `${baseline.avgTotalLines} lines · ${baseline.avgElapsedSec}s`,
+      featured: false,
+      metrics: [
+        { label: `${fmtInt(baseline.totalLintDiagnostics)} lint`, tone: 'warn' },
+        { label: `${baseline.totalAxeViolatingNodes} WCAG`, tone: 'good' },
+        { label: `${baseline.totalSmallTouchTargets} tap <44px`, tone: 'bad' },
+      ],
+    },
+    {
+      name: 'Bound UI + MCP + lint',
+      meta: `${governed.avgTotalLines} lines · ${governed.avgElapsedSec}s`,
+      featured: true,
+      metrics: [
+        { label: `${governed.totalLintDiagnostics} lint`, tone: 'good' },
+        { label: `${governed.totalAxeViolatingNodes} WCAG`, tone: 'good' },
+        { label: `${governed.totalSmallTouchTargets} tap <44px`, tone: 'good' },
+      ],
+    },
+  ];
+
+  const armRows = arms
+    .map(
+      (arm) => `
+      <li class="arm-card${arm.featured ? ' featured' : ''}">
+        <div class="arm-top">
+          <span class="arm-name">${escape(arm.name)}</span>
+          <span class="arm-meta">${escape(arm.meta)}</span>
+        </div>
+        <div class="arm-metrics">
+          ${arm.metrics
+            .map(
+              (metric) => `<span class="metric-pill ${metric.tone}">${escape(metric.label)}</span>`,
+            )
+            .join('')}
+        </div>
+      </li>`,
+    )
+    .join('');
+
+  return renderCardShell({
+    fontBase,
+    routeLabel: 'benchmarks',
+    title: 'Agent Benchmarks',
+    subtitle: `${taskCount} B2B UI tasks (${screenCount} screens) testing plain CSS, tokens, and Bound UI`,
+    figures: [
+      [`${baseline.totalLintDiagnostics}→${governed.totalLintDiagnostics}`, 'lint vs tokens'],
+      [`${smallerRatio}x`, 'smaller code'],
+      [`${fasterRatio}x`, 'faster runs'],
+    ],
+    extraCss: `
+      .arm-list { display: grid; gap: 14px; margin-top: 18px; list-style: none; }
+      .arm-card { display: grid; gap: 10px; padding: 15px 16px; border: 1px solid ${palette.hairline}; border-radius: 10px; background: ${palette.canvas}; }
+      .arm-card.featured { border: 1.5px solid ${palette.actionBg}; }
+      .arm-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+      .arm-name { font-size: 18px; font-weight: 600; color: ${palette.ink}; line-height: 1.15; }
+      .arm-meta { font-family: 'JetBrains Mono'; font-size: 13px; color: ${palette.muted}; white-space: nowrap; }
+      .arm-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .metric-pill { text-align: center; padding: 6px 8px; border-radius: 6px; font-family: 'JetBrains Mono'; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+      .metric-pill.bad { background: ${palette.dangerBg}; color: ${palette.dangerFg}; }
+      .metric-pill.warn { background: ${palette.warningBg}; color: ${palette.warningFg}; }
+      .metric-pill.good { background: ${palette.successBg}; color: ${palette.successFg}; }
+      .modes { display: flex; gap: 10px; margin-top: 16px; }
+      .mode-pill { flex: 1; text-align: center; padding: 10px 8px; border: 1px solid ${palette.hairline}; border-radius: 8px; background: ${palette.canvas}; font-family: 'JetBrains Mono'; font-size: 12.5px; color: ${palette.secondary}; }
+      .mode-pill strong { display: block; font-size: 14px; color: ${palette.ink}; margin-bottom: 2px; }
+    `,
+    rightHtml: `
+      <p class="heading">${taskCount} B2B UI tasks · ${screenCount} screens</p>
+      <ul class="arm-list">${armRows}</ul>
+      <div class="modes">
+        <div class="mode-pill"><strong>0 errors</strong>WCAG &amp; taps</div>
+        <div class="mode-pill"><strong>${escape(smallerRatio)}x smaller</strong>${baseline.avgTotalLines}→${governed.avgTotalLines} lines</div>
+        <div class="mode-pill"><strong>${escape(fasterRatio)}x faster</strong>${baseline.avgElapsedSec}s→${governed.avgElapsedSec}s</div>
+      </div>
+    `,
+  });
+}
+
 const CARDS = [
   ['og-image.png', homeCard],
   ['og-tokens.png', tokensCard],
   ['og-motion.png', motionCard],
   ['og-checker.png', checkerCard],
   ['og-components.png', componentsCard],
+  ['og-create.png', createCard],
+  ['og-benchmarks.png', benchmarksCard],
   ['og-docs.png', docsCard],
 ];
 
@@ -521,7 +705,11 @@ try {
       }
     }
     const overflow = await page.evaluate(() =>
-      [...document.querySelectorAll('section, li, .panel, .mode-pill, .axis-pill')].some(
+      [
+        ...document.querySelectorAll(
+          'section, li, .panel, .mode-pill, .axis-pill, .export-bar, .metric-pill',
+        ),
+      ].some(
         (element) =>
           element.scrollWidth > element.clientWidth + 1 ||
           element.scrollHeight > element.clientHeight + 1,

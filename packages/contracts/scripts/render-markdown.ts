@@ -191,7 +191,7 @@ export function renderLlmsTxt(
       '- `@boundui/ui` ships React 18.3 and 19 components on Base UI (with `DatePicker` at `@boundui/ui/date-picker`) whose prop types make unlabeled controls and off-palette variants fail to compile, with zero runtime animation JS and first-class `data-theme`, `data-contrast`, `data-density`, `data-motion`, and `dir` axes.',
       `- \`@boundui/lint\` enforces ${lintRuleCount} ESLint rules and ${cssRuleCount} Stylelint CSS rules covering hardcoded colors, off-scale spacing, unknown or overridden tokens, raw HTML controls, primitive duplication, breakpoints, physical directions, arbitrary motion, layout animation, and reduced-motion guards.`,
       '- `@boundui/mcp` lets AI coding tools look up component specs, search tokens (including canonical breakpoints and motion guardrails), and validate code through a local stdio MCP server.',
-      '- `@boundui/cli` (`npx @boundui/cli init` and `scaffold`) wires `bound-guard.config.json`, ESLint and Stylelint configs, `.mcp.json`, AI editor hooks, and starter local governed components into existing React apps.',
+      '- `@boundui/cli` provides four commands (`init [--write]`, `tokens build --theme <file> [--motion <file>]`, `scaffold <Name>`, and `hook`): `init --write` writes `bound-guard.config.json`, `.mcp.json`, `.claude/settings.json`, and `AGENTS.md` while printing ESLint and Stylelint snippets without overwriting existing linter configs; `tokens build` compiles contrast- and motion-verified CSS/Tailwind tokens and automatically updates `protectedTokenGlobs` and `tokensManifest`; `scaffold` creates local governed components with `.contract.json` files; and `hook` runs the Claude Code `PostToolUse` lint hook.',
     ].join('\n'),
     '## Routes',
     ROUTES.map(([name, url, note]) => `- [${name}](${absoluteUrl(url)}): ${note}`).join('\n'),
@@ -202,7 +202,7 @@ export function renderLlmsTxt(
       `- Themes: ${themes.join(', ')}, composed from independent \`data-theme\` (light or dark) and \`data-contrast\` (standard or high) axes; density with \`data-density\` (comfortable or compact); motion with \`data-motion\` (full, reduced, or none, following \`prefers-reduced-motion: reduce\`).`,
       `- ${passing} of ${tokens.contrastPairs.length} measured contrast pairs pass their WCAG 2.1 and APCA floors; every color is inside sRGB.`,
       `- ${passingMotionProofs} of ${motionProofTotal} build-time motion proofs pass (monotonic durations, pairwise-distinct autofix allowlist, settling at or below ${DEFAULT_MOTION_BOUNDS.maxSettlingMs}ms with spinner >= ${FULL_SPINNER_MIN_MS}ms and ambient >= ${FULL_AMBIENT_MIN_MS}ms cycle floors, spring damping floor zeta >= ${minZeta.toFixed(2)} capping overshoot at ${maxOvershootPct}%, stagger at or below ${DEFAULT_MOTION_BOUNDS.maxStaggerMs}ms within a ${DEFAULT_MOTION_BOUNDS.maxCascadeMs}ms ${cascadeItemCount}-item cascade budget, bounded spatial displacement, valid monotonic non-spring cubic-beziers, and complete reduced and none mode collapse).`,
-      '- Package exports: `@boundui/tokens/manifest`, `@boundui/tokens/dtcg`, `@boundui/tokens/tokens.css`, `@boundui/tokens/theme-recipe`, `@boundui/tokens/build`, `@boundui/tokens/motion`, `@boundui/tokens/motion-solver`.',
+      '- Package exports: `@boundui/tokens/manifest`, `@boundui/tokens/dtcg`, `@boundui/tokens/tokens.css`, `@boundui/tokens/tokens.tailwind.css`, `@boundui/tokens/tokens.unlayered.css`, `@boundui/tokens/theme-recipe`, `@boundui/tokens/build`, `@boundui/tokens/motion`, `@boundui/tokens/motion-solver`.',
     ].join('\n'),
     '## Lint rules',
     [
@@ -212,6 +212,7 @@ export function renderLlmsTxt(
     ].join('\n'),
     '## Agent setup',
     [
+      '- CLI bootstrap: run `npx @boundui/cli init` to preview or `npx @boundui/cli init --write` to create `bound-guard.config.json`, wire `.mcp.json` and the Claude Code `PostToolUse` hook (`bound-hook`) in `.claude/settings.json`, append fenced Bound UI guidance to `AGENTS.md`, and print ESLint and Stylelint snippets without overwriting existing linter configs.',
       `- [AGENTS.md starter](${absoluteUrl('/agents.md')}): instructions file to drop into a repository so coding agents use @boundui/ui components and tokens instead of raw HTML and hardcoded values.`,
       '- Local MCP server: `@boundui/mcp` speaks JSON-RPC over stdio, reads `bound-guard.config.json` from the workspace root as data only, and opens no network ports.',
       '- MCP tools: `list_components`, `get_component_contract`, `search_tokens`, and `validate_snippet`. Snippet validation accepts up to 64 KB of source and stops after 2000 ms.',
