@@ -28,8 +28,11 @@ function mapTokenToTailwindVar(name: string, prefix: string): string | undefined
     suffix.startsWith('focus-') ||
     suffix.startsWith('chart-')
   ) {
-    // Avoid colliding with typography `--bound-text-xs..4xl` font-size tokens.
-    if (suffix.startsWith('text-') && /^text-(?:xs|sm|base|lg|xl|2xl|3xl|4xl)$/.test(suffix)) {
+    // Avoid colliding with typography `--bound-text-xs..6xl` font-size tokens.
+    if (
+      suffix.startsWith('text-') &&
+      /^text-(?:xs|sm|base|lg|xl|2xl|3xl|4xl|5xl|6xl)$/.test(suffix)
+    ) {
       return `--${suffix}`;
     }
     return `--color-${suffix}`;

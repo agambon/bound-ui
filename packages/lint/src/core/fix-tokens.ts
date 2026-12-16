@@ -37,7 +37,18 @@ export const DEFAULT_FIX_SCALES = {
     '16': 64,
   },
   radius: { none: 0, sm: 2, md: 4, lg: 8, full: 9999 },
-  text: { xs: 12, sm: 14, base: 16, lg: 18, xl: 20, '2xl': 24, '3xl': 32, '4xl': 40 },
+  text: {
+    xs: 12,
+    sm: 14,
+    base: 16,
+    lg: 18,
+    xl: 20,
+    '2xl': 24,
+    '3xl': 32,
+    '4xl': 40,
+    '5xl': 48,
+    '6xl': 60,
+  },
 } as const satisfies FixScales;
 
 export type ScaleFamily = 'space' | 'radius' | 'text';

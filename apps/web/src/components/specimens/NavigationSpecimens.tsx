@@ -31,7 +31,7 @@ const ACCORDION_ITEMS = [
   {
     value: 'protected',
     title: 'Which tokens are protected from brand overrides?',
-    summary: '159 tokens',
+    summary: '161 tokens',
     badge: { label: 'Locked', tone: 'info' as const },
     content: (
       <p>

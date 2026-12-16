@@ -141,6 +141,8 @@ export const PROTECTED_TOKEN_NAMES = [
   '--bound-text-2xl',
   '--bound-text-3xl',
   '--bound-text-4xl',
+  '--bound-text-5xl',
+  '--bound-text-6xl',
   '--bound-leading-tight',
   '--bound-leading-normal',
   '--bound-leading-relaxed',

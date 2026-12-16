@@ -397,22 +397,17 @@ describe('bound/no-off-scale-spacing', () => {
     expect(result[0]?.suggestion).toBe(expectedSuggestion);
   });
 
-  it.each([
-    'text-5xl',
-    'text-6xl',
-    'text-7xl',
-    'text-8xl',
-    'text-9xl',
-    'text-10xl',
-    'text-5xl/tight',
-  ])('flags off-scale Tailwind named font size %s with nearest --bound-text-* token', (value) => {
-    const result = classes(value);
-    expect(ids(result)).toEqual(['bound/no-off-scale-spacing']);
-    const tail = value.includes('/') ? value.slice(value.indexOf('/')) : '';
-    expect(result[0]?.suggestion).toBe(`text-[length:var(--bound-text-4xl)]${tail}`);
-    const fixed = suggestFix(`<p className="${value}" />`, context, { syntax: 'tsx' });
-    expect(fixed.appliedCount).toBe(0);
-  });
+  it.each(['text-7xl', 'text-8xl', 'text-9xl', 'text-10xl', 'text-7xl/tight'])(
+    'flags off-scale Tailwind named font size %s with nearest --bound-text-* token',
+    (value) => {
+      const result = classes(value);
+      expect(ids(result)).toEqual(['bound/no-off-scale-spacing']);
+      const tail = value.includes('/') ? value.slice(value.indexOf('/')) : '';
+      expect(result[0]?.suggestion).toBe(`text-[length:var(--bound-text-6xl)]${tail}`);
+      const fixed = suggestFix(`<p className="${value}" />`, context, { syntax: 'tsx' });
+      expect(fixed.appliedCount).toBe(0);
+    },
+  );
 
   it('flags named font sizes absent from a smaller token manifest', () => {
     const smallManifest: MinimalTokenManifest = {
@@ -437,6 +432,9 @@ describe('bound/no-off-scale-spacing', () => {
     'text-2xl',
     'text-3xl',
     'text-4xl',
+    'text-5xl',
+    'text-6xl',
+    'text-5xl/tight',
     'text-sm/6',
     'text-[var(--bound-text-base)]',
     'text-[length:var(--bound-text-base)]',

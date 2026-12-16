@@ -29,7 +29,7 @@ The token workbench at `/tokens/` sits under a sticky `3.5rem` top bar inside `-
 | View / Region                         | Rule                                                                                                                                                                                                                                                                                                    |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Foundations` tab (default)           | Full-width single-column stack on `--bound-surface-canvas` pairing the contrast strip with the Foundations specimen band: typography, spacing roles, measures, canonical breakpoints, motion scales, and a direct link to the composable Theme Workbench at `/create/`                                  |
-| `All tokens (197)` split layout       | Filter toolbar (search, edit rule, category, contrast grade, row density) above a two-column split (`minmax(0, 1fr) 25rem`): the `TokenLedger` table on the left (`minmax(0, 1fr)`) and the sticky `CalibrationStudio` inspector on the right (`25rem`)                                                 |
+| `All tokens (199)` split layout       | Filter toolbar (search, edit rule, category, contrast grade, row density) above a two-column split (`minmax(0, 1fr) 25rem`): the `TokenLedger` table on the left (`minmax(0, 1fr)`) and the sticky `CalibrationStudio` inspector on the right (`25rem`)                                                 |
 | Token inspector (`CalibrationStudio`) | `25rem` column on `--bound-surface-subtle`, bordered in `--bound-border-subtle`, `position: sticky`, scrolls on its own; shows OKLCH coordinates and 4-theme contrast proofs for colors and live visual previews for non-color tokens (spacing, type, radius, shadows, borders, icons, motion, z-index) |
 
 Canonical breakpoints (`BREAKPOINTS` in `@boundui/contracts/literals`, all in `rem` with CSS Level 4 range syntax so they scale with the user's font size): `sm: 40rem` (`640px`), `md: 48rem` (`768px`), `lg: 64rem` (`1024px`), `xl: 75rem` (`1200px`). `@container` queries stay exempt for component-local layouts.
@@ -45,7 +45,7 @@ Canonical breakpoints (`BREAKPOINTS` in `@boundui/contracts/literals`, all in `r
 | Token names, OKLCH coordinates, ratios, code, kbd | `JetBrains Mono`   | `400` to `600` | `--bound-font-mono`                         |
 
 - Both are self-hosted variable `woff2` files in `apps/web/public/fonts/`, preloaded, with `font-display: swap`. `@boundui/ui/base.css` intentionally omits `font-synthesis-weight: none`; `apps/web/src/styles/app.css` enables it for the site's variable fonts.
-- Scale: `--bound-text-xs` `0.75rem`, `sm` `0.875rem`, `base` `1rem`, `lg` `1.125rem`, `xl` `1.25rem`, `2xl` `1.5rem`, `3xl` `2rem`, `4xl` `2.5rem`.
+- Scale: `--bound-text-xs` `0.75rem`, `sm` `0.875rem`, `base` `1rem`, `lg` `1.125rem`, `xl` `1.25rem`, `2xl` `1.5rem`, `3xl` `2rem`, `4xl` `2.5rem`, `5xl` `3rem`, `6xl` `3.75rem`.
 - Heading typography roles (`scoped`): `--bound-type-h1-size` (`{text.3xl}`, `2rem`) through `--bound-type-h6-size` (`{text.sm}`, `0.875rem`), wired into `@boundui/ui/base.css` with tight tracking on `h1` and `h2`.
 - Semantic spacing roles (`scoped`, density-invariant visual rhythm): `--bound-inline-gap` (`{space.2}`, `0.5rem`), `--bound-stack-gap` (`{space.4}`, `1rem`), `--bound-group-gap` (`{space.6}`, `1.5rem`), and `--bound-section-gap` (`{space.12}`, `3rem`).
 - Measures (`protected`): `--bound-measure-narrow` `45ch`, `--bound-measure-prose` `66ch`, `--bound-measure-wide` `76ch`, and `--bound-measure-page` `76rem` (kept separate from viewport breakpoints).
@@ -58,7 +58,7 @@ Canonical breakpoints (`BREAKPOINTS` in `@boundui/contracts/literals`, all in `r
 
 All colors are authored in OKLCH and every one of them sits inside the sRGB gamut in every theme. Neutrals run on a cool slate hue of `250`; the interactive accent is a deep teal.
 
-**Token inventory:** `197` tokens, `159` protected and `38` scoped (`28` component aliases, `4` semantic spacing roles, and `6` heading typography roles). `73` of the protected tokens are colors (`12` neutral ramp, `51` semantic including `6` categorical chart series, `10` syntax), and `19` protected motion tokens live in `packages/tokens/src/protected/motion.tokens.json`.
+**Token inventory:** `199` tokens, `161` protected and `38` scoped (`28` component aliases, `4` semantic spacing roles, and `6` heading typography roles). `73` of the protected tokens are colors (`12` neutral ramp, `51` semantic including `6` categorical chart series, `10` syntax), and `19` protected motion tokens live in `packages/tokens/src/protected/motion.tokens.json`.
 
 **Contrast and motion proofs:** `388` foreground and background pairs (`97` per theme across `4` themes: `54` text, `36` UI including all `6` chart series across `3` surfaces, `4` focus, `3` display) are measured with alpha compositing for both WCAG 2 and APCA, and `8` build-time motion proofs verify ergonomic motion invariants. All `388` contrast pairs and all `8` motion proofs pass.
 

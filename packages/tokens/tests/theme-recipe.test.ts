@@ -82,11 +82,17 @@ describe('composable 6-axis OKLCH theme recipe engine', () => {
         outDir,
         overrides: compiled.tokenOverrides,
       });
-      expect(built.manifest.tokens).toHaveLength(197);
+      expect(built.manifest.tokens).toHaveLength(199);
       expect(built.manifest.contrastPairs).toHaveLength(388);
       expect(built.manifest.contrastPairs.every((p) => p.passesWcag && p.passesApca)).toBe(true);
       expect(built.motionProofResult.proofs.every((p) => p.passed)).toBe(true);
-      expect(fs.existsSync(path.join(outDir, 'tokens.tailwind.css'))).toBe(true);
+      const tailwindPath = path.join(outDir, 'tokens.tailwind.css');
+      expect(fs.existsSync(tailwindPath)).toBe(true);
+      const tailwindCss = fs.readFileSync(tailwindPath, 'utf8');
+      expect(tailwindCss).toContain('--text-5xl: var(--bound-text-5xl);');
+      expect(tailwindCss).toContain('--text-6xl: var(--bound-text-6xl);');
+      expect(tailwindCss).not.toContain('--color-text-5xl');
+      expect(tailwindCss).not.toContain('--color-text-6xl');
     },
   );
 

@@ -259,6 +259,28 @@
       "$extensions": {
         "bound.tier": "protected"
       }
+    },
+    "5xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3,
+        "unit": "rem"
+      },
+      "$description": "Font size. Display stat numbers and hero headlines (48px).",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
+    },
+    "6xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3.75,
+        "unit": "rem"
+      },
+      "$description": "Font size. Large marketing hero headlines and mega KPI readouts (60px).",
+      "$extensions": {
+        "bound.tier": "protected"
+      }
     }
   },
   "leading": {
