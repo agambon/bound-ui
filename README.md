@@ -217,4 +217,4 @@ Hosting, releases, and Google Analytics 4 settings are in [`docs/DEPLOY.md`](doc
 
 ## License
 
-[MIT](LICENSE) © 2026 Alexander Gambon
+[MIT](LICENSE) © 2026 Fort Whimsy LLC
