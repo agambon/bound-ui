@@ -21,7 +21,7 @@ Interactive breakdown and per-task tables are published at [boundui.com/evals/](
 | All `15` `@bound/lint` rules                            |            `2,610` (`0/16` clean) |               `121` (`0/16` clean) |                               `0` (`16/16` clean) |
 | Live `axe-core` WCAG 2.2 AA (Light + Dark + Dark HC)    |                               `5` |                                `0` |                                               `0` |
 | Mobile `< 44px` touch targets (`390px`, coarse pointer) |                               `6` |                               `14` |                                               `0` |
-| First-try strict TS failures                            |                               `9` |                                `9` |                                               `4` |
+| Screens needing a TS compile fix                        |                            `9/16` |                             `9/16` |                                            `4/16` |
 | Avg lines per screen (`TSX` / `CSS`)                    |             `871` (`330` / `541`) |              `763` (`317` / `445`) |                              `213` (`153` / `60`) |
 | Avg wall-clock generation time                          |                           `80.4s` |                            `72.3s` |                                           `29.6s` |
 | Live `@bound/mcp` tool calls                            |                               `0` |                                `0` |                                             `180` |

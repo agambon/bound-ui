@@ -179,9 +179,6 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
                 Small phone taps
               </th>
               <th scope="col" className={styles.num}>
-                1st-try TS fails
-              </th>
-              <th scope="col" className={styles.num}>
                 Avg lines (CSS)
               </th>
               <th scope="col" className={styles.num}>
@@ -192,10 +189,6 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
           <tbody>
             {ARM_ORDER.map((arm) => {
               const s = summary[arm];
-              const firstTryTsFails =
-                arm === 'bound-governed'
-                  ? pass1.taskCount - pass1.compiledCleanCount
-                  : s.totalCompileRepairs;
               return (
                 <tr key={arm}>
                   <td>
@@ -209,7 +202,6 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
                   <td className={styles.num}>{s.totalLintDiagnostics.toLocaleString()}</td>
                   <td className={styles.num}>{s.totalAxeViolatingNodes}</td>
                   <td className={styles.num}>{s.totalSmallTouchTargets}</td>
-                  <td className={styles.num}>{firstTryTsFails}</td>
                   <td className={styles.num}>
                     {s.avgTotalLines} ({s.avgCssLines})
                   </td>
@@ -366,9 +358,11 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
             The 5 first-try mistakes (and how they fixed)
           </h2>
           <p className={styles.sectionLead}>
-            Eleven of 16 Bound UI screens compiled and passed all 15 lint rules on the first try.
-            The other five hit small TypeScript or CSS slips that the automated check caught and
-            fixed in one pass (none needed a second).
+            Eleven of 16 Bound UI screens compiled and passed all 15 lint rules on the first try
+            (only {pass1.taskCount - pass1.compiledCleanCount} hit a TypeScript error, compared to{' '}
+            {baseline.totalCompileRepairs} of 16 in each baseline setup). The other five hit small
+            TypeScript or CSS slips that the automated check caught and fixed in one pass (none
+            needed a second).
           </p>
         </div>
 
