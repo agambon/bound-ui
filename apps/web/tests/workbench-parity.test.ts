@@ -359,15 +359,22 @@ describe('motion support derivation and Motion Workbench contracts', () => {
 
     expect(CORE_ROUTES).toContain('/motion/');
     expect(CORE_ROUTES).toContain('/demo/');
-    expect(CORE_ROUTES).toContain('/evals/');
+    expect(CORE_ROUTES).toContain('/benchmarks/');
     expect(CORE_ROUTES).toHaveLength(10);
     expect(NAV_ROUTES).toHaveLength(7);
-    expect(NAV_ROUTES[1]?.key).toBe('motion');
-    expect(NAV_ROUTES[1]?.href).toBe('/motion/');
-    expect(NAV_ROUTES[4]?.key).toBe('demo');
-    expect(NAV_ROUTES[4]?.href).toBe('/demo/');
-    expect(NAV_ROUTES[5]?.key).toBe('evals');
-    expect(NAV_ROUTES[5]?.href).toBe('/evals/');
+    expect(NAV_ROUTES.map((route) => route.key)).toEqual([
+      'components',
+      'tokens',
+      'motion',
+      'demo',
+      'checker',
+      'benchmarks',
+      'docs',
+    ]);
+    expect(NAV_ROUTES.find((route) => route.key === 'motion')?.href).toBe('/motion/');
+    expect(NAV_ROUTES.find((route) => route.key === 'demo')?.href).toBe('/demo/');
+    expect(NAV_ROUTES.find((route) => route.key === 'benchmarks')?.href).toBe('/benchmarks/');
+    expect(NAV_ROUTES.find((route) => route.key === 'benchmarks')?.label).toBe('Benchmarks');
   });
 
   it('clamps and round-trips shareable motion workbench query params', () => {

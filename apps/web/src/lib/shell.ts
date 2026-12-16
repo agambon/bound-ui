@@ -11,16 +11,27 @@ export type RouteKey =
   | 'checker'
   | 'components'
   | 'demo'
-  | 'evals'
+  | 'benchmarks'
   | 'docs'
   | 'privacy'
   | 'not-found';
+
+export type NavGroup = 'system' | 'proof' | 'reference';
+
+export const NAV_GROUP_ORDER: readonly NavGroup[] = ['system', 'proof', 'reference'];
+
+export const NAV_GROUP_LABELS: Readonly<Record<NavGroup, string>> = {
+  system: 'System',
+  proof: 'Proof',
+  reference: 'Reference',
+};
 
 export interface NavRoute {
   readonly key: RouteKey;
   readonly href: string;
   readonly label: string;
   readonly icon: IconName;
+  readonly group: NavGroup;
 }
 
 /** The overview at `/` is reached from the brand link, so the desktop tabs stay focused on tools. */
@@ -29,16 +40,29 @@ export const OVERVIEW_ROUTE: NavRoute = {
   href: '/',
   label: 'Overview',
   icon: 'home',
+  group: 'system',
 };
 
 export const NAV_ROUTES: readonly NavRoute[] = [
-  { key: 'tokens', href: '/tokens/', label: 'Tokens', icon: 'swatches' },
-  { key: 'motion', href: '/motion/', label: 'Motion', icon: 'motion' },
-  { key: 'checker', href: '/checker/', label: 'Code Checker', icon: 'diff' },
-  { key: 'components', href: '/components/', label: 'Components', icon: 'components' },
-  { key: 'demo', href: '/demo/', label: 'Demo', icon: 'demo' },
-  { key: 'evals', href: '/evals/', label: 'Evals', icon: 'xray' },
-  { key: 'docs', href: '/docs/', label: 'Docs', icon: 'docs' },
+  {
+    key: 'components',
+    href: '/components/',
+    label: 'Components',
+    icon: 'components',
+    group: 'system',
+  },
+  { key: 'tokens', href: '/tokens/', label: 'Tokens', icon: 'swatches', group: 'system' },
+  { key: 'motion', href: '/motion/', label: 'Motion', icon: 'motion', group: 'system' },
+  { key: 'demo', href: '/demo/', label: 'Demo', icon: 'demo', group: 'proof' },
+  { key: 'checker', href: '/checker/', label: 'Code Checker', icon: 'diff', group: 'proof' },
+  {
+    key: 'benchmarks',
+    href: '/benchmarks/',
+    label: 'Benchmarks',
+    icon: 'benchmarks',
+    group: 'proof',
+  },
+  { key: 'docs', href: '/docs/', label: 'Docs', icon: 'docs', group: 'reference' },
 ];
 
 /**

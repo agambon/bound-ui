@@ -44,7 +44,7 @@ Run `npm run test:e2e` after `npm run build` for Playwright across Chromium, Fir
 - **Theming, RTL, and mobile ergonomics:** opt-in `@bound/ui/base.css`, pre-paint theme and motion bootstrapping across independent `data-theme`, `data-contrast`, `data-density`, and `data-motion` axes, scoped portal propagation, router `linkComponent` support, RTL mirroring, `44px` coarse touch targets, and `16px` mobile inputs.
 - **191 OKLCH and motion tokens, 316 contrast pairs, and 8 motion proofs:** `153` protected tokens (including `19` motion tokens) and `38` customizable scoped tokens compiled by Style Dictionary 5 with automatic WCAG 2, APCA, sRGB gamut, and motion proof gates.
 - **15 lint rules and local AI tooling:** one browser-safe engine powers ESLint 10, Stylelint 18 (`13` CSS rules with safe token autofix), a legacy baseline ratchet, the local stdio MCP server, and the browser Code Checker.
-- **49 static pages:** Overview, OKLCH token workbench with Brand Accent Playground, `/motion/` studio, Code Checker, Component catalog and `39` component pages, dedicated `/demo/` workspace (demonstrating nine token-only example brands), `/evals/` agent benchmark results, docs, privacy, 404, and machine-readable `/contracts/<id>.md`, `/llms.txt`, and `/agents.md`.
+- **49 static pages:** Overview, OKLCH token workbench with Brand Accent Playground, `/motion/` studio, Code Checker, Component catalog and `39` component pages, dedicated `/demo/` workspace (demonstrating nine token-only example brands), `/benchmarks/` agent benchmark results, docs, privacy, 404, and machine-readable `/contracts/<id>.md`, `/llms.txt`, and `/agents.md`.
 
 [`DESIGN.md`](DESIGN.md) holds the full visual, token, spring solver, cascade, RTL, theming, and accessibility contract.
 
@@ -147,7 +147,7 @@ On Windows, write the paths with forward slashes, such as `C:/projects/bound-ui/
 
 ## Agent evaluation benchmark
 
-A controlled three-setup benchmark across `16` enterprise B2B UI tasks (`48` generated screens on `claude-sonnet-5-5`, `--effort low`) compares plain React and CSS guidelines, pre-loaded Bound UI `tokens.css` plus written prose, and locked `@bound/ui` primitives with live `@bound/mcp` contracts and automated TypeScript/`@bound/lint` checks (`11/16` clean on the first try, `5/16` fixed in `1` automated pass). Full results and methodology are published at [boundui.com/evals/](https://boundui.com/evals/) and reproducible from [`benchmarks/agent-evals/`](benchmarks/agent-evals/README.md).
+A controlled three-setup benchmark across `16` enterprise B2B UI tasks (`48` generated screens on `claude-sonnet-5-5`, `--effort low`) compares plain React and CSS guidelines, pre-loaded Bound UI `tokens.css` plus written prose, and locked `@bound/ui` primitives with live `@bound/mcp` contracts and automated TypeScript/`@bound/lint` checks (`11/16` clean on the first try, `5/16` fixed in `1` automated pass). Full results and methodology are published at [boundui.com/benchmarks/](https://boundui.com/benchmarks/) and reproducible from [`benchmarks/agent-evals/`](benchmarks/agent-evals/README.md).
 
 | Setup (16 B2B UI tasks each)                      | Rendered | General CSS bugs | All 15 lint rules | WCAG errors | Mobile `< 44px` taps | Avg lines (CSS) | Avg time |
 | ------------------------------------------------- | -------: | ---------------: | ----------------: | ----------: | -------------------: | --------------: | -------: |
@@ -182,7 +182,7 @@ node scripts/codemods/migrate-v2.mjs --write src    # applies the edits
 | `packages/ui`        | `@bound/ui`        | 39 locked components (`29` Base UI 1.9.0, `10` native HTML) with CSS Modules, tiered motion choreography with zero runtime animation JS, standalone `@bound/ui/base.css`, pre-paint theming and motion, RTL, touch ergonomics, and router links                                 |
 | `packages/lint`      | `@bound/lint`      | Shared 15-rule browser-safe core plus `/eslint`, `/stylelint` (`13` CSS rules, `5` with safe autofix), `/baseline`, and `/config` entry points                                                                                                                                  |
 | `packages/mcp`       | `@bound/mcp`       | Local stdio MCP server exposing component contracts, token manifest, canonical breakpoints, motion guardrails, and the 15-rule lint engine                                                                                                                                      |
-| `apps/web`           | `@bound/web`       | Static Astro 7 and React 19 workbench (`49` pages including `/motion/`, `/demo/`, and `/evals/`) served with a generated hash-based Content Security Policy                                                                                                                     |
+| `apps/web`           | `@bound/web`       | Static Astro 7 and React 19 workbench (`49` pages including `/motion/`, `/demo/`, and `/benchmarks/`) served with a generated hash-based Content Security Policy                                                                                                                |
 
 ## Repository scripts
 

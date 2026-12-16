@@ -2,7 +2,7 @@
 
 Controlled three-setup benchmark measuring how `claude-sonnet-5-5` (`--effort low`) builds `16` enterprise B2B React screens (`48` generated screens across the three setups, plus raw pre-repair first-try snapshots in `outputs/bound-pass1/`).
 
-Interactive breakdown and per-task tables are published at [boundui.com/evals/](https://boundui.com/evals/).
+Interactive breakdown and per-task tables are published at [boundui.com/benchmarks/](https://boundui.com/benchmarks/).
 
 ## Setups Compared
 

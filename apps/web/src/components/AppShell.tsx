@@ -25,7 +25,14 @@ import {
   type ColorScheme,
 } from '@bound/contracts/literals';
 import type { IconName } from '../lib/icon-names';
-import { NAV_ROUTES, OVERVIEW_ROUTE, type ShellData } from '../lib/shell';
+import {
+  NAV_GROUP_LABELS,
+  NAV_GROUP_ORDER,
+  NAV_ROUTES,
+  OVERVIEW_ROUTE,
+  type NavRoute,
+  type ShellData,
+} from '../lib/shell';
 import { BrandMark } from './BrandMark';
 import { Icon, IconProvider } from './Icon';
 import { SiteFooter } from './SiteFooter';
@@ -224,6 +231,17 @@ function ShellChrome({ shell, onTokenCommand, children }: AppShellProps) {
   const isHighContrast = resolvedContrast === 'high';
   const toggleHighContrast = () => setContrastPreference(isHighContrast ? 'standard' : 'high');
   const nextScheme: ColorScheme = resolvedScheme === 'dark' ? 'light' : 'dark';
+  const schemeToggleLabel = `Color scheme: ${resolvedScheme}. Switch to ${nextScheme}`;
+  const drawerGroups = useMemo<
+    readonly { id: string; label: string; routes: readonly NavRoute[] }[]
+  >(() => {
+    const all = [OVERVIEW_ROUTE, ...NAV_ROUTES];
+    return NAV_GROUP_ORDER.map((group) => ({
+      id: group,
+      label: NAV_GROUP_LABELS[group],
+      routes: all.filter((route) => route.group === group),
+    }));
+  }, []);
 
   return (
     <>
@@ -264,27 +282,41 @@ function ShellChrome({ shell, onTokenCommand, children }: AppShellProps) {
                 <span className="visually-hidden">Search commands</span>
                 <kbd className={styles.kbd}>{shortcut}</kbd>
               </Button>
-              <ToggleGroup
-                label="Color scheme"
-                size="sm"
-                options={SCHEME_OPTIONS}
-                value={hydrated ? resolvedScheme : null}
-                onValueChange={onSchemeChange}
-              />
-              <Button
-                variant="secondary"
-                size="sm"
-                ariaPressed={hydrated ? isHighContrast : false}
-                onClick={toggleHighContrast}
+              <span className={styles.controlDivider} aria-hidden="true" />
+              <a
+                className={styles.iconLink}
+                href={shell.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="GitHub repository"
+                aria-label="GitHub repository (opens in a new tab)"
               >
-                <Icon name="contrast" />
-                High contrast
-              </Button>
+                <Icon name="github" />
+              </a>
+              <span title={`Switch to ${nextScheme} theme`}>
+                <IconButton
+                  variant="ghost"
+                  size="sm"
+                  label={schemeToggleLabel}
+                  icon={<Icon name={SCHEME_ICONS[resolvedScheme]} />}
+                  onClick={() => setThemePreference(nextScheme)}
+                />
+              </span>
+              <span title={hydrated && isHighContrast ? 'High contrast on' : 'High contrast'}>
+                <IconButton
+                  variant="ghost"
+                  size="sm"
+                  label="High contrast"
+                  ariaPressed={hydrated ? isHighContrast : false}
+                  icon={<Icon name="contrast" />}
+                  onClick={toggleHighContrast}
+                />
+              </span>
             </div>
             <div className={styles.mobileControls}>
               <IconButton
                 size="lg"
-                label={`Color scheme: ${resolvedScheme}. Switch to ${nextScheme}`}
+                label={schemeToggleLabel}
                 icon={<Icon name={SCHEME_ICONS[resolvedScheme]} />}
                 onClick={() => setThemePreference(nextScheme)}
               />
@@ -310,21 +342,40 @@ function ShellChrome({ shell, onTokenCommand, children }: AppShellProps) {
       <SiteFooter shell={shell} />
 
       <Drawer open={menuOpen} onOpenChange={setMenuOpen} title="Menu">
-        <nav aria-label="Primary">
-          <ul className={styles.drawerNav}>
-            {[OVERVIEW_ROUTE, ...NAV_ROUTES].map((route) => (
-              <li key={route.key}>
-                <a
-                  className={styles.drawerLink}
-                  href={route.href}
-                  aria-current={route.key === shell.route ? 'page' : undefined}
-                >
-                  <Icon name={route.icon} />
-                  {route.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <nav className={styles.drawerSections} aria-label="Primary">
+          {drawerGroups.map((group) => (
+            <div key={group.id} className={styles.drawerGroup}>
+              <p className={styles.drawerGroupLabel}>{group.label}</p>
+              <ul className={styles.drawerNav}>
+                {group.routes.map((route) => (
+                  <li key={route.key}>
+                    <a
+                      className={styles.drawerLink}
+                      href={route.href}
+                      aria-current={route.key === shell.route ? 'page' : undefined}
+                    >
+                      <Icon name={route.icon} />
+                      {route.label}
+                    </a>
+                  </li>
+                ))}
+                {group.id === 'reference' ? (
+                  <li>
+                    <a
+                      className={styles.drawerLink}
+                      href={shell.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Icon name="github" />
+                      GitHub
+                      <span className="visually-hidden"> (opens in a new tab)</span>
+                    </a>
+                  </li>
+                ) : null}
+              </ul>
+            </div>
+          ))}
         </nav>
         <div className={styles.drawerPrefs}>
           <div className={styles.pref}>
@@ -336,10 +387,10 @@ function ShellChrome({ shell, onTokenCommand, children }: AppShellProps) {
               onValueChange={onSchemeChange}
             />
           </div>
-          <div className={styles.pref}>
-            <p className={styles.prefLabel}>Contrast</p>
+          <div className={styles.prefFull}>
             <Switch
               label="High contrast"
+              layout="row"
               checked={hydrated ? isHighContrast : false}
               onCheckedChange={(checked) => setContrastPreference(checked ? 'high' : 'standard')}
             />

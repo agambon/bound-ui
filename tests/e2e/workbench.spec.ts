@@ -146,16 +146,17 @@ test.describe('token workbench', () => {
     await page.getByRole('tab', { name: /^All tokens/ }).click();
     const root = page.locator('html');
     const banner = page.getByRole('banner');
-    const schemes = banner.getByRole('group', { name: 'Color scheme' });
-    const light = schemes.getByRole('button', { name: 'Light' });
-    const dark = schemes.getByRole('button', { name: 'Dark' });
+    const schemeToggle = banner.getByRole('button', { name: /^Color scheme:/ });
     const highContrast = banner.getByRole('button', { name: 'High contrast' });
     const compact = page
       .getByRole('group', { name: 'Row density' })
       .getByRole('button', { name: 'Compact' });
 
-    await dark.click();
+    await expect(banner.getByRole('link', { name: /^GitHub repository/ })).toBeVisible();
+
+    await schemeToggle.click();
     await expect(root).toHaveAttribute('data-theme', 'dark');
+    await expect(schemeToggle).toHaveAccessibleName('Color scheme: dark. Switch to light');
     await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#12161b');
 
     await highContrast.click();
@@ -173,17 +174,17 @@ test.describe('token workbench', () => {
     await expect(root).toHaveAttribute('data-theme', 'dark');
     await expect(root).toHaveAttribute('data-contrast', 'high');
     await expect(root).toHaveAttribute('data-density', 'compact');
-    await expect(dark).toHaveAttribute('aria-pressed', 'true');
+    await expect(schemeToggle).toHaveAccessibleName('Color scheme: dark. Switch to light');
     await expect(highContrast).toHaveAttribute('aria-pressed', 'true');
     await expect(compact).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#090b0e');
     expect(await page.evaluate(() => localStorage.getItem('bound-theme'))).toBe('dark');
     expect(await page.evaluate(() => localStorage.getItem('bound-contrast'))).toBe('high');
 
-    await light.click();
+    await schemeToggle.click();
     await expect(root).toHaveAttribute('data-theme', 'light');
     await expect(root).toHaveAttribute('data-contrast', 'high');
-    await expect(light).toHaveAttribute('aria-pressed', 'true');
+    await expect(schemeToggle).toHaveAccessibleName('Color scheme: light. Switch to dark');
     await expect(highContrast).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#eef0f3');
 
@@ -312,18 +313,17 @@ test.describe('overview page', () => {
     await page.getByRole('button', { name: 'Test this button' }).click();
     await expect(page.getByText('Primary button clicked')).toBeVisible();
 
-    const schemes = banner.getByRole('group', { name: 'Color scheme' });
+    const schemeToggle = banner.getByRole('button', { name: /^Color scheme:/ });
     const highContrast = banner.getByRole('button', { name: 'High contrast' });
     const proof = page.getByTestId('primary-contrast');
 
-    await schemes.getByRole('button', { name: 'Light' }).click();
     await expect(proof).toContainText(pairRatio(LABEL, FILL, 'light'), { useInnerText: true });
     await expect(proof).toContainText('WCAG AAA', { useInnerText: true });
     await expect(proof).toContainText(`Contrast in ${THEME_META.light.label}`, {
       useInnerText: true,
     });
 
-    await schemes.getByRole('button', { name: 'Dark' }).click();
+    await schemeToggle.click();
     await expect(proof).toContainText(pairRatio(LABEL, FILL, 'dark'), { useInnerText: true });
     await expect(proof).toContainText('WCAG AAA', { useInnerText: true });
     await expect(proof).toContainText(`Contrast in ${THEME_META.dark.label}`, {
@@ -339,7 +339,7 @@ test.describe('overview page', () => {
       useInnerText: true,
     });
 
-    await schemes.getByRole('button', { name: 'Light' }).click();
+    await schemeToggle.click();
     await expect(proof).toContainText(pairRatio(LABEL, FILL, 'light-contrast'), {
       useInnerText: true,
     });
@@ -502,7 +502,7 @@ test.describe('component catalog and rail', () => {
 
     // Switching the site header updates the specimen to match until locally overridden again.
     const topBar = page.getByRole('banner');
-    await topBar.getByRole('button', { name: 'Dark', exact: true }).click();
+    await topBar.getByRole('button', { name: /^Color scheme: light\./ }).click();
     await topBar.getByRole('button', { name: 'High contrast', exact: true }).click();
     await expect(
       playground.locator('[data-theme="dark"][data-contrast="high"]:not([data-bound-portal-host])'),
@@ -1079,8 +1079,7 @@ test.describe('emulated user preferences', () => {
       'primary button': page.getByRole('button', { name: 'Download tokens (JSON)' }),
       'search input': page.getByRole('searchbox', { name: 'Search tokens' }),
       'pressed toggle button': page
-        .getByRole('banner')
-        .getByRole('group', { name: 'Color scheme' })
+        .getByRole('group', { name: 'Row density' })
         .getByRole('button', { pressed: true }),
     };
     for (const [name, control] of Object.entries(controls)) {

@@ -224,8 +224,8 @@ export function SiteFooter({ shell }: SiteFooterProps) {
           </p>
         </div>
 
-        <nav className={styles.navCol} aria-label="Workbench">
-          <p className={styles.colHeading}>Workbench</p>
+        <nav className={styles.navCol} aria-label="Explore">
+          <p className={styles.colHeading}>Explore</p>
           <ul className={styles.linkList}>
             {NAV_ROUTES.map((route) => (
               <li key={route.key}>

@@ -9,12 +9,12 @@ import {
   techArticleJsonLd,
 } from '../lib/site';
 
-const shell = buildShellData('evals');
+const shell = buildShellData('benchmarks');
 const title = 'Agent Evaluation Benchmark';
 const description =
   'Benchmark of 16 React screens (48 runs) comparing plain CSS, pre-loaded design tokens, and Bound UI with local MCP docs and automated checks.';
 const dateModified = gitModifiedDate([
-  'apps/web/src/pages/evals.astro',
+  'apps/web/src/pages/benchmarks.astro',
   'apps/web/src/components/EvalsPage.tsx',
   'apps/web/src/data/agent-eval-results.json',
 ]);
@@ -23,7 +23,7 @@ const dateModified = gitModifiedDate([
 <WorkbenchLayout
   title={title}
   description={description}
-  path="/evals/"
+  path="/benchmarks/"
   ogType="article"
   dateModified={dateModified}
   ogImage="/og-checker.png"
@@ -32,11 +32,11 @@ const dateModified = gitModifiedDate([
     techArticleJsonLd(
       `${SITE_CONFIG.displayName} ${title}`,
       description,
-      '/evals/',
+      '/benchmarks/',
       dateModified,
       '/og-checker.png',
     ),
-    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Evals', path: '/evals/' }]),
+    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Benchmarks', path: '/benchmarks/' }]),
   ]}
 >
   <EvalsRoute client:load shell={shell} />
