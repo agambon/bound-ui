@@ -14,18 +14,15 @@ import {
   ARM_META,
   ARM_ORDER,
   CATEGORY_OPTIONS,
-  COMPARE_OPTIONS,
   matchesCategory,
   PASS1_MISTAKES,
   RULE_LABELS,
   SYSTEM_RULES,
   type CategoryFilter,
-  type CompareArmKey,
 } from './evals-meta';
 import styles from './EvalsPage.module.css';
 
 export function EvalsPage({ repoUrl }: { repoUrl: string }) {
-  const [compareArm, setCompareArm] = useState<CompareArmKey>('unprimed');
   const [catFilter, setCatFilter] = useState<CategoryFilter>('all');
 
   const summary = evalData.summary;
@@ -43,19 +40,23 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
   const speedMultiple = (baseline.avgElapsedSec / governed.avgElapsedSec).toFixed(1);
 
   const ruleRows = useMemo(() => {
-    const compareMap = summary[compareArm].ruleBreakdown as Record<string, number>;
+    const plainMap = unprimed.ruleBreakdown as Record<string, number>;
+    const tokenMap = baseline.ruleBreakdown as Record<string, number>;
     const govMap = governed.ruleBreakdown as Record<string, number>;
-    const keys = Array.from(new Set([...Object.keys(compareMap), ...Object.keys(govMap)]));
+    const keys = Array.from(
+      new Set([...Object.keys(plainMap), ...Object.keys(tokenMap), ...Object.keys(govMap)]),
+    );
     return keys
       .map((ruleId) => ({
         ruleId,
         label: RULE_LABELS[ruleId] ?? ruleId,
         scope: SYSTEM_RULES.has(ruleId) ? 'Bound UI rule' : 'Any React app',
-        compareCount: compareMap[ruleId] ?? 0,
+        plainCount: plainMap[ruleId] ?? 0,
+        tokenCount: tokenMap[ruleId] ?? 0,
         govCount: govMap[ruleId] ?? 0,
       }))
-      .sort((a, b) => b.compareCount - a.compareCount);
-  }, [compareArm, summary, governed]);
+      .sort((a, b) => b.plainCount + b.tokenCount - (a.plainCount + a.tokenCount));
+  }, [unprimed, baseline, governed]);
 
   const filteredTasks = useMemo(
     () => evalData.tasks.filter((task) => matchesCategory(task.category, catFilter)),
@@ -96,10 +97,10 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
         <p className={styles.lead}>
           AI coding tools drift off a design system quickly. Left to write plain React and CSS, they
           hardcode hex colors, guess pixel spacing, leave phone buttons too small to tap, and write
-          hundreds of lines of custom styles. We gave Claude the same 16 real app screens under
-          three setups, from written docs alone to <code>@bound/ui</code>, local{' '}
-          <code>@bound/mcp</code> contracts, and automated checks, then tested every rendered screen
-          in Chrome.
+          hundreds of lines of custom styles. We asked Claude to build the same 16 real app screens
+          under three setups, from written docs alone to <code>@bound/ui</code> components, a local{' '}
+          <code>@bound/mcp</code> docs server (so the AI looks up exact props and tokens instead of
+          guessing), and automated checks, then tested every screen in Chrome.
         </p>
       </header>
 
@@ -155,11 +156,12 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
           <p className={styles.sectionLead}>
             Every setup ran the exact same 16 prompts and model settings. The first two setups ran
             in an empty folder with no Bound UI files in context, and received one TypeScript-only
-            fix pass so every baseline screen could render in Chrome.
+            fix pass so every baseline screen could compile and render in Chrome. We report general
+            CSS and UI bugs separately from Bound UI&apos;s full 15-rule check.
           </p>
         </div>
 
-        <Table caption="Comparison of all three setups across 16 app screens (48 generated screens total)">
+        <Table caption="Final shipped results across all three setups and 16 app screens (48 generated screens total)">
           <thead>
             <tr>
               <th scope="col">Setup</th>
@@ -179,7 +181,10 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
                 Small phone taps
               </th>
               <th scope="col" className={styles.num}>
-                Avg lines (CSS)
+                Avg lines
+              </th>
+              <th scope="col" className={styles.num}>
+                CSS lines
               </th>
               <th scope="col" className={styles.num}>
                 Avg time
@@ -202,9 +207,8 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
                   <td className={styles.num}>{s.totalLintDiagnostics.toLocaleString()}</td>
                   <td className={styles.num}>{s.totalAxeViolatingNodes}</td>
                   <td className={styles.num}>{s.totalSmallTouchTargets}</td>
-                  <td className={styles.num}>
-                    {s.avgTotalLines} ({s.avgCssLines})
-                  </td>
+                  <td className={styles.num}>{s.avgTotalLines}</td>
+                  <td className={styles.num}>{s.avgCssLines}</td>
                   <td className={styles.num}>{s.avgElapsedSec}s</td>
                 </tr>
               );
@@ -217,42 +221,38 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
             Setup 2 intentionally gave Claude Bound UI&apos;s own verified <code>tokens.css</code>{' '}
             (316 contrast-checked pairs across Light, Dark, and High Contrast) plus a 60-line style
             guide so it never had to guess colors. That eliminated raw hex values and color-contrast
-            errors, yet written rules alone still left {baseline.rawHtmlControlHits} raw HTML
-            controls, 4 invented token names, {baseline.universalLintDiagnostics} spacing and motion
-            bugs, {baseline.totalSmallTouchTargets} mobile touch targets under 44px, and{' '}
-            {baseline.totalCompileRepairs} first-try TypeScript failures while taking{' '}
+            errors, yet written instructions alone still left {baseline.rawHtmlControlHits} raw HTML
+            controls, 4 invented CSS variable names, {baseline.universalLintDiagnostics} spacing and
+            motion bugs, {baseline.totalSmallTouchTargets} phone buttons under 44px, and{' '}
+            {baseline.totalCompileRepairs} screens needing a TypeScript compile fix while taking{' '}
             {speedMultiple}x longer and writing 3.6x more code.
           </p>
         </Alert>
       </section>
 
       <section className={styles.section} aria-labelledby="rules-heading">
-        <div className={styles.sectionHead}>
-          <div className={styles.sectionIntro}>
-            <h2 id="rules-heading" className={styles.sectionTitle}>
-              What actually broke (by rule)
-            </h2>
-            <p className={styles.sectionLead}>
-              Static checks split into 12 general CSS and UI bugs (problems in any React codebase)
-              and 3 Bound UI contract rules (raw HTML controls, invented token names, or overriding
-              locked tokens).
-            </p>
-          </div>
-          <ToggleGroup
-            label="Baseline comparison setup"
-            options={COMPARE_OPTIONS}
-            value={compareArm}
-            onValueChange={(next) => setCompareArm(next as CompareArmKey)}
-          />
+        <div className={styles.sectionIntro}>
+          <h2 id="rules-heading" className={styles.sectionTitle}>
+            What actually broke, rule by rule
+          </h2>
+          <p className={styles.sectionLead}>
+            All 15 automated checks split into 12 general CSS and UI bugs (issues in any React app)
+            and 3 Bound UI rules (raw HTML controls, invented token names, or editing locked
+            tokens). Notice how pre-loaded tokens fixed raw colors, while raw HTML controls stayed
+            high until locked components took over.
+          </p>
         </div>
 
-        <Table caption="Per-rule static violation counts comparing baseline setups against Bound UI">
+        <Table caption="Per-rule static violation counts across all three setups">
           <thead>
             <tr>
               <th scope="col">What broke</th>
               <th scope="col">Applies to</th>
               <th scope="col" className={styles.num}>
-                {compareArm === 'unprimed' ? 'Plain React + CSS' : 'Tokens + guide'}
+                Plain React + CSS
+              </th>
+              <th scope="col" className={styles.num}>
+                Tokens + guide
               </th>
               <th scope="col" className={styles.num}>
                 Bound UI
@@ -271,7 +271,8 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
                     {row.scope}
                   </Badge>
                 </td>
-                <td className={styles.num}>{row.compareCount.toLocaleString()}</td>
+                <td className={styles.num}>{row.plainCount.toLocaleString()}</td>
+                <td className={styles.num}>{row.tokenCount.toLocaleString()}</td>
                 <td className={styles.num}>
                   <Badge tone={row.govCount === 0 ? 'success' : 'warning'}>{row.govCount}</Badge>
                 </td>
@@ -281,6 +282,23 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
         </Table>
       </section>
 
+      <section className={styles.section} aria-labelledby="mistakes-heading">
+        <div className={styles.sectionIntro}>
+          <h2 id="mistakes-heading" className={styles.sectionTitle}>
+            What the auto-check caught on the first try
+          </h2>
+          <p className={styles.sectionLead}>
+            Eleven of 16 Bound UI screens compiled and passed all 15 lint rules on the first try
+            (only {pass1.taskCount - pass1.compiledCleanCount} of 16 hit a TypeScript error,
+            compared to {baseline.totalCompileRepairs} of 16 in each baseline setup). Expand any of
+            the five screens below to see the exact slip the automated check caught and fixed in one
+            pass.
+          </p>
+        </div>
+
+        <Accordion items={pass1RepairItems} headingLevel={3} />
+      </section>
+
       <section className={styles.section} aria-labelledby="tasks-heading">
         <div className={styles.sectionHead}>
           <div className={styles.sectionIntro}>
@@ -288,10 +306,9 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
               All 16 screens tested
             </h2>
             <p className={styles.sectionLead}>
-              Every screen built across all three setups, from data tables and settings forms to
-              destructive dialogs, command palettes, and mobile drawers. Claude queried{' '}
-              <code>@bound/mcp</code> {governed.totalMcpCalls} times across the 16 screens instead
-              of guessing prop names.
+              Filter the full benchmark ledger by screen type. Across the 16 Bound UI screens,
+              Claude queried the local <code>@bound/mcp</code> docs server {governed.totalMcpCalls}{' '}
+              times to check exact component props and token names before writing code.
             </p>
           </div>
           <ToggleGroup
@@ -302,21 +319,21 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
           />
         </div>
 
-        <Table caption="Code size, lint errors, MCP lookups, and final status for each tested screen">
+        <Table caption="Code size, lint errors, local doc lookups, and final status for each tested screen">
           <thead>
             <tr>
               <th scope="col">Screen</th>
               <th scope="col" className={styles.num}>
-                Code size (Plain → Bound)
+                Lines (Plain / Tokens / Bound)
               </th>
               <th scope="col" className={styles.num}>
-                Rule errors (Plain → Tokens → Bound)
+                Rule errors (Plain / Tokens / Bound)
               </th>
               <th scope="col" className={styles.num}>
-                MCP calls
+                Doc lookups
               </th>
               <th scope="col" className={styles.num}>
-                Result
+                Bound UI result
               </th>
             </tr>
           </thead>
@@ -326,6 +343,7 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
               const b = task.arms.baseline;
               const g = task.arms['bound-governed'];
               const plainLines = u.tsxLines + u.cssLines;
+              const tokenLines = b.tsxLines + b.cssLines;
               const boundLines = g.tsxLines + g.cssLines;
               return (
                 <tr key={task.id}>
@@ -334,10 +352,11 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
                     <span className={styles.taskCat}>{task.category}</span>
                   </td>
                   <td className={styles.num}>
-                    {plainLines.toLocaleString()} → {boundLines.toLocaleString()} lines
+                    {plainLines.toLocaleString()} / {tokenLines.toLocaleString()} /{' '}
+                    {boundLines.toLocaleString()}
                   </td>
                   <td className={styles.num}>
-                    {u.totalLint} → {b.totalLint} → {g.totalLint}
+                    {u.totalLint} / {b.totalLint} / {g.totalLint}
                   </td>
                   <td className={styles.num}>{g.mcpCallsTotal}</td>
                   <td className={styles.num}>
@@ -352,46 +371,43 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
         </Table>
       </section>
 
-      <section className={styles.section} aria-labelledby="honesty-heading">
+      <section className={styles.section} aria-labelledby="limits-heading">
         <div className={styles.sectionIntro}>
-          <h2 id="honesty-heading" className={styles.sectionTitle}>
-            The 5 first-try mistakes (and how they fixed)
+          <h2 id="limits-heading" className={styles.sectionTitle}>
+            Boundaries and how to rerun
           </h2>
           <p className={styles.sectionLead}>
-            Eleven of 16 Bound UI screens compiled and passed all 15 lint rules on the first try
-            (only {pass1.taskCount - pass1.compiledCleanCount} hit a TypeScript error, compared to{' '}
-            {baseline.totalCompileRepairs} of 16 in each baseline setup). The other five hit small
-            TypeScript or CSS slips that the automated check caught and fixed in one pass (none
-            needed a second).
+            Locked components cover everyday product UI, not every bespoke canvas, and every file
+            behind these numbers is open for inspection in the repository.
           </p>
         </div>
-
-        <Accordion items={pass1RepairItems} headingLevel={3} />
 
         <div className={styles.twoCol}>
           <Card title="Where locked components stop" headingLevel={3} padding="md">
             <div className={styles.cardStack}>
               <p className={styles.prosePara}>
-                Locked components cover standard app UI, not every screen. When you need a custom
-                map, canvas, or timeline:
+                When your app needs a custom map, canvas, or timeline:
               </p>
               <ul className={styles.proseList}>
                 <li>
-                  Put layout grids and bespoke containers in <code>@layer bound.app</code> using{' '}
-                  <code>--bound-*</code> tokens without touching component internals.
+                  Build custom layouts and one-off widgets in your app stylesheet (
+                  <code>@layer bound.app</code>) using <code>--bound-*</code> tokens without
+                  touching component internals.
                 </li>
                 <li>
-                  When a real exception is needed, add an inline <code>-- reason</code> comment;
-                  blanket disables fail CI under <code>bound/require-suppression-reason</code>.
+                  When a real exception is needed, add a short reason comment (for example,{' '}
+                  <code>-- chart canvas color</code>); unexplained lint disables fail CI.
                 </li>
                 <li>
-                  Opt out of individual HTML tags in <code>bound-guard.config.json</code>, or adopt
-                  incrementally with a saved baseline snapshot.
+                  Opt out of individual HTML tags in <code>bound-guard.config.json</code>, or roll
+                  out gradually on an existing app by snapshotting legacy violations so only new
+                  drift fails CI.
                 </li>
               </ul>
               <div className={styles.linkRow}>
-                <Link href="/docs/#governance-boundaries">Read governance boundaries</Link>
-                <Link href="/demo/">Open Demo workspace</Link>
+                <Link href="/checker/">Try the browser Code Checker</Link>
+                <Link href="/docs/#mcp">Set up local MCP</Link>
+                <Link href="/docs/#governance-boundaries">Governance boundaries</Link>
               </div>
             </div>
           </Card>
@@ -401,9 +417,9 @@ export function EvalsPage({ repoUrl }: { repoUrl: string }) {
               <p className={styles.prosePara}>
                 Every prompt, written guideline, raw generated file, and the Playwright +{' '}
                 <code>@axe-core/playwright</code> scorer live in the repo (including pre-repair
-                first-try snapshots for the 5 fixed screens). Mobile tap sizes run in a 390px touch
-                context, measuring each control&apos;s real clickable label box and ignoring
-                visually hidden sr-only inputs across every setup.
+                first-try snapshots for the 5 fixed screens). Phone tap sizes run in a 390px mobile
+                touch browser, measuring each control&apos;s real clickable label box and ignoring
+                visually hidden screen-reader-only inputs across every setup.
               </p>
               <pre className={styles.codeBlock}>
                 <code>{`npm run build:packages\nnode benchmarks/agent-evals/run-eval.mjs --model sonnet --effort low\nnode benchmarks/agent-evals/score-eval.mjs`}</code>

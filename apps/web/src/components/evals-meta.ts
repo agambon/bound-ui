@@ -1,5 +1,4 @@
 export type ArmKey = 'unprimed' | 'baseline' | 'bound-governed';
-export type CompareArmKey = 'unprimed' | 'baseline';
 export type CategoryFilter = 'all' | 'forms' | 'data' | 'overlays';
 
 export const ARM_ORDER: readonly ArmKey[] = ['unprimed', 'baseline', 'bound-governed'];
@@ -11,18 +10,14 @@ export const ARM_META: Readonly<Record<ArmKey, { label: string; detail: string }
   },
   baseline: {
     label: '2. CSS tokens + style guide',
-    detail: 'Bound UI tokens.css pre-loaded plus a 60-line guide',
+    detail: 'Bound UI tokens.css pre-loaded plus a 60-line written guide',
   },
   'bound-governed': {
-    label: '3. Bound UI + MCP + auto-check',
-    detail: 'Locked @bound/ui components, live @bound/mcp docs, and up to 1 automatic TS/lint fix',
+    label: '3. Bound UI + local docs + auto-check',
+    detail:
+      'Locked @bound/ui components, local @bound/mcp docs server, and up to 1 automatic TypeScript/lint fix',
   },
 };
-
-export const COMPARE_OPTIONS = [
-  { value: 'unprimed', label: 'vs. Plain React + CSS' },
-  { value: 'baseline', label: 'vs. CSS tokens + style guide' },
-] as const;
 
 export const CATEGORY_OPTIONS = [
   { value: 'all', label: 'All 16 screens' },
@@ -84,28 +79,28 @@ export const RULE_LABELS: Readonly<Record<string, string>> = {
 
 export const PASS1_MISTAKES: Readonly<Record<string, { headline: string; detail: string }>> = {
   'ops-alert-table': {
-    headline: 'missed destructuring on useToast() (3 TS errors)',
+    headline: 'forgot to destructure useToast() (3 TypeScript errors)',
     detail:
-      'Wrote const toast = useToast() instead of const { toast } = useToast(), causing 3 TypeScript call-site errors. The automated check returned the compiler output and Claude fixed the destructuring on the first pass.',
+      'Wrote const toast = useToast() instead of const { toast } = useToast(), causing 3 TypeScript errors where toast() was called. The automated check returned the compiler error and Claude fixed it in 1 pass.',
   },
   'kpi-telemetry-strip': {
-    headline: 'missed destructuring on useToast() (1 TS error)',
+    headline: 'forgot to destructure useToast() (1 TypeScript error)',
     detail:
       'Same const toast = useToast() slip as the alert queue. Fixed in 1 automated pass after reading the TypeScript error.',
   },
   'audit-log-viewer': {
-    headline: 'omitted its CSS module import (13 TS errors, failed render)',
+    headline: 'omitted its CSS module import (failed to render)',
     detail:
-      'Referenced styles.* classes without importing ./Component.module.css at the top of the file, which caused 13 TypeScript errors and a runtime ReferenceError. Adding the missing import fixed every error in 1 pass.',
+      'Used styles.* classes without importing ./Component.module.css at the top of the file, causing 13 TypeScript errors and a blank render. Adding the missing import fixed every error in 1 pass.',
   },
   'loading-empty-error-states': {
-    headline: 'guessed width="third" on Skeleton (1 TS error)',
+    headline: 'passed an invalid width prop on Skeleton (1 TypeScript error)',
     detail:
-      'Passed width="third" to <Skeleton />, which only accepts quarter, half, three-quarters, or full. TypeScript caught the invalid union value and the repair pass swapped it to width="quarter".',
+      'Wrote <Skeleton width="third" />, which TypeScript rejected because Skeleton only accepts quarter, half, three-quarters, or full. The automated fix swapped it to width="quarter".',
   },
   'feature-flag-rollout': {
     headline: 'wrote raw font-weight: 600 in CSS (1 lint error)',
     detail:
-      'Compiled cleanly with 0 TypeScript errors, but wrote font-weight: 600 directly in the CSS module instead of var(--bound-weight-semibold). @bound/lint flagged the line and the repair pass replaced it with the token.',
+      'Compiled cleanly with zero TypeScript errors, but wrote font-weight: 600 directly in the CSS module instead of var(--bound-weight-semibold). @bound/lint caught the line and the repair pass replaced it with the token.',
   },
 };
