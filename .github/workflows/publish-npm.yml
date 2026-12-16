@@ -17,6 +17,8 @@ jobs:
     name: Build, verify, and pack @boundui/* tarballs
     if: github.repository == 'agambon/bound-ui'
     runs-on: ubuntu-latest
+    outputs:
+      node_version: ${{ steps.pack.outputs.node_version }}
     permissions:
       contents: read
     steps:
@@ -38,6 +40,7 @@ jobs:
       - run: node scripts/tarball-consumer-smoke.mjs
 
       - name: Verify package versions match release tag and pack tarballs
+        id: pack
         env:
           EVENT_NAME: ${{ github.event_name }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
@@ -47,6 +50,8 @@ jobs:
             const fs = require("node:fs");
             const path = require("node:path");
             const { execSync } = require("node:child_process");
+            const nodeVersion = fs.readFileSync(".nvmrc", "utf8").trim();
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `node_version=${nodeVersion}\n`);
             const pkgs = ["tokens", "contracts", "ui", "lint", "mcp", "cli"];
             const versions = new Set();
             const manifest = [];
@@ -95,8 +100,8 @@ jobs:
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.0.0
         with:
-          node-version-file: '.nvmrc'
-          registry-url: 'https://registry.npmjs.org'
+          node-version: ${{ needs.verify.outputs.node_version }}
+          package-manager-cache: false
 
       - name: Upgrade npm CLI for OIDC trusted publishing (>= 11.5.1)
         run: |
