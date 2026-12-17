@@ -1,12 +1,43 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { ComponentId } from '@boundui/contracts/literals';
-import { Avatar, Badge, Button, Card, EmptyState, Separator, Table } from '@boundui/ui';
+import {
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  EmptyState,
+  Separator,
+  Table,
+  TagGroup,
+  type TagItem,
+} from '@boundui/ui';
 import styles from '../CatalogPreviews.module.css';
 
 const TABLE_ROWS = [
   { token: '--bound-text-primary', value: 'oklch(0.2 0.012 250)', contrast: '18.09:1' },
   { token: '--bound-action-primary-bg', value: 'oklch(0.442 0.078 224)', contrast: '7.52:1' },
 ] as const;
+
+const TAG_PREVIEW_ITEMS: readonly TagItem[] = [
+  { value: 'status', label: 'Status: Overdue', tone: 'danger' },
+  { value: 'vendor', label: 'Vendor: Acme', tone: 'info' },
+];
+
+function TagGroupPreview() {
+  const [items, setItems] = useState<readonly TagItem[]>(TAG_PREVIEW_ITEMS);
+  return (
+    <div className={styles.fill}>
+      <TagGroup
+        label="Active filters"
+        labelHidden
+        items={items}
+        onRemove={(value) => setItems((prev) => prev.filter((item) => item.value !== value))}
+        onClearAll={() => setItems([])}
+        emptyText="No active filters"
+      />
+    </div>
+  );
+}
 
 export const SURFACE_PREVIEWS = {
   badge: () => (
@@ -18,6 +49,8 @@ export const SURFACE_PREVIEWS = {
       <Badge tone="danger">Removed</Badge>
     </div>
   ),
+
+  'tag-group': () => <TagGroupPreview />,
 
   'empty-state': () => (
     <div className={styles.fill}>

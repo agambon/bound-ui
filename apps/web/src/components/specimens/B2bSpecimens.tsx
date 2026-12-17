@@ -6,9 +6,16 @@ import {
   FileUpload,
   MultiSelect,
   Switch,
+  TagGroup,
   type FileUploadItem,
+  type TagItem,
 } from '@boundui/ui';
-import { DatePicker } from '@boundui/ui/date-picker';
+import {
+  DatePicker,
+  DateRangePicker,
+  type DateRange,
+  type DateRangePreset,
+} from '@boundui/ui/date-picker';
 import '@boundui/ui/date-picker/styles.css';
 import { Icon } from '../Icon';
 import { Controls, Readout, Stage } from './Stage';
@@ -156,6 +163,85 @@ export function DatePickerSpecimen() {
             />
           </Field>
           <Readout>{`ISO value: ${date ?? 'none'}`}</Readout>
+        </div>
+      </Stage>
+    </>
+  );
+}
+
+const INITIAL_FILTER_TAGS: readonly TagItem[] = [
+  { value: 'status:overdue', label: 'Status: Overdue', tone: 'danger' },
+  { value: 'vendor:acme', label: 'Vendor: Acme', tone: 'info' },
+  { value: 'tier:enterprise', label: 'Tier: Enterprise', tone: 'success' },
+  { value: 'region:eu', label: 'Region: EU', tone: 'neutral' },
+];
+
+export function TagGroupSpecimen() {
+  const [disabled, setDisabled] = useState(false);
+  const [items, setItems] = useState<readonly TagItem[]>(INITIAL_FILTER_TAGS);
+
+  return (
+    <>
+      <Controls>
+        <Switch label="Disabled" checked={disabled} onCheckedChange={setDisabled} />
+        <Button
+          variant="secondary"
+          size="sm"
+          disabled={items.length === INITIAL_FILTER_TAGS.length}
+          onClick={() => setItems(INITIAL_FILTER_TAGS)}
+        >
+          Restore filters
+        </Button>
+      </Controls>
+      <Stage label="TagGroup specimen">
+        <div className={styles.formColumn}>
+          <TagGroup
+            label="Active filters"
+            items={items}
+            disabled={disabled}
+            onRemove={(value) => setItems((prev) => prev.filter((item) => item.value !== value))}
+            onClearAll={() => setItems([])}
+            emptyText="No active filters"
+          />
+          <Readout>{`Active filters: ${items.length}`}</Readout>
+        </div>
+      </Stage>
+    </>
+  );
+}
+
+const RANGE_PRESETS: readonly DateRangePreset[] = [
+  { label: 'Jun 8 to 14', value: { start: '2026-06-08', end: '2026-06-14' } },
+  { label: 'Jun 1 to 30', value: { start: '2026-06-01', end: '2026-06-30' } },
+  { label: 'Q2 2026', value: { start: '2026-04-01', end: '2026-06-30' } },
+];
+
+export function DateRangePickerSpecimen() {
+  const [disabled, setDisabled] = useState(false);
+  const [range, setRange] = useState<DateRange | null>({
+    start: '2026-06-10',
+    end: '2026-06-18',
+  });
+
+  return (
+    <>
+      <Controls>
+        <Switch label="Disabled" checked={disabled} onCheckedChange={setDisabled} />
+      </Controls>
+      <Stage label="DateRangePicker specimen">
+        <div className={styles.formColumn}>
+          <Field description="Select a reporting window or choose a preset.">
+            <DateRangePicker
+              label="Reporting window"
+              value={range}
+              onValueChange={setRange}
+              min="2026-01-01"
+              max="2027-12-31"
+              presets={RANGE_PRESETS}
+              disabled={disabled}
+            />
+          </Field>
+          <Readout>{`ISO range: ${range ? `${range.start} to ${range.end}` : 'none'}`}</Readout>
         </div>
       </Stage>
     </>

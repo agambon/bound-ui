@@ -56,9 +56,11 @@ import {
 } from './specimens/NavigationSpecimens';
 import {
   DatePickerSpecimen,
+  DateRangePickerSpecimen,
   EmptyStateSpecimen,
   FileUploadSpecimen,
   MultiSelectSpecimen,
+  TagGroupSpecimen,
 } from './specimens/B2bSpecimens';
 import {
   CheckboxGroupSpecimen,
@@ -85,6 +87,7 @@ const SPECIMENS: Readonly<Record<ComponentId, ComponentType>> = {
   link: LinkSpecimen,
   'link-button': LinkButtonSpecimen,
   badge: BadgeSpecimen,
+  'tag-group': TagGroupSpecimen,
   alert: AlertSpecimen,
   'empty-state': EmptyStateSpecimen,
   field: FieldSpecimen,
@@ -101,6 +104,7 @@ const SPECIMENS: Readonly<Record<ComponentId, ComponentType>> = {
   'multi-select': MultiSelectSpecimen,
   'file-upload': FileUploadSpecimen,
   'date-picker': DatePickerSpecimen,
+  'date-range-picker': DateRangePickerSpecimen,
   slider: SliderSpecimen,
   'toggle-group': ToggleGroupSpecimen,
   dialog: DialogSpecimen,

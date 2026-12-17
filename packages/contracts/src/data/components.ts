@@ -14,6 +14,7 @@ import { collapsibleContract } from './components/collapsible.js';
 import { comboboxContract } from './components/combobox.js';
 import { commandPaletteContract } from './components/command-palette.js';
 import { datePickerContract } from './components/date-picker.js';
+import { dateRangePickerContract } from './components/date-range-picker.js';
 import { dialogContract } from './components/dialog.js';
 import { drawerContract } from './components/drawer.js';
 import { emptyStateContract } from './components/empty-state.js';
@@ -39,6 +40,7 @@ import { spinnerContract } from './components/spinner.js';
 import { switchContract } from './components/switch.js';
 import { tableContract } from './components/table.js';
 import { tabsContract } from './components/tabs.js';
+import { tagGroupContract } from './components/tag-group.js';
 import { textareaContract } from './components/textarea.js';
 import { toastContract } from './components/toast.js';
 import { toggleGroupContract } from './components/toggle-group.js';
@@ -48,6 +50,7 @@ const CONTRACTS_BY_ID: Readonly<Record<ComponentId, ComponentContract>> = {
   button: buttonContract,
   'icon-button': iconButtonContract,
   badge: badgeContract,
+  'tag-group': tagGroupContract,
   alert: alertContract,
   'empty-state': emptyStateContract,
   field: fieldContract,
@@ -60,6 +63,7 @@ const CONTRACTS_BY_ID: Readonly<Record<ComponentId, ComponentContract>> = {
   'multi-select': multiSelectContract,
   'file-upload': fileUploadContract,
   'date-picker': datePickerContract,
+  'date-range-picker': dateRangePickerContract,
   'toggle-group': toggleGroupContract,
   dialog: dialogContract,
   'alert-dialog': alertDialogContract,

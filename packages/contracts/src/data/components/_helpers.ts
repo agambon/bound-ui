@@ -34,6 +34,7 @@ export const FIELD_COMPATIBLE_CONTROLS = [
   'MultiSelect',
   'FileUpload',
   'DatePicker',
+  'DateRangePicker',
   'NumberField',
   'RadioGroup',
   'CheckboxGroup',
@@ -47,6 +48,7 @@ export const FIELD_REQUIRED_CONTROLS = [
   'MultiSelect',
   'FileUpload',
   'DatePicker',
+  'DateRangePicker',
   'NumberField',
   'RadioGroup',
 ] as const;

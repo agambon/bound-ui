@@ -12,17 +12,18 @@ const uiSrcDir = path.join(ROOT, 'packages', 'ui', 'src');
 const uiComponentsDir = path.join(uiSrcDir, 'components');
 const uiStylesDir = path.join(uiSrcDir, 'styles');
 const uiIndexFile = path.join(uiSrcDir, 'index.ts');
+const uiDatePickerFile = path.join(uiSrcDir, 'date-picker.ts');
 const themeProviderFile = path.join(uiSrcDir, 'theme', 'ThemeProvider.tsx');
 const outFile = path.join(ROOT, 'packages', 'tokens', 'dist', 'token-usage.json');
 
-for (const required of [uiSrcDir, uiComponentsDir, uiIndexFile]) {
+for (const required of [uiSrcDir, uiComponentsDir, uiIndexFile, uiDatePickerFile]) {
   if (!fs.existsSync(required)) {
     console.error(`scan-token-usage.mjs failed: ${path.relative(ROOT, required)} is missing.`);
     process.exit(1);
   }
 }
 
-const tokenRefRe = /var\((--bound-[a-z0-9-]+)\)/g;
+const tokenRefRe = /var\(\s*(--bound-[a-z0-9-]+)\s*[,)]/g;
 const cssTokenCache = new Map();
 const astCache = new Map();
 
@@ -52,7 +53,12 @@ function resolveLocalModule(fromFile, specifier) {
     path.join(base, 'index.ts'),
   ];
   for (const candidate of candidates) {
-    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return candidate;
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+      // Verify exact path casing on case-insensitive filesystems so Linux CI stays in parity.
+      if (fs.realpathSync.native(candidate) === path.resolve(candidate)) {
+        return candidate;
+      }
+    }
   }
   return null;
 }
@@ -212,7 +218,10 @@ function recordCssTokens(consumerName, cssFiles) {
   }
 }
 
-const exportToFile = buildBarrelExportMap(uiIndexFile);
+const exportToFile = new Map([
+  ...buildBarrelExportMap(uiIndexFile),
+  ...buildBarrelExportMap(uiDatePickerFile),
+]);
 
 for (const id of COMPONENT_IDS) {
   const displayName = kebabToPascal(id);

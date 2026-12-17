@@ -55,9 +55,9 @@ const PROSE_SPACED_HYPHEN = /(?<=[\p{L}.,;:!?)]) - (?=[\p{L}])/u;
 const stripCode = (text: string) => text.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`]+`/g, ' ');
 
 describe('contracts manifest', () => {
-  it('lists all 43 component ids in order and passes ContractsManifestSchema', () => {
+  it('lists all 45 component ids in order and passes ContractsManifestSchema', () => {
     expect(contracts.components.map((c) => c.id)).toEqual([...COMPONENT_IDS]);
-    expect(COMPONENT_IDS).toHaveLength(43);
+    expect(COMPONENT_IDS).toHaveLength(45);
     const uiPkg = JSON.parse(readFile(path.join(REPO_DIR, 'packages', 'ui', 'package.json'))) as {
       dependencies: Record<string, string>;
     };
@@ -122,6 +122,7 @@ describe('contracts manifest', () => {
     const labelRequiredIds = contracts.components.filter((c) => c.requiresLabel).map((c) => c.id);
     expect(labelRequiredIds).toEqual([
       'icon-button',
+      'tag-group',
       'input',
       'textarea',
       'checkbox',
@@ -131,6 +132,7 @@ describe('contracts manifest', () => {
       'multi-select',
       'file-upload',
       'date-picker',
+      'date-range-picker',
       'toggle-group',
       'radio-group',
       'checkbox-group',
@@ -229,6 +231,7 @@ describe('contract props match the public @boundui/ui interfaces', () => {
     button: ['ButtonProps'],
     'icon-button': ['IconButtonProps'],
     badge: ['BadgeProps'],
+    'tag-group': ['TagGroupProps'],
     alert: ['AlertProps'],
     'empty-state': ['EmptyStateProps'],
     field: ['FieldProps'],
@@ -241,6 +244,7 @@ describe('contract props match the public @boundui/ui interfaces', () => {
     'multi-select': ['MultiSelectProps'],
     'file-upload': ['FileUploadProps'],
     'date-picker': ['DatePickerProps'],
+    'date-range-picker': ['DateRangePickerProps'],
     'toggle-group': ['ToggleGroupProps'],
     dialog: ['DialogProps'],
     'alert-dialog': ['AlertDialogProps'],

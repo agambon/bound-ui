@@ -14,7 +14,7 @@ export const badgeContract: ComponentContract = {
   whenToUse:
     'Use beside a heading, table cell, or list item to mark status such as Beta or Failed.',
   whenNotToUse:
-    'Do not use as a button or filter chip, because badges cannot receive focus. Keep it to a word or two, not a sentence.',
+    'Do not use as a button or removable filter chip, because badges cannot receive focus; use TagGroup for removable chips. Keep it to a word or two, not a sentence.',
   compileTimeGuards: [
     `tone accepts only ${union(TONES)}, each mapped to the status color tokens.`,
     'children is required.',

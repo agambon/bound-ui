@@ -50,6 +50,7 @@ export { LinkButton, type LinkButtonProps } from './components/link-button/LinkB
 
 // Feedback and status
 export { Badge, type BadgeProps } from './components/badge/Badge';
+export { TagGroup, type TagGroupProps, type TagItem } from './components/tag-group/TagGroup';
 export { Alert, type AlertProps } from './components/alert/Alert';
 export { Progress, type ProgressProps } from './components/progress/Progress';
 export { Spinner, type SpinnerProps } from './components/spinner/Spinner';

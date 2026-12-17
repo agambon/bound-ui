@@ -13,7 +13,7 @@ const SRC = path.resolve(import.meta.dirname, '../src');
 const DIST = path.resolve(import.meta.dirname, '../dist');
 const TOKENS_CSS = path.resolve(import.meta.dirname, '../../tokens/dist/tokens.css');
 const COMBINED_BUDGET_BYTES = 30_720;
-const DATE_PICKER_COMBINED_BUDGET_BYTES = 5_120;
+const DATE_PICKER_COMBINED_BUDGET_BYTES = 7_168;
 
 // Explicit gzip (level 9) ceilings for fixed top-level artifacts and preserved module categories.
 // Every emitted .js and .css file under packages/ui/dist/ must match either a fixed artifact or a
@@ -251,6 +251,9 @@ describe('@boundui/ui build output', () => {
     const dpCss = readDist('date-picker.css');
     expect(
       dpBundle.moduleIds.some((id) => id.includes('/components/date-picker/DatePicker.js')),
+    ).toBe(true);
+    expect(
+      dpBundle.moduleIds.some((id) => id.includes('/components/date-picker/DateRangePicker.js')),
     ).toBe(true);
     expect(dpBundle.code).toContain('Previous month');
     expect(dpCss).toContain('data-outside');

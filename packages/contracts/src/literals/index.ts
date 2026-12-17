@@ -256,11 +256,12 @@ export const COMPONENT_GROUP_META: Readonly<Record<ComponentGroupId, ComponentGr
   'data-display': { label: 'Data Display & Surfaces', shortLabel: 'Data' },
 };
 
-// The 43 governed components exported by @boundui/ui (42 core + 1 optional subpath).
+// The 45 governed components exported by @boundui/ui (43 core + 2 optional subpath).
 export const COMPONENT_IDS = [
   'button',
   'icon-button',
   'badge',
+  'tag-group',
   'alert',
   'empty-state',
   'field',
@@ -273,6 +274,7 @@ export const COMPONENT_IDS = [
   'multi-select',
   'file-upload',
   'date-picker',
+  'date-range-picker',
   'toggle-group',
   'dialog',
   'alert-dialog',

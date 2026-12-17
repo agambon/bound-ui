@@ -43,7 +43,7 @@ const ACCORDION_ITEMS = [
   {
     value: 'closed-props',
     title: 'Why do components reject className and style props?',
-    summary: '43 components',
+    summary: '45 components',
     badge: { label: 'Enforced', tone: 'success' as const },
     content: (
       <p>

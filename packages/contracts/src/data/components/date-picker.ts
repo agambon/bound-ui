@@ -12,9 +12,9 @@ export const datePickerContract: ComponentContract = {
   summary:
     'A single-date calendar popover with ISO YYYY-MM-DD values, RTL keyboard navigation, and 44px touch cells. Imported separately from @boundui/ui/date-picker.',
   whenToUse:
-    'Use for scheduling dates, billing cutoffs, and deadlines where visual calendar navigation helps pick the right day of week.',
+    'Use for scheduling dates, billing cutoffs, and deadlines where visual calendar navigation helps pick the right day of week. The footer includes Today (selects today and closes) and Clear.',
   whenNotToUse:
-    'Do not use for distant birth dates where typing a year is faster; use Input type="date" or structured inputs. Do not import into core bundles if a page does not render a calendar.',
+    'Do not use for start-to-end date windows (use DateRangePicker) or distant birth dates where typing a year is faster (use Input type="date" or structured inputs). Do not import into core bundles if a page does not render a calendar.',
   compileTimeGuards: [
     'Imported from @boundui/ui/date-picker (plus @boundui/ui/date-picker/styles.css) to isolate calendar JS and CSS from core @boundui/ui.',
     'value, defaultValue, min, and max use timezone-safe ISO YYYY-MM-DD strings.',
@@ -41,7 +41,7 @@ export const datePickerContract: ComponentContract = {
     opt(
       'locale',
       'string',
-      'BCP 47 locale tag used for month, weekday, and display formatting.',
+      'BCP 47 locale tag for formatting dates, months, and weekdays (falls back safely to en-US if unsupported; UI control labels stay English).',
       `'en-US'`,
     ),
     opt(
@@ -53,10 +53,15 @@ export const datePickerContract: ComponentContract = {
     opt(
       'required',
       'boolean',
-      'Marks the field required. An enclosing Field with required sets it too.',
+      'Marks the label required visually and for assistive technology (advisory on popover triggers; enforce requiredness in form validation). An enclosing Field with required sets it too.',
       'false',
     ),
-    opt('disabled', 'boolean', 'Disables opening the calendar popover.', 'false'),
+    opt(
+      'disabled',
+      'boolean',
+      'Disables opening the calendar popover and disables the hidden form input.',
+      'false',
+    ),
     opt('name', 'string', 'Form field name submitted via a hidden ISO date input.'),
   ],
   keyboardMap: [

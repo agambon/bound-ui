@@ -17,7 +17,7 @@ import {
   Textarea,
   ToggleGroup,
 } from '@boundui/ui';
-import { DatePicker } from '@boundui/ui/date-picker';
+import { DatePicker, DateRangePicker } from '@boundui/ui/date-picker';
 import '@boundui/ui/date-picker/styles.css';
 import styles from '../CatalogPreviews.module.css';
 
@@ -146,6 +146,15 @@ export const FORM_PREVIEWS = {
   'date-picker': () => (
     <div className={styles.fill}>
       <DatePicker label="Due date" defaultValue="2026-06-15" />
+    </div>
+  ),
+
+  'date-range-picker': () => (
+    <div className={styles.fill}>
+      <DateRangePicker
+        label="Billing window"
+        defaultValue={{ start: '2026-06-10', end: '2026-06-18' }}
+      />
     </div>
   ),
 

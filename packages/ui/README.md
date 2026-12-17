@@ -31,7 +31,7 @@ Optional calendar date picker subpath (zero bytes in core bundles; layer `@bound
 
 ```tsx
 import '@boundui/ui/date-picker/styles.css';
-import { DatePicker } from '@boundui/ui/date-picker';
+import { DatePicker, DateRangePicker } from '@boundui/ui/date-picker';
 ```
 
 Documentation: [boundui.com/components/](https://boundui.com/components/)

@@ -1,7 +1,7 @@
 /// <reference types="@testing-library/jest-dom/vitest" />
 import { StrictMode, useState } from 'react';
 import { DirectionProvider, useDirection } from '@base-ui/react/direction-provider';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import type {
@@ -16,11 +16,13 @@ import {
   Dialog,
   Drawer,
   Link,
+  TagGroup,
   ThemeProvider,
   ToastProvider,
   useToast,
   type BoundLinkRenderProps,
 } from '../src/index';
+import { DatePicker, DateRangePicker } from '../src/date-picker';
 
 afterEach(cleanup);
 
@@ -414,5 +416,74 @@ describe('Toast RTL swipe direction', () => {
     fireEvent.pointerMove(ltrToast, { pointerId: 1, clientX: 160, clientY: 100 });
     expect(ltrToast).toHaveAttribute('data-swipe-direction', 'right');
     fireEvent.pointerCancel(ltrToast, { pointerId: 1 });
+  });
+});
+
+describe('TagGroup and calendar picker RTL navigation', () => {
+  it('reverses TagGroup horizontal arrow navigation under ThemeProvider dir="rtl"', async () => {
+    const user = userEvent.setup();
+    render(
+      <StrictMode>
+        <ThemeProvider dir="rtl">
+          <TagGroup
+            label="RTL filters"
+            items={[
+              { value: 'first', label: 'First' },
+              { value: 'second', label: 'Second' },
+            ]}
+            onRemove={() => {}}
+          />
+        </ThemeProvider>
+      </StrictMode>,
+    );
+
+    const first = screen.getByRole('button', { name: 'Remove First' });
+    const second = screen.getByRole('button', { name: 'Remove Second' });
+    first.focus();
+    // In RTL, ArrowLeft advances to the next tag and ArrowRight returns to the previous tag.
+    await user.keyboard('{ArrowLeft}');
+    expect(second).toHaveFocus();
+    await user.keyboard('{ArrowRight}');
+    expect(first).toHaveFocus();
+  });
+
+  it('reverses DatePicker and DateRangePicker day arrows inside the RTL portal host', async () => {
+    const user = userEvent.setup();
+    render(
+      <StrictMode>
+        <ThemeProvider dir="rtl">
+          <DatePicker label="RTL single" defaultValue="2026-06-15" />
+          <DateRangePicker
+            label="RTL range"
+            defaultValue={{ start: '2026-06-15', end: '2026-06-18' }}
+          />
+        </ThemeProvider>
+      </StrictMode>,
+    );
+
+    const singleTrigger = screen.getByRole('button', { name: /RTL single/ });
+    await user.click(singleTrigger);
+    const singleGrid = await screen.findByRole('grid', { name: 'June 2026' });
+    expect(singleGrid.closest('[dir]')).toHaveAttribute('dir', 'rtl');
+    const jun15 = singleGrid.querySelector<HTMLButtonElement>('button[data-date="2026-06-15"]')!;
+    await waitFor(() => expect(jun15).toHaveFocus());
+    await user.keyboard('{ArrowLeft}');
+    const jun16 = singleGrid.querySelector<HTMLButtonElement>('button[data-date="2026-06-16"]')!;
+    await waitFor(() => expect(jun16).toHaveFocus());
+    await user.keyboard('{Escape}');
+
+    const rangeTrigger = screen.getByRole('button', { name: /RTL range/ });
+    await user.click(rangeTrigger);
+    const rangeGrid = await screen.findByRole('grid', { name: 'June 2026' });
+    expect(rangeGrid.closest('[dir]')).toHaveAttribute('dir', 'rtl');
+    const jun15Range = rangeGrid.querySelector<HTMLButtonElement>(
+      'button[data-date="2026-06-15"]',
+    )!;
+    await waitFor(() => expect(jun15Range).toHaveFocus());
+    await user.keyboard('{ArrowLeft}');
+    const jun16Range = rangeGrid.querySelector<HTMLButtonElement>(
+      'button[data-date="2026-06-16"]',
+    )!;
+    await waitFor(() => expect(jun16Range).toHaveFocus());
   });
 });

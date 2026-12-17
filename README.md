@@ -79,7 +79,7 @@ export function App() {
 ```
 
 - **CSS cascade and fonts:** `@boundui/tokens/tokens.css`, `@boundui/ui/base.css`, and `@boundui/ui/styles.css` declare a unified 6-layer cascade (see [`examples/app.css`](examples/app.css) for plain CSS). Tokens default to `'Overused Grotesk'` and `'JetBrains Mono'` with `system-ui` and `ui-monospace` fallbacks (no font files are bundled; load your own fonts or pick a stack in `/create/`).
-- **Optional `DatePicker` subpath:** import `@boundui/ui/date-picker` and `@boundui/ui/date-picker/styles.css` (layered on top of `@boundui/ui/styles.css`) only where you need a calendar; apps without calendars pay zero bytes.
+- **Optional calendar subpath:** import `DatePicker` and `DateRangePicker` from `@boundui/ui/date-picker` alongside `@boundui/ui/date-picker/styles.css` (layered on top of `@boundui/ui/styles.css`) only where you need a calendar; apps without calendars pay zero bytes.
 - **Pre-paint theme and motion bootstrapping:** inline `THEME_INIT_SCRIPT` from `@boundui/ui/theme-script` paired with `@boundui/ui/theme` hooks so Light, Dark, High Contrast, Compact, and Motion preferences apply before first paint.
 
 ### 3. Wire governance and AI tooling
@@ -172,7 +172,7 @@ Six coordinated packages ship on npm under `@boundui/*`:
 
 ## What is in the box
 
-- **43 locked React components (`@boundui/ui`):** `31` built on Base UI 1.9.0 and `12` native HTML components (42 core + optional `@boundui/ui/date-picker` subpath), no `className` or `style` props, zero-JS CSS choreography, `44px` coarse touch targets, `16px` mobile inputs, RTL mirroring, typed contracts, Markdown mirrors, and `10` documented exclusions in `EXCLUDED_PRIMITIVES` (measured Vite shipped JS gzip including React + Base UI: `71.7 kB` Button route, `121.6 kB` 10-component route).
+- **45 locked React components (`@boundui/ui`):** `32` built on Base UI 1.9.0 and `13` native HTML components (43 core + optional `@boundui/ui/date-picker` subpath for `DatePicker` and `DateRangePicker`), no `className` or `style` props, zero-JS CSS choreography, `44px` coarse touch targets, `16px` mobile inputs, RTL mirroring, typed contracts, Markdown mirrors, and `10` documented exclusions in `EXCLUDED_PRIMITIVES` (measured Vite shipped JS gzip including React + Base UI: `71.7 kB` Button route, `121.6 kB` 10-component route).
 - **199 OKLCH and motion tokens, 388 contrast pairs, and 8 motion proofs:** `161` protected build-proved tokens (including `19` motion tokens and `6` categorical `--bound-chart-1..6` tokens) and `38` customizable scoped tokens compiled by Style Dictionary 5 to layered, unlayered, and Tailwind CSS plus W3C DTCG standard token JSON.
 - **16 lint rules and local AI tooling:** one browser-safe engine powers ESLint 9 or 10 (`15` error-level rules plus advisory `bound/no-primitive-duplication`, escalated to `error` in `agentStrictConfig`), Stylelint 16 to 18 (`13` CSS rules, `5` with safe autofix), a legacy baseline ratchet, the local stdio MCP server, `@boundui/cli`, and the browser Code Checker.
 
