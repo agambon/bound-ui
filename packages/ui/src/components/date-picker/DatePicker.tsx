@@ -14,6 +14,7 @@ import {
   isDateDisabled,
   parseIsoDate,
   type CalendarDate,
+  type WeekStartDay,
 } from './calendar-math';
 import { CalendarMonthGrid } from './CalendarMonthGrid';
 import { useCalendarPopover } from './useCalendarPopover';
@@ -29,6 +30,7 @@ export interface DatePickerProps {
   max?: string | undefined;
   placeholder?: string | undefined;
   locale?: string | undefined;
+  weekStartsOn?: WeekStartDay | undefined;
   clearable?: boolean | undefined;
   required?: boolean | undefined;
   disabled?: boolean | undefined;
@@ -51,6 +53,7 @@ export function DatePicker({
   max,
   placeholder = 'Select date',
   locale = 'en-US',
+  weekStartsOn = 0,
   clearable = true,
   required = false,
   disabled = false,
@@ -150,6 +153,7 @@ export function DatePicker({
                 canPrev={calendar.canPrev}
                 canNext={calendar.canNext}
                 locale={locale}
+                weekStartsOn={weekStartsOn}
                 today={calendar.today}
                 focusedDate={calendar.focusedDate}
                 minDate={minDate}

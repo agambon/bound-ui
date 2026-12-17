@@ -11,6 +11,7 @@ import {
   isSameDate,
   weekdayLabels,
   type CalendarDate,
+  type WeekStartDay,
 } from './calendar-math';
 import styles from './DatePicker.module.css';
 
@@ -24,6 +25,7 @@ export interface CalendarMonthGridProps {
   readonly canPrev: boolean;
   readonly canNext: boolean;
   readonly locale: string;
+  readonly weekStartsOn: WeekStartDay;
   readonly today: CalendarDate;
   readonly focusedDate: CalendarDate;
   readonly minDate: CalendarDate | null;
@@ -51,6 +53,7 @@ export function CalendarMonthGrid({
   canPrev,
   canNext,
   locale,
+  weekStartsOn,
   today,
   focusedDate,
   minDate,
@@ -64,8 +67,11 @@ export function CalendarMonthGrid({
   onPointerHoverDate,
 }: CalendarMonthGridProps) {
   const direction = useBoundDirection();
-  const cells = useMemo(() => buildMonthGrid(viewYear, viewMonth), [viewYear, viewMonth]);
-  const weekdays = useMemo(() => weekdayLabels(locale), [locale]);
+  const cells = useMemo(
+    () => buildMonthGrid(viewYear, viewMonth, weekStartsOn),
+    [viewYear, viewMonth, weekStartsOn],
+  );
+  const weekdays = useMemo(() => weekdayLabels(locale, weekStartsOn), [locale, weekStartsOn]);
   const monthHeading = useMemo(
     () => formatMonthHeading(viewYear, viewMonth, locale),
     [viewYear, viewMonth, locale],
@@ -82,7 +88,7 @@ export function CalendarMonthGrid({
       (typeof window !== 'undefined' &&
         gridRef.current !== null &&
         window.getComputedStyle(gridRef.current).direction === 'rtl');
-    const next = dayKeyTarget(event.key, event.shiftKey, date, isRtl);
+    const next = dayKeyTarget(event.key, event.shiftKey, date, isRtl, weekStartsOn);
     if (next !== null) {
       event.preventDefault();
       onFocusDate(next, true);

@@ -50,9 +50,15 @@ export const dateRangePickerContract: ComponentContract = {
       `'en-US'`,
     ),
     opt(
+      'weekStartsOn',
+      '0 | 1 | 6',
+      'First day of the calendar week (0 for Sunday, 1 for Monday, 6 for Saturday). Aligns column headers, grid layout, and Home/End keyboard navigation.',
+      '0',
+    ),
+    opt(
       'presets',
       'readonly DateRangePreset[]',
-      'Optional quick range buttons ({ label, value: { start, end } }) rendered above the calendar grid; presets outside min/max disable automatically.',
+      'Optional quick range buttons ({ label, value: DateRange | (() => DateRange) }) rendered above the calendar grid; factory presets resolve fresh on every popover open and disable automatically outside min/max.',
     ),
     opt(
       'clearable',

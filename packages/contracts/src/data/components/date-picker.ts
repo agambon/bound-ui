@@ -45,6 +45,12 @@ export const datePickerContract: ComponentContract = {
       `'en-US'`,
     ),
     opt(
+      'weekStartsOn',
+      '0 | 1 | 6',
+      'First day of the calendar week (0 for Sunday, 1 for Monday, 6 for Saturday). Aligns column headers, grid layout, and Home/End keyboard navigation.',
+      '0',
+    ),
+    opt(
       'clearable',
       'boolean',
       'Shows a Clear action in the calendar footer when a date is selected.',

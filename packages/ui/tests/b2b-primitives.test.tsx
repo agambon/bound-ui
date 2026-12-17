@@ -470,4 +470,66 @@ describe('B2B primitives: EmptyState, MultiSelect, FileUpload, and subpath DateP
     expect(startInput.value).toBe('2026-06-10');
     expect(endInput.value).toBe('2026-06-20');
   });
+
+  it('supports weekStartsOn={1} in DatePicker and DateRangePicker plus lazy rolling presets resolved on open', async () => {
+    const onRangeChange = vi.fn();
+    let currentWindow: DateRange = { start: '2026-06-08', end: '2026-06-14' };
+    const rollingFactory = vi.fn(() => currentWindow);
+
+    const { user } = renderUi(
+      <ThemeProvider>
+        <DatePicker label="Monday picker" defaultValue="2026-06-17" weekStartsOn={1} />
+        <DateRangePicker
+          label="Rolling window"
+          defaultValue={{ start: '2026-06-10', end: '2026-06-12' }}
+          weekStartsOn={1}
+          onValueChange={onRangeChange}
+          presets={[{ label: 'Rolling 7d', value: rollingFactory }]}
+        />
+      </ThemeProvider>,
+    );
+
+    // Lazy preset factory is not invoked while the popover stays closed.
+    expect(rollingFactory).not.toHaveBeenCalled();
+
+    // Monday-start DatePicker places Monday first and Home/End jump to Mon Jun 15 / Sun Jun 21.
+    await user.click(screen.getByRole('button', { name: /Monday picker/ }));
+    const dpGrid = await screen.findByRole('grid', { name: 'June 2026' });
+    const headers = Array.from(dpGrid.querySelectorAll('thead th')).map((th) =>
+      th.getAttribute('abbr'),
+    );
+    expect(headers[0]).toBe('Monday');
+    expect(headers[6]).toBe('Sunday');
+    await waitFor(() =>
+      expect(
+        dpGrid.querySelector<HTMLButtonElement>('button[data-date="2026-06-17"]'),
+      ).toHaveFocus(),
+    );
+    await user.keyboard('{Home}');
+    await waitFor(() =>
+      expect(
+        dpGrid.querySelector<HTMLButtonElement>('button[data-date="2026-06-15"]'),
+      ).toHaveFocus(),
+    );
+    await user.keyboard('{End}');
+    await waitFor(() =>
+      expect(
+        dpGrid.querySelector<HTMLButtonElement>('button[data-date="2026-06-21"]'),
+      ).toHaveFocus(),
+    );
+    await user.keyboard('{Escape}');
+
+    // First open resolves rollingFactory() once -> Jun 8..14; second open after clock advance -> Jun 15..21.
+    const rangeTrigger = screen.getByRole('button', { name: /Rolling window/ });
+    await user.click(rangeTrigger);
+    expect(rollingFactory).toHaveBeenCalledTimes(1);
+    await user.click(await screen.findByRole('button', { name: 'Rolling 7d' }));
+    expect(onRangeChange).toHaveBeenLastCalledWith({ start: '2026-06-08', end: '2026-06-14' });
+
+    currentWindow = { start: '2026-06-15', end: '2026-06-21' };
+    await user.click(rangeTrigger);
+    expect(rollingFactory).toHaveBeenCalledTimes(2);
+    await user.click(await screen.findByRole('button', { name: 'Rolling 7d' }));
+    expect(onRangeChange).toHaveBeenLastCalledWith({ start: '2026-06-15', end: '2026-06-21' });
+  });
 });

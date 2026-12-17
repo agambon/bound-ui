@@ -14,6 +14,7 @@ import {
   isDateDisabled,
   parseDateRange,
   parseIsoDate,
+  resolvePresetRange,
   resolveSafeLocale,
   weekdayLabels,
 } from '../src/components/date-picker/calendar-math';
@@ -120,5 +121,43 @@ describe('calendar-math pure helpers', () => {
     expect(resolveSafeLocale('invalid!!locale')).toBe('en-US');
     expect(resolveSafeLocale('')).toBe('en-US');
     expect(weekdayLabels('invalid!!locale')).toHaveLength(7);
+  });
+
+  it('supports weekStartsOn (Monday and Saturday) across grid layout, headers, Home/End, and lazy presets', () => {
+    // June 1, 2026 is a Monday.
+    const monGrid = buildMonthGrid(2026, 6, 1);
+    expect(monGrid[0]?.iso).toBe('2026-06-01');
+    expect(monGrid[0]?.inCurrentMonth).toBe(true);
+
+    const satGrid = buildMonthGrid(2026, 6, 6);
+    expect(satGrid[0]?.iso).toBe('2026-05-30');
+    expect(satGrid[0]?.inCurrentMonth).toBe(false);
+
+    const monHeaders = weekdayLabels('en-US', 1);
+    expect(monHeaders[0]?.long).toBe('Monday');
+    expect(monHeaders[6]?.long).toBe('Sunday');
+
+    const satHeaders = weekdayLabels('en-US', 6);
+    expect(satHeaders[0]?.long).toBe('Saturday');
+    expect(satHeaders[6]?.long).toBe('Friday');
+
+    // 2026-06-17 is Wednesday: Monday-start week spans Jun 15..Jun 21; Saturday-start spans Jun 13..Jun 19.
+    const wed = { year: 2026, month: 6, day: 17 };
+    expect(dayKeyTarget('Home', false, wed, false, 1)).toEqual({ year: 2026, month: 6, day: 15 });
+    expect(dayKeyTarget('End', false, wed, false, 1)).toEqual({ year: 2026, month: 6, day: 21 });
+    expect(dayKeyTarget('Home', false, wed, false, 6)).toEqual({ year: 2026, month: 6, day: 13 });
+    expect(dayKeyTarget('End', false, wed, false, 6)).toEqual({ year: 2026, month: 6, day: 19 });
+
+    // Sunday 2026-06-14 sits at the end of a Monday-start week (Jun 8..Jun 14).
+    const sun = { year: 2026, month: 6, day: 14 };
+    expect(dayKeyTarget('Home', false, sun, false, 1)).toEqual({ year: 2026, month: 6, day: 8 });
+    expect(dayKeyTarget('End', false, sun, false, 1)).toEqual({ year: 2026, month: 6, day: 14 });
+
+    expect(
+      resolvePresetRange({
+        label: 'Lazy',
+        value: () => ({ start: '2026-06-01', end: '2026-06-07' }),
+      }),
+    ).toEqual({ start: '2026-06-01', end: '2026-06-07' });
   });
 });

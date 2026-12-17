@@ -4,4 +4,8 @@ export {
   DateRangePicker,
   type DateRangePickerProps,
 } from './components/date-picker/DateRangePicker';
-export type { DateRange, DateRangePreset } from './components/date-picker/calendar-math';
+export type {
+  DateRange,
+  DateRangePreset,
+  WeekStartDay,
+} from './components/date-picker/calendar-math';

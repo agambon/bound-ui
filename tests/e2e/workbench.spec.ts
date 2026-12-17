@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { COMPONENT_CONTRACTS } from '@boundui/contracts';
 import { COMPONENT_IDS, THEME_META } from '@boundui/contracts/literals';
 import {
   CORE_ROUTES,
@@ -19,6 +20,7 @@ import {
 
 const DESKTOP = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
+const DATA_DISPLAY_COUNT = COMPONENT_CONTRACTS.filter((c) => c.group === 'data-display').length;
 const WORKER_SCRIPT = '**/_astro/checker.worker*.js';
 
 function tokenParam(url: string): string | null {
@@ -426,7 +428,9 @@ test.describe('component catalog and rail', () => {
     const categories = page.getByRole('group', { name: 'Filter by category' });
     await categories.getByRole('button', { name: 'Data', exact: true }).click();
     await expect(
-      page.getByRole('status').filter({ hasText: `5 of ${COMPONENT_IDS.length} components` }),
+      page
+        .getByRole('status')
+        .filter({ hasText: `${DATA_DISPLAY_COUNT} of ${COMPONENT_IDS.length} components` }),
     ).toBeVisible();
     await expect(page.getByRole('link', { name: 'Table', exact: true })).toBeVisible();
 

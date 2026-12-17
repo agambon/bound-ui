@@ -9,9 +9,15 @@ export interface DateRange {
   readonly end: string;
 }
 
+export type WeekStartDay = 0 | 1 | 6;
+
 export interface DateRangePreset {
   readonly label: string;
-  readonly value: DateRange;
+  readonly value: DateRange | (() => DateRange);
+}
+
+export function resolvePresetRange(preset: DateRangePreset): DateRange {
+  return typeof preset.value === 'function' ? preset.value() : preset.value;
 }
 
 export interface ParsedDateRange {
@@ -199,6 +205,7 @@ export function dayKeyTarget(
   shiftKey: boolean,
   date: CalendarDate,
   isRtl: boolean,
+  weekStartsOn: WeekStartDay = 0,
 ): CalendarDate | null {
   const horizontalDir = isRtl ? -1 : 1;
   if (key === 'ArrowRight') return addDays(date, horizontalDir);
@@ -207,11 +214,13 @@ export function dayKeyTarget(
   if (key === 'ArrowUp') return addDays(date, -7);
   if (key === 'Home') {
     const dow = new Date(Date.UTC(date.year, date.month - 1, date.day)).getUTCDay();
-    return addDays(date, -dow);
+    const offset = (dow - weekStartsOn + 7) % 7;
+    return addDays(date, -offset);
   }
   if (key === 'End') {
     const dow = new Date(Date.UTC(date.year, date.month - 1, date.day)).getUTCDay();
-    return addDays(date, 6 - dow);
+    const offset = (dow - weekStartsOn + 7) % 7;
+    return addDays(date, 6 - offset);
   }
   if (key === 'PageUp') return addMonths(date, shiftKey ? -12 : -1);
   if (key === 'PageDown') return addMonths(date, shiftKey ? 12 : 1);
@@ -224,10 +233,14 @@ export interface CalendarCell {
   readonly inCurrentMonth: boolean;
 }
 
-/** Builds a 6-row × 7-column calendar grid (Sunday start) for the given year and 1-based month. */
-export function buildMonthGrid(year: number, month: number): readonly CalendarCell[] {
+/** Builds a 6-row × 7-column calendar grid starting on weekStartsOn (0=Sun, 1=Mon, 6=Sat). */
+export function buildMonthGrid(
+  year: number,
+  month: number,
+  weekStartsOn: WeekStartDay = 0,
+): readonly CalendarCell[] {
   const firstOfMonth = new Date(Date.UTC(year, month - 1, 1));
-  const startOffset = firstOfMonth.getUTCDay();
+  const startOffset = (firstOfMonth.getUTCDay() - weekStartsOn + 7) % 7;
   const startDate = addDays({ year, month, day: 1 }, -startOffset);
   const cells: CalendarCell[] = [];
   for (let i = 0; i < 42; i += 1) {
@@ -273,12 +286,15 @@ export function formatAriaDate(date: CalendarDate, locale: string): string {
   }).format(new Date(Date.UTC(date.year, date.month - 1, date.day)));
 }
 
-export function weekdayLabels(locale: string): readonly { short: string; long: string }[] {
+export function weekdayLabels(
+  locale: string,
+  weekStartsOn: WeekStartDay = 0,
+): readonly { short: string; long: string }[] {
   const shortFmt = getFormatter(locale, 'weekdayShort', { weekday: 'short', timeZone: 'UTC' });
   const longFmt = getFormatter(locale, 'weekdayLong', { weekday: 'long', timeZone: 'UTC' });
   // 2024-01-07 is a known Sunday in UTC.
   return Array.from({ length: 7 }, (_, i) => {
-    const d = new Date(Date.UTC(2024, 0, 7 + i));
+    const d = new Date(Date.UTC(2024, 0, 7 + ((weekStartsOn + i) % 7)));
     return { short: shortFmt.format(d), long: longFmt.format(d) };
   });
 }

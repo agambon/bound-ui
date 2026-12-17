@@ -18,9 +18,12 @@ import {
   orderDates,
   parseDateRange,
   parseIsoDate,
+  resolvePresetRange,
   type CalendarDate,
   type DateRange,
   type DateRangePreset,
+  type ParsedDateRange,
+  type WeekStartDay,
 } from './calendar-math';
 import { CalendarMonthGrid } from './CalendarMonthGrid';
 import { useCalendarPopover } from './useCalendarPopover';
@@ -46,6 +49,7 @@ export type DateRangePickerProps = DateRangeNameProps & {
   max?: string | undefined;
   placeholder?: string | undefined;
   locale?: string | undefined;
+  weekStartsOn?: WeekStartDay | undefined;
   presets?: readonly DateRangePreset[] | undefined;
   clearable?: boolean | undefined;
   required?: boolean | undefined;
@@ -68,6 +72,7 @@ export function DateRangePicker({
   max,
   placeholder = 'Select date range',
   locale = 'en-US',
+  weekStartsOn = 0,
   presets,
   clearable = true,
   required = false,
@@ -95,6 +100,7 @@ export function DateRangePicker({
 
   const [draftStart, setDraftStart] = useState<CalendarDate | null>(null);
   const [pointerHoverDate, setPointerHoverDate] = useState<CalendarDate | null>(null);
+  const [resolvedPresets, setResolvedPresets] = useState<readonly (ParsedDateRange | null)[]>([]);
   const [announcement, setAnnouncement] = useState({ text: '', seq: 0 });
 
   const calendar = useCalendarPopover({
@@ -114,6 +120,11 @@ export function DateRangePicker({
     calendar.setOpen(nextOpen);
     if (nextOpen) {
       calendar.openToAnchor(committed?.start ?? null);
+      // Resolve static and lazy factory presets once per open so rolling windows stay fresh
+      // past midnight without re-running during hover/keyboard re-renders or StrictMode renders.
+      setResolvedPresets(
+        presets ? presets.map((preset) => parseDateRange(resolvePresetRange(preset))) : [],
+      );
       setDraftStart(null);
       setPointerHoverDate(null);
       setAnnouncement((prev) => ({ text: '', seq: prev.seq + 1 }));
@@ -146,8 +157,7 @@ export function DateRangePicker({
     calendar.closeAndReturnFocus();
   };
 
-  const applyPreset = (preset: DateRangePreset) => {
-    const parsed = parseDateRange(preset.value);
+  const applyPreset = (parsed: ParsedDateRange | null) => {
     if (!parsed || isRangeDisabled(parsed, minDate, maxDate)) return;
     commitRange({
       start: formatIsoDate(parsed.start),
@@ -229,7 +239,7 @@ export function DateRangePicker({
               {presets && presets.length > 0 ? (
                 <div className={styles.presets} role="group" aria-label="Quick ranges">
                   {presets.map((preset, index) => {
-                    const parsed = parseDateRange(preset.value);
+                    const parsed = resolvedPresets[index] ?? null;
                     const presetDisabled = !parsed || isRangeDisabled(parsed, minDate, maxDate);
                     const presetActive =
                       parsed !== null &&
@@ -244,7 +254,7 @@ export function DateRangePicker({
                         data-active={presetActive ? 'true' : undefined}
                         aria-current={presetActive ? 'true' : undefined}
                         disabled={presetDisabled}
-                        onClick={() => applyPreset(preset)}
+                        onClick={() => applyPreset(parsed)}
                       >
                         {preset.label}
                       </button>
@@ -263,6 +273,7 @@ export function DateRangePicker({
                 canPrev={calendar.canPrev}
                 canNext={calendar.canNext}
                 locale={locale}
+                weekStartsOn={weekStartsOn}
                 today={calendar.today}
                 focusedDate={calendar.focusedDate}
                 minDate={minDate}
