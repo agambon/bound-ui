@@ -14,17 +14,17 @@
     "lint": "npm run lint:js && npm run lint:css"
   },
   "dependencies": {
-    "@boundui/tokens": "^0.2.2",
-    "@boundui/ui": "^0.2.2",
+    "@boundui/tokens": "^0.3.0",
+    "@boundui/ui": "^0.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.93.0",
     "zod": "^4.0.0"
   },
   "devDependencies": {
-    "@boundui/cli": "^0.2.2",
-    "@boundui/contracts": "^0.2.2",
-    "@boundui/lint": "^0.2.2",
+    "@boundui/cli": "^0.3.0",
+    "@boundui/contracts": "^0.3.0",
+    "@boundui/lint": "^0.3.0",
     "@eslint/js": "^10.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
