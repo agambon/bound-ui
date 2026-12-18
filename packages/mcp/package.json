@@ -1,6 +1,6 @@
 {
   "name": "@boundui/mcp",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Local stdio Model Context Protocol server exposing Bound UI component contracts, token lookup, and snippet validation.",
   "license": "MIT",
   "author": "Fort Whimsy LLC",
@@ -38,9 +38,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@boundui/contracts": "^0.3.0",
-    "@boundui/lint": "^0.3.0",
-    "@boundui/tokens": "^0.3.0",
+    "@boundui/contracts": "^0.3.1",
+    "@boundui/lint": "^0.3.1",
+    "@boundui/tokens": "^0.3.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^4.6.7"
   }

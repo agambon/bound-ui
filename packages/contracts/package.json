@@ -1,6 +1,6 @@
 {
   "name": "@boundui/contracts",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Typed component contracts, literal prop unions, and Zod config schemas for Bound UI.",
   "license": "MIT",
   "author": "Fort Whimsy LLC",
@@ -48,7 +48,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@boundui/tokens": "^0.3.0"
+    "@boundui/tokens": "^0.3.1"
   },
   "peerDependencies": {
     "zod": "^4.0.0"
