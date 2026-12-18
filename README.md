@@ -78,7 +78,7 @@ export function App() {
 }
 ```
 
-- **CSS cascade and fonts:** `@boundui/tokens/tokens.css`, `@boundui/ui/base.css`, and `@boundui/ui/styles.css` declare a unified 6-layer cascade (see [`examples/app.css`](examples/app.css) for plain CSS). Tokens default to `'Overused Grotesk'` and `'JetBrains Mono'` with `system-ui` and `ui-monospace` fallbacks (no font files are bundled; load your own fonts or pick a stack in `/create/`).
+- **CSS cascade and fonts:** `@boundui/tokens/tokens.css`, `@boundui/ui/base.css`, and `@boundui/ui/styles.css` declare a unified 6-layer cascade (see [`examples/app.css`](examples/app.css) for plain CSS). Tokens default to `'Bound Sans'` and `'Bound Mono'` from [Bound Type](https://boundtype.dev) (companion open-source zero-reflow font family) with `system-ui` and `ui-monospace` fallbacks (no font files are bundled; self-host Bound Type, load your own fonts, or pick a stack in `/create/`).
 - **Optional calendar subpath:** import `DatePicker` and `DateRangePicker` from `@boundui/ui/date-picker` alongside `@boundui/ui/date-picker/styles.css` (layered on top of `@boundui/ui/styles.css`) only where you need a calendar; apps without calendars pay zero bytes.
 - **Pre-paint theme and motion bootstrapping:** inline `THEME_INIT_SCRIPT` from `@boundui/ui/theme-script` paired with `@boundui/ui/theme` hooks so Light, Dark, High Contrast, Compact, and Motion preferences apply before first paint.
 
@@ -279,8 +279,7 @@ Hosting, repository maintenance scripts, npm OIDC releases, and Google Analytics
 
 ## Third-party assets
 
-- [Overused Grotesk](https://github.com/RandomMaerks/Overused-Grotesk) by RandomMaerks, SIL Open Font License 1.1 ([license](apps/web/public/fonts/LICENSE-OverusedGrotesk.txt))
-- [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), SIL Open Font License 1.1 ([license](apps/web/public/fonts/LICENSE-JetBrainsMono.txt))
+- [Bound Type](https://boundtype.dev) ([source](https://github.com/agambon/bound-type); `Bound Sans`, `Bound Serif`, and `Bound Mono`, v1.0.0; independent derivative built on SIL OFL 1.1 IBM Plex outlines, not affiliated with IBM), SIL Open Font License 1.1 ([license](apps/web/public/fonts/LICENSE-BoundType-OFL.txt))
 - [Phosphor Icons](https://github.com/phosphor-icons/core) through `@iconify-json/ph`, MIT
 - [Base UI](https://github.com/mui/base-ui) (`@base-ui/react`), MIT
 

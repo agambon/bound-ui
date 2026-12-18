@@ -1,4 +1,8 @@
-Copyright (c) 2023-2026, Bao Nguyen/RandomMaerks (rmforbusiness@gmail.com).
+Copyright 2017 IBM Corp. All rights reserved.
+Copyright 2019 IBM Corp. All rights reserved.
+Copyright 2020 IBM Corp. All rights reserved.
+Copyright © 2017, 2019, 2020 IBM Corp. with Reserved Font Name "Plex".
+Copyright 2026 Alexander Gambon (https://alexandergambon.com).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -75,7 +79,7 @@ permission.
 must be distributed entirely under this license, and must not be
 distributed under any other license. The requirement for fonts to
 remain under this license does not apply to any document created
-using the Font Software.
+using the fonts or their derivatives.
 
 TERMINATION
 This license becomes null and void if any of the above conditions are

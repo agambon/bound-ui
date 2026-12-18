@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { Button, LinkButton } from '@boundui/ui';
+import { Button, Link, LinkButton } from '@boundui/ui';
 import { BREAKPOINT_NAMES, BREAKPOINT_REM_VALUES, BREAKPOINTS } from '@boundui/contracts/literals';
 import { findToken, resolveTokenValue } from '../../lib/tokens';
 import { Icon } from '../Icon';
@@ -136,7 +136,11 @@ export function FoundationsBand({ selected, onSelect }: FoundationsBandProps) {
             <h3 className={styles.blockTitle}>Typography and reading measure</h3>
             <p className={styles.panelNote}>
               Six heading sizes and the <code>.bound-prose</code> reading measure from{' '}
-              <code>@boundui/ui/base.css</code>.
+              <code>@boundui/ui/base.css</code>. Default font stacks target{' '}
+              <Link href="https://boundtype.dev" external>
+                Bound Type
+              </Link>{' '}
+              (zero-reflow bold and dark-mode GRAD thinning) with system fallbacks.
             </p>
           </div>
 

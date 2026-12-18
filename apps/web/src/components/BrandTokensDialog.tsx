@@ -34,9 +34,9 @@ const TAILWIND_AND_FIGMA_SNIPPET = `/* 1. App entry CSS (Tailwind v4 + Bound UI)
 /* Automatically updates protectedTokenGlobs and tokensManifest in bound-guard.config.json. */
 npx @boundui/cli tokens build --theme bound.theme.json --out src/styles/bound-tokens
 
-/* 3. Optional custom brand fonts (--bound-font-sans and --bound-font-display) */
-/* Swap typography stacks in bound.theme.json, then re-run tokens build */
-/* so every component inherits your display and UI body fonts. */
+/* 3. Self-hosted fonts (--bound-font-sans, --bound-font-display, --bound-font-mono) */
+/* Default stacks use Bound Type (https://boundtype.dev, SIL OFL 1.1) with system fallbacks. */
+/* Download Bound Type or swap typography stacks in bound.theme.json, then re-run tokens build. */
 
 /* 4. Figma Variables / Tokens Studio sync */
 /* Import the generated tokens.dtcg.json (or bound.theme.json) via Tokens Studio */
@@ -110,8 +110,18 @@ export function BrandTokensDialog({ open, onOpenChange, label, compiled }: Brand
         </div>
         <p className={styles.tokenDialogNote}>
           Preset ID: <code>{presetCode}</code>. Full {CONTRAST_PAIR_COUNT}-pair WCAG and{' '}
-          {MOTION_PROOF_COUNT}-proof motion verification runs during the CLI build. Need custom
-          spring physics beyond the 6 presets?{' '}
+          {MOTION_PROOF_COUNT}-proof motion verification runs during the CLI build.
+          {compiled.recipe.typography !== 'system' ? (
+            <>
+              {' '}
+              Self-host the free font files from{' '}
+              <Link href="https://boundtype.dev" external>
+                Bound Type
+              </Link>{' '}
+              (or pick System UI for zero web fonts).
+            </>
+          ) : null}{' '}
+          Need custom spring physics beyond the 6 presets?{' '}
           <Link href={`/motion/?preset=${compiled.recipe.motionFeel}`}>Tune in Motion</Link> and
           pass <code>--motion motion.tokens.json</code>.
         </p>

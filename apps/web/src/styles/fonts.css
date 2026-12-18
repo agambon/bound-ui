@@ -1,25 +1,52 @@
-/* Self-hosted variable fonts; both files are preloaded in the document head. */
+/* Self-hosted Bound Type v1.0.0 variable fonts (SIL OFL 1.1).
+   Upright Bound Sans and Bound Mono are preloaded in WorkbenchLayout.astro;
+   Bound Serif and True Italics load on demand only when rendered. */
 @font-face {
-  font-family: 'Overused Grotesk';
-  src: url('/fonts/overused-grotesk-var.woff2') format('woff2');
-  font-weight: 400 700;
+  font-family: 'Bound Sans';
+  src: url('/fonts/BoundSans-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-stretch: 75% 100%;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'JetBrains Mono';
-  src: url('/fonts/jetbrains-mono-var.woff2') format('woff2');
-  font-weight: 400 600;
+  font-family: 'Bound Sans';
+  src: url('/fonts/BoundSans-Italic-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-stretch: 75% 100%;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bound Mono';
+  src: url('/fonts/BoundMono-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
   font-style: normal;
   font-display: swap;
 }
 
-/* Loaded on demand only when the Editorial typography preset renders on /create/. */
 @font-face {
-  font-family: 'Newsreader';
-  src: url('/fonts/newsreader-var.woff2') format('woff2');
-  font-weight: 400 700;
+  font-family: 'Bound Mono';
+  src: url('/fonts/BoundMono-Italic-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bound Serif';
+  src: url('/fonts/BoundSerif-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bound Serif';
+  src: url('/fonts/BoundSerif-Italic-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
   font-display: swap;
 }

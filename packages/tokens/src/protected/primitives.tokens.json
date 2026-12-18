@@ -148,7 +148,7 @@
   "font": {
     "display": {
       "$type": "fontFamily",
-      "$value": ["Overused Grotesk", "system-ui", "-apple-system", "sans-serif"],
+      "$value": ["Bound Sans", "system-ui", "-apple-system", "sans-serif"],
       "$description": "Display and heading typeface stack.",
       "$extensions": {
         "bound.tier": "protected"
@@ -156,7 +156,7 @@
     },
     "sans": {
       "$type": "fontFamily",
-      "$value": ["Overused Grotesk", "system-ui", "-apple-system", "sans-serif"],
+      "$value": ["Bound Sans", "system-ui", "-apple-system", "sans-serif"],
       "$description": "Interface and body typeface stack.",
       "$extensions": {
         "bound.tier": "protected"
@@ -164,7 +164,7 @@
     },
     "mono": {
       "$type": "fontFamily",
-      "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      "$value": ["Bound Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       "$description": "Code, token names, OKLCH coordinates, and contrast scores.",
       "$extensions": {
         "bound.tier": "protected"

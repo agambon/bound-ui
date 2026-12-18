@@ -255,6 +255,16 @@ export function SiteFooter({ shell }: SiteFooterProps) {
               </a>
             </li>
             <li>
+              <a
+                className={styles.footerLink}
+                href="https://boundtype.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Bound Type
+              </a>
+            </li>
+            <li>
               <a className={styles.footerLink} href="/llms.txt">
                 llms.txt
               </a>

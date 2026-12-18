@@ -1,10 +1,58 @@
 /* Workbench-specific overrides on top of @boundui/ui/base.css inside @layer bound.base. */
 @layer bound.base {
   html {
+    --_bt-grad: 0;
+    --_bt-opsz: 14;
+
     background-color: var(--bound-surface-subtle);
-    font-synthesis-weight: none;
+    font-feature-settings:
+      'kern' 1,
+      'calt' 1;
+    /* Pin auto optical sizing off so theme and grade changes never reflow line breaks. */
+    font-optical-sizing: none;
+    font-synthesis: none;
+    font-variation-settings:
+      'GRAD' var(--_bt-grad),
+      'opsz' var(--_bt-opsz);
     /* Keeps focused elements from scrolling under the sticky 3.5rem top bar. */
     scroll-padding-top: calc(3.5rem + var(--bound-space-3));
+  }
+
+  /* Bound Type dark-mode GRAD thinning (-58 for Bound UI's slate canvas) at 0.00 px reflow.
+     High-contrast modes keep GRAD 0 so users requesting maximum contrast keep full stem weight. */
+  [data-theme='dark']:not([data-contrast='high']) {
+    --_bt-grad: -58;
+
+    font-variation-settings:
+      'GRAD' var(--_bt-grad),
+      'opsz' var(--_bt-opsz);
+  }
+
+  [data-theme='light'],
+  [data-contrast='high'] {
+    --_bt-grad: 0;
+
+    font-variation-settings:
+      'GRAD' var(--_bt-grad),
+      'opsz' var(--_bt-opsz);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]):not([data-contrast='high']) {
+      --_bt-grad: -58;
+
+      font-variation-settings:
+        'GRAD' var(--_bt-grad),
+        'opsz' var(--_bt-opsz);
+    }
+  }
+
+  /* Keep Bound Mono operators literal ASCII rather than contextual math replacements. */
+  code,
+  kbd,
+  pre,
+  samp {
+    font-feature-settings: 'calt' 0;
   }
 
   body {

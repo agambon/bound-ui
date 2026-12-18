@@ -59,7 +59,7 @@ test.describe('production Content-Security-Policy', () => {
     expect(expected['Content-Security-Policy']).toBe(productionCsp());
     const page = await request.get(siteUrl('/'));
     const missing = await request.get(siteUrl('/no-such-page/'));
-    const font = await request.get(siteUrl('/fonts/jetbrains-mono-var.woff2'));
+    const font = await request.get(siteUrl('/fonts/BoundMono-VF-Web.woff2'));
     for (const response of [page, missing, font]) {
       for (const [name, value] of Object.entries(expected)) {
         expect(response.headers()[name.toLowerCase()], name).toBe(value);

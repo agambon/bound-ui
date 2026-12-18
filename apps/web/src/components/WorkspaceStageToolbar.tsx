@@ -347,12 +347,23 @@ export function CreateInspectorRail({
           value={recipe.radius}
           onValueChange={(value) => onChangeRecipe({ radius: value as RadiusPresetId })}
         />
-        <Select
-          label="4. Typography"
-          options={TYPOGRAPHY_SELECT_OPTIONS}
-          value={recipe.typography}
-          onValueChange={(value) => onChangeRecipe({ typography: value as TypographyPresetId })}
-        />
+        <div className={styles.motionSelectCol}>
+          <Select
+            label="4. Typography"
+            options={TYPOGRAPHY_SELECT_OPTIONS}
+            value={recipe.typography}
+            onValueChange={(value) => onChangeRecipe({ typography: value as TypographyPresetId })}
+          />
+          {recipe.typography !== 'system' ? (
+            <p className={styles.axisHelper}>
+              Uses{' '}
+              <Link href="https://boundtype.dev" external>
+                Bound Type
+              </Link>{' '}
+              (free zero-reflow fonts; falls back to system UI).
+            </p>
+          ) : null}
+        </div>
         <div className={styles.motionSelectCol}>
           <Select
             label="5. Motion feel"

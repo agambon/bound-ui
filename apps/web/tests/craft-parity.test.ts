@@ -405,7 +405,7 @@ describe('WorkspacePreview interactive member flows', () => {
 
     await user.click(within(presetGroup).getByRole('button', { name: 'Editorial' }));
     expect(scope).toHaveAttribute('data-brand-example', 'editorial');
-    expect(scope.style.getPropertyValue('--bound-font-display')).toContain('Newsreader');
+    expect(scope.style.getPropertyValue('--bound-font-display')).toContain('Bound Serif');
     expect(scope.style.getPropertyValue('--bound-font-sans')).toContain('system-ui');
     expect(screen.getByRole('link', { name: 'Tune in Motion' })).toHaveAttribute(
       'href',
@@ -440,7 +440,7 @@ describe('WorkspacePreview interactive member flows', () => {
 
     await user.click(within(presetGroup).getByRole('button', { name: 'Carbon Lime' }));
     expect(scope).toHaveAttribute('data-brand-example', 'carbon-lime');
-    expect(scope.style.getPropertyValue('--bound-font-display')).toContain('JetBrains Mono');
+    expect(scope.style.getPropertyValue('--bound-font-display')).toContain('Bound Mono');
 
     await user.click(within(presetGroup).getByRole('button', { name: 'Eucalyptus' }));
     expect(scope).toHaveAttribute('data-brand-example', 'eucalyptus');

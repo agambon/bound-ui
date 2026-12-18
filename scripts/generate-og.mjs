@@ -104,24 +104,24 @@ function renderCardShell({ fontBase, routeLabel, title, subtitle, figures, right
 
   return `<!doctype html>
 <html><head><meta charset="utf-8"><style>
-@font-face { font-family: 'Overused Grotesk'; src: url('${fontBase}/overused-grotesk-var.woff2') format('woff2'); font-weight: 400 700; }
-@font-face { font-family: 'JetBrains Mono'; src: url('${fontBase}/jetbrains-mono-var.woff2') format('woff2'); font-weight: 400 600; }
+@font-face { font-family: 'Bound Sans'; src: url('${fontBase}/BoundSans-VF-Web.woff2') format('woff2'); font-weight: 300 700; font-stretch: 75% 100%; }
+@font-face { font-family: 'Bound Mono'; src: url('${fontBase}/BoundMono-VF-Web.woff2') format('woff2'); font-weight: 300 700; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; }
-body { display: grid; grid-template-columns: 660px 1fr; font-family: 'Overused Grotesk'; color: ${palette.ink}; -webkit-font-smoothing: antialiased; }
+body { display: grid; grid-template-columns: 660px 1fr; font-family: 'Bound Sans'; font-optical-sizing: none; font-synthesis: none; color: ${palette.ink}; -webkit-font-smoothing: antialiased; }
 .left { display: flex; flex-direction: column; padding: 64px 64px 52px; background: ${palette.canvas}; }
 .right { display: flex; flex-direction: column; justify-content: center; padding: 52px 52px; background: ${palette.studio}; border-left: 1px solid ${palette.hairline}; }
-.brand { display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono'; font-size: 18px; font-weight: 500; color: ${palette.secondary}; letter-spacing: 0.02em; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: 'Bound Mono'; font-size: 18px; font-weight: 500; color: ${palette.secondary}; letter-spacing: 0.02em; }
 .route-sep { color: ${palette.muted}; }
 .mark { display: block; width: 30px; height: 30px; flex-shrink: 0; }
 h1 { margin-top: 44px; font-size: 62px; font-weight: 700; line-height: 1.03; letter-spacing: -0.025em; }
 .subtitle { margin-top: 22px; max-width: 32ch; font-size: 25px; line-height: 1.35; color: ${palette.secondary}; }
 .figures { display: flex; gap: 32px; margin-top: auto; padding-top: 28px; border-top: 1px solid ${palette.hairline}; }
 .figure { display: grid; gap: 4px; }
-.value { font-family: 'JetBrains Mono'; font-size: 38px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.value { font-family: 'Bound Mono'; font-size: 38px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .caption { font-size: 18px; color: ${palette.secondary}; }
 .footer { margin-top: 26px; font-size: 18px; font-weight: 500; color: ${palette.muted}; }
-.heading { font-family: 'Overused Grotesk'; font-size: 18px; font-weight: 600; color: ${palette.secondary}; }
+.heading { font-family: 'Bound Sans'; font-size: 18px; font-weight: 600; color: ${palette.secondary}; }
 ${extraCss ?? ''}
 </style></head>
 <body>
@@ -166,8 +166,8 @@ function homeCard(fontBase) {
       .swatch { display: grid; grid-template-columns: 44px 1fr auto; grid-template-rows: auto auto; column-gap: 16px; align-items: center; padding: 12px 16px 12px 12px; border: 1px solid ${palette.hairline}; border-radius: 10px; background: ${palette.canvas}; }
       .chip { grid-row: 1 / 3; width: 44px; height: 44px; border-radius: 8px; }
       .label { font-size: 19px; font-weight: 600; line-height: 1.15; }
-      .token { grid-column: 2; font-family: 'JetBrains Mono'; font-size: 14px; color: ${palette.muted}; }
-      .hex { grid-column: 3; grid-row: 1 / 3; font-family: 'JetBrains Mono'; font-size: 17px; font-weight: 500; color: ${palette.secondary}; }
+      .token { grid-column: 2; font-family: 'Bound Mono'; font-size: 14px; color: ${palette.muted}; }
+      .hex { grid-column: 3; grid-row: 1 / 3; font-family: 'Bound Mono'; font-size: 17px; font-weight: 500; color: ${palette.secondary}; }
     `,
     rightHtml: `
       <p class="heading">Light theme colors</p>
@@ -219,9 +219,9 @@ function tokensCard(fontBase) {
       .theme-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; border: 1.5px solid; border-radius: 12px; }
       .theme-meta { display: grid; gap: 4px; }
       .theme-name { font-size: 20px; font-weight: 600; line-height: 1.15; }
-      .theme-hex { font-family: 'JetBrains Mono'; font-size: 14px; opacity: 0.78; }
+      .theme-hex { font-family: 'Bound Mono'; font-size: 14px; opacity: 0.78; }
       .theme-action { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 8px; font-size: 16px; font-weight: 600; white-space: nowrap; }
-      .theme-ratio { font-family: 'JetBrains Mono'; font-size: 14px; font-weight: 600; opacity: 0.92; }
+      .theme-ratio { font-family: 'Bound Mono'; font-size: 14px; font-weight: 600; opacity: 0.92; }
     `,
     rightHtml: `
       <p class="heading">Four verified themes</p>
@@ -268,11 +268,11 @@ function motionCard(fontBase) {
       .panel { margin-top: 20px; padding: 20px; border: 1px solid ${palette.hairline}; border-radius: 12px; background: ${palette.canvas}; }
       .chart { display: block; width: 100%; height: 224px; }
       .legend { display: grid; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid ${palette.hairline}; list-style: none; }
-      .legend li { display: flex; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono'; font-size: 14px; color: ${palette.secondary}; }
+      .legend li { display: flex; align-items: center; justify-content: space-between; font-family: 'Bound Mono'; font-size: 14px; color: ${palette.secondary}; }
       .legend-name { display: flex; align-items: center; gap: 10px; color: ${palette.ink}; font-weight: 600; }
       .dot { width: 12px; height: 4px; border-radius: 2px; display: inline-block; }
       .modes { display: flex; gap: 10px; margin-top: 16px; }
-      .mode-pill { flex: 1; text-align: center; padding: 10px 8px; border: 1px solid ${palette.hairline}; border-radius: 8px; background: ${palette.canvas}; font-family: 'JetBrains Mono'; font-size: 13px; color: ${palette.secondary}; }
+      .mode-pill { flex: 1; text-align: center; padding: 10px 8px; border: 1px solid ${palette.hairline}; border-radius: 8px; background: ${palette.canvas}; font-family: 'Bound Mono'; font-size: 13px; color: ${palette.secondary}; }
       .mode-pill strong { display: block; font-size: 14px; color: ${palette.ink}; margin-bottom: 2px; }
     `,
     rightHtml: `
@@ -283,9 +283,9 @@ function motionCard(fontBase) {
           <line x1="${plot.left}" y1="${plot.bottom}" x2="${plot.left + plot.width}" y2="${plot.bottom}" stroke="${palette.hairline}" stroke-width="1.5" />
           <polyline points="${snappyPoints}" stroke="${palette.successFg}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
           <polyline points="${springPoints}" stroke="${palette.actionBg}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-          <text x="${plot.left + plot.width}" y="${(targetY - 8).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono" font-size="12" fill="${palette.muted}">target 1.0</text>
-          <text x="${plot.left}" y="224" font-family="JetBrains Mono" font-size="12" fill="${palette.muted}">0ms</text>
-          <text x="${plot.left + plot.width}" y="224" text-anchor="end" font-family="JetBrains Mono" font-size="12" fill="${palette.muted}">${maxMs}ms</text>
+          <text x="${plot.left + plot.width}" y="${(targetY - 8).toFixed(1)}" text-anchor="end" font-family="Bound Mono" font-size="12" fill="${palette.muted}">target 1.0</text>
+          <text x="${plot.left}" y="224" font-family="Bound Mono" font-size="12" fill="${palette.muted}">0ms</text>
+          <text x="${plot.left + plot.width}" y="224" text-anchor="end" font-family="Bound Mono" font-size="12" fill="${palette.muted}">${maxMs}ms</text>
         </svg>
         <ul class="legend">
           <li>
@@ -349,8 +349,8 @@ function checkerCard(fontBase) {
     extraCss: `
       .diff-list { display: grid; gap: 14px; margin-top: 20px; list-style: none; }
       .diff-card { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid ${palette.hairline}; border-radius: 10px; background: ${palette.canvas}; }
-      .diff-rule { font-family: 'JetBrains Mono'; font-size: 13px; font-weight: 600; color: ${palette.secondary}; }
-      .line { display: flex; align-items: baseline; gap: 8px; padding: 5px 8px; border-radius: 6px; font-family: 'JetBrains Mono'; font-size: 13px; overflow: hidden; white-space: nowrap; }
+      .diff-rule { font-family: 'Bound Mono'; font-size: 13px; font-weight: 600; color: ${palette.secondary}; }
+      .line { display: flex; align-items: baseline; gap: 8px; padding: 5px 8px; border-radius: 6px; font-family: 'Bound Mono'; font-size: 13px; overflow: hidden; white-space: nowrap; }
       .line.bad { background: ${palette.dangerBg}; color: ${palette.dangerFg}; }
       .line.good { background: ${palette.successBg}; color: ${palette.successFg}; }
       .sign { font-weight: 700; flex-shrink: 0; }
@@ -403,9 +403,9 @@ function componentsCard(fontBase) {
       .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; list-style: none; }
       .comp-card { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid ${palette.hairline}; border-radius: 10px; background: ${palette.canvas}; }
       .comp-name { font-size: 18px; font-weight: 600; color: ${palette.ink}; }
-      .comp-backing { font-family: 'JetBrains Mono'; font-size: 12px; color: ${palette.muted}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .comp-backing { font-family: 'Bound Mono'; font-size: 12px; color: ${palette.muted}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .axis-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; }
-      .axis-pill { display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; border: 1px solid ${palette.hairline}; border-radius: 999px; background: ${palette.canvas}; font-family: 'JetBrains Mono'; font-size: 13px; font-weight: 500; color: ${palette.secondary}; white-space: nowrap; }
+      .axis-pill { display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; border: 1px solid ${palette.hairline}; border-radius: 999px; background: ${palette.canvas}; font-family: 'Bound Mono'; font-size: 13px; font-weight: 500; color: ${palette.secondary}; white-space: nowrap; }
     `,
     rightHtml: `
       <p class="heading">Contract-locked primitives</p>
@@ -465,10 +465,10 @@ function docsCard(fontBase) {
     extraCss: `
       .gate-list { display: grid; gap: 14px; margin-top: 20px; list-style: none; }
       .gate { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; padding: 15px 16px; border: 1px solid ${palette.hairline}; border-radius: 10px; background: ${palette.canvas}; }
-      .step { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; background: ${palette.actionBg}; color: ${palette.actionFg}; font-family: 'JetBrains Mono'; font-size: 16px; font-weight: 600; }
+      .step { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; background: ${palette.actionBg}; color: ${palette.actionFg}; font-family: 'Bound Mono'; font-size: 16px; font-weight: 600; }
       .gate-copy { display: grid; gap: 3px; }
       .gate-name { font-size: 19px; font-weight: 600; color: ${palette.ink}; line-height: 1.15; }
-      .gate-detail { font-family: 'JetBrains Mono'; font-size: 13px; color: ${palette.secondary}; }
+      .gate-detail { font-family: 'Bound Mono'; font-size: 13px; color: ${palette.secondary}; }
     `,
     rightHtml: `
       <p class="heading">Four enforcement gates</p>
@@ -536,12 +536,12 @@ function createCard(fontBase) {
       .preset-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 16px; border: 1.5px solid; }
       .preset-meta { display: grid; gap: 3px; }
       .preset-name { font-size: 18px; font-weight: 600; line-height: 1.15; }
-      .preset-axes { font-family: 'JetBrains Mono'; font-size: 13px; opacity: 0.78; }
+      .preset-axes { font-family: 'Bound Mono'; font-size: 13px; opacity: 0.78; }
       .preset-cta { display: flex; align-items: center; gap: 8px; padding: 8px 13px; font-size: 14px; font-weight: 600; white-space: nowrap; }
-      .preset-ratio { font-family: 'JetBrains Mono'; font-size: 13px; font-weight: 600; opacity: 0.92; }
+      .preset-ratio { font-family: 'Bound Mono'; font-size: 13px; font-weight: 600; opacity: 0.92; }
       .axis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
-      .axis-pill { display: inline-flex; align-items: center; justify-content: center; padding: 7px 10px; border: 1px solid ${palette.hairline}; border-radius: 999px; background: ${palette.canvas}; font-family: 'JetBrains Mono'; font-size: 12.5px; font-weight: 500; color: ${palette.secondary}; white-space: nowrap; }
-      .export-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 14px; border: 1px solid ${palette.hairline}; border-radius: 9px; background: ${palette.canvas}; font-family: 'JetBrains Mono'; font-size: 13px; color: ${palette.secondary}; }
+      .axis-pill { display: inline-flex; align-items: center; justify-content: center; padding: 7px 10px; border: 1px solid ${palette.hairline}; border-radius: 999px; background: ${palette.canvas}; font-family: 'Bound Mono'; font-size: 12.5px; font-weight: 500; color: ${palette.secondary}; white-space: nowrap; }
+      .export-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 14px; border: 1px solid ${palette.hairline}; border-radius: 9px; background: ${palette.canvas}; font-family: 'Bound Mono'; font-size: 13px; color: ${palette.secondary}; }
       .export-bar strong { color: ${palette.ink}; font-weight: 600; }
       .export-badge { padding: 3px 8px; border-radius: 6px; background: ${palette.successBg}; color: ${palette.successFg}; font-size: 12px; font-weight: 600; }
     `,
@@ -633,14 +633,14 @@ function benchmarksCard(fontBase) {
       .arm-card.featured { border: 1.5px solid ${palette.actionBg}; }
       .arm-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
       .arm-name { font-size: 18px; font-weight: 600; color: ${palette.ink}; line-height: 1.15; }
-      .arm-meta { font-family: 'JetBrains Mono'; font-size: 13px; color: ${palette.muted}; white-space: nowrap; }
+      .arm-meta { font-family: 'Bound Mono'; font-size: 13px; color: ${palette.muted}; white-space: nowrap; }
       .arm-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      .metric-pill { text-align: center; padding: 6px 8px; border-radius: 6px; font-family: 'JetBrains Mono'; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+      .metric-pill { text-align: center; padding: 6px 8px; border-radius: 6px; font-family: 'Bound Mono'; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
       .metric-pill.bad { background: ${palette.dangerBg}; color: ${palette.dangerFg}; }
       .metric-pill.warn { background: ${palette.warningBg}; color: ${palette.warningFg}; }
       .metric-pill.good { background: ${palette.successBg}; color: ${palette.successFg}; }
       .modes { display: flex; gap: 10px; margin-top: 16px; }
-      .mode-pill { flex: 1; text-align: center; padding: 10px 8px; border: 1px solid ${palette.hairline}; border-radius: 8px; background: ${palette.canvas}; font-family: 'JetBrains Mono'; font-size: 12.5px; color: ${palette.secondary}; }
+      .mode-pill { flex: 1; text-align: center; padding: 10px 8px; border: 1px solid ${palette.hairline}; border-radius: 8px; background: ${palette.canvas}; font-family: 'Bound Mono'; font-size: 12.5px; color: ${palette.secondary}; }
       .mode-pill strong { display: block; font-size: 14px; color: ${palette.ink}; margin-bottom: 2px; }
     `,
     rightHtml: `
@@ -699,7 +699,7 @@ try {
         .filter((face) => face.status === 'loaded')
         .map((face) => face.family);
     });
-    for (const family of ['Overused Grotesk', 'JetBrains Mono']) {
+    for (const family of ['Bound Sans', 'Bound Mono']) {
       if (!loaded.some((name) => name.replace(/["']/g, '') === family)) {
         throw new Error(`${filename}: ${family} did not load; card would render in fallback font.`);
       }
