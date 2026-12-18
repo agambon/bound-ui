@@ -472,7 +472,7 @@ describe('WorkspacePreview interactive member flows', () => {
     expect(scope).toHaveAttribute('data-brand-example', 'custom');
 
     await user.click(screen.getByRole('combobox', { name: '4. Typography' }));
-    await user.click(screen.getByRole('option', { name: 'Humanist (Bound Humanist Sans)' }));
+    await user.click(await screen.findByRole('option', { name: 'Humanist (Bound Humanist Sans)' }));
     expect(scope.style.getPropertyValue('--bound-font-display')).toContain('Bound Humanist Sans');
     expect(scope.style.getPropertyValue('--bound-font-sans')).toContain('Bound Humanist Sans');
     expect(scope.style.getPropertyValue('--bound-font-mono')).toContain('Bound Humanist Mono');
