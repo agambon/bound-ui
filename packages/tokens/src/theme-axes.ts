@@ -8,6 +8,7 @@ export type RadiusPresetId = (typeof RADIUS_PRESET_IDS)[number];
 
 export const TYPOGRAPHY_PRESET_IDS = [
   'sans',
+  'humanist',
   'system',
   'editorial',
   'technical',
@@ -142,10 +143,40 @@ export interface TypographyPresetSpec {
   readonly displayCss: string;
   readonly bodyStack: readonly string[];
   readonly bodyCss: string;
+  readonly monoStack: readonly string[];
+  readonly monoCss: string;
   readonly weightBold: number;
   readonly weightSemibold: number;
   readonly trackingTightRem: number;
 }
+
+const BOUND_SANS_STACK = ['Bound Sans', 'system-ui', '-apple-system', 'sans-serif'] as const;
+const BOUND_SANS_CSS = "'Bound Sans', system-ui, -apple-system, sans-serif";
+const BOUND_MONO_STACK = [
+  'Bound Mono',
+  'ui-monospace',
+  'SFMono-Regular',
+  'Menlo',
+  'monospace',
+] as const;
+const BOUND_MONO_CSS = "'Bound Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
+
+const BOUND_HUMANIST_SANS_STACK = [
+  'Bound Humanist Sans',
+  'system-ui',
+  '-apple-system',
+  'sans-serif',
+] as const;
+const BOUND_HUMANIST_SANS_CSS = "'Bound Humanist Sans', system-ui, -apple-system, sans-serif";
+const BOUND_HUMANIST_MONO_STACK = [
+  'Bound Humanist Mono',
+  'ui-monospace',
+  'SFMono-Regular',
+  'Menlo',
+  'monospace',
+] as const;
+const BOUND_HUMANIST_MONO_CSS =
+  "'Bound Humanist Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
 
 const SYSTEM_UI_STACK = [
   'system-ui',
@@ -155,15 +186,32 @@ const SYSTEM_UI_STACK = [
   'sans-serif',
 ] as const;
 const SYSTEM_UI_CSS = "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+const SYSTEM_MONO_STACK = ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'] as const;
+const SYSTEM_MONO_CSS = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 
 export const TYPOGRAPHY_PRESETS: readonly TypographyPresetSpec[] = [
   {
     id: 'sans',
     label: 'Sans (Bound Sans)',
-    displayStack: ['Bound Sans', 'system-ui', '-apple-system', 'sans-serif'],
-    displayCss: "'Bound Sans', system-ui, -apple-system, sans-serif",
-    bodyStack: ['Bound Sans', 'system-ui', '-apple-system', 'sans-serif'],
-    bodyCss: "'Bound Sans', system-ui, -apple-system, sans-serif",
+    displayStack: [...BOUND_SANS_STACK],
+    displayCss: BOUND_SANS_CSS,
+    bodyStack: [...BOUND_SANS_STACK],
+    bodyCss: BOUND_SANS_CSS,
+    monoStack: [...BOUND_MONO_STACK],
+    monoCss: BOUND_MONO_CSS,
+    weightBold: 700,
+    weightSemibold: 600,
+    trackingTightRem: -0.02,
+  },
+  {
+    id: 'humanist',
+    label: 'Humanist (Bound Humanist Sans)',
+    displayStack: [...BOUND_HUMANIST_SANS_STACK],
+    displayCss: BOUND_HUMANIST_SANS_CSS,
+    bodyStack: [...BOUND_HUMANIST_SANS_STACK],
+    bodyCss: BOUND_HUMANIST_SANS_CSS,
+    monoStack: [...BOUND_HUMANIST_MONO_STACK],
+    monoCss: BOUND_HUMANIST_MONO_CSS,
     weightBold: 700,
     weightSemibold: 600,
     trackingTightRem: -0.02,
@@ -175,17 +223,27 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPresetSpec[] = [
     displayCss: SYSTEM_UI_CSS,
     bodyStack: [...SYSTEM_UI_STACK],
     bodyCss: SYSTEM_UI_CSS,
+    monoStack: [...SYSTEM_MONO_STACK],
+    monoCss: SYSTEM_MONO_CSS,
     weightBold: 700,
     weightSemibold: 600,
     trackingTightRem: -0.02,
   },
   {
     id: 'editorial',
-    label: 'Editorial (Bound Serif + UI Sans)',
-    displayStack: ['Bound Serif', 'Georgia', 'Iowan Old Style', 'Palatino Linotype', 'serif'],
-    displayCss: "'Bound Serif', Georgia, 'Iowan Old Style', 'Palatino Linotype', serif",
-    bodyStack: [...SYSTEM_UI_STACK],
-    bodyCss: SYSTEM_UI_CSS,
+    label: 'Editorial (Bound Humanist Serif + Sans)',
+    displayStack: [
+      'Bound Humanist Serif',
+      'Georgia',
+      'Iowan Old Style',
+      'Palatino Linotype',
+      'serif',
+    ],
+    displayCss: "'Bound Humanist Serif', Georgia, 'Iowan Old Style', 'Palatino Linotype', serif",
+    bodyStack: [...BOUND_HUMANIST_SANS_STACK],
+    bodyCss: BOUND_HUMANIST_SANS_CSS,
+    monoStack: [...BOUND_HUMANIST_MONO_STACK],
+    monoCss: BOUND_HUMANIST_MONO_CSS,
     weightBold: 600,
     weightSemibold: 600,
     trackingTightRem: -0.02,
@@ -193,10 +251,12 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPresetSpec[] = [
   {
     id: 'technical',
     label: 'Technical (Bound Mono + UI Sans)',
-    displayStack: ['Bound Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
-    displayCss: "'Bound Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+    displayStack: [...BOUND_MONO_STACK],
+    displayCss: BOUND_MONO_CSS,
     bodyStack: [...SYSTEM_UI_STACK],
     bodyCss: SYSTEM_UI_CSS,
+    monoStack: [...BOUND_MONO_STACK],
+    monoCss: BOUND_MONO_CSS,
     weightBold: 600,
     weightSemibold: 600,
     trackingTightRem: -0.03,
@@ -204,10 +264,12 @@ export const TYPOGRAPHY_PRESETS: readonly TypographyPresetSpec[] = [
   {
     id: 'geometric',
     label: 'Geometric (Light display)',
-    displayStack: ['Bound Sans', 'system-ui', '-apple-system', 'sans-serif'],
-    displayCss: "'Bound Sans', system-ui, -apple-system, sans-serif",
-    bodyStack: ['Bound Sans', 'system-ui', '-apple-system', 'sans-serif'],
-    bodyCss: "'Bound Sans', system-ui, -apple-system, sans-serif",
+    displayStack: [...BOUND_SANS_STACK],
+    displayCss: BOUND_SANS_CSS,
+    bodyStack: [...BOUND_SANS_STACK],
+    bodyCss: BOUND_SANS_CSS,
+    monoStack: [...BOUND_MONO_STACK],
+    monoCss: BOUND_MONO_CSS,
     weightBold: 500,
     weightSemibold: 500,
     trackingTightRem: -0.025,

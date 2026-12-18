@@ -39,13 +39,13 @@ Canonical breakpoints (`BREAKPOINTS` in `@boundui/contracts/literals`, all in `r
 
 ## Typography
 
-| Role                                              | Family        | Weights        | Token                                       |
-| ------------------------------------------------- | ------------- | -------------- | ------------------------------------------- |
-| UI, body, headings                                | `Bound Sans`  | `300` to `700` | `--bound-font-sans`, `--bound-font-display` |
-| Token names, OKLCH coordinates, ratios, code, kbd | `Bound Mono`  | `300` to `700` | `--bound-font-mono`                         |
-| Editorial preset headings on `/create/`           | `Bound Serif` | `300` to `700` | `--bound-font-display` (preset override)    |
+| Role                                              | Family                                                               | Weights        | Token                                                                        |
+| ------------------------------------------------- | -------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------- |
+| UI, body, headings                                | `Bound Sans`                                                         | `300` to `700` | `--bound-font-sans`, `--bound-font-display`                                  |
+| Token names, OKLCH coordinates, ratios, code, kbd | `Bound Mono`                                                         | `300` to `700` | `--bound-font-mono`                                                          |
+| Humanist and Editorial presets on `/create/`      | `Bound Humanist Sans`, `Bound Humanist Serif`, `Bound Humanist Mono` | `300` to `700` | `--bound-font-display`, `--bound-font-sans`, `--bound-font-mono` (overrides) |
 
-- All three families come from [Bound Type](https://boundtype.dev) v1.0.0 (`1000 UPM`, `516 u` x-height, `0.00 px` bold reflow, dark-mode `GRAD -58` thinning on standard dark surfaces, SIL OFL 1.1). Self-hosted variable `woff2` files live in `apps/web/public/fonts/`; upright `Bound Sans` and `Bound Mono` are preloaded with `font-display: swap`, while `Bound Serif` and True Italics load on demand. `@boundui/ui/base.css` intentionally omits `font-synthesis: none`; `apps/web/src/styles/app.css` enables `font-synthesis: none`, `font-optical-sizing: none`, and dark-mode `GRAD` for the site's Bound Type fonts.
+- All five families come from [Bound Type](https://boundtype.dev) v1.0.0 (`Bound` at `516 u` x-height and `Bound Humanist` at `486/475/486 u` x-height with Fournier serif optical sizes, `1000 UPM`, `0.00 px` bold reflow, dark-mode `GRAD -58` thinning on standard dark surfaces, SIL OFL 1.1). Self-hosted variable `woff2` files live in `apps/web/public/fonts/`; upright `Bound Sans` and `Bound Mono` are preloaded with `font-display: swap`, while `Bound Humanist` faces and True Italics load on demand. `@boundui/ui/base.css` intentionally omits `font-synthesis: none`; `apps/web/src/styles/app.css` enables `font-synthesis: none`, `font-optical-sizing: none`, and dark-mode `GRAD` for the site's Bound Type fonts.
 - Scale: `--bound-text-xs` `0.75rem`, `sm` `0.875rem`, `base` `1rem`, `lg` `1.125rem`, `xl` `1.25rem`, `2xl` `1.5rem`, `3xl` `2rem`, `4xl` `2.5rem`, `5xl` `3rem`, `6xl` `3.75rem`.
 - Heading typography roles (`scoped`): `--bound-type-h1-size` (`{text.3xl}`, `2rem`) through `--bound-type-h6-size` (`{text.sm}`, `0.875rem`), wired into `@boundui/ui/base.css` with tight tracking on `h1` and `h2`.
 - Semantic spacing roles (`scoped`, density-invariant visual rhythm): `--bound-inline-gap` (`{space.2}`, `0.5rem`), `--bound-stack-gap` (`{space.4}`, `1rem`), `--bound-group-gap` (`{space.6}`, `1.5rem`), and `--bound-section-gap` (`{space.12}`, `3rem`).

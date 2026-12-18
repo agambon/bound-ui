@@ -145,7 +145,7 @@ function buildDocsMarkdown(): string {
     '## Design tokens and breakpoints',
     [
       `- **Inventory:** ${TOKENS.length} W3C DTCG OKLCH tokens (${PROTECTED_COUNT} locked in \`protected\`, including ${MOTION_TOKEN_COUNT} motion tokens in \`motion.tokens.json\`, plus ${SCOPED_COUNT} customizable in \`scoped\`). Raw DTCG export: ${absoluteUrl('/tokens.dtcg.json')}.`,
-      '- **Companion typefaces:** Default font tokens target Bound Type (`Bound Sans`, `Bound Serif`, and `Bound Mono`, https://boundtype.dev, SIL OFL 1.1: `0.00 px` bold reflow and dark-mode `GRAD` thinning) with `system-ui` and `ui-monospace` fallbacks; no font binaries are bundled in npm packages.',
+      '- **Companion typefaces:** Default font tokens target Bound Type (`Bound Sans` and `Bound Mono`, plus `Bound Humanist Sans`, `Bound Humanist Serif`, and `Bound Humanist Mono` in the `/create/` Humanist and Editorial presets, https://boundtype.dev, SIL OFL 1.1: `0.00 px` bold reflow and dark-mode `GRAD` thinning) with `system-ui` and `ui-monospace` fallbacks; no font binaries are bundled in npm packages.',
       `- **Contrast verification:** ${PASSING_PAIRS} of ${MANIFEST.contrastPairs.length} WCAG 2.1 and APCA contrast pairs pass across Light, Dark, Light High Contrast, and Dark High Contrast themes, with every color verified inside sRGB.`,
       `- **Canonical viewport breakpoints:** \`sm: ${BREAKPOINTS.sm}\` (${bpPx(BREAKPOINT_REM_VALUES.sm)}px), \`md: ${BREAKPOINTS.md}\` (${bpPx(BREAKPOINT_REM_VALUES.md)}px), \`lg: ${BREAKPOINTS.lg}\` (${bpPx(BREAKPOINT_REM_VALUES.lg)}px), and \`xl: ${BREAKPOINTS.xl}\` (${bpPx(BREAKPOINT_REM_VALUES.xl)}px).`,
     ].join('\n'),

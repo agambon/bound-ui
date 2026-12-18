@@ -279,7 +279,7 @@ Hosting, repository maintenance scripts, npm OIDC releases, and Google Analytics
 
 ## Third-party assets
 
-- [Bound Type](https://boundtype.dev) ([source](https://github.com/agambon/bound-type); `Bound Sans`, `Bound Serif`, and `Bound Mono`, v1.0.0; independent derivative built on SIL OFL 1.1 IBM Plex outlines, not affiliated with IBM), SIL Open Font License 1.1 ([license](apps/web/public/fonts/LICENSE-BoundType-OFL.txt))
+- [Bound Type](https://boundtype.dev) ([source](https://github.com/agambon/bound-type); `Bound Sans`, `Bound Mono`, `Bound Humanist Sans`, `Bound Humanist Serif`, and `Bound Humanist Mono`, v1.0.0; independent derivatives built on SIL OFL 1.1 IBM Plex and Adobe Source outlines, not affiliated with IBM or Adobe), SIL Open Font License 1.1 ([license](apps/web/public/fonts/LICENSE-BoundType-OFL.txt))
 - [Phosphor Icons](https://github.com/phosphor-icons/core) through `@iconify-json/ph`, MIT
 - [Base UI](https://github.com/mui/base-ui) (`@base-ui/react`), MIT
 

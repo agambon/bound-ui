@@ -109,6 +109,7 @@ export const RECIPE_VAR_NAMES: readonly string[] = [
   ...BRAND_ACCENT_TOKEN_SPECS.map((spec) => spec.name),
   '--bound-font-display',
   '--bound-font-sans',
+  '--bound-font-mono',
   '--bound-weight-bold',
   '--bound-weight-semibold',
   '--bound-tracking-tight',
@@ -204,6 +205,7 @@ export function compileThemeRecipe(recipe: ThemeRecipe): CompiledThemeRecipe {
   const geometryVars: Record<string, string> = {
     '--bound-font-display': typo.displayCss,
     '--bound-font-sans': typo.bodyCss,
+    '--bound-font-mono': typo.monoCss,
     '--bound-weight-bold': String(typo.weightBold),
     '--bound-weight-semibold': String(typo.weightSemibold),
     '--bound-tracking-tight': `${typo.trackingTightRem}rem`,
@@ -269,6 +271,7 @@ export function compileThemeRecipe(recipe: ThemeRecipe): CompiledThemeRecipe {
   const primitivesOverrides: JsonObject = {};
   setNested(primitivesOverrides, ['font', 'display'], { $value: [...typo.displayStack] });
   setNested(primitivesOverrides, ['font', 'sans'], { $value: [...typo.bodyStack] });
+  setNested(primitivesOverrides, ['font', 'mono'], { $value: [...typo.monoStack] });
   setNested(primitivesOverrides, ['weight', 'bold'], { $value: typo.weightBold });
   setNested(primitivesOverrides, ['weight', 'semibold'], { $value: typo.weightSemibold });
   setNested(primitivesOverrides, ['tracking', 'tight'], {
@@ -369,6 +372,7 @@ export function compileThemeRecipe(recipe: ThemeRecipe): CompiledThemeRecipe {
     typography: {
       display: { $type: 'fontFamily', $value: [...typo.displayStack] },
       sans: { $type: 'fontFamily', $value: [...typo.bodyStack] },
+      mono: { $type: 'fontFamily', $value: [...typo.monoStack] },
     },
     radius: {
       sm: { $type: 'dimension', $value: CSS_REM(radius.smRem) },

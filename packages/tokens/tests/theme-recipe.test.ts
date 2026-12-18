@@ -100,7 +100,7 @@ describe('composable 6-axis OKLCH theme recipe engine', () => {
     expect(NEUTRAL_BASE_IDS).toHaveLength(6);
     expect(ACCENT_STOPS).toHaveLength(10);
     expect(RADIUS_PRESET_IDS).toHaveLength(5);
-    expect(TYPOGRAPHY_PRESET_IDS).toHaveLength(5);
+    expect(TYPOGRAPHY_PRESET_IDS).toHaveLength(6);
     expect(MOTION_FEEL_IDS).toHaveLength(6);
   });
 
@@ -251,7 +251,46 @@ describe('composable 6-axis OKLCH theme recipe engine', () => {
     });
     expect(compiled.geometryVars['--bound-font-sans']).toContain('system-ui');
     expect(compiled.geometryVars['--bound-font-display']).toContain('system-ui');
+    expect(compiled.geometryVars['--bound-font-mono']).toContain('ui-monospace');
+    expect(compiled.geometryVars['--bound-font-mono']).not.toContain('Bound Mono');
     expect(compiled.cssText).toContain('--bound-font-sans:');
+    expect(compiled.cssText).toContain('--bound-font-mono:');
+  });
+
+  it('compiles Bound Humanist presets with paired display, sans, and mono stacks through buildTokens()', async () => {
+    const humanistRecipe = {
+      ...THEME_PRESETS[0]!.recipe,
+      typography: 'humanist' as const,
+    };
+    const encoded = encodeThemePreset(humanistRecipe);
+    expect(encoded).toContain('.humanist.');
+    expect(recipesEqual(decodeThemePreset(encoded)!, humanistRecipe)).toBe(true);
+
+    const humanist = compileThemeRecipe(humanistRecipe);
+    expect(humanist.geometryVars['--bound-font-display']).toContain('Bound Humanist Sans');
+    expect(humanist.geometryVars['--bound-font-sans']).toContain('Bound Humanist Sans');
+    expect(humanist.geometryVars['--bound-font-mono']).toContain('Bound Humanist Mono');
+    expect(
+      (humanist.themeJson['typography'] as Record<string, { $value: string[] }>)['mono']!.$value[0],
+    ).toBe('Bound Humanist Mono');
+
+    const editorial = compileThemeRecipe(THEME_PRESETS[1]!.recipe);
+    expect(editorial.geometryVars['--bound-font-display']).toContain('Bound Humanist Serif');
+    expect(editorial.geometryVars['--bound-font-sans']).toContain('Bound Humanist Sans');
+    expect(editorial.geometryVars['--bound-font-mono']).toContain('Bound Humanist Mono');
+
+    const outDir = makeTempDir('boundui-humanist-');
+    const built = await buildTokens({
+      outDir,
+      overrides: humanist.tokenOverrides,
+    });
+    expect(built.manifest.tokens).toHaveLength(199);
+    expect(built.manifest.contrastPairs).toHaveLength(388);
+    expect(built.manifest.contrastPairs.every((p) => p.passesWcag && p.passesApca)).toBe(true);
+    expect(built.motionProofResult.proofs.every((p) => p.passed)).toBe(true);
+    const builtCss = fs.readFileSync(path.join(outDir, 'tokens.css'), 'utf8');
+    expect(builtCss).toContain("--bound-font-sans: 'Bound Humanist Sans'");
+    expect(builtCss).toContain("--bound-font-mono: 'Bound Humanist Mono'");
   });
 
   it('updates both protectedTokenGlobs and tokensManifest in bound-guard.config.json during consumer build', async () => {

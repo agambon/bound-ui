@@ -405,8 +405,9 @@ describe('WorkspacePreview interactive member flows', () => {
 
     await user.click(within(presetGroup).getByRole('button', { name: 'Editorial' }));
     expect(scope).toHaveAttribute('data-brand-example', 'editorial');
-    expect(scope.style.getPropertyValue('--bound-font-display')).toContain('Bound Serif');
-    expect(scope.style.getPropertyValue('--bound-font-sans')).toContain('system-ui');
+    expect(scope.style.getPropertyValue('--bound-font-display')).toContain('Bound Humanist Serif');
+    expect(scope.style.getPropertyValue('--bound-font-sans')).toContain('Bound Humanist Sans');
+    expect(scope.style.getPropertyValue('--bound-font-mono')).toContain('Bound Humanist Mono');
     expect(screen.getByRole('link', { name: 'Tune in Motion' })).toHaveAttribute(
       'href',
       '/motion/?preset=calm',
@@ -470,8 +471,15 @@ describe('WorkspacePreview interactive member flows', () => {
     await user.click(within(neutralGroup).getByRole('button', { name: 'Stone' }));
     expect(scope).toHaveAttribute('data-brand-example', 'custom');
 
+    await user.click(screen.getByRole('combobox', { name: '4. Typography' }));
+    await user.click(screen.getByRole('option', { name: 'Humanist (Bound Humanist Sans)' }));
+    expect(scope.style.getPropertyValue('--bound-font-display')).toContain('Bound Humanist Sans');
+    expect(scope.style.getPropertyValue('--bound-font-sans')).toContain('Bound Humanist Sans');
+    expect(scope.style.getPropertyValue('--bound-font-mono')).toContain('Bound Humanist Mono');
+
     await user.click(screen.getByRole('button', { name: 'Reset' }));
     expect(scope).toHaveAttribute('data-brand-example', 'default');
     expect(scope.style.getPropertyValue('--bound-radius-md')).toBe('');
+    expect(scope.style.getPropertyValue('--bound-font-mono')).toBe('');
   });
 });

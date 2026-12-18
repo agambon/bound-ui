@@ -1,6 +1,6 @@
 /* Self-hosted Bound Type v1.0.0 variable fonts (SIL OFL 1.1).
    Upright Bound Sans and Bound Mono are preloaded in WorkbenchLayout.astro;
-   Bound Serif and True Italics load on demand only when rendered. */
+   Bound Humanist faces and True Italics load on demand only when rendered. */
 @font-face {
   font-family: 'Bound Sans';
   src: url('/fonts/BoundSans-VF-Web.woff2') format('woff2');
@@ -36,16 +36,48 @@
 }
 
 @font-face {
-  font-family: 'Bound Serif';
-  src: url('/fonts/BoundSerif-VF-Web.woff2') format('woff2');
+  font-family: 'Bound Humanist Sans';
+  src: url('/fonts/BoundHumanistSans-VF-Web.woff2') format('woff2');
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Bound Serif';
-  src: url('/fonts/BoundSerif-Italic-VF-Web.woff2') format('woff2');
+  font-family: 'Bound Humanist Sans';
+  src: url('/fonts/BoundHumanistSans-Italic-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bound Humanist Serif';
+  src: url('/fonts/BoundHumanistSerif-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bound Humanist Serif';
+  src: url('/fonts/BoundHumanistSerif-Italic-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bound Humanist Mono';
+  src: url('/fonts/BoundHumanistMono-VF-Web.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bound Humanist Mono';
+  src: url('/fonts/BoundHumanistMono-Italic-VF-Web.woff2') format('woff2');
   font-weight: 300 700;
   font-style: italic;
   font-display: swap;
