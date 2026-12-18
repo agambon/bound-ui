@@ -2,6 +2,8 @@ Copyright 2017 IBM Corp. All rights reserved.
 Copyright 2019 IBM Corp. All rights reserved.
 Copyright 2020 IBM Corp. All rights reserved.
 Copyright © 2017, 2019, 2020 IBM Corp. with Reserved Font Name "Plex".
+© 2023 Adobe (http://www.adobe.com/), with Reserved Font Name ‘Source’
+© 2014 - 2021 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name ‘Source’.
 Copyright 2026 Alexander Gambon (https://alexandergambon.com).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

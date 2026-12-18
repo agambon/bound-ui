@@ -40,11 +40,18 @@ export function useCalendarPopover({
   const [viewMonth, setViewMonth] = useState(focusedDate.month);
 
   const focusDayButton = (date: CalendarDate) => {
+    const selector = `button[data-date="${formatIsoDate(date)}"]`;
+    // Focus synchronously within the mounted month so rapid arrow repeats never drop a day;
+    // defer cross-month transitions until the new month's grid rows commit.
+    if (date.year === viewYear && date.month === viewMonth) {
+      const immediate = gridRef.current?.querySelector<HTMLButtonElement>(selector);
+      if (immediate && !immediate.disabled) {
+        immediate.focus();
+        return;
+      }
+    }
     requestAnimationFrame(() => {
-      const target = gridRef.current?.querySelector<HTMLButtonElement>(
-        `button[data-date="${formatIsoDate(date)}"]`,
-      );
-      target?.focus();
+      gridRef.current?.querySelector<HTMLButtonElement>(selector)?.focus();
     });
   };
 
