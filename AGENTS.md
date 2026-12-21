@@ -34,7 +34,7 @@ ESLint and Stylelint load `bound-guard.config.json` through `loadBoundGuardConfi
 
 `.mcp.json` registers the `bound` MCP server for this checkout. It runs `packages/mcp/dist/bin.js`, so build first. Use it while you work:
 
-- `list_components` (with optional `query`) to inspect all 45 governed components and the 10 intentionally excluded Base UI primitives (`EXCLUDED_PRIMITIVES`) with recommended replacements.
+- `list_components` (with optional `query`) to inspect all 45 governed components and the 12 intentionally excluded Base UI primitives (`EXCLUDED_PRIMITIVES`) with recommended replacements.
 - `get_component_contract` before using a component for the first time.
 - `search_tokens` instead of guessing a token name. Calling `search_tokens({ query: "breakpoint" })` also returns the four canonical rem breakpoints (`sm: 40rem`, `md: 48rem`, `lg: 64rem`, `xl: 75rem`); whenever any returned token has `category: "motion"`, the response attaches a `motionSummary` with Bound UI's active house bounds and reduced-motion policy alongside per-token `motion` metadata.
 - `validate_snippet` on new TSX or CSS. It runs all 16 rules (honoring `bound-guard.config.json` `rules`) and returns `diagnostics` plus `fixedCode` with safe near-exact token fixes applied; resolve whatever is left in `remaining`.

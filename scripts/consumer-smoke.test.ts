@@ -842,7 +842,7 @@ const OPTIONS = [{ value: 'a', label: 'Alpha' }];
 createRoot(document.getElementById('root')!).render(
   <ThemeProvider>
     <Button>Run</Button>
-    <Combobox label="Filter" items={OPTIONS} />
+    <Combobox label="Filter" options={OPTIONS} />
     <Select label="Mode" options={OPTIONS} />
     <Slider label="Spring" defaultValue={50} />
     <NumberField label="Count" defaultValue={1} />
@@ -890,9 +890,21 @@ createRoot(document.getElementById('root')!).render(
     expect(studio.code).toContain('Actions');
 
     // Heavy studio-only components and their Base UI primitives must never leak into docs chunks.
+    // Check component-specific markers (avoiding bare "combobox", which Base UI 1.10 checks as an
+    // ARIA role inside shared focus-visibility helpers) and prove studio.html actually emits them.
+    for (const studioOnlyMarker of ['comboboxroot', 'no matches']) {
+      expect(
+        studio.code.toLowerCase(),
+        `studio.html JS closure should contain "${studioOnlyMarker}"`,
+      ).toContain(studioOnlyMarker);
+      expect(
+        docs.code.toLowerCase(),
+        `docs.html JS closure should not contain "${studioOnlyMarker}"`,
+      ).not.toContain(studioOnlyMarker);
+    }
+
     for (const leakedMarker of [
       'data-combobox',
-      'combobox',
       'number-field',
       'slider',
       'accordion',

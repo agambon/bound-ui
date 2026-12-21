@@ -20,6 +20,13 @@ export const EXCLUDED_PRIMITIVES: readonly ExcludedPrimitive[] = [
     useInstead: 'Native form element with Field error props or your form library.',
   },
   {
+    entry: 'listbox',
+    reason:
+      'Base UI preview primitive whose always-open selection list overlaps existing governed pickers and adds choice ambiguity.',
+    useInstead:
+      'Select, MultiSelect, or Combobox for dropdown pickers, or RadioGroup and CheckboxGroup for always-visible options.',
+  },
+  {
     entry: 'menubar',
     reason:
       'The ARIA menubar role changes Tab behavior and is designed for desktop application menus rather than web navigation.',
@@ -44,6 +51,12 @@ export const EXCLUDED_PRIMITIVES: readonly ExcludedPrimitive[] = [
     useInstead: 'Input with autoComplete="one-time-code" and inputMode="numeric".',
   },
   {
+    entry: 'password-field',
+    reason:
+      'Currently a Base UI preview primitive; Bound UI avoids wrapping unstable preview APIs into locked component contracts.',
+    useInstead: 'Input with type="password" and autoComplete="current-password" or "new-password".',
+  },
+  {
     entry: 'preview-card',
     reason:
       'Hover-only rich panels fail touch and keyboard users who cannot trigger hover states reliably.',
@@ -63,5 +76,5 @@ export const EXCLUDED_PRIMITIVES: readonly ExcludedPrimitive[] = [
   },
 ];
 
-// All 38 Base UI 1.9.0 UI primitives are either wrapped by @boundui/ui (28) or excluded above (10).
+// All 40 Base UI 1.10.0 UI primitives are either wrapped by @boundui/ui (28) or excluded above (12).
 export const PLANNED_BASE_UI_ENTRIES: readonly string[] = [] as const;

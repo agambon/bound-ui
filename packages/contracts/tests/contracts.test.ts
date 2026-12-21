@@ -168,7 +168,7 @@ describe('contracts manifest', () => {
   });
 });
 
-describe('Base UI 1.9.0 primitive export parity', () => {
+describe('Base UI 1.10.0 primitive export parity', () => {
   const baseUiPkg = JSON.parse(
     readFile(path.join(REPO_DIR, 'node_modules', '@base-ui', 'react', 'package.json')),
   ) as { exports: Record<string, unknown> };

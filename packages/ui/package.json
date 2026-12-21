@@ -59,7 +59,7 @@
     "react-dom": "^18.3.0 || ^19.0.0"
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
+    "@base-ui/react": "^1.10.0",
     "@boundui/contracts": "^0.3.1",
     "@boundui/tokens": "^0.3.1"
   }

@@ -8,7 +8,7 @@ Query the local `bound` MCP server before writing UI code:
 
 | Tool                     | When to call                                                                                                                                                           |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `list_components`        | Before creating any UI primitive or wrapper (checks all `45` governed components and `10` excluded Base UI primitives)                                                 |
+| `list_components`        | Before creating any UI primitive or wrapper (checks all `45` governed components and `12` excluded Base UI primitives)                                                 |
 | `get_component_contract` | Before using any `@boundui/ui` component for the first time (exact typed props, keyboard map, dos and don'ts)                                                          |
 | `search_tokens`          | Before writing any `--bound-*` custom property (includes `"Do not use for..."` disambiguation, canonical breakpoints via `query: "breakpoint"`, and motion guardrails) |
 | `validate_snippet`       | On new TSX or CSS before finishing (runs all `16` lint rules, returns `fixedCode` for safe near-exact fixes plus `remaining`)                                          |
